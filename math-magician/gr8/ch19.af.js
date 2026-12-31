@@ -228,7 +228,7 @@ MathMagician.registerChapter(19, {
         { type: "input", text: "Hoeveel afsonderlike stukke (vlakke) vorm die uitslaanpatroon van 'n driehoekige piramide (tetraëder)?", answer: "4", topic: "3D-vorms" },
         { type: "mc", text: "Wanneer jy kontroleer of 'n uitslaanpatroon korrek is, wat moet waar wees van die ooreenstemmende rande wanneer dit opgevou word?", options: ["Rande hoef nooit ooreen te stem nie", "Hulle kan enige lengte wees", "Hulle moet dieselfde lengte wees sodat hulle presies bymekaarkom", "Slegs sommige hoef ooreen te stem"], answer: 2, topic: "3D-vorms" },
         { type: "input", text: "'n Vyfhoekige prisma het 2 vyfhoek-eindes verbind deur 5 reghoeke. Bepaal die aantal vlakke (F), hoekpunte (V), en rande (E), en verifieer Euler se formule. Wat is E?", answer: "15", topic: "3D-vorms" },
-        { type: "input", text: "'n Uitslaanpatroon vir 'n sesboekige prisma bestaan uit 2 kongruente reëlmatige sesboeke (gekombineerde area 41.6 cm²) en 6 kongruente reghoeke, elk 4 cm by 10 cm. Bereken die totale area van die uitslaanpatroon.", answer: "281.6", topic: "3D-vorms" },
+        { type: "input", text: "'n Uitslaanpatroon vir 'n sesboekige prisma bestaan uit 2 kongruente reëlmatige sesboeke (gekombineerde area 41,6 cm²) en 6 kongruente reghoeke, elk 4 cm by 10 cm. Bereken die totale area van die uitslaanpatroon.", answer: "281,6", topic: "3D-vorms" },
       ]
     },
   ],

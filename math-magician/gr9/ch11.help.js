@@ -14,7 +14,7 @@ MMHelp.add(9, 11, {
     ["K","m4:1","Same angles, but do we know the sides?","Dieselfde hoeke, maar ken ons die sye?",["Equal angles prove similarity only; without a side we cannot say they are congruent."],["Gelyke hoeke bewys net gelykvormigheid; sonder 'n sy kan ons nie sê hulle is kongruent nie."]],
     ["K","m4:2","Which one only fixes the shape?","Watter een bepaal net die vorm?",["AAA gives similar triangles of any size, so it is not a congruence condition."],["HHH gee gelykvormige driehoeke van enige grootte, dus is dit nie 'n kongruensievoorwaarde nie."]],
     ["C","i:72","Areas grow by the square of the scale factor.","Oppervlaktes groei met die kwadraat van die skaalfaktor.",["Area factor = 3² = 9","8 × 9 = 72 cm²"],["Oppervlaktefaktor = 3² = 9","8 × 9 = 72 cm²"]],
-    ["R","m4:0","Find the scale factor DE ÷ AB.","Vind die skaalfaktor DE ÷ AB.",["k = 6 ÷ 4 = 1.5","EF = 5 × 1.5 = 7.5"],["k = 6 ÷ 4 = 1,5","EF = 5 × 1,5 = 7,5"]],
+    ["R","m4:0","Find the scale factor DE ÷ AB.","Vind die skaalfaktor DE ÷ AB.",["k = 6 ÷ 4 = 1,5","EF = 5 × 1,5 = 7,5"],["k = 6 ÷ 4 = 1,5","EF = 5 × 1,5 = 7,5"]],
     ["K","m4:2","The angle must be between the two sides.","Die hoek moet tussen die twee sye lê.",["SAS needs two sides and the included angle."],["SHS vereis twee sye en die ingeslote hoek."]],
     ["C","i:40","Area ratio = (length ratio)².","Oppervlakteverhouding = (lengteverhouding)².",["18 : 50 = 9 : 25, so the length ratio is 3 : 5","Perimeter = 24 × 5/3 = 40 cm"],["18 : 50 = 9 : 25, dus is die lengteverhouding 3 : 5","Omtrek = 24 × 5/3 = 40 cm"]],
     ["C","i:9","Take the square root of the area ratio.","Neem die vierkantswortel van die oppervlakteverhouding.",["4 : 9 → lengths 2 : 3","6 × 3/2 = 9 cm"],["4 : 9 → lengtes 2 : 3","6 × 3/2 = 9 cm"]],
@@ -42,10 +42,10 @@ MMHelp.add(9, 11, {
     ["R","i:21","Scale factor = PQ ÷ AB.","Skaalfaktor = PQ ÷ AB.",["k = 15 ÷ 5 = 3","QR = 7 × 3 = 21"],["k = 15 ÷ 5 = 3","QR = 7 × 3 = 21"]],
     ["C","i:18","The stick and building form similar triangles with their shadows.","Die stok en gebou vorm gelykvormige driehoeke met hul skaduwees.",["height/shadow is the same: 2/3 = h/27","h = 27 × 2 ÷ 3 = 18 m"],["hoogte/skaduwee is dieselfde: 2/3 = h/27","h = 27 × 2 ÷ 3 = 18 m"]],
     ["K","m4:0","Compare the sets of angles.","Vergelyk die stelle hoeke.",["Both have 40°, 60°, 80° (in a different order) → equiangular → similar."],["Albei het 40°, 60°, 80° (in 'n ander volgorde) → gelykhoekig → gelykvormig."]],
-    ["R","i:6","Match the sides in order.","Pas die sye in volgorde.",["9 ÷ 6 = 1.5 and 12 ÷ 8 = 1.5","x = 4 × 1.5 = 6"],["9 ÷ 6 = 1,5 en 12 ÷ 8 = 1,5","x = 4 × 1,5 = 6"]],
+    ["R","i:6","Match the sides in order.","Pas die sye in volgorde.",["9 ÷ 6 = 1,5 and 12 ÷ 8 = 1,5","x = 4 × 1,5 = 6"],["9 ÷ 6 = 1,5 en 12 ÷ 8 = 1,5","x = 4 × 1,5 = 6"]],
     ["K","m4:3","Which condition says nothing about size?","Watter voorwaarde sê niks oor grootte nie?",["AAA only proves similarity."],["HHH bewys net gelykvormigheid."]],
     ["R","i:42","Perimeters grow by the scale factor.","Omtrekke groei met die skaalfaktor.",["14 × 3 = 42 cm"],["14 × 3 = 42 cm"]],
-    ["P","i:5.4","The person and the lamp post form two similar triangles with the tip of the shadow.","Die persoon en die lamppaal vorm twee gelykvormige driehoeke met die punt van die skaduwee.",["Big triangle base: 4 + 2 = 6 m; small triangle base: 2 m","h/6 = 1.8/2 → h = 5.4 m"],["Groot driehoek se basis: 4 + 2 = 6 m; klein driehoek se basis: 2 m","h/6 = 1,8/2 → h = 5,4 m"]]
+    ["P","i:5.4","The person and the lamp post form two similar triangles with the tip of the shadow.","Die persoon en die lamppaal vorm twee gelykvormige driehoeke met die punt van die skaduwee.",["Big triangle base: 4 + 2 = 6 m; small triangle base: 2 m","h/6 = 1,8/2 → h = 5,4 m"],["Groot driehoek se basis: 4 + 2 = 6 m; klein driehoek se basis: 2 m","h/6 = 1,8/2 → h = 5,4 m"]]
   ],
   "1104": [
     ["R","i:80","The angles add up to 180°.","Die hoeke tel op tot 180°.",["2x + 3x + 4x = 180 → x = 20","∠C = 4 × 20 = 80°"],["2x + 3x + 4x = 180 → x = 20","∠C = 4 × 20 = 80°"]],

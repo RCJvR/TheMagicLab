@@ -475,7 +475,7 @@ Spaargeld: 12 400 − 11 200 = R1 200</div>
       },
       questions: [
         {"type": "mc", "text": "Watter getal is irrasionaal?", "options": ["√49", "0,333…", "√12", "−7/3"], "answer": 2, "topic": "Hfst 1 Eksamenfokus"},
-        {"type": "input", "text": "R12 000 word belê teen 8% saamgestelde rente per jaar. Hoeveel is dit na 2 jaar werd? (R)", "answer": "13996.80", "altAnswers": ["13996,80", "13996.8", "13996,8"], "topic": "Hfst 1 Eksamenfokus"},
+        {"type": "input", "text": "R12 000 word belê teen 8% saamgestelde rente per jaar. Hoeveel is dit na 2 jaar werd? (R)", "answer": "13996,80", "altAnswers": ["13996,80", "13996.8", "13996,8"], "topic": "Hfst 1 Eksamenfokus"},
         {"type": "input", "text": "Verdeel R2 400 in die verhouding 3 : 5. Wat is die groter deel? (R)", "answer": "1500", "topic": "Hfst 1 Eksamenfokus"},
         {"type": "input", "text": "Bepaal die KGV van 14 en 21.", "answer": "42", "topic": "Hfst 1 Eksamenfokus"},
         {"type": "input", "text": "12 leerders maak die skool in 3 uur skoon. Hoeveel uur neem 9 leerders?", "answer": "4", "topic": "Hfst 1 Eksamenfokus"},

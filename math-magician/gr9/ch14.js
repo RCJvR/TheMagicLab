@@ -232,10 +232,10 @@ MathMagician.registerChapter(14, {
         `
       },
       questions: [
-        {"type": "input", "text": "A shape is a 10 cm × 4 cm rectangle with a semicircle of diameter 4 cm on one short side. Find its area to 2 decimal places. (cm²)", "answer": "46.28", "altAnswers": ["46,28"], "topic": "Composite shapes"},
+        {"type": "input", "text": "A shape is a 10 cm × 4 cm rectangle with a semicircle of diameter 4 cm on one short side. Find its area to 2 decimal places. (cm²)", "answer": "46,28", "altAnswers": ["46,28"], "topic": "Composite shapes"},
         {"type": "input", "text": "A 12 m × 9 m garden has a 2 m wide path all around the outside. What is the area of the path? (m²)", "answer": "100", "topic": "Composite shapes"},
-        {"type": "input", "text": "A square of side 10 cm has a circle of radius 3 cm cut out. Find the remaining area to 2 decimal places. (cm²)", "answer": "71.73", "altAnswers": ["71,73"], "topic": "Composite shapes"},
-        {"type": "input", "text": "Find the perimeter of a semicircle with diameter 10 cm, to 2 decimal places. (cm)", "answer": "25.71", "altAnswers": ["25,71"], "topic": "Composite shapes"},
+        {"type": "input", "text": "A square of side 10 cm has a circle of radius 3 cm cut out. Find the remaining area to 2 decimal places. (cm²)", "answer": "71,73", "altAnswers": ["71,73"], "topic": "Composite shapes"},
+        {"type": "input", "text": "Find the perimeter of a semicircle with diameter 10 cm, to 2 decimal places. (cm)", "answer": "25,71", "altAnswers": ["25,71"], "topic": "Composite shapes"},
         {"type": "input", "text": "An L-shape is made of a 6 × 2 rectangle and a 2 × 4 rectangle joined without overlap. What is its area? (cm²)", "answer": "20", "topic": "Composite shapes"},
         {"type": "mc", "text": "When you find the perimeter of a composite shape you include:", "options": ["every edge of every part", "only the outside edges", "only the curved edges", "the inside edges twice"], "answer": 1, "topic": "Composite shapes"},
         { type: "input", text: "A running track has two straight sides of 80 m and a semicircle with a diameter of 60 m at each end.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[80,0],\"C\":[80,60],\"D\":[0,60],\"M\":[0,30],\"N\":[80,30]},\"seg\":[[\"A\",\"B\",null,null,\"80 m\"],[\"D\",\"C\"],[\"B\",\"C\",\"mu dash\",null,\"60 m\"]],\"arc\":[[\"M\",30,90,270,\"ac\"],[\"N\",30,-90,90,\"ac\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"M\",\"N\"]}'></div>What is the length of the inside edge of the track, to the nearest metre? (Use π = 3,14)", answer: "348", topic: "Composite shapes" }
@@ -276,7 +276,7 @@ MathMagician.registerChapter(14, {
         {"type": "input", "text": "The sides of a square are doubled. By how many times does its area increase?", "answer": "4", "topic": "Changing dimensions and units"},
         {"type": "input", "text": "The sides of a triangle are tripled. By how many times does its perimeter increase?", "answer": "3", "topic": "Changing dimensions and units"},
         {"type": "input", "text": "Convert 3 m² to cm².", "answer": "30000", "topic": "Changing dimensions and units"},
-        {"type": "input", "text": "Convert 450 mm² to cm².", "answer": "4.5", "altAnswers": ["4,5"], "topic": "Changing dimensions and units"},
+        {"type": "input", "text": "Convert 450 mm² to cm².", "answer": "4,5", "altAnswers": ["4,5"], "topic": "Changing dimensions and units"},
         {"type": "input", "text": "A rectangle has an area of 24 cm². Each side is halved. What is the new area? (cm²)", "answer": "6", "topic": "Changing dimensions and units"},
         {"type": "mc", "text": "1 km² is equal to:", "options": ["1 000 m²", "10 000 m²", "100 000 m²", "1 000 000 m²"], "answer": 3, "topic": "Changing dimensions and units"},
         { type: "input", text: "A rectangle's length is increased by 20% and its width is decreased by 20%. By what percentage does its area change? (Give a negative number for a decrease.)", answer: "-4", topic: "Changing dimensions and units" }
@@ -297,7 +297,7 @@ MathMagician.registerChapter(14, {
       },
       questions: [
         {"type": "input", "text": "A trapezium has parallel sides 6 cm and 10 cm and a height of 5 cm. What is its area? (cm²)", "answer": "40", "topic": "Ch 14 Exam focus"},
-        {"type": "input", "text": "Find the area of a circle with diameter 14 cm, to 2 decimal places. (cm²)", "answer": "153.94", "altAnswers": ["153,94"], "topic": "Ch 14 Exam focus"},
+        {"type": "input", "text": "Find the area of a circle with diameter 14 cm, to 2 decimal places. (cm²)", "answer": "153,94", "altAnswers": ["153,94"], "topic": "Ch 14 Exam focus"},
         {"type": "input", "text": "A rectangle has a perimeter of 36 cm and a length of 11 cm. What is its area? (cm²)", "answer": "77", "topic": "Ch 14 Exam focus"},
         {"type": "input", "text": "A circle has a circumference of 31,4 cm. Use π = 3,14 to find its radius. (cm)", "answer": "5", "topic": "Ch 14 Exam focus"},
         {"type": "input", "text": "A parallelogram has base 9 cm and perpendicular height 4 cm. What is its area? (cm²)", "answer": "36", "topic": "Ch 14 Exam focus"},

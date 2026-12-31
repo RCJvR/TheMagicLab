@@ -166,6 +166,7 @@
 <script defer src="../../../lesson-progress-observer.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<script defer src="/assets/decimal-comma.js"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -196,7 +197,7 @@
     <h2>Revision: component symbols</h2>
     <p>Before tackling Ohm's Law, make sure you can recognise these circuit basics:</p>
     <ul>
-      <li><strong>Cells in series</strong> add their voltages together (two 1.5 V cells in series give 3 V); <strong>cells in parallel</strong> keep the same voltage but can supply current for longer.</li>
+      <li><strong>Cells in series</strong> add their voltages together (two 1,5 V cells in series give 3 V); <strong>cells in parallel</strong> keep the same voltage but can supply current for longer.</li>
       <li><strong>Lamps in series</strong> share the circuit's voltage and all go out if one fails (one path for current); <strong>lamps in parallel</strong> each get the full voltage and keep working if one fails (multiple paths for current).</li>
       <li><strong>Switches in series</strong> behave like <strong>AND logic</strong> — every switch must be closed for current to flow. <strong>Switches in parallel</strong> behave like <strong>OR logic</strong> — current flows if any one switch is closed.</li>
       <li><strong>Conventional current</strong> is defined as flowing from the <strong>positive</strong> terminal of a cell, through the circuit, to the <strong>negative</strong> terminal.</li>
@@ -233,7 +234,7 @@
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:6px">Ohm's Law Triangle Calculator</h2>
   <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Enter any two values — Voltage, Current or Resistance — and the third is calculated automatically.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);font-size:13px;line-height:1.6;color:rgba(226,232,240,.88)"><strong style="color:#fde68a">Predict first:</strong> A 9 V battery pushes 0.45 A through a resistor. What is its resistance? <strong style="color:#fde68a">Then test it:</strong> Enter V and I to check, then decode a resistor's colour bands.</div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);font-size:13px;line-height:1.6;color:rgba(226,232,240,.88)"><strong style="color:#fde68a">Predict first:</strong> A 9 V battery pushes 0,45 A through a resistor. What is its resistance? <strong style="color:#fde68a">Then test it:</strong> Enter V and I to check, then decode a resistor's colour bands.</div>
   <div class="ohm-calc">
     <div class="ohm-fields">
       <div class="ohm-field"><label for="inV">Voltage (V)</label><input type="number" id="inV" placeholder="e.g. 9" oninput="calcOhm('V')"></div>
@@ -272,7 +273,7 @@
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
     <div class="wb-intro">Answer in your exercise book. Show all working for calculations.</div>
     <div class="wb-q"><div class="wb-qnum">Question 1 · (2 marks)</div><div class="wb-qtext">Explain the difference between switches in series (AND logic) and switches in parallel (OR logic).</div></div>
-    <div class="wb-q"><div class="wb-qnum">Question 2 · (3 marks)</div><div class="wb-qtext">A 12 V battery is connected across a resistor, and an ammeter reads a current of 0.4 A. Calculate the resistance of the resistor. Show the formula you use and your working.</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 2 · (3 marks)</div><div class="wb-qtext">A 12 V battery is connected across a resistor, and an ammeter reads a current of 0,4 A. Calculate the resistance of the resistor. Show the formula you use and your working.</div></div>
     <div class="wb-q"><div class="wb-qnum">Question 3 · (3 marks)</div><div class="wb-qtext">A circuit has a resistance of 15 Ω and a current of 2 A flows through it. Calculate the voltage across the resistor. Show the formula and your working.</div></div>
     <div class="wb-q"><div class="wb-qnum">Question 4 · (3 marks)</div><div class="wb-qtext">A resistor has a voltage of 6 V across it and a resistance of 30 Ω. Calculate the current flowing through it. Show the formula and your working.</div></div>
     <div class="wb-q"><div class="wb-qnum">Question 5 · (4 marks)</div><div class="wb-qtext">A resistor has the colour bands Yellow, Violet, Red, Gold. (a) State the resistance value in ohms. (b) State the tolerance. (c) Explain what the tolerance band tells you about the resistor.</div></div>

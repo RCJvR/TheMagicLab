@@ -5,7 +5,7 @@ MMHelp.add(10, 7, {
     ["R","m4:0","Exterior angle = sum of the interior opposite angles.","Buitehoek = som van die teenoorstaande binnehoeke.",["110° − 45° = 65°"],["110° − 45° = 65°"]],
     ["K","m4:2","The angle must be between the two sides.","Die hoek moet tussen die twee sye lê.",["SAS (two sides and the included angle) proves congruence; AAA only proves similarity."],["SHS (twee sye en die ingeslote hoek) bewys kongruensie; HHH bewys net gelykvormigheid."]],
     ["R","m4:1","Area ratio = (side ratio)².","Oppervlakteverhouding = (syverhouding)².",["2² : 3²","= 4 : 9"],["2² : 3²","= 4 : 9"]],
-    ["R","i:12","Find the scale factor DE ÷ AB.","Vind die skaalfaktor DE ÷ AB.",["k = 9 ÷ 6 = 1.5","EF = 8 × 1.5 = 12"],["k = 9 ÷ 6 = 1,5","EF = 8 × 1,5 = 12"]],
+    ["R","i:12","Find the scale factor DE ÷ AB.","Vind die skaalfaktor DE ÷ AB.",["k = 9 ÷ 6 = 1,5","EF = 8 × 1,5 = 12"],["k = 9 ÷ 6 = 1,5","EF = 8 × 1,5 = 12"]],
     ["R","m4:0","The angles add up to 180°.","Die hoeke tel op tot 180°.",["180° − 2 × 52°","= 76°"],["180° − 2 × 52°","= 76°"]],
     ["C","i:20","Side ratio = √(area ratio).","Syverhouding = √(oppervlakteverhouding).",["√9 : √25 = 3 : 5","EF = 12 × 5/3 = 20"],["√9 : √25 = 3 : 5","EF = 12 × 5/3 = 20"]],
     ["C","i:80","Find ∠C, then use the equal base angles.","Vind ∠C en gebruik dan die gelyke basishoeke.",["∠ACB = 180° − 130° = 50°","AB = AC, so ∠B = ∠C = 50° → ∠A = 180° − 100° = 80°"],["∠ACB = 180° − 130° = 50°","AB = AC, dus ∠B = ∠C = 50° → ∠A = 180° − 100° = 80°"]],

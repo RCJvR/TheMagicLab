@@ -224,7 +224,7 @@ MathMagician.registerChapter(1, {
               <strong>Verval:</strong> <span class="math">A = P(1 − r)ⁿ</span><br>
               <strong>Bepaling van n:</strong> Gebruik die probeer-en-verbeter-metode of logaritmes (bekendgestel in Graad 12).<br>
               Voorbeeld: Teen watter tempo groei R5 000 tot R8 000 in 8 jaar (saamgestelde rente)?<br>
-              <span class="math">8000 = 5000(1+r)⁸ → (1+r)⁸ = 1.6 → r = 1.6^(1/8) − 1 ≈ 6.05%</span>
+              <span class="math">8000 = 5000(1+r)⁸ → (1+r)⁸ = 1,6 → r = 1,6^(1/8) − 1 ≈ 6,05%</span>
             </p>
           </div>
 

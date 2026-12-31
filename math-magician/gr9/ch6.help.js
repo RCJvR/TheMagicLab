@@ -18,7 +18,7 @@ MMHelp.add(9, 6, {
     ["K","m4:2","y = k/x graphs have two branches.","Grafieke van y = k/x het twee takke.",["y = 4/x is a hyperbola."],["y = 4/x is 'n hiperbool."]],
     ["C","i:4","Substitute the point to find k.","Vervang die punt om k te vind.",["8 = k/3 → k = 24","y = 24 ÷ 6 = 4"],["8 = k/3 → k = 24","y = 24 ÷ 6 = 4"]],
     ["C","i:27","Substitute (2 ; 12) to find a.","Vervang (2 ; 12) om a te vind.",["12 = a(2)² → a = 3","y = 3(−3)² = 27"],["12 = a(2)² → a = 3","y = 3(−3)² = 27"]],
-    ["P","i:100","Write a formula for each plan and set them equal.","Skryf 'n formule vir elke plan en stel hulle gelyk.",["A = 60 + 0.5x and B = 1.1x","60 + 0.5x = 1.1x → 0.6x = 60 → x = 100 minutes"],["A = 60 + 0,5x en B = 1,1x","60 + 0,5x = 1,1x → 0,6x = 60 → x = 100 minute"]]
+    ["P","i:100","Write a formula for each plan and set them equal.","Skryf 'n formule vir elke plan en stel hulle gelyk.",["A = 60 + 0,5x and B = 1,1x","60 + 0,5x = 1,1x → 0,6x = 60 → x = 100 minutes"],["A = 60 + 0,5x en B = 1,1x","60 + 0,5x = 1,1x → 0,6x = 60 → x = 100 minute"]]
   ],
   "601": [
     ["K","m4:1","Multiply first, then subtract.","Vermenigvuldig eers en trek dan af.",["4x, then − 1: y = 4x − 1"],["4x, dan − 1: y = 4x − 1"]],

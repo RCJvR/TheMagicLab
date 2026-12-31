@@ -36,7 +36,7 @@ MMHelp.add(9, 3, {
     ["R","i:6","Decrease ÷ original × 100%.","Afname ÷ oorspronklike × 100%.",["25 000 − 23 500 = 1 500","1 500/25 000 × 100% = 6%"],["25 000 − 23 500 = 1 500","1 500/25 000 × 100% = 6%"]],
     ["K","m4:1","Multiply by 100%.","Vermenigvuldig met 100%.",["0,045 × 100% = 4,5%"],["0,045 × 100% = 4,5%"]],
     ["C","i:800","R640 is 80% of the original price.","R640 is 80% van die oorspronklike prys.",["0,8 × P = 640","P = 640 ÷ 0,8 = R800"],["0,8 × P = 640","P = 640 ÷ 0,8 = R800"]],
-    ["P","i:500","The two changes multiply: they do not cancel.","Die twee veranderinge vermenigvuldig: hulle kanselleer nie.",["Final = x × 1.2 × 0.8 = 0.96x","0.96x = 480 → x = R500"],["Finaal = x × 1,2 × 0,8 = 0,96x","0,96x = 480 → x = R500"]]
+    ["P","i:500","The two changes multiply: they do not cancel.","Die twee veranderinge vermenigvuldig: hulle kanselleer nie.",["Final = x × 1,2 × 0,8 = 0,96x","0,96x = 480 → x = R500"],["Finaal = x × 1,2 × 0,8 = 0,96x","0,96x = 480 → x = R500"]]
   ],
   "303": [
     ["R","i:2","Change to improper fractions and flip the divisor.","Skakel om na onegte breuke en draai die deler om.",["5/2 ÷ 5/4 = 5/2 × 4/5","= 20/10 = 2"],["5/2 ÷ 5/4 = 5/2 × 4/5","= 20/10 = 2"]],

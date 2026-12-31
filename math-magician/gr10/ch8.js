@@ -660,7 +660,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "A line perpendicular to y = 2x − 1 passes through (4; 3). Find its gradient.",
-          answer: "-0.5",
+          answer: "-0,5",
           altAnswers: ["-1/2", "−0.5", "-0,5"],
           topic: "Equation of a line"
         },
@@ -808,7 +808,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "A(0;0), B(6;0), C(6;4), D(0;4). Find the length of diagonal AC.",
-          answer: "7.21",
+          answer: "7,21",
           altAnswers: ["7,21", "√52"],
           topic: "Analytical geometry of quadrilaterals"
         },

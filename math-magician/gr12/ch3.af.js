@@ -28,10 +28,10 @@ MathMagician.registerChapter(3, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Aftreespaargeld</div>
             <p>R2 000 per maand vir 20 jaar teen 9% p.j. maandeliks saamgestel.<br>
-            i = 0.09/12 = 0.0075; n = 240<br>
-            <span class="math">F = 2000 · [(1.0075)²⁴⁰ − 1] / 0.0075</span><br>
-            <span class="math">F = 2000 · [6.0092 − 1] / 0.0075</span><br>
-            <span class="math">F = 2000 · 667.887 ≈ R1 335 774</span></p>
+            i = 0,09/12 = 0,0075; n = 240<br>
+            <span class="math">F = 2000 · [(1,0075)²⁴⁰ − 1] / 0,0075</span><br>
+            <span class="math">F = 2000 · [6,0092 − 1] / 0,0075</span><br>
+            <span class="math">F = 2000 · 667,887 ≈ R1 335 774</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":320,"h":120,"view":[-0.6,-1.4,6.6,1.6],"pts":{"T0":[0,0],"T1":[1,0],"T2":[2,0],"T3":[3,0],"T4":[4.6,0],"T5":[5.8,0]},"nolab":["T0","T1","T2","T3","T4","T5"],"dots":["T0","T1","T2","T3","T4","T5"],"seg":[["T0","T3","ac"],[[3,0],[4.6,0],"ac dash"],["T4","T5","ac"]],"txt":[[0,-0.6,"0"],[1,-0.6,"1"],[2,-0.6,"2"],[3,-0.6,"3"],[4.6,-0.6,"239"],[5.8,-0.6,"240"],[1,0.5,"x","or"],[2,0.5,"x","or"],[3,0.5,"x","or"],[4.6,0.5,"x","or"],[5.8,0.5,"x","or"],[3,-1.25,"maande","mu"],[5.8,1.25,"F = ?","gn"]],"cap":"Betalings aan die EINDE van elke maand; F is die waarde op die dag van die laaste betaling"}'></div>
 
@@ -104,12 +104,12 @@ MathMagician.registerChapter(3, {
         `
       },
       questions: [
-        { type: "mc", text: "R1 000 per maand vir 5 jaar teen 12% p.j. maandeliks saamgestel. Watter een is korrek?", options: ["F = 1000[(1.01)⁶⁰−1]/0.01", "F = 1000[(1.12)⁵−1]/0.12", "F = 1000·60·0.01", "F = 1000(1.01)⁶⁰"], answer: 0, topic: "Toekomswaarde-annuïteite" },
+        { type: "mc", text: "R1 000 per maand vir 5 jaar teen 12% p.j. maandeliks saamgestel. Watter een is korrek?", options: ["F = 1000[(1,01)⁶⁰−1]/0,01", "F = 1000[(1,12)⁵−1]/0,12", "F = 1000·60·0,01", "F = 1000(1,01)⁶⁰"], answer: 0, topic: "Toekomswaarde-annuïteite" },
         { type: "mc", text: "'n Delgingsfondsformule bepaal:", options: ["Die toekomswaarde", "Die betaling nodig om 'n toekomswaarde te bereik", "Die rentekoers", "Die aantal periodes"], answer: 1, topic: "Toekomswaarde-annuïteite" },
         { type: "mc", text: "Betalings aan die EINDE van elke periode word genoem:", options: ["Vooruitbetaalde annuïteit", "Gewone annuïteit", "Ewigdurende annuïteit", "Uitgestelde annuïteit"], answer: 1, topic: "Toekomswaarde-annuïteite" },
-        { type: "input", text: "Gebruik F = x[(1+i)ⁿ−1]/i met x=500, i=0.01, n=3: bepaal F.", answer: "1515.05", altAnswers: ["1515"], topic: "Toekomswaarde-annuïteite" },
-        { type: "mc", text: "Om R100 000 in 10 jaar teen 8% p.j. jaarliks saamgestel op te hoop, voldoen die jaarlikse betaling x aan:", options: ["100000 = x[(1.08)¹⁰−1]/0.08", "x = 100000·0.08/[(1.08)¹⁰−1]", "Beide A en B", "Nie een nie"], answer: 2, topic: "Toekomswaarde-annuïteite" },
-        { type: "input", text: "Sipho spaar R1 500 aan die einde van elke maand vir 8 jaar in 'n rekening wat 8.4% p.j. maandeliks saamgestel verdien. Bereken die toekomswaarde van sy spaargeld (naaste rand).", answer: "204337", altAnswers: ["204336", "204336.62"], topic: "Toekomswaarde-annuïteite" },
+        { type: "input", text: "Gebruik F = x[(1+i)ⁿ−1]/i met x=500, i=0,01, n=3: bepaal F.", answer: "1515,05", altAnswers: ["1515"], topic: "Toekomswaarde-annuïteite" },
+        { type: "mc", text: "Om R100 000 in 10 jaar teen 8% p.j. jaarliks saamgestel op te hoop, voldoen die jaarlikse betaling x aan:", options: ["100000 = x[(1,08)¹⁰−1]/0,08", "x = 100000·0,08/[(1,08)¹⁰−1]", "Beide A en B", "Nie een nie"], answer: 2, topic: "Toekomswaarde-annuïteite" },
+        { type: "input", text: "Sipho spaar R1 500 aan die einde van elke maand vir 8 jaar in 'n rekening wat 8,4% p.j. maandeliks saamgestel verdien. Bereken die toekomswaarde van sy spaargeld (naaste rand).", answer: "204337", altAnswers: ["204336", "204336.62"], topic: "Toekomswaarde-annuïteite" },
         { type: "input", text: "Maandelikse spaargeld van R1 000 (einde van maand, 6% p.j. maandeliks saamgestel) word gemaak na 'n teiken van R80 000. Wat is die minimum aantal maande wat benodig word?", answer: "68", topic: "Toekomswaarde-annuïteite" },
         { type: "input", text: "Thandi spaar R1 500 aan die einde van elke maand in 'n rekening wat 9% p.j. maandeliks saamgestel betaal. Na hoeveel maande bereik haar spaargeld vir die eerste keer R100 000?", answer: "55", topic: "Toekomswaarde-annuïteite" }
       ]
@@ -136,9 +136,9 @@ MathMagician.registerChapter(3, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Motorlening</div>
             <p>Motor kos R250 000. 10% deposito. 60 maandelikse betalings teen 11% p.j. maandeliks saamgestel.<br>
-            P = R225 000; i = 0.11/12 ≈ 0.009167; n = 60<br>
-            <span class="math">x = 225000 · 0.009167 / [1 − (1.009167)⁻⁶⁰]</span><br>
-            <span class="math">x ≈ 225000 · 0.009167 / 0.4216 ≈ R4 892 per maand</span></p>
+            P = R225 000; i = 0,11/12 ≈ 0,009167; n = 60<br>
+            <span class="math">x = 225000 · 0,009167 / [1 − (1,009167)⁻⁶⁰]</span><br>
+            <span class="math">x ≈ 225000 · 0,009167 / 0,4216 ≈ R4 892 per maand</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":320,"h":120,"view":[-0.6,-1.4,6.6,1.6],"pts":{"T0":[0,0],"T1":[1,0],"T2":[2,0],"T3":[3,0],"T4":[4.6,0],"T5":[5.8,0]},"nolab":["T0","T1","T2","T3","T4","T5"],"dots":["T0","T1","T2","T3","T4","T5"],"seg":[["T0","T3","ac"],[[3,0],[4.6,0],"ac dash"],["T4","T5","ac"]],"txt":[[0,-0.6,"0"],[1,-0.6,"1"],[2,-0.6,"2"],[3,-0.6,"3"],[4.6,-0.6,"59"],[5.8,-0.6,"60"],[1,0.5,"x","or"],[2,0.5,"x","or"],[3,0.5,"x","or"],[4.6,0.5,"x","or"],[5.8,0.5,"x","or"],[3,-1.25,"maande","mu"],[0,1.25,"P = R225 000","gn"]],"cap":"Die lening P is die huidige waarde, by tyd 0, van al 60 betalings"}'></div>
 
@@ -192,10 +192,10 @@ MathMagician.registerChapter(3, {
         `
       },
       questions: [
-        { type: "mc", text: "Huislening R1 000 000 teen 8.5% p.j. maandeliks saamgestel oor 20 jaar. Maandelikse betalingsformule:", options: ["x = 1000000·(0.085/12)/[1−(1+0.085/12)⁻²⁴⁰]", "x = 1000000·0.085/20", "x = 1000000/240", "x = 1000000·0.085"], answer: 0, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
+        { type: "mc", text: "Huislening R1 000 000 teen 8,5% p.j. maandeliks saamgestel oor 20 jaar. Maandelikse betalingsformule:", options: ["x = 1000000·(0,085/12)/[1−(1+0,085/12)⁻²⁴⁰]", "x = 1000000·0,085/20", "x = 1000000/240", "x = 1000000·0,085"], answer: 0, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "mc", text: "Die huidige waarde-formule word gebruik om:", options: ["Te bepaal hoeveel om te spaar", "Die leningsbedrag te bepaal wat by gegewe terugbetalings pas", "Die toekomswaarde van spaargeld te bepaal", "Saamgestelde rente te bepaal"], answer: 1, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "mc", text: "Na 5 jaar van 'n 20-jaar-lening met maandelikse betalings x, gebruik die uitstaande saldo:", options: ["n = 20 en k = 60", "n−k = 180 oorblywende betalings", "Slegs x en die oorspronklike hoofsom", "Die toekomswaarde-formule"], answer: 1, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
-        { type: "input", text: "P = 10000, i = 0.01 per maand, n = 12. Bepaal x (maandelikse betaling) tot naaste rand. Gebruik x = Pi/[1−(1.01)⁻¹²]. ", answer: "888", altAnswers: ["888.49", "888,49"], topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
+        { type: "input", text: "P = 10000, i = 0,01 per maand, n = 12. Bepaal x (maandelikse betaling) tot naaste rand. Gebruik x = Pi/[1−(1,01)⁻¹²]. ", answer: "888", altAnswers: ["888.49", "888,49"], topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "mc", text: "Totale rente betaal op 'n lening = ", options: ["Hoofsom × koers × tyd", "Totale terugbetalings − oorspronklike leningsbedrag", "Maandelikse betaling × n", "Toekomswaarde − huidige waarde"], answer: 1, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "input", text: "'n Lening van R450 000 word terugbetaal met gelyke maandelikse paaiemente oor 15 jaar teen 12% p.j. maandeliks saamgestel. Bereken die uitstaande saldo onmiddellik na die 100ste betaling (naaste rand).", answer: "296438", altAnswers: ["296437", "296437.82"], topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "input", text: "'n Lening van R200 000 teen 13% p.j. maandeliks saamgestel word terugbetaal met maandelikse paaiemente van R3 000. Bepaal die minimum aantal maandelikse betalings benodig om die lening te delg.", answer: "119", topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
@@ -244,14 +244,14 @@ MathMagician.registerChapter(3, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Saamgestelde groeikoers</div>
             <p>'n Dorp se bevolking groei van 120 000 tot 214 000 in 10 jaar. Bepaal die jaarlikse saamgestelde groeikoers.<br>
-            <span class="math">214000 = 120000(1+i)¹⁰ → (1+i)¹⁰ = 1.7833</span><br>
-            <span class="math">1+i = 1.7833^(1/10) ≈ 1.0596 → i ≈ 5.96% p.j.</span></p>
+            <span class="math">214000 = 120000(1+i)¹⁰ → (1+i)¹⁰ = 1,7833</span><br>
+            <span class="math">1+i = 1,7833^(1/10) ≈ 1,0596 → i ≈ 5,96% p.j.</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Reguitlyn-waardevermindering</div>
             <p>'n Masjien wat R80 000 kos, depresieer volgens enkelvoudige verval teen 15% p.j. Boekwaarde na 4 jaar:<br>
-            <span class="math">A = 80000(1 − 0.15×4) = 80000(0.4) = R32 000</span></p>
+            <span class="math">A = 80000(1 − 0,15×4) = 80000(0,4) = R32 000</span></p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee fases: R10 000 verdien 2 jaar lank 8% p.j. enkelvoudige rente, en dan 3 jaar lank 8% p.j. saamgestelde rente</div><div class="example-step"><span class="step-num">1</span><span>Fase 1: A = 10 000(1 + 0,08 × 2) = R11 600.</span></div><div class="example-step"><span class="step-num">2</span><span>Fase 2 begin met R11 600: A = 11 600(1,08)³ = R14 612,66.</span></div></div>
@@ -307,7 +307,7 @@ MathMagician.registerChapter(3, {
         { type: "mc", text: "'n Bevolking groei van 50 000 tot 65 000 in 5 jaar onder saamgestelde groei. Watter vergelyking bepaal die koers i?", options: ["65000 = 50000(1+i)⁵", "65000 = 50000(1+5i)", "50000 = 65000(1+i)⁵", "i = (65000−50000)/5"], answer: 0, topic: "Enkelvoudige & saamgestelde groei teenoor verval" },
         { type: "mc", text: "Annuïteitformules verskil van enkelbedrag-groei/verval-formules omdat annuïteite behels:", options: ["'n Eenmalige bedrag", "'n Reeks gelyke gereelde betalings", "Geen rente hoegenaamd nie", "Slegs enkelvoudige rente"], answer: 1, topic: "Enkelvoudige & saamgestelde groei teenoor verval" },
         { type: "input", text: "Toerusting ter waarde van R120 000 depresieer volgens saamgestelde verval teen 20% p.j. Bepaal die waarde na 2 jaar (naaste rand).", answer: "76800", topic: "Enkelvoudige & saamgestelde groei teenoor verval" },
-        { type: "input", text: "'n Motor gekoop vir R320 000 depresieer volgens die verminderende-saldo-metode (saamgestelde verval). Na 5 jaar is die boekwaarde R140 000. Bereken die jaarlikse waardeverminderingskoers, tot 1 desimale plek (%).", answer: "15.2", altAnswers: ["15,2"], topic: "Enkelvoudige & saamgestelde groei teenoor verval" },
+        { type: "input", text: "'n Motor gekoop vir R320 000 depresieer volgens die verminderende-saldo-metode (saamgestelde verval). Na 5 jaar is die boekwaarde R140 000. Bereken die jaarlikse waardeverminderingskoers, tot 1 desimale plek (%).", answer: "15,2", altAnswers: ["15,2"], topic: "Enkelvoudige & saamgestelde groei teenoor verval" },
         { type: "input", text: "R25 000 word vir 3 jaar teen 9% p.j. enkelvoudige rente belê, waarna die opgehoopte bedrag vir 'n verdere 4 jaar teen 9% p.j. saamgestelde rente herbelê word. Bereken die finale waarde (naaste rand).", answer: "44818", altAnswers: ["44817", "44817.72"], topic: "Enkelvoudige & saamgestelde groei teenoor verval" }
       ]
     },
@@ -334,9 +334,9 @@ MathMagician.registerChapter(3, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vergelyk twee beleggings</div>
-            <p>Belegging A: 9% p.j. maandeliks saamgestel. Belegging B: 9.2% p.j. jaarliks saamgestel.<br>
-            A: i_eff = (1 + 0.09/12)¹² − 1 ≈ 9.381%<br>
-            B: i_eff = 9.2% (reeds jaarliks)<br>
+            <p>Belegging A: 9% p.j. maandeliks saamgestel. Belegging B: 9,2% p.j. jaarliks saamgestel.<br>
+            A: i_eff = (1 + 0,09/12)¹² − 1 ≈ 9,381%<br>
+            B: i_eff = 9,2% (reeds jaarliks)<br>
             Belegging A is eintlik die beter koers, ten spyte daarvan dat B se opskrifkoers hoër lyk!</p>
           </div>
 
@@ -393,12 +393,12 @@ MathMagician.registerChapter(3, {
       },
       questions: [
         { type: "mc", text: "Die effektiewe jaarlikse koers-formule is:", options: ["i_eff = (1 + i_nom/m)^m − 1", "i_eff = i_nom × m", "i_eff = i_nom/m", "i_eff = m(1+i_nom)"], answer: 0, topic: "Vergelyking van belegging- & leningsopsies" },
-        { type: "mc", text: "15% p.j. maandeliks saamgestel gee 'n effektiewe jaarlikse koers van ongeveer:", options: ["15%", "16.08%", "15.75%", "17.2%"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
+        { type: "mc", text: "15% p.j. maandeliks saamgestel gee 'n effektiewe jaarlikse koers van ongeveer:", options: ["15%", "16,08%", "15,75%", "17,2%"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "mc", text: "Voordat jy twee beleggingskoerse regverdig vergelyk, moet jy eers:", options: ["Albei met die termyn vermenigvuldig", "Albei omskakel na dieselfde effektiewe jaarlikse koers", "Altyd die hoër nominale koers kies", "Samestellingsfrekwensie ignoreer"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "mc", text: "'n Piramideskema is onvolhoubaar omdat:", options: ["Dit hoegenaamd geen rente betaal nie", "Opbrengste uit nuwe beleggers se geld betaal word, nie werklike wins nie", "Dit altyd saamgestelde rente gebruik", "Dit onwettig is om te adverteer"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
-        { type: "input", text: "Bepaal die effektiewe jaarlikse koers vir 12% p.j. kwartaalliks saamgestel, tot 2 desimale plekke (%).", answer: "12.55", altAnswers: ["12,55"], topic: "Vergelyking van belegging- & leningsopsies" },
-        { type: "mc", text: "Bank A bied 10.4% p.j. kwartaalliks saamgestel. Bank B bied 10.3% p.j. maandeliks saamgestel. Watter een bied die beter effektiewe jaarlikse koers?", options: ["Bank A", "Bank B", "Hulle is gelyk", "Kan nie bepaal word sonder meer inligting nie"], answer: 0, topic: "Vergelyking van belegging- & leningsopsies" },
-        { type: "input", text: "Gebruik die effektiewe jaarlikse koers-formule om die effektiewe jaarlikse koers vir Bank A (10.4% p.j. kwartaalliks saamgestel) te bereken, tot 2 desimale plekke (%).", answer: "10.81", altAnswers: ["10,81"], topic: "Vergelyking van belegging- & leningsopsies" },
+        { type: "input", text: "Bepaal die effektiewe jaarlikse koers vir 12% p.j. kwartaalliks saamgestel, tot 2 desimale plekke (%).", answer: "12,55", altAnswers: ["12,55"], topic: "Vergelyking van belegging- & leningsopsies" },
+        { type: "mc", text: "Bank A bied 10,4% p.j. kwartaalliks saamgestel. Bank B bied 10,3% p.j. maandeliks saamgestel. Watter een bied die beter effektiewe jaarlikse koers?", options: ["Bank A", "Bank B", "Hulle is gelyk", "Kan nie bepaal word sonder meer inligting nie"], answer: 0, topic: "Vergelyking van belegging- & leningsopsies" },
+        { type: "input", text: "Gebruik die effektiewe jaarlikse koers-formule om die effektiewe jaarlikse koers vir Bank A (10,4% p.j. kwartaalliks saamgestel) te bereken, tot 2 desimale plekke (%).", answer: "10,81", altAnswers: ["10,81"], topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "input", text: "Sipho leen R800 000 teen 11% p.j. maandeliks saamgestel. Die vereiste paaiement oor 20 jaar is sowat R8 258, maar hy betaal eerder R10 000 aan die einde van elke maand. Hoeveel betalings maak hy (die laaste een kan kleiner wees)?", answer: "145", topic: "Vergelyking van belegging- & leningsopsies" }
       ]
     },
@@ -448,12 +448,12 @@ MathMagician.registerChapter(3, {
   workbook: {
     title: "Hoofstuk 3 Werkboek — Finansies",
     questions: [
-      { number: 1, text: "Thabo spaar R800 per maand in 'n rekening wat 7.2% p.j. maandeliks saamgestel verdien.", parts: [
+      { number: 1, text: "Thabo spaar R800 per maand in 'n rekening wat 7,2% p.j. maandeliks saamgestel verdien.", parts: [
         { label: "a", text: "Hoeveel sal hy na 10 jaar hê?", marks: 3 },
         { label: "b", text: "Hoeveel het hy in totaal bygedra?", marks: 1 },
         { label: "c", text: "Hoeveel rente het hy verdien?", marks: 1 }
       ]},
-      { number: 2, text: "'n Huis kos R1 800 000. 'n 20% deposito word betaal en die balans word oor 25 jaar teen 10.5% p.j. maandeliks saamgestel gefinansier.", parts: [
+      { number: 2, text: "'n Huis kos R1 800 000. 'n 20% deposito word betaal en die balans word oor 25 jaar teen 10,5% p.j. maandeliks saamgestel gefinansier.", parts: [
         { label: "a", text: "Bepaal die leningsbedrag.", marks: 1 },
         { label: "b", text: "Bepaal die maandelikse terugbetaling.", marks: 3 },
         { label: "c", text: "Bepaal die uitstaande saldo na 5 jaar (60 betalings).", marks: 4 },
@@ -463,7 +463,7 @@ MathMagician.registerChapter(3, {
         { label: "a", text: "Bepaal die vereiste jaarlikse betaling.", marks: 3 },
         { label: "b", text: "Hoeveel minder sou benodig word as die rentekoers 10% was?", marks: 3 }
       ]},
-      { number: 4, text: "Die waarde van 'n belegging, aan die einde van elke jaar opgeteken, word in die onderstaande tabel getoon:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Jaar (n)</th><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>0</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>1</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>2</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>3</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>4</td></tr><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Waarde (R)</th><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>10 000.00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>10 800.00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>11 664.00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>12 597.12</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>13 604.89</td></tr></table>", parts: [
+      { number: 4, text: "Die waarde van 'n belegging, aan die einde van elke jaar opgeteken, word in die onderstaande tabel getoon:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Jaar (n)</th><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>0</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>1</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>2</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>3</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>4</td></tr><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Waarde (R)</th><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>10 000,00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>10 800,00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>11 664,00</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>12 597,12</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>13 604,89</td></tr></table>", parts: [
         { label: "a", text: "Gebruik twee opeenvolgende waardes uit die tabel om die jaarlikse saamgestelde groeikoers te bepaal.", marks: 2 },
         { label: "b", text: "Skryf die waarde van die aanvanklike belegging (by jaar 0) neer.", marks: 1 },
         { label: "c", text: "Skryf dus die algemene formule vir die waarde na n jaar, in die vorm A = P(1+i)ⁿ.", marks: 2 },
@@ -477,10 +477,10 @@ MathMagician.registerChapter(3, {
       ]}
     ],
     answers: {
-      1: { a: "F=800·[(1.006)¹²⁰−1]/0.006≈800·175.003≈R140 002", b: "800×120=R96 000", c: "140002−96000=R44 002" },
-      2: { a: "Lening=0.8×1800000=R1 440 000", b: "i=0.105/12=0.00875; n=300; x=1440000×0.00875/[1−(1.00875)⁻³⁰⁰]≈R13 596/maand", c: "Saldo=13596·[1−(1.00875)⁻²⁴⁰]/0.00875≈R1 361 800", d: "Totaal betaal=13596×300=R4 078 800; Rente=4078800−1440000≈R2 638 800" },
-      3: { a: "x=500000×0.08/[(1.08)⁶−1]=500000×0.08/0.58687≈R68 158", b: "x teen 10%: 500000×0.10/[(1.10)⁶−1]=500000×0.10/0.77156≈R64 804; bespaar R68158−R64804=R3 354" },
-      4: { a: "i = 10800/10000 − 1 = 0.08, bevestig met 11664/10800 − 1 = 0.08 → i = 8% p.j.", b: "P = R10 000 (die waarde by n = 0)", c: "A = 10000(1.08)ⁿ", d: "A = 10000(1.08)⁸ ≈ R18 509" },
+      1: { a: "F=800·[(1,006)¹²⁰−1]/0,006≈800·175,003≈R140 002", b: "800×120=R96 000", c: "140002−96000=R44 002" },
+      2: { a: "Lening=0,8×1800000=R1 440 000", b: "i=0,105/12=0,00875; n=300; x=1440000×0,00875/[1−(1,00875)⁻³⁰⁰]≈R13 596/maand", c: "Saldo=13596·[1−(1,00875)⁻²⁴⁰]/0,00875≈R1 361 800", d: "Totaal betaal=13596×300=R4 078 800; Rente=4078800−1440000≈R2 638 800" },
+      3: { a: "x=500000×0,08/[(1,08)⁶−1]=500000×0,08/0,58687≈R68 158", b: "x teen 10%: 500000×0,10/[(1,10)⁶−1]=500000×0,10/0,77156≈R64 804; bespaar R68158−R64804=R3 354" },
+      4: { a: "i = 10800/10000 − 1 = 0,08, bevestig met 11664/10800 − 1 = 0,08 → i = 8% p.j.", b: "P = R10 000 (die waarde by n = 0)", c: "A = 10000(1,08)ⁿ", d: "A = 10000(1,08)⁸ ≈ R18 509" },
       5: { a: "i = 0,1125/12 = 0,009375; n = 240. 1 200 000 = x[1 − 1,009375⁻²⁴⁰]/0,009375 → x = R12 591,07", b: "Totaal betaal = 240 × 12 591,07 = R3 021 857; rente = 3 021 857 − 1 200 000 = R1 821 857", c: "Huidige waarde van die oorblywende 120 paaiemente: 12 591,07[1 − 1,009375⁻¹²⁰]/0,009375 = R904 733 (aanvaar die toekomstige-waarde-metode)", d: "1 200 000 = 14 000[1 − 1,009375⁻ⁿ]/0,009375 → 1,009375⁻ⁿ = 0,19643 → n = 174,4, dus 175 paaiemente (174 volle paaiemente en ’n kleiner laaste paaiement)" }
     }
   }

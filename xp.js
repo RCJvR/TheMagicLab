@@ -105,7 +105,7 @@
     { id: 'tool_conjurer',     icon: '📜', name: 'Fully Conjured',     desc: 'Complete all 21 Java for IT lessons',          criteria: { type: 'tool_lessons',   tool: 'code-conjurer',     value: 21  } },
     { id: 'tool_math',         icon: '🔢', name: 'Mathemagician',      desc: 'Finish 10 maths lessons', what: 'maths', levels: [10, 40, 100, 200], criteria: { type: 'tool_lessons', tool: 'math-magician', value: 10 } },
     { id: 'tool_codex',        icon: '💻', name: 'Digital Native',     desc: 'Finish 10 CAT, IT and Coding lessons', what: 'CAT, IT and Coding', levels: [10, 25, 45, 90], criteria: { type: 'tool_lessons', tool: 'computer-codex', value: 10 } },
-    { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all How AI Works lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 18  } },
+    { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all How AI Works lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 9   } },
     { id: 'tool_drawing',      icon: '📐', name: 'Master Draughtsman', desc: 'Complete all Engineering Graphics and Design constructions',       criteria: { type: 'tool_lessons',   tool: 'drawing-druid',     value: 134 } },
     { id: 'tool_science',      icon: '🔬', name: 'Renaissance Mind',   desc: 'Finish 5 science lessons', what: 'science', levels: [5, 15, 25, 50], criteria: { type: 'tool_lessons', tool: 'science-sage', value: 5 } },
     { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Finish 14 Technology lessons',                   criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },

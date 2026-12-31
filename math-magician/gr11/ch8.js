@@ -298,7 +298,7 @@ MathMagician.registerChapter(8, {
         {
           type: "mc",
           text: "Two tangents from external point P touch the circle at A and B. If PA = 5 cm, then PB =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"},\"txt\":[[-2.9,-3.9,\"5 cm\",\"ac\",\"end\"]]}'></div>",
-          options: ["5 cm", "10 cm", "2.5 cm", "Cannot determine"],
+          options: ["5 cm", "10 cm", "2,5 cm", "Cannot determine"],
           answer: 0,
           topic: "Tangent theorems & chord proofs"
         },
@@ -455,7 +455,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "A circle has radius 10 cm. Find the distance from the centre to a chord of length 12 cm (to 1 decimal place).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-1.8,-2.4],\"B\":[1.8,-2.4],\"M\":[0,-2.4]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1,-2.1,\"12\",\"ac\"]]}'></div>",
-          answer: "8.0",
+          answer: "8,0",
           altAnswers: ["8"],
           topic: "Chord, radius & distance calculations"
         },
@@ -612,7 +612,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "PQ is a diameter of a circle with centre O, and R is a point on the circle such that PR = RQ. If ∠RPQ = 2y, determine the value of y. (Hint: combine the semicircle theorem with the isosceles triangle PRQ.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-3,0],\"Q\":[3,0],\"R\":[0,3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"P\",\"R\"],[\"R\",\"Q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"2y\",\"gn\",24]],\"tick\":[[\"P\",\"R\",1],[\"R\",\"Q\",1]],\"nolab\":[],\"lab\":{\"P\":\"w\",\"Q\":\"e\",\"R\":\"n\",\"O\":\"s\"}}'></div>",
-          answer: "22.5",
+          answer: "22,5",
           altAnswers: ["22,5"],
           topic: "Circle geometry riders"
         },

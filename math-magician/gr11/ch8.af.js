@@ -298,7 +298,7 @@ MathMagician.registerChapter(8, {
         {
           type: "mc",
           text: "Twee raaklyne vanaf buitepunt P raak die sirkel by A en B. As PA = 5 cm, dan is PB =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"},\"txt\":[[-2.9,-3.9,\"5 cm\",\"ac\",\"end\"]]}'></div>",
-          options: ["5 cm", "10 cm", "2.5 cm", "Kan nie bepaal word nie"],
+          options: ["5 cm", "10 cm", "2,5 cm", "Kan nie bepaal word nie"],
           answer: 0,
           topic: "Raaklynstellings & koordbewyse"
         },
@@ -455,7 +455,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "'n Sirkel het radius 10 cm. Bereken die afstand vanaf die middelpunt na 'n koord met lengte 12 cm (tot 1 desimale plek).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-1.8,-2.4],\"B\":[1.8,-2.4],\"M\":[0,-2.4]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1,-2.1,\"12\",\"ac\"]]}'></div>",
-          answer: "8.0",
+          answer: "8,0",
           altAnswers: ["8"],
           topic: "Koord-, radius- en afstandberekeninge"
         },
@@ -612,7 +612,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "PQ is 'n deursnee van 'n sirkel met middelpunt O, en R is 'n punt op die sirkel sodat PR = RQ. As ∠RPQ = 2y, bepaal die waarde van y. (Wenk: kombineer die halfsirkelstelling met die gelykbenige driehoek PRQ.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-3,0],\"Q\":[3,0],\"R\":[0,3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"P\",\"R\"],[\"R\",\"Q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"2y\",\"gn\",24]],\"tick\":[[\"P\",\"R\",1],[\"R\",\"Q\",1]],\"nolab\":[],\"lab\":{\"P\":\"w\",\"Q\":\"e\",\"R\":\"n\",\"O\":\"s\"}}'></div>",
-          answer: "22.5",
+          answer: "22,5",
           altAnswers: ["22,5"],
           topic: "Sirkelmeetkunde-vraagstukke"
         },

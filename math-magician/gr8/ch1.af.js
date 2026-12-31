@@ -595,7 +595,7 @@ S — Aftrekking }</div>
             <strong>Korting:</strong> vermindering van die oorspronklike prys.<br>
             <span class="math">Kortingsbedrag = % × Oorspronklike prys</span><br><br>
             <strong>BTW (15% in SA):</strong> belasting wat by pryse gevoeg word.<br>
-            <span class="math">Prys ink. BTW = Prys × 1.15</span><br><br>
+            <span class="math">Prys ink. BTW = Prys × 1,15</span><br><br>
             <strong>Enkelvoudige rente:</strong> <span class="math">I = P × r × t</span><br>
             waar P = hoofsom, r = koers (as 'n desimaal), t = tyd in jare.
           </p>
@@ -604,12 +604,12 @@ S — Aftrekking }</div>
           <div class="example-box-title">✏️ Uitgewerkte voorbeeld — BTW en korting</div>
           <div class="example-step"><span class="step-num">1</span><span>'n Baadjie kos R 600. Dit het 'n 20%-korting, waarna 15% BTW bygevoeg word. Finale prys?</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Korting: <span class="math">20% × R600 = R120</span>. Verkoopprys: <span class="math">R600 − R120 = R480</span></span></div>
-          <div class="example-step"><span class="step-num">3</span><span>BTW: <span class="math">R480 × 1.15 = R552</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span>BTW: <span class="math">R480 × 1,15 = R552</span></span></div>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Enkelvoudige rente</div>
           <div class="example-step"><span class="step-num">1</span><span>Belê R 2 000 teen 8% p.j. enkelvoudige rente vir 3 jaar.</span></div>
-          <div class="example-step"><span class="step-num">2</span><span><span class="math">I = 2000 × 0.08 × 3 = R480</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span><span class="math">I = 2000 × 0,08 × 3 = R480</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Totaal: <span class="math">R2000 + R480 = R2480</span></span></div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>In Suid-Afrika is BTW tans 15%. Kontroleer altyd of eksamenvrae die koers spesifiseer — dit het al voorheen verander.</span></div>
@@ -763,7 +763,7 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">✗</span><span>Ignoreer BODMAS en werk suiwer van links na regs.</span></div>
           <div class="example-step"><span class="step-num">✗</span><span>Vergeet om verhoudings te vereenvoudig of los hulle in ekwivalente vorme.</span></div>
           <div class="example-step"><span class="step-num">✗</span><span>Pas BTW toe voor korting in plaas daarvan om eers die korting te bereken.</span></div>
-          <div class="example-step"><span class="step-num">✗</span><span>Gebruik persentasie verkeerdelik as 'n desimaal (8% = 0.08, nie 8 nie).</span></div>
+          <div class="example-step"><span class="step-num">✗</span><span>Gebruik persentasie verkeerdelik as 'n desimaal (8% = 0,08, nie 8 nie).</span></div>
         </div>
       `
     },

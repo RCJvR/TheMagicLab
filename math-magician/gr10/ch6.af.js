@@ -939,7 +939,7 @@ MathMagician.registerChapter(6, {
         },
         {
           type: "mc",
-          text: "Vir y = 0.5x², vergeleke met y = x², is die grafiek:",
+          text: "Vir y = 0,5x², vergeleke met y = x², is die grafiek:",
           options: ["Vertikaal saamgedruk (wyer)", "Vertikaal gestrek (nouer)", "Afwaarts geskuif", "Gespieël om die x-as"],
           answer: 0,
           topic: "Effek van parameters a en q"

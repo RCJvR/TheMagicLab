@@ -475,7 +475,7 @@ Savings: 12 400 − 11 200 = R1 200</div>
       },
       questions: [
         {"type": "mc", "text": "Which number is irrational?", "options": ["√49", "0,333…", "√12", "−7/3"], "answer": 2, "topic": "Ch 1 Exam focus"},
-        {"type": "input", "text": "R12 000 is invested at 8% compound interest per year. How much is it worth after 2 years? (R)", "answer": "13996.80", "altAnswers": ["13996,80", "13996.8", "13996,8"], "topic": "Ch 1 Exam focus"},
+        {"type": "input", "text": "R12 000 is invested at 8% compound interest per year. How much is it worth after 2 years? (R)", "answer": "13996,80", "altAnswers": ["13996,80", "13996.8", "13996,8"], "topic": "Ch 1 Exam focus"},
         {"type": "input", "text": "Share R2 400 in the ratio 3 : 5. What is the bigger share? (R)", "answer": "1500", "topic": "Ch 1 Exam focus"},
         {"type": "input", "text": "Find the LCM of 14 and 21.", "answer": "42", "topic": "Ch 1 Exam focus"},
         {"type": "input", "text": "12 learners clean the school in 3 hours. How many hours do 9 learners take?", "answer": "4", "topic": "Ch 1 Exam focus"},

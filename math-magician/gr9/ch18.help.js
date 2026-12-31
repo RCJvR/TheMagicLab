@@ -6,7 +6,7 @@ MMHelp.add(9, 18, {
     ["K","m4:2","Who is easiest to reach?","Wie is die maklikste om te bereik?",["Asking whoever is nearby is convenience sampling, and it is likely to be biased."],["Om net te vra wie naby is, is gerieflikheidsteekproefneming, en dit is waarskynlik sydig."]],
     ["R","i:10","Mean ≈ Σ(f × midpoint) ÷ Σf.","Gemiddeld ≈ Σ(f × middelpunt) ÷ Σf.",["5 × 5 + 5 × 15 = 25 + 75 = 100","100 ÷ 10 = 10"],["5 × 5 + 5 × 15 = 25 + 75 = 100","100 ÷ 10 = 10"]],
     ["K","m4:2","When would listing every value be impractical?","Wanneer sal dit onprakties wees om elke waarde te lys?",["Grouping suits continuous data spread over a wide range."],["Groepering pas by kontinue data wat oor 'n wye omvang versprei is."]],
-    ["R","i:24","Multiply each midpoint by its frequency.","Vermenigvuldig elke middelpunt met sy frekwensie.",["3 × 10 + 7 × 30 = 30 + 210 = 240","240 ÷ 10 = 24.0"],["3 × 10 + 7 × 30 = 30 + 210 = 240","240 ÷ 10 = 24,0"]],
+    ["R","i:24","Multiply each midpoint by its frequency.","Vermenigvuldig elke middelpunt met sy frekwensie.",["3 × 10 + 7 × 30 = 30 + 210 = 240","240 ÷ 10 = 24,0"],["3 × 10 + 7 × 30 = 30 + 210 = 240","240 ÷ 10 = 24,0"]],
     ["P","i:11","Place the numbers in order: _ _ 5 _ _.","Plaas die getalle in volgorde: _ _ 5 _ _.",["The mode 4 needs two 4s below the median: 4, 4, 5, d, e","Sum = 30 → d + e = 17","d cannot be 5 (5 would also be a mode), so d = 6 → e = 11"],["Die modus 4 vereis twee 4'e onder die mediaan: 4, 4, 5, d, e","Som = 30 → d + e = 17","d kan nie 5 wees nie (5 sou ook 'n modus wees), dus d = 6 → e = 11"]]
   ],
   "36": [
@@ -28,7 +28,7 @@ MMHelp.add(9, 18, {
     ["R","i:90","Sector angle = fraction × 360°.","Sektorhoek = breuk × 360°.",["15/60 = ¼","¼ × 360° = 90°"],["15/60 = ¼","¼ × 360° = 90°"]],
     ["K","m4:2","Change over time → join the points.","Verandering oor tyd → verbind die punte.",["Daily temperature over a week → broken-line graph"],["Daaglikse temperatuur oor 'n week → gebroke-lyngrafiek"]],
     ["K","m4:1","Two groups side by side.","Twee groepe langs mekaar.",["Comparing boys and girls per sport → double bar graph"],["Seuns en meisies per sport vergelyk → dubbelstaafgrafiek"]],
-    ["R","i:30","Number = angle/360° × total.","Getal = hoek/360° × totaal.",["54/360 = 0.15","0.15 × 200 = 30 people"],["54/360 = 0,15","0,15 × 200 = 30 mense"]],
+    ["R","i:30","Number = angle/360° × total.","Getal = hoek/360° × totaal.",["54/360 = 0,15","0,15 × 200 = 30 people"],["54/360 = 0,15","0,15 × 200 = 30 mense"]],
     ["K","m4:3","Two measurements on each learner.","Twee metings op elke leerder.",["Looking for a relationship between two variables → scatter plot"],["Soek 'n verband tussen twee veranderlikes → spreidiagram"]],
     ["R","m4:1","Read both soccer bars.","Lees albei sokkerstawe.",["Boys 14, girls 9","14 − 9 = 5"],["Seuns 14, meisies 9","14 − 9 = 5"]]
   ],

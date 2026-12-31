@@ -33,7 +33,7 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld</div>
             <p>Data: 4, 7, 7, 9, 12, 15, 18<br>
-            Gemiddelde = (4+7+7+9+12+15+18)/7 = 72/7 ≈ 10.3<br>
+            Gemiddelde = (4+7+7+9+12+15+18)/7 = 72/7 ≈ 10,3<br>
             Mediaan = 9 (4de waarde van 7)<br>
             Modus = 7</p>
           </div>
@@ -135,7 +135,7 @@ Totaal           30                    720</div>
         {
           type: "input",
           text: "Die gemiddelde van 5 waardes is 12. Een waarde van 14 word verwyder. Bepaal die nuwe gemiddelde.",
-          answer: "11.5",
+          answer: "11,5",
           altAnswers: ["11,5"],
           topic: "Maatstawwe van sentrale neiging"
         },
@@ -148,7 +148,7 @@ Totaal           30                    720</div>
         {
           type: "input",
           text: "'n Gegroepeerde frekwensietabel het klasintervalle 0–9 (frek 2), 10–19 (frek 6), 20–29 (frek 8), 30–39 (frek 4). Skat die gemiddelde met behulp van middelpunte.",
-          answer: "21.5",
+          answer: "21,5",
           altAnswers: ["21,5"],
           topic: "Maatstawwe van sentrale neiging"
         },
@@ -194,7 +194,7 @@ Totaal           30                    720</div>
             <div class="example-box-title">✏️ Voorbeeld: Vyfgetalopsomming</div>
             <p>Data (geordend): 2, 5, 7, 8, 11, 14, 16, 20<br>
             Min = 2, Maks = 20<br>
-            Mediaan = (8+11)/2 = 9.5<br>
+            Mediaan = (8+11)/2 = 9,5<br>
             Q1 = mediaan van {2, 5, 7, 8} = (5+7)/2 = 6<br>
             Q3 = mediaan van {11, 14, 16, 20} = (14+16)/2 = 15<br>
             IKW = 15 − 6 = 9</p>
@@ -202,7 +202,7 @@ Totaal           30                    720</div>
 
           <div class="def-box">
             <div class="def-box-title">💡 Uitskieters</div>
-            <p>'n Datapunt word as 'n vermoedelike uitskieter beskou as dit meer as 1.5 × IKW onder Q1 of bo Q3 is.</p>
+            <p>'n Datapunt word as 'n vermoedelike uitskieter beskou as dit meer as 1,5 × IKW onder Q1 of bo Q3 is.</p>
           </div>
 
           <div class="def-box">
@@ -288,7 +288,7 @@ Totaal           30                    720</div>
         {
           type: "mc",
           text: "Vir data: 2, 5, 8, 11, 14, 17, 20, 23, wat is Q1?",
-          options: ["5", "6.5", "8", "5.5"],
+          options: ["5", "6,5", "8", "5,5"],
           answer: 1,
           topic: "Spreiding & vyfgetalopsomming"
         },
@@ -309,13 +309,13 @@ Totaal           30                    720</div>
         {
           type: "input",
           text: "Data (geordend): 3, 6, 9, 10, 14, 18, 21, 25, 30 (n = 9). Bepaal die IKW.",
-          answer: "15.5",
+          answer: "15,5",
           altAnswers: ["15,5"],
           topic: "Spreiding & vyfgetalopsomming"
         },
         {
           type: "mc",
-          text: "'n Datastel het Min=5, Q1=10, Mediaan=15, Q3=20, Maks=50. Volgens die 1.5×IKW-reël, is 50 'n vermoedelike uitskieter?",
+          text: "'n Datastel het Min=5, Q1=10, Mediaan=15, Q3=20, Maks=50. Volgens die 1,5×IKW-reël, is 50 'n vermoedelike uitskieter?",
           options: ["Ja — 50 is bo die boonste grens van 35", "Nee — 50 is onder die boonste grens", "Kan nie bepaal word nie", "Slegs die minimum kan ooit 'n uitskieter wees"],
           answer: 0,
           topic: "Spreiding & vyfgetalopsomming"
@@ -489,7 +489,7 @@ Totaal           30                    720</div>
         },
         {
           type: "input",
-          text: "'n Boksdiagram toon Min=8, Q1=15, Mediaan=19, Q3=27, Maks=40. Volgens die 1.5×IKW-reël, bereken die boonste uitskieter-grens.",
+          text: "'n Boksdiagram toon Min=8, Q1=15, Mediaan=19, Q3=27, Maks=40. Volgens die 1,5×IKW-reël, bereken die boonste uitskieter-grens.",
           answer: "45",
           topic: "Boks-en-snor-diagramme"
         },
@@ -537,7 +537,7 @@ Totaal           30                    720</div>
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Effek van 'n uitskieter</div>
             <p>Salarisse (in R'000s) by 'n klein maatskappy: 18, 19, 20, 21, 22, 95 (eienaar).<br>
-            Gemiddelde = 32.5 (opwaarts getrek deur die uitskieter); Mediaan = 20.5.<br>
+            Gemiddelde = 32,5 (opwaarts getrek deur die uitskieter); Mediaan = 20,5.<br>
             Die mediaan gee 'n baie meer realistiese beeld van wat 'n "tipiese" werknemer verdien.</p>
           </div>
 
@@ -646,12 +646,12 @@ Totaal           30                    720</div>
     answers: {
       1: {
         a: "Georden: 18,22,28,29,34,34,34,37,40,41,41,45; Gemiddelde = 403/12 ≈ 33,6; Mediaan=(34+34)/2=34; Modus=34",
-        b: "Min=18; Q1=(28+29)/2=28.5; Mediaan=34; Q3=(40+41)/2=40.5; Maks=45",
+        b: "Min=18; Q1=(28+29)/2=28,5; Mediaan=34; Q3=(40+41)/2=40,5; Maks=45",
         c: "IKW=12",
-        d: "Boks van 28.5 tot 40.5, mediaanlyn by 34, snorre tot 18 en 45"
+        d: "Boks van 28,5 tot 40,5, mediaanlyn by 34, snorre tot 18 en 45"
       },
       2: {
-        a: "Middelpunte: 14.5,24.5,34.5,44.5,54.5; Gemiddelde=(4×14.5+11×24.5+9×34.5+5×44.5+1×54.5)/30 = (58+269.5+310.5+222.5+54.5)/30 = 914.5/30 ≈ 30.5",
+        a: "Middelpunte: 14,5; 24,5; 34,5; 44,5; 54,5; Gemiddelde=(4×14,5+11×24,5+9×34,5+5×44,5+1×54,5)/30 = (58+269,5+310,5+222,5+54,5)/30 = 914,5/30 ≈ 30,5",
         b: "Modale klas: 20–29",
         c: "30 lede"
       },

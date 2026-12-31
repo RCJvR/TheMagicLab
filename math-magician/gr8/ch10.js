@@ -465,8 +465,8 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Finding unknown sides</div>
             <div class="example-step"><span class="step-num">1</span><span>△ABC ∼ △DEF. AB = 6, DE = 9, BC = 8. Find EF.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Scale factor: <span class="math">k = 9/6 = 1.5</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1.5 = 12</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Scale factor: <span class="math">k = 9/6 = 1,5</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1,5 = 12</span></span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ From areas back to sides</div>
@@ -539,7 +539,7 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "input", text: "△ABC ∼ △DEF with scale factor 2.5. If AB = 4 cm, find DE in cm.", answer: "10", topic: "Similarity" },
+        { type: "input", text: "△ABC ∼ △DEF with scale factor 2,5. If AB = 4 cm, find DE in cm.", answer: "10", topic: "Similarity" },
         { type: "mc", text: "Two similar triangles have corresponding sides in ratio 3:5. What is the ratio of their areas?", options: ["3:5", "6:10", "9:25", "27:125"], answer: 2, topic: "Similarity" },
         { type: "input", text: "△PQR ∼ △XYZ. PQ = 8, XY = 12, QR = 10. Find YZ.", answer: "15", topic: "Similarity" },
         { type: "mc", text: "What is the minimum condition to prove two triangles similar?", options: ["SSS", "Two pairs of equal angles (AA)", "SAS", "One pair of equal sides"], answer: 1, topic: "Similarity" },
@@ -660,9 +660,9 @@ MathMagician.registerChapter(10, {
           { num: "Q5a", ans: "SSS", note: "Side-Side-Side" },
           { num: "Q5b", ans: "RHS", note: "Right angle-Hypotenuse-Side" },
           { num: "Q5c", ans: "SAS", note: "Side-Angle-Side (included angle)" },
-          { num: "Q6a", ans: "k = 5/3 ≈ 1.667", note: "PQ/AB = 10/6 = 5/3" },
+          { num: "Q6a", ans: "k = 5/3 ≈ 1,667", note: "PQ/AB = 10/6 = 5/3" },
           { num: "Q6b", ans: "QR = 15 cm; PR = 20 cm", note: "QR=9×(5/3)=15; PR=12×(5/3)=20" },
-          { num: "Q6c", ans: "Area △PQR ≈ 66.7 cm²", note: "Area ratio=k²=25/9; 24×25/9≈66.7" },
+          { num: "Q6c", ans: "Area △PQR ≈ 66,7 cm²", note: "Area ratio=k²=25/9; 24×25/9≈66,7" },
         ]
       },
     ]

@@ -111,7 +111,7 @@ MathMagician.registerChapter(13, {
             <div class="example-box-title">✏️ Uitgewerkte voorbeeld — gelyksydige driehoek</div>
             <div class="example-step"><span class="step-num">1</span><span>Gelyksydige driehoek met sy 10. Bepaal die hoogte.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Die hoogte halveer die basis: half-basis = 5.</span></div>
-            <div class="example-step"><span class="step-num">3</span><span><span class="math">h² = 10² − 5² = 100 − 25 = 75 → h = √75 = 5√3 ≈ 8.66</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">h² = 10² − 5² = 100 − 25 = 75 → h = √75 = 5√3 ≈ 8,66</span></span></div>
           </div>
           <div class="g8-sim" data-sim="1302"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In 'n gelykbenige driehoek halveer die loodregte hoogte vanaf die apex die basis presies. In 'n gelyksydige driehoek halveer dit ook die basishoek.</span></div>
@@ -122,7 +122,7 @@ MathMagician.registerChapter(13, {
         { type: "mc", text: "'n Gelyksydige driehoek het 'n sy van 6 cm. Watter uitdrukking gee die hoogte daarvan?", options: ["√(36−9)", "√(36−18)", "√(36−36)", "√(18−9)"], answer: 0, topic: "Pythagoras" },
         { type: "input", text: "'n Driehoek het 'n basis van 16 cm. Die loodregte hoogte vanaf die apex is 6 cm. Bepaal die gelyke sye as dit gelykbenig is. (Elke skuinssy in cm)", answer: "10", topic: "Pythagoras" },
         { type: "mc", text: "Die stelling van Pythagoras kan SLEGS toegepas word op:", options: ["Gelykbenige driehoeke", "Gelyksydige driehoeke", "Enige driehoek", "Reghoekige driehoeke"], answer: 3, topic: "Pythagoras" },
-        { type: "input", text: "'n Gelyksydige driehoek het 'n sy van 8 cm. Bereken die hoogte tot 2 desimale plekke.", answer: "6.93", topic: "Pythagoras" },
+        { type: "input", text: "'n Gelyksydige driehoek het 'n sy van 8 cm. Bereken die hoogte tot 2 desimale plekke.", answer: "6,93", topic: "Pythagoras" },
         { type: "input", text: "'n Gelykbenige driehoek het 'n omtrek van 36 cm en 'n basis van 10 cm. Bepaal die hoogte daarvan in cm.", answer: "12", topic: "Pythagoras" },
       ]
     },
@@ -147,7 +147,7 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">1</span><span>'n Vierkant het 'n diagonaal van 6 cm. Vind die lengte van 'n sy.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Die diagonaal is die skuinssy, en die twee sye s is ewe lank: <span class="math">s² + s² = 6²</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">2s² = 36</span>, dus <span class="math">s² = 18</span> en <span class="math">s = √18 cm</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>√18 is nie 'n heelgetal nie. 'n Wortel wat jy so laat staan, is in wortelvorm. Dit is die presiese antwoord. 'n Sakrekenaar gee omtrent 4.24 cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>√18 is nie 'n heelgetal nie. 'n Wortel wat jy so laat staan, is in wortelvorm. Dit is die presiese antwoord. 'n Sakrekenaar gee omtrent 4,24 cm.</span></div>
           </div>
           <div class="def-box">
             <div class="def-box-title">📖 Afstandsformule</div>
@@ -242,7 +242,7 @@ MathMagician.registerChapter(13, {
         answers: [
           { num: "Q1a", ans: "c = 17", note: "c²=64+225=289 → c=17" },
           { num: "Q1b", ans: "a = 12", note: "a²=400−256=144 → a=12" },
-          { num: "Q1c", ans: "c = 7√2 ≈ 9.9", note: "c²=98 → c=√98=7√2" },
+          { num: "Q1c", ans: "c = 7√2 ≈ 9,9", note: "c²=98 → c=√98=7√2" },
           { num: "Q1d", ans: "Ja, reghoekig", note: "9²+40²=81+1600=1681=41² ✓" },
         ]
       },
@@ -252,8 +252,8 @@ MathMagician.registerChapter(13, {
           { num: "Q2a", ans: "60 cm", note: "d²=48²+36²=2304+1296=3600 → d=60" },
           { num: "Q2b", ans: "240 cm²", note: "h²=26²−10²=576 → h=24; A=½×20×24=240" },
           { num: "Q2c", ans: "PQ = 10", note: "√(6²+8²)=√(36+64)=√100=10" },
-          { num: "Q3a", ans: "≈ 4.6 m", note: "h²=5²−2²=25−4=21 → h=√21≈4.6" },
-          { num: "Q3b", ans: "≈ 0.3 m hoër", note: "h²=5²−1²=24 → h=√24≈4.9; 4.9−4.6=0.3" },
+          { num: "Q3a", ans: "≈ 4,6 m", note: "h²=5²−2²=25−4=21 → h=√21≈4,6" },
+          { num: "Q3b", ans: "≈ 0,3 m hoër", note: "h²=5²−1²=24 → h=√24≈4,9; 4,9−4,6=0,3" },
         ]
       },
     ]

@@ -39,7 +39,7 @@ MathMagician.registerChapter(11, {
             Deviations: −4, −2, 0, 2, 4<br>
             Squared: 16, 4, 0, 4, 16 → sum = 40<br>
             Variance = 40/5 = 8<br>
-            σ = √8 = 2√2 ≈ 2.83</p>
+            σ = √8 = 2√2 ≈ 2,83</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: A frequency polygon</div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":280,"h":200,"view":[-8,-1.5,70,18],"axes":{"tx":10,"ty":5,"x":"marks","y":"f"},"pts":{"a":[-5,0],"b":[5,4],"c":[15,10],"d":[25,16],"e":[35,7],"g":[45,3],"h":[55,0]},"nolab":["a","b","c","d","e","g","h"],"dots":["a","b","c","d","e","g","h"],"seg":[["a","b","ac"],["b","c","ac"],["c","d","ac"],["d","e","ac"],["e","g","ac"],["g","h","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Use the same table as the histogram above. Plot each frequency above the middle of its class: (5; 4), (15; 10), (25; 16), (35; 7) and (45; 3).</span></div><div class="example-step"><span class="step-num">2</span><span>Join the points with straight lines.</span></div><div class="example-step"><span class="step-num">3</span><span>Close the shape with a frequency of 0 one class before the first and one class after the last: (−5; 0) and (55; 0).</span></div></div>
@@ -131,7 +131,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Find the standard deviation of the data set 5, 7, 7, 9, 12, correct to 2 decimal places.",
-          answer: "2.37",
+          answer: "2,37",
           topic: "Histograms, ogives & standard deviation"
         },
         {
@@ -166,7 +166,7 @@ MathMagician.registerChapter(11, {
             <div class="def-box-title">📖 Outlier identification</div>
             <p>
               <strong>IQR method:</strong> A value is an outlier if it falls outside:<br>
-              <span class="math">Q1 − 1.5 × IQR</span> (lower fence) or <span class="math">Q3 + 1.5 × IQR</span> (upper fence)<br><br>
+              <span class="math">Q1 − 1,5 × IQR</span> (lower fence) or <span class="math">Q3 + 1,5 × IQR</span> (upper fence)<br><br>
               <strong>Standard deviation method:</strong> A value is an outlier if it is more than 2σ (or sometimes 3σ) from the mean.
             </p>
           </div>
@@ -264,7 +264,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Mean = 20, σ = 4. How many standard deviations from the mean is the value 30?",
-          answer: "2.5",
+          answer: "2,5",
           altAnswers: ["2,5"],
           topic: "Skewness, outliers & data interpretation"
         },
@@ -277,7 +277,7 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "For the data set 12, 15, 18, 20, 22, 24, 60: find Q1, Q3, and the IQR, then state whether 60 is an outlier using the 1.5×IQR rule. Answer 'yes' or 'no'.",
+          text: "For the data set 12, 15, 18, 20, 22, 24, 60: find Q1, Q3, and the IQR, then state whether 60 is an outlier using the 1,5×IQR rule. Answer 'yes' or 'no'.",
           answer: "yes",
           topic: "Skewness, outliers & data interpretation"
         },
@@ -314,7 +314,7 @@ MathMagician.registerChapter(11, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Comparing two classes</div>
-            <p>Class A marks: mean = 62, σ = 4.2. Class B marks: mean = 62, σ = 11.5.<br>
+            <p>Class A marks: mean = 62, σ = 4,2. Class B marks: mean = 62, σ = 11,5.<br>
             Both classes averaged the same mark, but Class A's marks were far more <strong>consistent</strong> (clustered near 62), while Class B had a much wider spread — some learners did very well, others very poorly.</p>
           </div>
 <div class="mf-row"><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":200,"h":120,"view":[20,-0.005,104,0.1],"pad":12,"axes":{"x":" ","y":" ","o":false,"tx":20},"fn":[{"f":"Math.exp(-((x-62)**2)/(2*4.2*4.2))/(4.2*2.5066)","c":"ac"}],"asym":[["x",62]],"cap":"Class A: σ = 4,2"}'></div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":200,"h":120,"view":[20,-0.005,104,0.1],"pad":12,"axes":{"x":" ","y":" ","o":false,"tx":20},"fn":[{"f":"Math.exp(-((x-62)**2)/(2*11.5*11.5))/(11.5*2.5066)","c":"ac"}],"asym":[["x",62]],"cap":"Class B: σ = 11,5"}'></div></div>
@@ -409,10 +409,10 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Class P scores: 50, 52, 54, 56, 58. Class Q scores: 20, 40, 54, 68, 88. Both classes have the same mean (54). Calculate σ for each class and find σ_Q − σ_P, correct to 2 decimal places.",
-          answer: "20.43",
+          answer: "20,43",
           topic: "Comparing datasets with standard deviation"
         },
-        { type: "input", text: "Five values have a mean of 10. Four of them are 8, 9, 11 and 12. Find the standard deviation of all five values, to 2 decimal places.", answer: "1.41", altAnswers: ["1,41","√2"], topic: "Comparing datasets with standard deviation" }
+        { type: "input", text: "Five values have a mean of 10. Four of them are 8, 9, 11 and 12. Find the standard deviation of all five values, to 2 decimal places.", answer: "1,41", altAnswers: ["1,41","√2"], topic: "Comparing datasets with standard deviation" }
       ]
     },
     {
@@ -440,9 +440,9 @@ MathMagician.registerChapter(11, {
             <div class="example-box-title">✏️ Example: Frequency table</div>
             <p>Marks out of 10: value 6 (freq 2), 7 (freq 5), 8 (freq 8), 9 (freq 3), 10 (freq 2). n = 20<br>
             Σfx = 6(2)+7(5)+8(8)+9(3)+10(2) = 12+35+64+27+20 = 158<br>
-            Mean = 158/20 = 7.9<br>
-            Σf(x−x̄)² = 2(1.9)²+5(0.9)²+8(0.1)²+3(1.1)²+2(2.1)² ≈ 7.22+4.05+0.08+3.63+8.82 = 23.8<br>
-            σ = √(23.8/20) ≈ √1.19 ≈ 1.09</p>
+            Mean = 158/20 = 7,9<br>
+            Σf(x−x̄)² = 2(1,9)²+5(0,9)²+8(0,1)²+3(1,1)²+2(2,1)² ≈ 7,22+4,05+0,08+3,63+8,82 = 23,8<br>
+            σ = √(23,8/20) ≈ √1,19 ≈ 1,09</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>On a calculator, entering data with frequencies (e.g. as a "FREQ" column in STAT mode) gives x̄ and σ directly — you should still know how to build the table by hand for full-mark method questions.</span></div>
@@ -507,7 +507,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Values 4 (freq 3) and 8 (freq 2). Find the mean.",
-          answer: "5.6",
+          answer: "5,6",
           topic: "Standard deviation from a frequency table"
         },
         {
@@ -520,7 +520,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Values: 2 (freq 1), 4 (freq 2), 6 (freq 1). Find the standard deviation (to 2 decimal places).",
-          answer: "1.41",
+          answer: "1,41",
           topic: "Standard deviation from a frequency table"
         },
         {
@@ -539,7 +539,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Frequency table: value 4 (freq 3), value 10 (freq 1), value 13 (freq 2). Find the standard deviation, correct to 2 decimal places.",
-          answer: "4.12",
+          answer: "4,12",
           topic: "Standard deviation from a frequency table"
         },
         { type: "input", text: "A data set has a mean of 20 and a standard deviation of 3. Every value is doubled and then 5 is added. What is the new standard deviation?", answer: "6", topic: "Standard deviation from a frequency table" }
@@ -586,7 +586,7 @@ MathMagician.registerChapter(11, {
       1: {
         a: "Mean=(12+15+18+18+20+22+24+25+28+30+34+42)/12=288/12=24; Median=(22+24)/2=23",
         b: "Min=12; Q1=18; Median=23; Q3=29; Max=42",
-        c: "IQR=11; Lower fence=18−16.5=1.5; Upper fence=29+16.5=45.5; 42 is NOT an outlier (42<45.5)",
+        c: "IQR=11; Lower fence=18−16,5=1,5; Upper fence=29+16,5=45,5; 42 is NOT an outlier (42<45,5)",
         d: "Mean(24)>Median(23) → slight positive skew (tail to the right, pulled by 42)"
       },
       2: {
@@ -596,8 +596,8 @@ MathMagician.registerChapter(11, {
         d: "At 70 min: read cum freq ≈ 30; remaining = 40−30=10; 10/40=25%"
       },
       3: {
-        a: "n=60, median position = 30th value. 30 lies between (30;14) and (40;32): fraction=(30−14)/(32−14)=16/18; median ≈ 30 + (16/18)×10 ≈ 38.9 years",
-        b: "Q1 position=15th value, between (30;14) and (40;32): fraction=(15−14)/18=1/18; Q1 ≈ 30 + (1/18)×10 ≈ 30.6. Q3 position=45th value, between (40;32) and (50;48): fraction=(45−32)/16=13/16; Q3 ≈ 40 + (13/16)×10 ≈ 48.1. IQR ≈ 48.1 − 30.6 = 17.5",
+        a: "n=60, median position = 30th value. 30 lies between (30;14) and (40;32): fraction=(30−14)/(32−14)=16/18; median ≈ 30 + (16/18)×10 ≈ 38,9 years",
+        b: "Q1 position=15th value, between (30;14) and (40;32): fraction=(15−14)/18=1/18; Q1 ≈ 30 + (1/18)×10 ≈ 30,6. Q3 position=45th value, between (40;32) and (50;48): fraction=(45−32)/16=13/16; Q3 ≈ 40 + (13/16)×10 ≈ 48,1. IQR ≈ 48,1 − 30,6 = 17,5",
         c: "Cumulative frequency at 50 is 48, so runners older than 50 = 60 − 48 = 12"
       },
       4: { a: "42 ÷ 6 = 7", b: "Deviations −4; −2; −1; 1; 2; 4; squares 16; 4; 1; 1; 4; 16 (sum 42); σ² = 42/6 = 7; σ = √7 = 2,65", c: "7 ± 2,65 gives 4,35 to 9,65: the values 5; 6; 8; 9, so 4 values", d: "Midpoints 5; 15; 25; 35: (4×5 + 9×15 + 12×25 + 5×35)/30 = 630/30 = 21 minutes", e: "Modal class 20 ≤ t &lt; 30; the median (15th–16th value) also lies in 20 ≤ t &lt; 30 (cumulative frequencies 4; 13; 25; 30)", f: "The mean increases by 5 (to 12); the standard deviation stays the same (2,65)" }

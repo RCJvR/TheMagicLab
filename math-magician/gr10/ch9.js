@@ -31,8 +31,8 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Compare simple vs compound</div>
             <p>R5 000 invested at 8% p.a. for 3 years:<br><br>
-            <strong>Simple:</strong> <span class="math">A = 5000(1 + 0.08 × 3) = 5000(1.24) = R6 200</span><br>
-            <strong>Compound:</strong> <span class="math">A = 5000(1.08)³ = 5000 × 1.2597 ≈ R6 298.56</span></p>
+            <strong>Simple:</strong> <span class="math">A = 5000(1 + 0,08 × 3) = 5000(1,24) = R6 200</span><br>
+            <strong>Compound:</strong> <span class="math">A = 5000(1,08)³ = 5000 × 1,2597 ≈ R6 298,56</span></p>
           </div>
 
           <div class="def-box">
@@ -121,7 +121,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "R12 000 is invested and grows to R16 325.87 after 4 years of compound interest. Find the annual interest rate (as a %).",
+          text: "R12 000 is invested and grows to R16 325,87 after 4 years of compound interest. Find the annual interest rate (as a %).",
           answer: "8",
           topic: "Simple & compound interest"
         },
@@ -140,7 +140,7 @@ MathMagician.registerChapter(9, {
           <div class="def-box">
             <div class="def-box-title">📖 Exchange rates</div>
             <p>An <strong>exchange rate</strong> gives the value of one currency in terms of another.<br>
-            Example: R18.50 = $1 (1 US dollar = 18.50 South African rand)<br><br>
+            Example: R18,50 = $1 (1 US dollar = 18,50 South African rand)<br><br>
             To convert:<br>
             Rand → Dollar: divide by rate<br>
             Dollar → Rand: multiply by rate</p>
@@ -148,9 +148,9 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Currency conversion</div>
-            <p>Rate: £1 = R21.20<br>
-            Convert R5 300 to pounds: <span class="math">5300 ÷ 21.20 = £250</span><br>
-            Convert £180 to rand: <span class="math">180 × 21.20 = R3 816</span></p>
+            <p>Rate: £1 = R21,20<br>
+            Convert R5 300 to pounds: <span class="math">5300 ÷ 21,20 = £250</span><br>
+            Convert £180 to rand: <span class="math">180 × 21,20 = R3 816</span></p>
           </div>
 
           <div class="def-box">
@@ -167,9 +167,9 @@ MathMagician.registerChapter(9, {
             <div class="example-box-title">✏️ Example: HP calculation</div>
             <p>TV costs R9 000. Deposit = R900. HP at 15% p.a. simple interest over 2 years.<br>
             Loan = R8 100<br>
-            Interest = 8100 × 0.15 × 2 = R2 430<br>
+            Interest = 8100 × 0,15 × 2 = R2 430<br>
             Total = R10 530<br>
-            Monthly = R10 530 ÷ 24 = R438.75</p>
+            Monthly = R10 530 ÷ 24 = R438,75</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: Find the interest from the instalments</div><div class="example-step"><span class="step-num">1</span><span>A fridge costs R6 000 cash. On hire purchase you pay a deposit of R600 and R325 a month for 24 months.</span></div><div class="example-step"><span class="step-num">2</span><span>Total paid = 600 + 24 × 325 = R8 400.</span></div><div class="example-step"><span class="step-num">3</span><span>Interest = total paid − cash price = 8 400 − 6 000 = R2 400.</span></div></div>
@@ -278,14 +278,14 @@ MathMagician.registerChapter(9, {
       questions: [
         {
           type: "mc",
-          text: "If $1 = R17.50, how many dollars does R3 500 buy?",
+          text: "If $1 = R17,50, how many dollars does R3 500 buy?",
           options: ["$200", "$61 250", "$2 000", "$20"],
           answer: 0,
           topic: "Exchange rates & hire purchase"
         },
         {
           type: "input",
-          text: "€1 = R19.80. Convert €250 to rand.",
+          text: "€1 = R19,80. Convert €250 to rand.",
           answer: "4950",
           topic: "Exchange rates & hire purchase"
         },
@@ -305,14 +305,14 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "If ¥1 = R0.12, convert R6 000 to yen.",
+          text: "If ¥1 = R0,12, convert R6 000 to yen.",
           answer: "50000",
           topic: "Exchange rates & hire purchase"
         },
         {
           type: "input",
-          text: "A textbook costs £45 in the UK. The same book costs R950 in South Africa. Given £1 = R19.50, calculate how much cheaper (in rand) it is to buy the book in the UK.",
-          answer: "72.50",
+          text: "A textbook costs £45 in the UK. The same book costs R950 in South Africa. Given £1 = R19,50, calculate how much cheaper (in rand) it is to buy the book in the UK.",
+          answer: "72,50",
           altAnswers: ["72.5", "R72.50"],
           topic: "Exchange rates & hire purchase"
         }
@@ -340,20 +340,20 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Future price</div>
-            <p>Bread costs R16.50 today. Inflation is 6% p.a. Find the price in 4 years.<br>
-            <span class="math">A = 16.50(1.06)⁴ ≈ 16.50 × 1.2625 ≈ R20.83</span></p>
+            <p>Bread costs R16,50 today. Inflation is 6% p.a. Find the price in 4 years.<br>
+            <span class="math">A = 16,50(1,06)⁴ ≈ 16,50 × 1,2625 ≈ R20,83</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Past price</div>
             <p>A car costs R320 000 today. Inflation has averaged 7% p.a. over the last 5 years. Find its approximate price 5 years ago.<br>
-            <span class="math">P = 320000 ÷ (1.07)⁵ ≈ 320000 ÷ 1.40255 ≈ R228 156</span></p>
+            <span class="math">P = 320000 ÷ (1,07)⁵ ≈ 320000 ÷ 1,40255 ≈ R228 156</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Population growth</div>
-            <p>A town has 12 000 residents, growing at 3.2% p.a. Estimate the population in 6 years.<br>
-            <span class="math">A = 12000(1.032)⁶ ≈ 12000 × 1.20803 ≈ 14 496</span> residents</p>
+            <p>A town has 12 000 residents, growing at 3,2% p.a. Estimate the population in 6 years.<br>
+            <span class="math">A = 12000(1,032)⁶ ≈ 12000 × 1,20803 ≈ 14 496</span> residents</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: A value that falls every year: a car of R180 000 loses 15% of its value each year</div><div class="example-step"><span class="step-num">1</span><span>For a decrease, subtract the rate: A = P(1 − i)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>After 3 years: A = 180 000(1 − 0,15)³ = 180 000(0,85)³.</span></div><div class="example-step"><span class="step-num">3</span><span>A = 180 000 × 0,614125 = R110 542,50.</span></div></div>
@@ -411,7 +411,7 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "A loaf of bread costs R14. Inflation is 5% p.a. Its price in 3 years will be closest to:",
-          options: ["R16.21", "R21.00", "R14.75", "R15.75"],
+          options: ["R16,21", "R21,00", "R14,75", "R15,75"],
           answer: 0,
           topic: "Inflation & population growth"
         },
@@ -437,7 +437,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "A city has 50 000 people and grows at 2.5% p.a. Find the population after 5 years (nearest whole number).",
+          text: "A city has 50 000 people and grows at 2,5% p.a. Find the population after 5 years (nearest whole number).",
           answer: "56570",
           topic: "Inflation & population growth"
         },
@@ -480,15 +480,15 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Finding i</div>
-            <p>R8 000 grows to R10 360.23 in 3 years, compounded annually. Find i.<br>
-            <span class="math">i = (10360.23/8000)^(1/3) − 1 = (1.29503)^(1/3) − 1 ≈ 1.09 − 1 = 0.09 = 9%</span></p>
+            <p>R8 000 grows to R10 360,23 in 3 years, compounded annually. Find i.<br>
+            <span class="math">i = (10360,23/8000)^(1/3) − 1 = (1,29503)^(1/3) − 1 ≈ 1,09 − 1 = 0,09 = 9%</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Finding n by trial</div>
             <p>How many years for R5 000 to grow to at least R7 000 at 8% p.a. compound interest?<br>
-            n=4: 5000(1.08)⁴ ≈ R6 802.44 (not enough)<br>
-            n=5: 5000(1.08)⁵ ≈ R7 346.64 (enough) → n = 5 years</p>
+            n=4: 5000(1,08)⁴ ≈ R6 802,44 (not enough)<br>
+            n=5: 5000(1,08)⁵ ≈ R7 346,64 (enough) → n = 5 years</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: When does compound interest overtake simple interest?</div><div class="example-step"><span class="step-num">1</span><span>R5 000 at 12% p.a. simple interest, or R5 000 at 9% p.a. compound interest. P is the same, so compare 1 + 0,12n with (1,09)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>n = 7: 1,84 and 1,828. Simple interest is still ahead.</span></div><div class="example-step"><span class="step-num">3</span><span>n = 8: 1,96 and 1,993. Compound interest is ahead for the first time after 8 years.</span></div></div>
@@ -571,7 +571,7 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "R6 000 grows to R7 986 in 4 years, compounded annually. The rate i is closest to:",
-          options: ["7.4%", "10%", "5%", "8.3%"],
+          options: ["7,4%", "10%", "5%", "8,3%"],
           answer: 0,
           topic: "Solving for rate or time period"
         },
@@ -598,7 +598,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "R15 000 grows to R19 965 in 3 years. Find i (as a %, to 1 decimal place).",
-          answer: "10.0",
+          answer: "10,0",
           altAnswers: ["10", "10,0"],
           topic: "Solving for rate or time period"
         },
@@ -617,7 +617,7 @@ MathMagician.registerChapter(9, {
     questions: [
       {
         number: 1,
-        text: "Simphiwe invests R15 000 at 7.5% per annum.",
+        text: "Simphiwe invests R15 000 at 7,5% per annum.",
         parts: [
           { label: "a", text: "Calculate the amount after 5 years using simple interest.", marks: 3 },
           { label: "b", text: "Calculate the amount after 5 years using compound interest.", marks: 3 },
@@ -644,7 +644,7 @@ MathMagician.registerChapter(9, {
       },
       {
         number: 4,
-        text: "The exchange rate is R1 = A$0.085 (Australian dollar).",
+        text: "The exchange rate is R1 = A$0,085 (Australian dollar).",
         parts: [
           { label: "a", text: "Convert R25 000 to Australian dollars.", marks: 2 },
           { label: "b", text: "A product costs A$340. What is the rand price?", marks: 2 }
@@ -663,23 +663,23 @@ MathMagician.registerChapter(9, {
     ],
     answers: {
       1: {
-        a: "A = 15000(1 + 0.075×5) = 15000(1.375) = R20 625",
-        b: "A = 15000(1.075)⁵ = 15000×1.4356 ≈ R21 534",
+        a: "A = 15000(1 + 0,075×5) = 15000(1,375) = R20 625",
+        b: "A = 15000(1,075)⁵ = 15000×1,4356 ≈ R21 534",
         c: "R21 534 − R20 625 = R909"
       },
       2: {
-        a: "50000 = P(1.09)⁴",
-        b: "P = 50000/1.41158 ≈ R35 421"
+        a: "50000 = P(1,09)⁴",
+        b: "P = 50000/1,41158 ≈ R35 421"
       },
       3: {
-        a: "Deposit = 0.15×8500 = R1 275",
+        a: "Deposit = 0,15×8500 = R1 275",
         b: "Loan = R7 225",
-        c: "Interest = 7225×0.20×2 = R2 890",
-        d: "Monthly = (7225+2890)/24 = R421.46"
+        c: "Interest = 7225×0,20×2 = R2 890",
+        d: "Monthly = (7225+2890)/24 = R421,46"
       },
       4: {
-        a: "25000×0.085 = A$2 125",
-        b: "340 ÷ 0.085 = R4 000"
+        a: "25000×0,085 = A$2 125",
+        b: "340 ÷ 0,085 = R4 000"
       },
       5: {
         a: "8640,00/8000,00 = 1,08 and 9331,20/8640,00 = 1,08 — a constant ratio confirms compound growth; rate i = 8%",

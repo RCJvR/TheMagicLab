@@ -230,7 +230,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
       </div>
       <div class="mb-sub"><span id="mb-weights" class="mb-weights"></span><span id="mb-status" class="mb-status" role="status" aria-live="polite"></span></div>
       <p class="mb-hint">Type a mark, or <b>a</b> absent, <b>e</b> excused, <b>x</b> exempt, <b>m</b> missing. Enter and the arrow keys move between cells. Click a task's name to edit it.</p>
-      <div id="mb-grid"></div>
+      <div id="mb-grid"><div class="empty-state"><h3>Loading the markbook…</h3></div></div>
 
       <dialog class="mb-dialog" id="mb-task-dlg" aria-labelledby="mb-task-head">
         <form id="mb-task-form" novalidate>
@@ -290,7 +290,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         <div class="form-field">
           <label for="lg-topic-search" class="form-label">Topics — pulled from each lesson's own Knowledge Check questions</label>
           <input class="form-input" id="lg-topic-search" placeholder="Filter topics…" oninput="_filterGameQuestionPicker()">
-          <div id="lg-topic-picker" class="lesson-picker"></div>
+          <div id="lg-topic-picker" class="lesson-picker"><div class="lesson-picker-empty">Loading the topics…</div></div>
           <div id="lg-question-count" class="lesson-picker-count">0 questions available from selected topics</div>
         </div>
         <div class="td-pair">
@@ -1006,7 +1006,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
       </div>
 
       <div class="atp-print-title" id="atpPrintTitle"></div>
-      <div id="atpViewContent"></div>
+      <div id="atpViewContent"><div class="empty-state"><h3>Loading the planner…</h3></div></div>
 
     </div><!-- /tab-planning -->
 

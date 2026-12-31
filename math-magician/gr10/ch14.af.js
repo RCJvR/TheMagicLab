@@ -111,15 +111,15 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "P(A) = 0.4, P(B) = 0.5, P(A∩B) = 0.2. Bepaal P(A∪B).",
-          answer: "0.7",
+          text: "P(A) = 0,4, P(B) = 0,5, P(A∩B) = 0,2. Bepaal P(A∪B).",
+          answer: "0,7",
           altAnswers: ["0,7"],
           topic: "Waarskynlikheidsgrondbeginsels en Venn-diagramme"
         },
         {
           type: "mc",
-          text: "As P(A) = 0.3, dan is P(A') =",
-          options: ["0.3", "0.7", "0.03", "1.3"],
+          text: "As P(A) = 0,3, dan is P(A') =",
+          options: ["0,3", "0,7", "0,03", "1,3"],
           answer: 1,
           topic: "Waarskynlikheidsgrondbeginsels en Venn-diagramme"
         },
@@ -132,8 +132,8 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "In 'n groep, P(A) = 0.6, P(B) = 0.4, P(A∪B) = 0.8. Bepaal P(A∩B).",
-          answer: "0.2",
+          text: "In 'n groep, P(A) = 0,6, P(B) = 0,4, P(A∪B) = 0,8. Bepaal P(A∩B).",
+          answer: "0,2",
           altAnswers: ["0,2"],
           topic: "Waarskynlikheidsgrondbeginsels en Venn-diagramme"
         },
@@ -212,8 +212,8 @@ MathMagician.registerChapter(14, {
               <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Voer enige 3 van die 4 waardes in — laat die onbekende leeg of as 0.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0,4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0,2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2addBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
               </div>
@@ -300,8 +300,8 @@ MathMagician.registerChapter(14, {
       questions: [
         {
           type: "mc",
-          text: "Gebeurtenisse A en B is wedersyds uitsluitend. P(A) = 0.3, P(B) = 0.4. P(A∪B) =",
-          options: ["0.12", "0.7", "1.0", "0.58"],
+          text: "Gebeurtenisse A en B is wedersyds uitsluitend. P(A) = 0,3, P(B) = 0,4. P(A∪B) =",
+          options: ["0,12", "0,7", "1,0", "0,58"],
           answer: 1,
           topic: "Wedersyds uitsluitende en komplementêre gebeurtenisse"
         },
@@ -314,8 +314,8 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "P(gebeurtenis) = 0.35. Bepaal P(komplement).",
-          answer: "0.65",
+          text: "P(gebeurtenis) = 0,35. Bepaal P(komplement).",
+          answer: "0,65",
           altAnswers: ["0,65"],
           topic: "Wedersyds uitsluitende en komplementêre gebeurtenisse"
         },
@@ -335,15 +335,15 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "'n Bevooroordeelde muntstuk het P(kop) = 0.3. Dit word 3 keer gegooi. Bepaal P(ten minste een kop), korrek tot 3 desimale plekke.",
-          answer: "0.657",
+          text: "'n Bevooroordeelde muntstuk het P(kop) = 0,3. Dit word 3 keer gegooi. Bepaal P(ten minste een kop), korrek tot 3 desimale plekke.",
+          answer: "0,657",
           altAnswers: ["0,657"],
           topic: "Wedersyds uitsluitende en komplementêre gebeurtenisse"
         },
         {
           type: "input",
-          text: "P(A) = 0.45, P(B) = 0.35, en A en B is wedersyds uitsluitend. Bepaal P(A' ∩ B').",
-          answer: "0.2",
+          text: "P(A) = 0,45, P(B) = 0,35, en A en B is wedersyds uitsluitend. Bepaal P(A' ∩ B').",
+          answer: "0,2",
           altAnswers: ["0,2", "0.20", "0,20"],
           topic: "Wedersyds uitsluitende en komplementêre gebeurtenisse"
         }
@@ -375,14 +375,14 @@ MathMagician.registerChapter(14, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld</div>
-            <p>'n Regverdige muntstuk word 10 keer gegooi en gee 7 koppe. Relatiewe frekwensie van koppe = 7/10 = 0.7 — heelwat van die teoretiese P(kop) = 0.5 af.<br>
-            Dieselfde muntstuk, 1 000 keer gegooi, gee 508 koppe. Relatiewe frekwensie = 508/1000 = 0.508 — baie nader aan 0.5, soos verwag uit die wet van groot getalle.</p>
+            <p>'n Regverdige muntstuk word 10 keer gegooi en gee 7 koppe. Relatiewe frekwensie van koppe = 7/10 = 0,7 — heelwat van die teoretiese P(kop) = 0,5 af.<br>
+            Dieselfde muntstuk, 1 000 keer gegooi, gee 508 koppe. Relatiewe frekwensie = 508/1000 = 0,508 — baie nader aan 0,5, soos verwag uit die wet van groot getalle.</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Dobbelsteen wat nie regverdig is nie: ’n 6 is drie keer so waarskynlik as elke ander getal</div><div class="example-step"><span class="step-num">1</span><span>Laat P(1) = P(2) = P(3) = P(4) = P(5) = x. Dan is P(6) = 3x.</span></div><div class="example-step"><span class="step-num">2</span><span>Al die waarskynlikhede tel op tot 1: 5x + 3x = 1, dus x = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>P(6) = 3/8.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Muntgooi-simulator — Relatiewe frekwensie teenoor teoreties</div>
-            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simuleer die gooi van 'n regverdige muntstuk baie keer — kyk hoe die relatiewe frekwensie van koppe naby 0.5 vestig soos pogings toeneem.</p>
+            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simuleer die gooi van 'n regverdige muntstuk baie keer — kyk hoe die relatiewe frekwensie van koppe naby 0,5 vestig soos pogings toeneem.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Aantal gooie</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14rfBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Gooi muntstukke</button>
@@ -435,13 +435,13 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "'n Wentelskyf word 200 keer gedraai en land 55 keer op rooi. Bepaal die relatiewe frekwensie van rooi (as 'n desimaal, tot 2 desimale plekke).",
-          answer: "0.28",
+          answer: "0,28",
           altAnswers: ["0,28"],
           topic: "Relatiewe frekwensie teenoor teoretiese waarskynlikheid"
         },
         {
           type: "mc",
-          text: "'n Muntstuk word 5 keer gegooi en gee 4 koppe. Hierdie groot afwyking van 0.5 relatiewe frekwensie:",
+          text: "'n Muntstuk word 5 keer gegooi en gee 4 koppe. Hierdie groot afwyking van 0,5 relatiewe frekwensie:",
           options: ["Bewys dat die muntstuk oneerlik is", "Is normaal vir 'n klein aantal pogings", "Beteken die muntstuk het geen teoretiese waarskynlikheid nie", "Behoort nooit met 'n regverdige muntstuk te gebeur nie"],
           answer: 1,
           topic: "Relatiewe frekwensie teenoor teoretiese waarskynlikheid"
@@ -456,7 +456,7 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "'n Dobbelsteen word 40 keer in die oggend gegooi en land 9 keer op 6, en dan 60 keer in die middag gegooi en land 11 keer op 6. Bepaal die algehele relatiewe frekwensie om 'n 6 vir die hele dag te gooi, as 'n desimaal tot 2 desimale plekke.",
-          answer: "0.20",
+          answer: "0,20",
           altAnswers: ["0,20", "0.2", "0,2"],
           topic: "Relatiewe frekwensie teenoor teoretiese waarskynlikheid"
         },
@@ -497,7 +497,7 @@ MathMagician.registerChapter(14, {
               <tr><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">Geen selfoon</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">8</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">20</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">28</td></tr>
               <tr><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">Totaal</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">40</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">60</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">100</td></tr>
             </table>
-            <p>P(het albei) = 32/100 = 0.32. P(het 'n selfoon) = 72/100 = 0.72. P(het 'n tablet OF selfoon) = (72+40−32)/100 = 80/100 = 0.8</p>
+            <p>P(het albei) = 32/100 = 0,32. P(het 'n selfoon) = 72/100 = 0,72. P(het 'n tablet OF selfoon) = (72+40−32)/100 = 80/100 = 0,8</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Presies een van twee: 60 leerders, 38 het ’n fiets, 27 het ’n skaatsplank en 9 het nie een nie</div><div class="example-step"><span class="step-num">1</span><span>Ten minste een: 60 − 9 = 51. Albei: 38 + 27 − 51 = 14.</span></div><div class="example-step"><span class="step-num">2</span><span>Net ’n fiets: 38 − 14 = 24. Net ’n skaatsplank: 27 − 14 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Presies een beteken die een of die ander, maar nie albei nie: 24 + 13 = 37. P(presies een) = 37/60.</span></div></div>
@@ -566,7 +566,7 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "Gebruik die tabel in die vorige vraag (15 slegs hond, 10 slegs kat, 5 albei, 20 geeneen), bepaal P(besit 'n hond).",
-          answer: "0.4",
+          answer: "0,4",
           altAnswers: ["0,4", "2/5"],
           topic: "Twee-rigting-tabelle"
         },
@@ -627,7 +627,7 @@ MathMagician.registerChapter(14, {
       },
       {
         number: 3,
-        text: "Die waarskynlikheid dat dit op enige dag reën is 0.35. Vir twee onafhanklike dae:",
+        text: "Die waarskynlikheid dat dit op enige dag reën is 0,35. Vir twee onafhanklike dae:",
         parts: [
           { label: "a", text: "Bepaal P(reën op albei dae).", marks: 2 },
           { label: "b", text: "Bepaal P(ten minste een dag met reën).", marks: 3 }
@@ -661,15 +661,15 @@ MathMagician.registerChapter(14, {
         d: "3/4"
       },
       3: {
-        a: "0.35×0.35=0.1225",
-        b: "1−P(geen reën)²=1−(0.65)²=1−0.4225=0.5775"
+        a: "0,35×0,35=0,1225",
+        b: "1−P(geen reën)²=1−(0,65)²=1−0,4225=0,5775"
       },
       4: {
         a: "18 (die Instrument-en-Sport-sel)",
-        b: "P(Sport) = 72/120 = 3/5 = 0.6",
-        c: "P(Instrument ∩ Sport) = 18/120 = 3/20 = 0.15",
-        d: "P(Instrument) = 30/120 = 0.25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0.25+0.6−0.15 = 0.7",
-        e: "P(geeneen) = 36/120 = 0.3"
+        b: "P(Sport) = 72/120 = 3/5 = 0,6",
+        c: "P(Instrument ∩ Sport) = 18/120 = 3/20 = 0,15",
+        d: "P(Instrument) = 30/120 = 0,25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0,25+0,6−0,15 = 0,7",
+        e: "P(geeneen) = 36/120 = 0,3"
       },
       5: { a: "Net S: 35; albei: 10; net N: 20; geeneen: 15 (totaal 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "Nee: P(S en N) = 10/80 ≠ 0 (sommige leerders speel albei)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S of N)", f: "Relatiewe frekwensie 26/120 = 0,22; teoretiese waarskynlikheid 1/6 = 0,17; met baie meer gooie behoort die relatiewe frekwensie nader aan 1/6 te kom" }
     }

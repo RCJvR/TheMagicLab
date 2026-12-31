@@ -233,7 +233,7 @@ MathMagician.registerChapter(10, {
       questions: [
         {"type": "mc", "text": "To construct a 30° angle you:", "options": ["bisect a 90° angle", "bisect a 60° angle", "bisect a 45° angle", "measure with a protractor"], "answer": 1, "topic": "Constructing special angles"},
         {"type": "mc", "text": "Why is the angle in the 60° construction exactly 60°?", "options": ["The arcs are curved", "The ruler is straight", "The triangle formed has three equal sides", "The compass is set to 6 cm"], "answer": 2, "topic": "Constructing special angles"},
-        {"type": "input", "text": "You bisect a 90° angle and then bisect one of the halves. What size is the smallest angle? (°)", "answer": "22.5", "altAnswers": ["22,5"], "topic": "Constructing special angles"},
+        {"type": "input", "text": "You bisect a 90° angle and then bisect one of the halves. What size is the smallest angle? (°)", "answer": "22,5", "altAnswers": ["22,5"], "topic": "Constructing special angles"},
         {"type": "mc", "text": "Which angle can you get from a 60° construction on a straight line?", "options": ["100°", "75°", "135°", "120°"], "answer": 3, "topic": "Constructing special angles"},
         {"type": "mc", "text": "In a construction, the ruler is used:", "options": ["only to draw straight lines", "to measure lengths", "to measure angles", "not at all"], "answer": 0, "topic": "Constructing special angles"},
         {"type": "input", "text": "You construct 60° and then bisect it twice. What angle do you get? (°)", "answer": "15", "topic": "Constructing special angles"},

@@ -108,10 +108,10 @@ MathMagician.registerChapter(9, {
         { type: "mc", text: "A scatter plot shows points falling from left to right. The correlation is:", options: ["Positive", "Negative", "Zero", "Cannot determine"], answer: 1, topic: "Scatter plots & regression" },
         { type: "mc", text: "The regression line always passes through:", options: ["The origin", "The median point", "The mean point (x̄, ȳ)", "The point (0, a)"], answer: 2, topic: "Scatter plots & regression" },
         { type: "mc", text: "Predicting y for x = 50 when data ranges from x = 10 to 40 is:", options: ["Interpolation", "Extrapolation", "Correlation", "Regression"], answer: 1, topic: "Scatter plots & regression" },
-        { type: "input", text: "Regression line: ŷ = 3.2 + 1.5x. Predict y when x = 4.", answer: "9.2", altAnswers: ["9,2"], topic: "Scatter plots & regression" },
+        { type: "input", text: "Regression line: ŷ = 3,2 + 1,5x. Predict y when x = 4.", answer: "9,2", altAnswers: ["9,2"], topic: "Scatter plots & regression" },
         { type: "mc", text: "The least squares line minimises:", options: ["The sum of residuals", "The sum of squared residuals", "The product of x and y", "The range of y"], answer: 1, topic: "Scatter plots & regression" },
         { type: "input", text: "A dataset of 5 points has: Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, n = 5. Calculate the gradient b of the least squares regression line.", answer: "2", topic: "Scatter plots & regression" },
-        { type: "mc", text: "The regression line for a dataset is ŷ = 12 + 2.5x, based on data with x between 3 and 15. A predicted value of 57 was read off this line. What x-value was used, and is this prediction an interpolation or extrapolation?", options: ["x = 18; extrapolation (18 is outside the data range)", "x = 18; interpolation (18 is within the data range)", "x = 22.8; extrapolation", "x = 8; interpolation"], answer: 0, topic: "Scatter plots & regression" },
+        { type: "mc", text: "The regression line for a dataset is ŷ = 12 + 2,5x, based on data with x between 3 and 15. A predicted value of 57 was read off this line. What x-value was used, and is this prediction an interpolation or extrapolation?", options: ["x = 18; extrapolation (18 is outside the data range)", "x = 18; interpolation (18 is within the data range)", "x = 22,8; extrapolation", "x = 8; interpolation"], answer: 0, topic: "Scatter plots & regression" },
         { type: "mc", text: "Data for hours of study (from 0 to 10 hours) and marks give the regression line ŷ = 40 + 2,5x. A learner wants 75%. What does the model suggest, and how reliable is it?", options: ["14 hours, and it is reliable because it comes from the regression line","14 hours, but this is extrapolation beyond the data, so it is unreliable","35 hours, and it is reliable","The model cannot give an answer"], answer: 1, topic: "Scatter plots & regression" }
       ]
     },
@@ -133,8 +133,8 @@ MathMagician.registerChapter(9, {
               r = 1: perfect positive linear correlation<br>
               r = −1: perfect negative linear correlation<br>
               r = 0: no linear correlation<br>
-              0.8 ≤ |r| < 1: strong correlation<br>
-              0.5 ≤ |r| < 0.8: moderate correlation<br>
+              0,8 ≤ |r| < 1: strong correlation<br>
+              0,5 ≤ |r| < 0.8: moderate correlation<br>
               |r| < 0.5: weak correlation
             </p>
           </div>
@@ -154,7 +154,7 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title">📖 r² (coefficient of determination): extra, beyond CAPS</div>
             <p>
               <span class="math">r²</span> tells us the proportion of variation in y that is explained by x.<br>
-              E.g. r = 0.9 → r² = 0.81 → 81% of variation in y is explained by the linear relationship with x.
+              E.g. r = 0,9 → r² = 0,81 → 81% of variation in y is explained by the linear relationship with x.
             </p>
           </div>
 
@@ -203,12 +203,12 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "r = −0.92 indicates:", options: ["Weak negative correlation", "Strong positive correlation", "Strong negative correlation", "No correlation"], answer: 2, topic: "Correlation coefficient" },
-        { type: "mc", text: "(Extra, beyond CAPS) r = 0.6 means what percentage of variation in y is explained by x?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Correlation coefficient" },
-        { type: "mc", text: "Which r-value shows the weakest correlation?", options: ["r = 0.9", "r = −0.85", "r = 0.3", "r = −0.95"], answer: 2, topic: "Correlation coefficient" },
-        { type: "mc", text: "A study finds r = 0.88 between hours of study and test scores. This means:", options: ["Studying causes good scores", "Strong positive linear association between the variables", "More study always leads to better scores", "The relationship is exactly linear"], answer: 1, topic: "Correlation coefficient" },
-        { type: "input", text: "(Extra, beyond CAPS) r = 0.75. Find r² as a percentage (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Correlation coefficient" },
-        { type: "input", text: "(Extra, beyond CAPS) For a dataset: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Calculate the correlation coefficient r, to 2 decimal places.", answer: "0.82", altAnswers: ["0,82"], topic: "Correlation coefficient" },
+        { type: "mc", text: "r = −0,92 indicates:", options: ["Weak negative correlation", "Strong positive correlation", "Strong negative correlation", "No correlation"], answer: 2, topic: "Correlation coefficient" },
+        { type: "mc", text: "(Extra, beyond CAPS) r = 0,6 means what percentage of variation in y is explained by x?", options: ["60%", "36%", "0,6%", "6%"], answer: 1, topic: "Correlation coefficient" },
+        { type: "mc", text: "Which r-value shows the weakest correlation?", options: ["r = 0,9", "r = −0,85", "r = 0,3", "r = −0,95"], answer: 2, topic: "Correlation coefficient" },
+        { type: "mc", text: "A study finds r = 0,88 between hours of study and test scores. This means:", options: ["Studying causes good scores", "Strong positive linear association between the variables", "More study always leads to better scores", "The relationship is exactly linear"], answer: 1, topic: "Correlation coefficient" },
+        { type: "input", text: "(Extra, beyond CAPS) r = 0,75. Find r² as a percentage (%).", answer: "56,25", altAnswers: ["56,25"], topic: "Correlation coefficient" },
+        { type: "input", text: "(Extra, beyond CAPS) For a dataset: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Calculate the correlation coefficient r, to 2 decimal places.", answer: "0,82", altAnswers: ["0,82"], topic: "Correlation coefficient" },
         { type: "mc", text: "If a constant amount is added to every y-value in a dataset (e.g. 10 marks added to every test score), the correlation coefficient r between x and y:", options: ["Increases", "Decreases", "Stays exactly the same", "Becomes undefined"], answer: 2, topic: "Correlation coefficient" }
       ]
     },
@@ -301,7 +301,7 @@ MathMagician.registerChapter(9, {
         { type: "mc", text: "Salary data for a company is usually strongly positively skewed. This means:", options: ["Most salaries are high, with a few very low", "Most salaries are low to moderate, with a few very high pulling the mean up", "All salaries are the same", "The median is greater than the mean"], answer: 1, topic: "Symmetric & skewed data" },
         { type: "mc", text: "A dataset has median = 50 and mode = 58. The distribution is known to be negatively skewed. Which of the following is a plausible value for the mean?", options: ["45", "50", "55", "60"], answer: 0, topic: "Symmetric & skewed data" },
         { type: "mc", text: "A box plot has: Minimum = 10, Q1 = 42, Median = 48, Q3 = 50, Maximum = 52. Describe the skewness of the distribution.", options: ["Positively skewed", "Negatively skewed", "Symmetric", "Cannot be determined from this data"], answer: 1, topic: "Symmetric & skewed data" },
-        { type: "input", text: "For 10 learners, Σx = 60 (hours of study) and Σy = 620 (marks). The least squares regression line is ŷ = a + 4.5x. Find a.", answer: "35", topic: "Symmetric & skewed data" },
+        { type: "input", text: "For 10 learners, Σx = 60 (hours of study) and Σy = 620 (marks). The least squares regression line is ŷ = a + 4,5x. Find a.", answer: "35", topic: "Symmetric & skewed data" },
         { type: "mc", text: "20 values have a mean of 15 and a standard deviation of 2. One more value, 15, is added. What happens to the standard deviation?", options: ["It increases","It decreases slightly","It stays exactly the same","It becomes 0"], answer: 1, topic: "Symmetric & skewed data" }
       ]
     }
@@ -317,8 +317,8 @@ MathMagician.registerChapter(9, {
         { label: "d", text: "Find the correlation coefficient r and comment on the strength of the relationship.", marks: 2 },
         { label: "e", text: "Predict the score for a student who practises 7 hours. Is this interpolation or extrapolation?", marks: 2 }
       ]},
-      { number: 2, text: "A researcher claims that shoe size and IQ are correlated (r = 0.72 in a study of children aged 5–15).", parts: [
-        { label: "a", text: "What does r = 0.72 suggest about the relationship?", marks: 2 },
+      { number: 2, text: "A researcher claims that shoe size and IQ are correlated (r = 0,72 in a study of children aged 5–15).", parts: [
+        { label: "a", text: "What does r = 0,72 suggest about the relationship?", marks: 2 },
         { label: "b", text: "Suggest a confounding variable that could explain this correlation.", marks: 2 },
         { label: "c", text: "Why is it incorrect to conclude that bigger feet cause higher IQ?", marks: 2 }
       ]},
@@ -338,7 +338,7 @@ MathMagician.registerChapter(9, {
       ]}
     ],
     answers: {
-      1: { a: "Points plotted correctly", b: "x̄=28/6≈4.67; ȳ=372/6=62", c: "Use calculator: ŷ ≈ 33.4 + 6.13x", d: "r≈0.999 (very strong positive linear correlation)", e: "ŷ ≈ 33.4 + 6.13(7) ≈ 33.4 + 42.9 ≈ 76.3; interpolation (7 is within range 2–8)" },
+      1: { a: "Points plotted correctly", b: "x̄=28/6≈4,67; ȳ=372/6=62", c: "Use calculator: ŷ ≈ 33,4 + 6,13x", d: "r≈0,999 (very strong positive linear correlation)", e: "ŷ ≈ 33,4 + 6,13(7) ≈ 33,4 + 42,9 ≈ 76,3; interpolation (7 is within range 2–8)" },
       2: { a: "Moderate to strong positive linear association", b: "Age — older children have both larger feet and higher IQ due to development", c: "Correlation does not imply causation — a third variable (age) drives both" },
       3: { a: "Lower whisker = 45−32 = 13; Upper whisker = 65−62 = 3 — the lower whisker is much longer", b: "Q1 to Median = 58−45 = 13; Median to Q3 = 62−58 = 4 — the lower half of the box is also longer", c: "Both the whisker and box are longer on the lower (left) side, so the distribution is negatively skewed (skewed left) — a tail of low scores", d: "Yes: mean (50) < median (58), which matches the expected order mean < median for a negatively skewed distribution, confirming the skew" },
       4: { a: "ŷ = 37,86 + 3,98x (calculator)", b: "r = 0,997", c: "A very strong positive linear relationship", d: "ŷ = 37,86 + 3,98(7) = 65,7 ≈ 66%", e: "20 hours lies far outside the data (extrapolation); the line would predict about 117%, which is impossible", f: "σ = 12,0 (mean 62,86)" }

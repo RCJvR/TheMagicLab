@@ -25,7 +25,7 @@ MathMagician.registerChapter(17, {
               <span class="math">P(gebeurtenis) = aantal gunstige uitkomste ÷ totale uitkomste</span><br>
               <span class="math">P(E) = n(E) ÷ n(S)</span><br><br>
               <strong>Waarskynlikheidskaal:</strong><br>
-              &nbsp;&nbsp;• P = 0: onmoontlik &nbsp;&nbsp; P = 0.5: ewe waarskynlik &nbsp;&nbsp; P = 1: seker<br>
+              &nbsp;&nbsp;• P = 0: onmoontlik &nbsp;&nbsp; P = 0,5: ewe waarskynlik &nbsp;&nbsp; P = 1: seker<br>
               &nbsp;&nbsp;• 0 ≤ P(E) ≤ 1 altyd.<br><br>
               <strong>Komplement:</strong> <span class="math">P(nie E) = 1 − P(E)</span>
             </p>
@@ -40,7 +40,7 @@ MathMagician.registerChapter(17, {
           <div class="example-box">
             <div class="example-box-title">✏️ Hoeveel keer verwag jy dit?</div>
             <div class="example-step"><span class="step-num">1</span><span>Vermenigvuldig die waarskynlikheid met die aantal probeerslae.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Die waarskynlikheid om 'n speletjie te wen is 0.3. In 50 speletjies verwag jy om <span class="math">0.3 × 50 = 15</span> keer te wen.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die waarskynlikheid om 'n speletjie te wen is 0,3. In 50 speletjies verwag jy om <span class="math">0,3 × 50 = 15</span> keer te wen.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Dit werk ook vir 'n sak. Daar is 30 balle en <span class="math">P(groen) = 1/6</span>. Die aantal groen balle is <span class="math">1/6 × 30 = 5</span>.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -97,11 +97,11 @@ MathMagician.registerChapter(17, {
       questions: [
         { type: "mc", text: "'n Sak het 3 rooi, 5 blou, 2 groen balle. P(rooi) = ?", options: ["3/5", "3/8", "3/10", "1/3"], answer: 2, topic: "Waarskynlikheid" },
         { type: "input", text: "'n Regverdige dobbelsteen word gegooi. P(gooi 'n getal kleiner as 3) = ? (skryf as 'n breuk bv. 1/3)", answer: "1/3", topic: "Waarskynlikheid" },
-        { type: "mc", text: "P('n gebeurtenis) = 0.7. Wat is P(nie die gebeurtenis)?", options: ["0.7", "0.3", "1.7", "0.07"], answer: 1, topic: "Waarskynlikheid" },
-        { type: "mc", text: "Watter waarskynlikheidswaarde is onmoontlik?", options: ["0", "0.5", "1", "1.2"], answer: 3, topic: "Waarskynlikheid" },
+        { type: "mc", text: "P('n gebeurtenis) = 0,7. Wat is P(nie die gebeurtenis)?", options: ["0,7", "0,3", "1,7", "0,07"], answer: 1, topic: "Waarskynlikheid" },
+        { type: "mc", text: "Watter waarskynlikheidswaarde is onmoontlik?", options: ["0", "0,5", "1", "1,2"], answer: 3, topic: "Waarskynlikheid" },
         { type: "input", text: "'n Wentelskyf het 8 gelyke afdelings: 3 geel, 2 rooi, 3 blou. P(nie geel) = ? (breuk)", answer: "5/8", topic: "Waarskynlikheid" },
         { type: "input", text: "'n Sak bevat slegs rooi, blou, en groen balle (20 balle in totaal). P(rooi) = 2/5 en P(blou) = 3/10. Hoeveel groen balle is daar?", answer: "6", topic: "Waarskynlikheid" },
-        { type: "input", text: "In 'n speletjie is P(wen) = 0.15 en P(gelykop speel) = 0.35. As jy 40 speletjies speel, hoeveel keer sou jy verwag om te verloor (nóg wen nóg gelykop speel)?", answer: "20", topic: "Waarskynlikheid" },
+        { type: "input", text: "In 'n speletjie is P(wen) = 0,15 en P(gelykop speel) = 0,35. As jy 40 speletjies speel, hoeveel keer sou jy verwag om te verloor (nóg wen nóg gelykop speel)?", answer: "20", topic: "Waarskynlikheid" },
       ]
     },
     {
@@ -207,9 +207,9 @@ MathMagician.registerChapter(17, {
           <div class="example-box">
             <div class="example-box-title">✏️ Uitgewerkte voorbeeld</div>
             <div class="example-step"><span class="step-num">1</span><span>'n Muntstuk word 100 keer gegooi. Kop verskyn 47 keer.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Eksperimentele P(K) = <span class="math">47/100 = 0.47</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Teoretiese P(K) = <span class="math">1/2 = 0.50</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>Die verskil (0.03) is te wyte aan toeval — met meer gooie sou die resultate nader aan 0.50 kom.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Eksperimentele P(K) = <span class="math">47/100 = 0,47</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Teoretiese P(K) = <span class="math">1/2 = 0,50</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die verskil (0,03) is te wyte aan toeval — met meer gooie sou die resultate nader aan 0,50 kom.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Relatiewe Frekwensie-berekenaar</div>
@@ -225,7 +225,7 @@ MathMagician.registerChapter(17, {
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Teoretiese P</label>
-                <input id="rfTheo" type="number" value="0.5" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
+                <input id="rfTheo" type="number" value="0,5" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
             <div id="rfOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2.1;"></div>
@@ -254,10 +254,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "'n Dobbelsteen word 60 keer gegooi. 'n 6 verskyn 8 keer. Wat is die eksperimentele P(6)? (breuk)", answer: "2/15", topic: "Relatiewe frekwensie" },
-        { type: "mc", text: "Teoretiese P(6) op 'n regverdige dobbelsteen is 1/6 ≈ 0.167. Eksperimentele P(6) = 8/60 ≈ 0.133. Wat kan jy aflei?", options: ["Eksperimenteel en teoreties moet altyd ooreenstem", "Die dobbelsteen is beslis bevooroordeeld", "Die dobbelsteen mag bevooroordeeld wees, of die verskil is te wyte aan toeval", "Die eksperiment was verkeerd"], answer: 2, topic: "Relatiewe frekwensie" },
+        { type: "mc", text: "Teoretiese P(6) op 'n regverdige dobbelsteen is 1/6 ≈ 0,167. Eksperimentele P(6) = 8/60 ≈ 0,133. Wat kan jy aflei?", options: ["Eksperimenteel en teoreties moet altyd ooreenstem", "Die dobbelsteen is beslis bevooroordeeld", "Die dobbelsteen mag bevooroordeeld wees, of die verskil is te wyte aan toeval", "Die eksperiment was verkeerd"], answer: 2, topic: "Relatiewe frekwensie" },
         { type: "mc", text: "Soos die aantal pogings toeneem, doen eksperimentele waarskynlikheid die volgende:", options: ["Bly dieselfde", "Word onmiddellik presies gelyk", "Beweeg verder van teoreties af", "Kom nader aan die teoretiese waarskynlikheid"], answer: 3, topic: "Relatiewe frekwensie" },
-        { type: "input", text: "'n Muntstuk word 200 keer gegooi. Kop verskyn 95 keer. Wat is die eksperimentele P(kop) as 'n desimaal?", answer: "0.475", topic: "Relatiewe frekwensie" },
-        { type: "mc", text: "Eksperimentele P(rooi) van 'n wentelskyf = 0.42 na 50 draaie. Teoretiese P(rooi) = 0.40. Die beste verduideliking is:", options: ["Die verskil is waarskynlik te wyte aan toeval met slegs 50 pogings", "Rooi is meer waarskynlik as wat die teorie voorspel", "Die wentelskyf is bevooroordeeld", "Die teoretiese waarskynlikheid is verkeerd"], answer: 0, topic: "Relatiewe frekwensie" },
+        { type: "input", text: "'n Muntstuk word 200 keer gegooi. Kop verskyn 95 keer. Wat is die eksperimentele P(kop) as 'n desimaal?", answer: "0,475", topic: "Relatiewe frekwensie" },
+        { type: "mc", text: "Eksperimentele P(rooi) van 'n wentelskyf = 0,42 na 50 draaie. Teoretiese P(rooi) = 0,40. Die beste verduideliking is:", options: ["Die verskil is waarskynlik te wyte aan toeval met slegs 50 pogings", "Rooi is meer waarskynlik as wat die teorie voorspel", "Die wentelskyf is bevooroordeeld", "Die teoretiese waarskynlikheid is verkeerd"], answer: 0, topic: "Relatiewe frekwensie" },
         { type: "input", text: "'n Wentelskyf word 150 keer gedraai. Dit land 54 keer op blou. Bereken die eksperimentele waarskynlikheid van blou as 'n persentasie.", answer: "36", topic: "Relatiewe frekwensie" },
         { type: "input", text: "'n Gehalte-beheertoetser toets 400 gloeilampe en vind dat 12 defek is. Skat, gebaseer op hierdie tempo, hoeveel defekte gloeilampe verwag sou word in 'n lot van 5 000.", answer: "150", topic: "Relatiewe frekwensie" },
       ]
@@ -386,8 +386,8 @@ G ─────────┤
         { type: "input", text: "'n Sak het 4 rooi, 3 blou, 3 groen balle. Wat is P(blou)? (breuk)", answer: "3/10", topic: "Gemeng" },
         { type: "mc", text: "'n Regverdige dobbelsteen word gegooi. P(faktor van 6) = ? Faktore van 6: {1,2,3,6}", options: ["4/6", "2/6", "3/6", "1/6"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "Twee muntstukke word gegooi. Wat is P(albei koppe)? (breuk)", answer: "1/4", topic: "Gemeng" },
-        { type: "mc", text: "'n Wentelskyf word 80 keer gedraai. Rooi verskyn 28 keer. Eksperimentele P(rooi) is die naaste aan:", options: ["0.25", "0.30", "0.35", "0.40"], answer: 2, topic: "Gemeng" },
-        { type: "input", text: "P(wen van 'n speletjie) = 0.35. Wat is P(nie wen nie)?", answer: "0.65", topic: "Gemeng" },
+        { type: "mc", text: "'n Wentelskyf word 80 keer gedraai. Rooi verskyn 28 keer. Eksperimentele P(rooi) is die naaste aan:", options: ["0,25", "0,30", "0,35", "0,40"], answer: 2, topic: "Gemeng" },
+        { type: "input", text: "P(wen van 'n speletjie) = 0,35. Wat is P(nie wen nie)?", answer: "0,65", topic: "Gemeng" },
         { type: "input", text: "'n Sak het 4 rooi, 6 blou, en 5 groen balle. 'n Bal word lukraak getrek. Bereken P(rooi of groen) as 'n vereenvoudigde breuk.", answer: "3/5", topic: "Gemeng" },
         { type: "input", text: "Twee dobbelstene word saam gegooi. Gebruik die 36-uitkoms-uitkomsruimte om P(die som van die twee dobbelstene is 7) te bereken. (breuk)", answer: "1/6", topic: "Gemeng" },
       ]
@@ -468,13 +468,13 @@ G ─────────┤
       {
         name: "Eksperimentele waarskynlikheid",
         answers: [
-          { num: "Q3a", ans: "P(punt-op) = 74/200 = 0.37", note: "74÷200" },
-          { num: "Q3b", ans: "P(punt-af) = 126/200 = 0.63", note: "126÷200" },
-          { num: "Q3c", ans: "0.37 + 0.63 = 1.00 ✓", note: "Som = 1 bevestig geen foute nie" },
-          { num: "Q3d", ans: "Verwag: 500 × 0.37 = 185 keer", note: "Gebruik eksperimentele waarskynlikheid as skatting" },
-          { num: "Q4a", ans: "Rooi 20/60=0.33; Blou 12/60=0.20; Groen 16/60=0.27; Geel 12/60=0.20", note: "Almal tel op tot 1.00" },
-          { num: "Q4b", ans: "Elk = 1/4 = 0.25", note: "Gelyke afdelings → gelyke waarskynlikheid" },
-          { num: "Q4c", ans: "Moontlik nie regverdig nie — rooi verskyn meer gereeld (0.33 teenoor 0.25); maar met slegs 60 draaie kan dit toeval wees. Meer pogings word benodig om seker te wees.", note: "Aanvaar geregverdigde antwoord in enige rigting" },
+          { num: "Q3a", ans: "P(punt-op) = 74/200 = 0,37", note: "74÷200" },
+          { num: "Q3b", ans: "P(punt-af) = 126/200 = 0,63", note: "126÷200" },
+          { num: "Q3c", ans: "0,37 + 0,63 = 1,00 ✓", note: "Som = 1 bevestig geen foute nie" },
+          { num: "Q3d", ans: "Verwag: 500 × 0,37 = 185 keer", note: "Gebruik eksperimentele waarskynlikheid as skatting" },
+          { num: "Q4a", ans: "Rooi 20/60=0,33; Blou 12/60=0,20; Groen 16/60=0,27; Geel 12/60=0,20", note: "Almal tel op tot 1,00" },
+          { num: "Q4b", ans: "Elk = 1/4 = 0,25", note: "Gelyke afdelings → gelyke waarskynlikheid" },
+          { num: "Q4c", ans: "Moontlik nie regverdig nie — rooi verskyn meer gereeld (0,33 teenoor 0,25); maar met slegs 60 draaie kan dit toeval wees. Meer pogings word benodig om seker te wees.", note: "Aanvaar geregverdigde antwoord in enige rigting" },
         ]
       },
     ]

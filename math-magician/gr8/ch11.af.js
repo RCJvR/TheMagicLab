@@ -372,10 +372,10 @@ MathMagician.registerChapter(11, {
               <strong>% afname:</strong> <span class="math">% verandering = (afname / oorspronklike) × 100</span><br><br>
               <strong>Nuwe waarde na % toename:</strong><br>
               <span class="math">nuwe = oorspronklike × (1 + %/100)</span><br>
-              bv. R200 verhoog met 10%: <span class="math">200 × 1.10 = R220</span><br><br>
+              bv. R200 verhoog met 10%: <span class="math">200 × 1,10 = R220</span><br><br>
               <strong>Nuwe waarde na % afname:</strong><br>
               <span class="math">nuwe = oorspronklike × (1 − %/100)</span><br>
-              bv. R200 verminder met 10%: <span class="math">200 × 0.90 = R180</span>
+              bv. R200 verminder met 10%: <span class="math">200 × 0,90 = R180</span>
             </p>
           </div>
           <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span>’n Baadjie se prys styg van R350 na R392. Vind die persentasie toename.</span></div><div class="example-step"><span class="step-num">2</span><span>Toename = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — deel altyd deur die <strong>oorspronklike</strong> bedrag.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Foon van R480 is te koop teen 15% afslag. Uitverkoopprys: <span class="math">480 × (1 − 0,15) = 480 × 0,85 = R408</span></span></div></div>
@@ -456,9 +456,9 @@ MathMagician.registerChapter(11, {
       questions: [
         { type: "input", text: "Bereken 2⅓ ÷ 1¾. Gee as 'n vereenvoudigde breuk.", answer: "4/3", topic: "Gemeng" },
         { type: "mc", text: "Bereken (3/4)² − 1/8.", options: ["1/2", "9/16", "11/16", "7/16"], answer: 3, topic: "Gemeng" },
-        { type: "input", text: "'n Baadjie is R640 na 'n 20%-toename. Wat was die oorspronklike prys?", answer: "533.33", topic: "Gemeng" },
+        { type: "input", text: "'n Baadjie is R640 na 'n 20%-toename. Wat was die oorspronklike prys?", answer: "533,33", topic: "Gemeng" },
         { type: "mc", text: "Bereken 1½ + 2/3 × ¾.", options: ["2 1/4", "1 3/4", "2 5/12", "2"], answer: 3, topic: "Gemeng" },
-        { type: "input", text: "Druk 35 minute as 'n persentasie van 1 uur uit. Gee as 'n %.", answer: "58.33", topic: "Gemeng" },
+        { type: "input", text: "Druk 35 minute as 'n persentasie van 1 uur uit. Gee as 'n %.", answer: "58,33", topic: "Gemeng" },
         { type: "input", text: "Bereken: 2⅗ ÷ (1½ − ¾). Gee as 'n gemengde getal.", answer: "3 7/15", topic: "Gemeng" },
         { type: "input", text: "'n Winkel verhoog 'n item van R450 met 20%, en bied later 'n 20%-korting op die nuwe prys aan. Wat is die finale prys in Rand?", answer: "432", topic: "Gemeng" },
       ]
@@ -531,7 +531,7 @@ MathMagician.registerChapter(11, {
           { num: "Q3a", ans: "R 840", note: "35/100 × 2400 = 840" },
           { num: "Q3b", ans: "24%", note: "2 liter=2000 ml; 480/2000×100=24%" },
           { num: "Q3c", ans: "20%", note: "(384−320)/320×100=64/320×100=20%" },
-          { num: "Q3d", ans: "500", note: "440=oorspronklike×0.88; 440÷0.88=500" },
+          { num: "Q3d", ans: "500", note: "440=oorspronklike×0,88; 440÷0,88=500" },
         ]
       },
     ]

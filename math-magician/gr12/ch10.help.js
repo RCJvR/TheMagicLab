@@ -22,14 +22,14 @@ MMHelp.add(12, 10, {
     ["P","i:5/6","Use the complement: no women at all.","Gebruik die komplement: glad geen vroue nie.",["All committees: ₁₀C₃ = 120; all men: ₆C₃ = 20","P(no women) = 20/120 = 1/6","P(at least one woman) = 1 − 1/6 = 5/6"],["Alle komitees: ₁₀C₃ = 120; net mans: ₆C₃ = 20","P(geen vroue) = 20/120 = 1/6","P(ten minste een vrou) = 1 − 1/6 = 5/6"]]
   ],
   "1002": [
-    ["R","m4:1","P(A or B) = P(A) + P(B) − P(A and B).","P(A of B) = P(A) + P(B) − P(A en B).",["0.5 + 0.3 − 0.1","= 0.7"],["0,5 + 0,3 − 0,1","= 0,7"]],
-    ["K","m4:1","Mutually exclusive: just add.","Onderling uitsluitend: tel net op.",["0.4 + 0.35 = 0.75"],["0,4 + 0,35 = 0,75"]],
-    ["K","i:0.3","P(not A) = 1 − P(A).","P(nie A) = 1 − P(A).",["1 − 0.7 = 0.3"],["1 − 0,7 = 0,3"]],
-    ["R","m4:0","Test P(A) × P(B).","Toets P(A) × P(B).",["0.5 × 0.4 = 0.2 = P(A and B)","→ independent"],["0,5 × 0,4 = 0,2 = P(A en B)","→ onafhanklik"]],
+    ["R","m4:1","P(A or B) = P(A) + P(B) − P(A and B).","P(A of B) = P(A) + P(B) − P(A en B).",["0,5 + 0,3 − 0,1","= 0,7"],["0,5 + 0,3 − 0,1","= 0,7"]],
+    ["K","m4:1","Mutually exclusive: just add.","Onderling uitsluitend: tel net op.",["0,4 + 0,35 = 0,75"],["0,4 + 0,35 = 0,75"]],
+    ["K","i:0.3","P(not A) = 1 − P(A).","P(nie A) = 1 − P(A).",["1 − 0,7 = 0,3"],["1 − 0,7 = 0,3"]],
+    ["R","m4:0","Test P(A) × P(B).","Toets P(A) × P(B).",["0,5 × 0,4 = 0,2 = P(A and B)","→ independent"],["0,5 × 0,4 = 0,2 = P(A en B)","→ onafhanklik"]],
     ["R","m4:0","Find n(S or T) first.","Vind eers n(S of T).",["22 + 20 − 8 = 34","40 − 34 = 6"],["22 + 20 − 8 = 34","40 − 34 = 6"]],
-    ["K","i:0.09","Independent: multiply.","Onafhanklik: vermenigvuldig.",["0.3 × 0.3 = 0.09"],["0,3 × 0,3 = 0,09"]],
+    ["K","i:0.09","Independent: multiply.","Onafhanklik: vermenigvuldig.",["0,3 × 0,3 = 0,09"],["0,3 × 0,3 = 0,09"]],
     ["C","i:12","At least one subject: 50 − 10 = 40.","Ten minste een vak: 50 − 10 = 40.",["40 = 28 + 24 − n(M and P)","n(M and P) = 12"],["40 = 28 + 24 − n(W en N)","n(W en N) = 12"]],
-    ["R","i:0.2","Mutually exclusive: P(A or B) = P(A) + P(B).","Onderling uitsluitend: P(A of B) = P(A) + P(B).",["x + 2x = 0.6","3x = 0.6 → x = 0.2"],["x + 2x = 0,6","3x = 0,6 → x = 0,2"]]
+    ["R","i:0.2","Mutually exclusive: P(A or B) = P(A) + P(B).","Onderling uitsluitend: P(A of B) = P(A) + P(B).",["x + 2x = 0,6","3x = 0,6 → x = 0,2"],["x + 2x = 0,6","3x = 0,6 → x = 0,2"]]
   ],
   "1003": [
     ["K","m4:1","Along a branch = \"and\".","Langs 'n tak = \"en\".",["Multiply"],["Vermenigvuldig"]],

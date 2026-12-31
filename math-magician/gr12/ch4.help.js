@@ -21,12 +21,12 @@ MMHelp.add(12, 4, {
   "402": [
     ["K","m4:0","Two sides and the included angle.","Twee sye en die ingeslote hoek.",["Area = ½ab sin C"],["Oppervlakte = ½ab sin C"]],
     ["K","m4:2","No matching side-angle pair.","Geen passende sy-hoek-paar nie.",["SAS or SSS → cosine rule"],["SHS of SSS → cosinusreël"]],
-    ["R","i:23.38","Area = ½ab sin C.","Oppervlakte = ½ab sin C.",["½ × 6 × 9 × sin 60°","≈ 23.38"],["½ × 6 × 9 × sin 60°","≈ 23,38"]],
+    ["R","i:23.38","Area = ½ab sin C.","Oppervlakte = ½ab sin C.",["½ × 6 × 9 × sin 60°","≈ 23,38"],["½ × 6 × 9 × sin 60°","≈ 23,38"]],
     ["K","m4:1","The tower stands at 90° to the ground.","Die toring staan teen 90° met die grond.",["Right-triangle trig, e.g. tan"],["Reghoekdriehoek-trig, bv. tan"]],
     ["R","i:90","cos C = (a² + b² − c²) ÷ 2ab.","cos C = (a² + b² − c²) ÷ 2ab.",["(36 + 64 − 100) ÷ 96 = 0","C = 90°"],["(36 + 64 − 100) ÷ 96 = 0","C = 90°"]],
     ["K","m4:0","A circle through all three vertices.","'n Sirkel deur al drie hoekpunte.",["The common ratio equals 2R (the circumcircle's diameter)."],["Die gemeenskaplike verhouding is 2R (die omsirkel se middellyn)."]],
-    ["P","i:78.98","Find QP in △PQR, then use tan 42°.","Vind QP in △PQR en gebruik dan tan 42°.",["∠QPR = 180° − 130° − 30° = 20°","QP = 60 sin 30° ÷ sin 20° ≈ 87.71 m","TP = QP tan 42° ≈ 78.98 m"],["∠QPR = 180° − 130° − 30° = 20°","QP = 60 sin 30° ÷ sin 20° ≈ 87,71 m","TP = QP tan 42° ≈ 78,98 m"]],
-    ["P","i:23.53","Find AC in the horizontal triangle ACD first, then use the vertical triangle ABC.","Vind eers AC in die horisontale driehoek ACD, en gebruik dan die vertikale driehoek ABC.",["∠CAD = 180° − 60° − 50° = 70°","AC = 50 sin 50° ÷ sin 70° ≈ 40.76 m (sine rule)","AB = AC tan 30° ≈ 23.53 m"],["∠CAD = 180° − 60° − 50° = 70°","AC = 50 sin 50° ÷ sin 70° ≈ 40,76 m (sinusreël)","AB = AC tan 30° ≈ 23,53 m"]]
+    ["P","i:78.98","Find QP in △PQR, then use tan 42°.","Vind QP in △PQR en gebruik dan tan 42°.",["∠QPR = 180° − 130° − 30° = 20°","QP = 60 sin 30° ÷ sin 20° ≈ 87,71 m","TP = QP tan 42° ≈ 78,98 m"],["∠QPR = 180° − 130° − 30° = 20°","QP = 60 sin 30° ÷ sin 20° ≈ 87,71 m","TP = QP tan 42° ≈ 78,98 m"]],
+    ["P","i:23.53","Find AC in the horizontal triangle ACD first, then use the vertical triangle ABC.","Vind eers AC in die horisontale driehoek ACD, en gebruik dan die vertikale driehoek ABC.",["∠CAD = 180° − 60° − 50° = 70°","AC = 50 sin 50° ÷ sin 70° ≈ 40,76 m (sine rule)","AB = AC tan 30° ≈ 23,53 m"],["∠CAD = 180° − 60° − 50° = 70°","AC = 50 sin 50° ÷ sin 70° ≈ 40,76 m (sinusreël)","AB = AC tan 30° ≈ 23,53 m"]]
   ],
   "403": [
     ["K","m4:1","Start from the harder side.","Begin by die moeiliker kant.",["Work from the more complex side to the other side."],["Werk van die meer komplekse kant na die ander kant."]],
@@ -35,7 +35,7 @@ MMHelp.add(12, 4, {
     ["R","i:2","Expand and use sin²A + cos²A = 1.","Brei uit en gebruik sin²A + cos²A = 1.",["1 + 2 sin A cos A − 1","= sin 2A"],["1 + 2 sin A cos A − 1","= sin 2A"]],
     ["K","m4:3","Which one is sin 2A instead?","Watter een is eerder sin 2A?",["2 cos A sin A = sin 2A, not cos 2A"],["2 cos A sin A = sin 2A, nie cos 2A nie"]],
     ["C","i:","1 − cos 2A = 2sin²A.","1 − cos 2A = 2sin²A.",["2sin²A / (2 sin A cos A)","= sin A/cos A = tan A"],["2sin²A / (2 sin A cos A)","= sin A/cos A = tan A"]],
-    ["P","i:1.26","Square sin θ + cos θ.","Kwadreer sin θ + cos θ.",["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1.6","θ acute → sin θ + cos θ > 0 → √1.6 ≈ 1.26"],["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1,6","θ skerp → sin θ + cos θ > 0 → √1,6 ≈ 1,26"]]
+    ["P","i:1.26","Square sin θ + cos θ.","Kwadreer sin θ + cos θ.",["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1,6","θ acute → sin θ + cos θ > 0 → √1,6 ≈ 1,26"],["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1,6","θ skerp → sin θ + cos θ > 0 → √1,6 ≈ 1,26"]]
   ],
   "404": [
     ["K","m4:1","sin and cos swap for 90°.","sin en cos ruil om by 90°.",["90° − x lies in quadrant 1, where sin is positive","sin(90° − x) = cos x"],["90° − x lê in kwadrant 1, waar sin positief is","sin(90° − x) = cos x"]],

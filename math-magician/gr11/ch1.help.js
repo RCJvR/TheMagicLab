@@ -14,11 +14,11 @@ MMHelp.add(11, 1, {
   "101": [
     ["R","m4:0","Square both sides.","Kwadreer albei kante.",["x + 5 = 9","x = 4 (check: √9 = 3 ✓)"],["x + 5 = 9","x = 4 (kontrole: √9 = 3 ✓)"]],
     ["C","m4:1","Square both sides, then check both answers.","Kwadreer albei kante en kontroleer dan albei antwoorde.",["3x − 2 = x² − 4x + 4 → x² − 7x + 6 = 0 → x = 1 or x = 6","x = 1: √1 = 1 but 1 − 2 = −1 ✗","x = 6: √16 = 4 = 6 − 2 ✓"],["3x − 2 = x² − 4x + 4 → x² − 7x + 6 = 0 → x = 1 of x = 6","x = 1: √1 = 1 maar 1 − 2 = −1 ✗","x = 6: √16 = 4 = 6 − 2 ✓"]],
-    ["R","i:9","Use A = 2 000(1.05)ⁿ and try values.","Gebruik A = 2 000(1,05)ⁿ en probeer waardes.",["n = 8: 2 000 × 1.05⁸ ≈ 2 955","n = 9: 2 000 × 1.05⁹ ≈ 3 103 → 9 years"],["n = 8: 2 000 × 1,05⁸ ≈ 2 955","n = 9: 2 000 × 1,05⁹ ≈ 3 103 → 9 jaar"]],
+    ["R","i:9","Use A = 2 000(1,05)ⁿ and try values.","Gebruik A = 2 000(1,05)ⁿ en probeer waardes.",["n = 8: 2 000 × 1,05⁸ ≈ 2 955","n = 9: 2 000 × 1,05⁹ ≈ 3 103 → 9 years"],["n = 8: 2 000 × 1,05⁸ ≈ 2 955","n = 9: 2 000 × 1,05⁹ ≈ 3 103 → 9 jaar"]],
     ["K","m4:0","What can squaring do?","Wat kan kwadrering doen?",["Squaring can create extra (extraneous) roots that do not satisfy the original equation."],["Kwadrering kan ekstra (vreemde) wortels skep wat nie die oorspronklike vergelyking bevredig nie."]],
     ["R","m4:1","Square both sides.","Kwadreer albei kante.",["x² − 5 = 4 → x² = 9","x = ±3 (both check)"],["x² − 5 = 4 → x² = 9","x = ±3 (albei klop)"]],
     ["P","i:9","Move one surd across before squaring.","Skuif een wortel oor voor jy kwadreer.",["√(x + 7) = 2 + √(x − 5) → x + 7 = 4 + 4√(x − 5) + x − 5","8 = 4√(x − 5) → √(x − 5) = 2 → x = 9","Check: √16 − √4 = 2 ✓"],["√(x + 7) = 2 + √(x − 5) → x + 7 = 4 + 4√(x − 5) + x − 5","8 = 4√(x − 5) → √(x − 5) = 2 → x = 9","Kontrole: √16 − √4 = 2 ✓"]],
-    ["C","i:20","Solve (1 − r)³ = A ÷ P.","Los op: (1 − r)³ = A ÷ P.",["128 000 ÷ 250 000 = 0.512","∛0.512 = 0.8 → 1 − r = 0.8 → r = 20%"],["128 000 ÷ 250 000 = 0,512","∛0,512 = 0,8 → 1 − r = 0,8 → r = 20%"]],
+    ["C","i:20","Solve (1 − r)³ = A ÷ P.","Los op: (1 − r)³ = A ÷ P.",["128 000 ÷ 250 000 = 0,512","∛0,512 = 0,8 → 1 − r = 0,8 → r = 20%"],["128 000 ÷ 250 000 = 0,512","∛0,512 = 0,8 → 1 − r = 0,8 → r = 20%"]],
     ["P","i:12","Write the intensity as (½)^(d/3) of the surface value.","Skryf die intensiteit as (½)^(d/3) van die oppervlakwaarde.",["(½)^(d/3) = 1/16 = (½)⁴","d/3 = 4 → d = 12 m"],["(½)^(d/3) = 1/16 = (½)⁴","d/3 = 4 → d = 12 m"]]
   ],
   "102": [

@@ -2,20 +2,20 @@
    Entry: [level, fingerprint, hint EN, hint AF, steps EN, steps AF]. Levels: K knowledge, R routine, C complex, P problem solving. */
 MMHelp.add(11, 10, {
   "1000": [
-    ["R","m4:0","Independent if P(A ∩ B) = P(A) × P(B).","Onafhanklik as P(A ∩ B) = P(A) × P(B).",["0.4 × 0.3 = 0.12","= P(A ∩ B) → independent"],["0,4 × 0,3 = 0,12","= P(A ∩ B) → onafhanklik"]],
+    ["R","m4:0","Independent if P(A ∩ B) = P(A) × P(B).","Onafhanklik as P(A ∩ B) = P(A) × P(B).",["0,4 × 0,3 = 0,12","= P(A ∩ B) → independent"],["0,4 × 0,3 = 0,12","= P(A ∩ B) → onafhanklik"]],
     ["R","m4:0","Without replacement, the second draw has one fewer of each.","Sonder terugplasing het die tweede trekking een minder van elk.",["1st green: 4/10","2nd green: 3/9 → 4/10 × 3/9"],["1ste groen: 4/10","2de groen: 3/9 → 4/10 × 3/9"]],
-    ["K","i:0.3","Independent: multiply.","Onafhanklik: vermenigvuldig.",["0.5 × 0.6 = 0.3"],["0,5 × 0,6 = 0,3"]],
+    ["K","i:0.3","Independent: multiply.","Onafhanklik: vermenigvuldig.",["0,5 × 0,6 = 0,3"],["0,5 × 0,6 = 0,3"]],
     ["K","m4:2","Does one affect the other?","Beïnvloed die een die ander?",["The coin cannot affect the card → independent"],["Die muntstuk kan nie die kaart beïnvloed nie → onafhanklik"]],
     ["K","m4:1","The first card changes what is left.","Die eerste kaart verander wat oorbly.",["Without replacement → dependent"],["Sonder terugplasing → afhanklik"]],
     ["C","i:25/28","1 − P(no red).","1 − P(geen rooi).",["P(both blue) = 3/8 × 2/7 = 6/56 = 3/28","1 − 3/28 = 25/28"],["P(albei blou) = 3/8 × 2/7 = 6/56 = 3/28","1 − 3/28 = 25/28"]]
   ],
   "1001": [
     ["K","m4:2","Something must happen at each node.","Iets moet by elke knoop gebeur.",["The branches from one node add up to 1."],["Die takke vanaf een knoop tel op tot 1."]],
-    ["R","m4:0","Test the product rule.","Toets die produkreël.",["0.5 × 0.3 = 0.15 = P(A ∩ B)","→ independent"],["0,5 × 0,3 = 0,15 = P(A ∩ B)","→ onafhanklik"]],
+    ["R","m4:0","Test the product rule.","Toets die produkreël.",["0,5 × 0,3 = 0,15 = P(A ∩ B)","→ independent"],["0,5 × 0,3 = 0,15 = P(A ∩ B)","→ onafhanklik"]],
     ["R","i:40","n(A ∪ B) = n(A) + n(B) − n(A ∩ B).","n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",["120 + 90 − 50 = 160","200 − 160 = 40"],["120 + 90 − 50 = 160","200 − 160 = 40"]],
     ["R","m4:2","Two paths: RB and BR.","Twee paaie: RB en BR.",["5/8 × 3/8 = 15/64 for each order","2 × 15/64 = 30/64"],["5/8 × 3/8 = 15/64 vir elke volgorde","2 × 15/64 = 30/64"]],
     ["K","m4:1","The complement is easier.","Die komplement is makliker.",["P(at least one) = 1 − P(none)"],["P(ten minste een) = 1 − P(geeneen)"]],
-    ["R","i:0.15","n(M ∩ S) = n(M) + n(S) − n(M ∪ S).","n(W ∩ N) = n(W) + n(N) − n(W ∪ N).",["90 + 70 − 130 = 30","30 ÷ 200 = 0.15"],["90 + 70 − 130 = 30","30 ÷ 200 = 0,15"]]
+    ["R","i:0.15","n(M ∩ S) = n(M) + n(S) − n(M ∪ S).","n(W ∩ N) = n(W) + n(N) − n(W ∪ N).",["90 + 70 − 130 = 30","30 ÷ 200 = 0,15"],["90 + 70 − 130 = 30","30 ÷ 200 = 0,15"]]
   ],
   "1002": [
     ["K","m4:0","Add singles, subtract pairs, add the triple back.","Tel enkels op, trek pare af, tel die drietal weer by.",["P(A)+P(B)+P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)"],["P(A)+P(B)+P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)"]],

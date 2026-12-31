@@ -292,7 +292,7 @@
       'code-conjurer':     { name:'Java for IT',     url:'code-conjurer.html',           color:'#9b6bff',   total:21 },
       'math-magician':     { name:'Mathematics',     url:'math-magician/index.html',     color:'#9ed43c',  total:282 },
       'computer-codex':    { name:'CAT, IT and Coding',    url:'computer-codex.html',          color:'#35a6f0',   total:229 },
-      'ai-oracle':         { name:'How AI Works',         url:'ai-oracle.html',               color:'#7a7dff',  total:18  },
+      'ai-oracle':         { name:'How AI Works',         url:'ai-oracle.html',               color:'#7a7dff',  total:9  },
       'drawing-druid':     { name:'Engineering Graphics and Design',     url:'drawing-druid/index.html',     color:'#1fc98e',   total:134, unit:'constructions' },
       'science-sage':      { name:'Science',      url:'science-sage/index.html',      color:'#4acf6b',   total:108 },
       'tech-tower':        { name:'Technology',    url:'tech-tower/index.html',        color:'#eda13c',  total:34  },
@@ -824,7 +824,7 @@
         const all  = isRunsBased ? runs : (row.topics_complete || row.lessons_complete || 0);
         const mine = young || (grade && BY_GRADE.includes(toolId) ? _gradeTotal(toolId, grade) : 0);
         const total = mine || (BY_GRADE.includes(toolId) ? (window.ML_LESSON_CATALOG?.[toolId] || []).reduce((s, g) => s + g.lessons.length, 0) : 0) || meta.total;
-        const done = mine ? Math.min(mine, byGrade[toolId] || 0) : all;
+        const done = Math.min(total, mine ? byGrade[toolId] || 0 : all);   // doing a lesson again does not count twice
         const unit = meta.unit || (isRunsBased ? 'programs run' : 'lessons');
         const pct  = Math.min(100, Math.round((done / total) * 100));
 

@@ -29,8 +29,8 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Compare depreciation</div>
             <p>Car bought for R250 000. Depreciation rate 15% p.a. Value after 5 years:<br>
-            <strong>Straight-line:</strong> A = 250000(1 − 0.15 × 5) = 250000(0.25) = R62 500<br>
-            <strong>Reducing-balance:</strong> A = 250000(0.85)⁵ ≈ 250000 × 0.44371 ≈ R110 926</p>
+            <strong>Straight-line:</strong> A = 250000(1 − 0,15 × 5) = 250000(0,25) = R62 500<br>
+            <strong>Reducing-balance:</strong> A = 250000(0,85)⁵ ≈ 250000 × 0,44371 ≈ R110 926</p>
           </div>
 
           <div class="def-box">
@@ -173,7 +173,7 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Nominal to effective</div>
             <p>12% p.a. compounded monthly:<br>
-            <span class="math">i_eff = (1 + 0.12/12)¹² − 1 = (1.01)¹² − 1 ≈ 0.1268 = 12.68% p.a.</span></p>
+            <span class="math">i_eff = (1 + 0,12/12)¹² − 1 = (1,01)¹² − 1 ≈ 0,1268 = 12,68% p.a.</span></p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: Compounded quarterly: R8 000 at 6% p.a. for 2 years</div><div class="example-step"><span class="step-num">1</span><span>Rate for each quarter: 0,06 ÷ 4 = 0,015. Number of quarters: 2 × 4 = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>A = 8 000 × 1,015⁸ = R9 011,94.</span></div></div>
@@ -248,21 +248,21 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "Effective annual rate equivalent to 10% p.a. compounded semi-annually:",
-          options: ["10.25%", "10.50%", "10%", "10.10%"],
+          options: ["10,25%", "10,50%", "10%", "10,10%"],
           answer: 0,
           topic: "Nominal & effective interest rates"
         },
         {
           type: "input",
-          text: "Which gives more: 12% p.a. compounded monthly OR 12.5% p.a. compounded annually? Calculate effective rate of 12% monthly (to 2 d.p. as %).",
-          answer: "12.68",
+          text: "Which gives more: 12% p.a. compounded monthly OR 12,5% p.a. compounded annually? Calculate effective rate of 12% monthly (to 2 d.p. as %).",
+          answer: "12,68",
           altAnswers: ["12.68%"],
           topic: "Nominal & effective interest rates"
         },
         {
           type: "mc",
           text: "The formula A = P(1 + i/n)^(nt). If n = 12 and the nominal annual rate is 18%, the rate per period is:",
-          options: ["1.5%", "18%", "1.5°", "18/100"],
+          options: ["1,5%", "18%", "1,5°", "18/100"],
           answer: 0,
           topic: "Nominal & effective interest rates"
         },
@@ -276,18 +276,18 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "Compare: Option A pays 9% p.a. compounded monthly. Determine the effective annual rate of Option A (to 2 decimal places, as a %).",
-          answer: "9.38",
+          answer: "9,38",
           altAnswers: ["9.38%"],
           topic: "Nominal & effective interest rates"
         },
         {
           type: "input",
-          text: "An investment compounded quarterly has an effective annual rate of 8.24%. Determine the nominal annual rate, correct to 2 decimal places (as a %).",
-          answer: "8.00",
+          text: "An investment compounded quarterly has an effective annual rate of 8,24%. Determine the nominal annual rate, correct to 2 decimal places (as a %).",
+          answer: "8,00",
           altAnswers: ["8", "8%", "8.00%"],
           topic: "Nominal & effective interest rates"
         },
-        { type: "input", text: "Bank A offers 12% p.a. compounded monthly. Bank B offers 12,5% p.a. compounded annually. By how many percentage points is the better effective rate higher? (2 decimal places)", answer: "0.18", altAnswers: ["0,18"], topic: "Nominal & effective interest rates" }
+        { type: "input", text: "Bank A offers 12% p.a. compounded monthly. Bank B offers 12,5% p.a. compounded annually. By how many percentage points is the better effective rate higher? (2 decimal places)", answer: "0,18", altAnswers: ["0,18"], topic: "Nominal & effective interest rates" }
       ]
     },
     {
@@ -315,10 +315,10 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Rate change plus a withdrawal</div>
             <p>R50 000 invested at 8% p.a. compounded quarterly for 18 months, then the rate changes to 6% p.a. compounded monthly. 2 years after the start, R10 000 is withdrawn. Find the value after 4 years.<br>
-            Stage 1 (0 → 1.5 yr, 8% quarterly): A₁ = 50000(1.02)⁶ ≈ R56 308.12<br>
-            Stage 2 (1.5 → 2 yr, 6% monthly, 6 months): A₂ = 56308.12(1.005)⁶ ≈ R58 018.62<br>
-            Withdraw R10 000 at year 2: balance = 48 018.62<br>
-            Stage 3 (2 → 4 yr, 6% monthly, 24 months): A₃ = 48018.62(1.005)²⁴ ≈ R54 124.66</p>
+            Stage 1 (0 → 1,5 yr, 8% quarterly): A₁ = 50000(1,02)⁶ ≈ R56 308,12<br>
+            Stage 2 (1,5 → 2 yr, 6% monthly, 6 months): A₂ = 56308,12(1,005)⁶ ≈ R58 018,62<br>
+            Withdraw R10 000 at year 2: balance = 48 018,62<br>
+            Stage 3 (2 → 4 yr, 6% monthly, 24 months): A₃ = 48018,62(1,005)²⁴ ≈ R54 124,66</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Keep at least 4-5 decimal places (or full calculator accuracy) at each intermediate stage — rounding early causes the final answer to drift.</span></div>
@@ -408,7 +408,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "Thabo invests R25 000 at 9% p.a. compounded monthly. Naledi invests R25 000 at a nominal annual rate compounded quarterly. After 3 years, both investments are worth exactly the same amount. Determine Naledi's nominal annual rate, correct to 2 decimal places (as a %).",
-          answer: "9.07",
+          answer: "9,07",
           altAnswers: ["9.07%"],
           topic: "Multi-stage investments with timelines"
         }
@@ -447,13 +447,13 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Solve for n</div>
             <p>How many years for R10 000 to grow to R20 000 at 9% p.a. compounded annually?<br>
-            2 = (1.09)ⁿ → n = log(2)/log(1.09) ≈ 8.04 years → after 9 full years (round up)</p>
+            2 = (1,09)ⁿ → n = log(2)/log(1,09) ≈ 8,04 years → after 9 full years (round up)</p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Solve for i</div>
             <p>R5 000 grows to R7 000 in 4 years, compounded annually. Find i.<br>
-            i = (7000/5000)^(1/4) − 1 = (1.4)^0.25 − 1 ≈ 0.0878 = 8.78% p.a.</p>
+            i = (7000/5000)^(1/4) − 1 = (1,4)^0,25 − 1 ≈ 0,0878 = 8,78% p.a.</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>For depreciation (decay), the same log/root techniques apply to A = P(1 − i)ⁿ — just substitute (1 − i) in place of (1 + i).</span></div>
@@ -528,7 +528,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "How many years (to 2 decimal places) for R12 000 to grow to R18 000 at 7% p.a. compounded annually?",
-          answer: "5.99",
+          answer: "5,99",
           topic: "Solving for n and i"
         },
         {
@@ -541,26 +541,26 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "R6 000 grows to R9 000 in 3 years compounded annually. Find i as a percentage (to 2 decimal places).",
-          answer: "14.47",
+          answer: "14,47",
           topic: "Solving for n and i"
         },
         {
           type: "mc",
-          text: "An investment must reach at least R50 000 from R30 000 at 10% p.a. If n works out to 5.36 years, and interest is only credited at full-year intervals, the minimum whole number of years needed is:",
-          options: ["5", "6", "5.36", "5.5"],
+          text: "An investment must reach at least R50 000 from R30 000 at 10% p.a. If n works out to 5,36 years, and interest is only credited at full-year intervals, the minimum whole number of years needed is:",
+          options: ["5", "6", "5,36", "5,5"],
           answer: 1,
           topic: "Solving for n and i"
         },
         {
           type: "input",
-          text: "R18 000 grows to R30 000 at 8.5% p.a. compounded annually. Determine how many years this takes, correct to 2 decimal places.",
-          answer: "6.26",
+          text: "R18 000 grows to R30 000 at 8,5% p.a. compounded annually. Determine how many years this takes, correct to 2 decimal places.",
+          answer: "6,26",
           topic: "Solving for n and i"
         },
         {
           type: "input",
           text: "A machine depreciates on the reducing-balance method from R500 000 to R230 000 in 6 years. Determine the annual rate of depreciation, correct to 2 decimal places (as a %).",
-          answer: "12.14",
+          answer: "12,14",
           altAnswers: ["12.14%"],
           topic: "Solving for n and i"
         },
@@ -586,7 +586,7 @@ MathMagician.registerChapter(9, {
         parts: [
           { label: "a", text: "Calculate the accumulated value at 9% p.a. compounded monthly.", marks: 3 },
           { label: "b", text: "Calculate the effective annual interest rate for 9% compounded monthly (to 4 decimal places as %).", marks: 3 },
-          { label: "c", text: "Compare: would she earn more with 9.4% p.a. compounded annually?", marks: 2 }
+          { label: "c", text: "Compare: would she earn more with 9,4% p.a. compounded annually?", marks: 2 }
         ]
       },
       {
@@ -601,18 +601,18 @@ MathMagician.registerChapter(9, {
     ],
     answers: {
       1: {
-        a: "A=450000(1−0.12×6)=450000(0.28)=R126 000",
-        b: "A=450000(0.88)⁶≈450000×0.4644≈R208 980",
-        c: "1−0.12n=0 → n=1/0.12≈8.33 years (after 8⅓ years)"
+        a: "A=450000(1−0,12×6)=450000(0,28)=R126 000",
+        b: "A=450000(0,88)⁶≈450000×0,4644≈R208 980",
+        c: "1−0,12n=0 → n=1/0,12≈8,33 years (after 8⅓ years)"
       },
       2: {
-        a: "A=20000(1+0.09/12)^60=20000(1.0075)^60≈20000×1.5657≈R31 314",
-        b: "i_eff=(1.0075)^12−1≈0.09381=9.3807%",
-        c: "9.4%>9.3807% → 9.4% annual gives slightly more"
+        a: "A=20000(1+0,09/12)^60=20000(1,0075)^60≈20000×1,5657≈R31 314",
+        b: "i_eff=(1,0075)^12−1≈0,09381=9,3807%",
+        c: "9,4%>9,3807% → 9,4% annual gives slightly more"
       },
       3: {
-        a: "A₃=30000(1.08)³≈30000×1.2597≈R37 791",
-        b: "A₅=37791(1+0.10/2)⁴=37791(1.05)⁴≈37791×1.2155≈R45 936"
+        a: "A₃=30000(1,08)³≈30000×1,2597≈R37 791",
+        b: "A₅=37791(1+0,10/2)⁴=37791(1,05)⁴≈37791×1,2155≈R45 936"
       },
       4: { a: "A = 320 000(1 − 0,12)⁴ = R191 902,52", b: "A = 320 000(1 − 0,12 × 4) = R166 400,00", c: "i_eff = (1 + 0,07/12)¹² − 1 = 0,0723 = 7,23%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 years" }
     }

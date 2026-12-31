@@ -499,7 +499,7 @@ MathMagician.registerChapter(3, {
         a: "d = (34−14)/(8−3) = 4",
         b: "T₁ = 14 − 2(4) = 6",
         c: "Tₙ = 4n + 2",
-        d: "4n+2=100 → n=24.5 → nie 'n heelgetal nie → 100 is NIE 'n term nie"
+        d: "4n+2=100 → n=24,5 → nie 'n heelgetal nie → 100 is NIE 'n term nie"
       },
       3: {
         a: "5, 9, 13, 17",

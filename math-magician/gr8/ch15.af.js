@@ -83,7 +83,7 @@ MathMagician.registerChapter(15, {
       },
       questions: [
         { type: "input", text: "'n Driehoekige prisma het 'n reghoekige driehoek met bene 6 en 8 (skuinssy 10) as sy deursnee, en lengte 12 cm. Bereken die oppervlakte.", answer: "336", topic: "Oppervlakte" },
-        { type: "mc", text: "'n Driehoekige prisma het gelyksydige driehoekvlakke met sy 4 cm, en lengte 9 cm. Bereken die oppervlakte. (Gebruik √3 ≈ 1.732)", options: ["121.9 cm²", "108 cm²", "136 cm²", "124.9 cm²"], answer: 0, topic: "Oppervlakte" },
+        { type: "mc", text: "'n Driehoekige prisma het gelyksydige driehoekvlakke met sy 4 cm, en lengte 9 cm. Bereken die oppervlakte. (Gebruik √3 ≈ 1,732)", options: ["121,9 cm²", "108 cm²", "136 cm²", "124,9 cm²"], answer: 0, topic: "Oppervlakte" },
         { type: "input", text: "'n Driehoekige prisma het 'n driehoek-area van 15 cm², driehoek-omtrek van 18 cm, en lengte 7 cm. Bereken die oppervlakte.", answer: "156", topic: "Oppervlakte" },
         { type: "mc", text: "Hoeveel vlakke het 'n driehoekige prisma?", options: ["5", "6", "3", "4"], answer: 0, topic: "Oppervlakte" },
         { type: "input", text: "'n Driehoekige prisma het 'n driehoek-basis van 10 cm, hoogte 12 cm, drie sye 10, 13, 13 cm, en lengte 15 cm. Bereken die oppervlakte.", answer: "660", topic: "Oppervlakte" },
@@ -117,7 +117,7 @@ MathMagician.registerChapter(15, {
           <div class="example-box">
             <div class="example-box-title">✏️ Uitgewerkte voorbeelde</div>
             <div class="example-step"><span class="step-num">1</span><span>Kubus s = 3 cm: <span class="math">V = 3³ = 27 cm³ = 27 ml</span></span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Boks 10 × 8 × 5: <span class="math">V = 400 cm³ = 0.4 liter</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Boks 10 × 8 × 5: <span class="math">V = 400 cm³ = 0,4 liter</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Swembad 25 × 10 × 2 m: <span class="math">V = 500 m³ = 500 000 liter</span></span></div>
           </div>
           <div class="example-box"><div class="example-box-title">✏️ Volume en inhoudsmaat</div><div class="example-step"><span class="step-num">1</span><span>’n Vistenk is 50 cm lank, 30 cm breed en 40 cm hoog. Hoeveel liter hou dit?</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">V = 50 × 30 × 40 = 60 000 cm³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">1 cm³ = 1 ml</span> en <span class="math">1 000 ml = 1 ℓ</span>, dus <span class="math">60 000 cm³ = 60 ℓ</span></span></div></div>
@@ -156,8 +156,8 @@ MathMagician.registerChapter(15, {
       questions: [
         { type: "input", text: "Bereken die volume van 'n kubus met sy 6 cm.", answer: "216", topic: "Volume" },
         { type: "mc", text: "'n Reghoekige prisma is 12 cm × 5 cm × 4 cm. Bereken sy volume.", options: ["120 cm³", "480 cm³", "96 cm³", "240 cm³"], answer: 3, topic: "Volume" },
-        { type: "input", text: "Skakel 2 500 cm³ om na liter.", answer: "2.5", topic: "Volume" },
-        { type: "mc", text: "'n Vistenk is 60 cm × 30 cm × 40 cm. Hoeveel liter bevat dit?", options: ["7 200 ℓ", "7.2 ℓ", "72 ℓ", "720 ℓ"], answer: 2, topic: "Volume" },
+        { type: "input", text: "Skakel 2 500 cm³ om na liter.", answer: "2,5", topic: "Volume" },
+        { type: "mc", text: "'n Vistenk is 60 cm × 30 cm × 40 cm. Hoeveel liter bevat dit?", options: ["7 200 ℓ", "7,2 ℓ", "72 ℓ", "720 ℓ"], answer: 2, topic: "Volume" },
         { type: "input", text: "'n Reghoekige prisma het volume 360 cm³, lengte 12 cm, en breedte 5 cm. Bereken die hoogte.", answer: "6", topic: "Volume" },
         { type: "input", text: "'n Reghoekige vistenk is 80 cm by 40 cm by 50 cm. Dit word tot 75% van sy kapasiteit gevul. Hoeveel liter water bevat dit?", answer: "120", topic: "Volume" },
         { type: "input", text: "'n Kubusvormige watertenk het 'n volume van 8 000 liter. Bereken die lengte van een sy van die tenk in meter.", answer: "2", topic: "Volume" },
@@ -186,7 +186,7 @@ MathMagician.registerChapter(15, {
             <div class="example-box-title">✏️ Uitgewerkte voorbeeld</div>
             <div class="example-step"><span class="step-num">1</span><span>Driehoekige prisma: driehoek se basis 8 cm, hoogte 5 cm, lengte 12 cm.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Area van driehoek: <span class="math">½ × 8 × 5 = 20 cm²</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span><span class="math">V = 20 × 12 = 240 cm³ = 240 ml = 0.24 liter</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">V = 20 × 12 = 240 cm³ = 240 ml = 0,24 liter</span></span></div>
           </div>
           <div class="g8-sim" data-sim="1504"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die "lengte" van 'n prisma is die afmeting wat deur die vorm loop — dit is loodreg op die deursneevlak. Moenie dit verwar met die sye van die driehoek nie.</span></div>
@@ -195,10 +195,10 @@ MathMagician.registerChapter(15, {
       questions: [
         { type: "input", text: "'n Driehoekige prisma het 'n driehoek-basis van 10 cm, hoogte 6 cm, en lengte 15 cm. Bereken die volume.", answer: "450", topic: "Volume" },
         { type: "mc", text: "'n Driehoekige prisma het reghoekige driehoek-bene 5 en 12, en prisma-lengte 8. Bereken die volume.", options: ["480 cm³", "120 cm³", "960 cm³", "240 cm³"], answer: 3, topic: "Volume" },
-        { type: "input", text: "Skakel 4 500 cm³ om na liter.", answer: "4.5", topic: "Volume" },
+        { type: "input", text: "Skakel 4 500 cm³ om na liter.", answer: "4,5", topic: "Volume" },
         { type: "mc", text: "'n Driehoekige prisma het volume 630 cm³ en driehoekige deursnee-area 42 cm². Bereken sy lengte.", options: ["25 cm", "15 cm", "12 cm", "18 cm"], answer: 1, topic: "Volume" },
         { type: "input", text: "'n Tent is soos 'n driehoekige prisma gevorm. Driehoek se basis = 4 m, hoogte = 3 m, lengte = 6 m. Bereken sy volume in m³.", answer: "36", topic: "Volume" },
-        { type: "input", text: "'n Driehoekige prisma het 'n reghoekige driehoekige deursnee met bene 9 cm en 12 cm, en lengte 25 cm. Bereken die volume in liter.", answer: "1.35", topic: "Volume" },
+        { type: "input", text: "'n Driehoekige prisma het 'n reghoekige driehoekige deursnee met bene 9 cm en 12 cm, en lengte 25 cm. Bereken die volume in liter.", answer: "1,35", topic: "Volume" },
         { type: "input", text: "'n Sjokoladestafie (driehoekige prisma) het volume 300 cm³ en sy driehoekige deursnee het area 25 cm². Die stafie word in 4 gelyke-lengte stukke oor sy lengte gesny. Bereken die lengte van elke stuk in cm.", answer: "3", topic: "Volume" },
       ]
     },
@@ -267,7 +267,7 @@ MathMagician.registerChapter(15, {
         { type: "input", text: "'n Kubus het volume 512 cm³. Bereken sy oppervlakte.", answer: "384", topic: "Gemeng" },
         { type: "mc", text: "'n Driehoekige prisma (reghoekige driehoek: 9, 12, 15; lengte 20) het 'n oppervlakte van:", options: ["900 cm²", "594 cm²", "828 cm²", "756 cm²"], answer: 2, topic: "Gemeng" },
         { type: "input", text: "'n Reghoekige prisma is 8 × 5 × 4 cm. As alle afmetings verdubbel word, bereken die nuwe volume.", answer: "1280", topic: "Gemeng" },
-        { type: "mc", text: "'n Boks 15 × 12 × 8 cm word met water gevul. Hoeveel liter bevat dit?", options: ["144 ℓ", "0.144 ℓ", "14.4 ℓ", "1.44 ℓ"], answer: 3, topic: "Gemeng" },
+        { type: "mc", text: "'n Boks 15 × 12 × 8 cm word met water gevul. Hoeveel liter bevat dit?", options: ["144 ℓ", "0,144 ℓ", "14,4 ℓ", "1,44 ℓ"], answer: 3, topic: "Gemeng" },
         { type: "input", text: "'n Driehoekige prisma het driehoek-area 30 cm² en lengte 14 cm. Bereken sy volume.", answer: "420", topic: "Gemeng" },
         { type: "input", text: "'n Kubusvormige boks het oppervlakte 150 cm². Bereken sy volume.", answer: "125", topic: "Gemeng" },
         { type: "input", text: "'n Reghoekige houer (20 cm × 15 cm × 10 cm) moet met kleiner kubusse van sy 5 cm gevul word. Hoeveel klein kubusse pas presies in die houer?", answer: "24", topic: "Gemeng" },

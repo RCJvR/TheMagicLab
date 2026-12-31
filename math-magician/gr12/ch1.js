@@ -37,7 +37,7 @@ MathMagician.registerChapter(1, {
             <div class="example-box-title">✏️ Examples</div>
             <p><strong>Arithmetic:</strong> 3, 7, 11, 15, … → a = 3, d = 4; T₁₀ = 3 + 9(4) = 39</p>
             <p><strong>Geometric:</strong> 2, 6, 18, 54, … → a = 2, r = 3; T₇ = 2 · 3⁶ = 1458</p>
-            <p><strong>Geometric decay:</strong> 80, 40, 20, 10, … → a = 80, r = ½; T₆ = 80 · (½)⁵ = 2.5</p>
+            <p><strong>Geometric decay:</strong> 80, 40, 20, 10, … → a = 80, r = ½; T₆ = 80 · (½)⁵ = 2,5</p>
           </div>
 
           <div class="def-box">
@@ -107,7 +107,7 @@ MathMagician.registerChapter(1, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Arithmetic and geometric sequences</div><div class="example-step"><span class="step-num">1</span><span>Which term of 3; 7; 11; … is 403? Tₙ = 3 + (n − 1)4 = 4n − 1 = 403 → n = 101.</span></div><div class="example-step"><span class="step-num">2</span><span>A geometric sequence has T₃ = 12 and T₆ = 96. Divide: ar⁵/ar² = r³ = 8 → r = 2.</span></div><div class="example-step"><span class="step-num">3</span><span>Then a = 12/r² = 3, so T₁₀ = 3 × 2⁹ = 1 536.</span></div><div class="example-step"><span class="step-num">4</span><span>Sum of the first 10 terms: S₁₀ = 3(2¹⁰ − 1)/(2 − 1) = 3 069.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Dividing two terms of a geometric sequence eliminates a and gives r — a faster route than substituting.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Arithmetic and geometric sequences</div><div class="example-step"><span class="step-num">1</span><span>Which term of 3; 7; 11; … is 403? Tₙ = 3 + (n − 1)4 = 4n − 1 = 403 → n = 101.</span></div><div class="example-step"><span class="step-num">2</span><span>A geometric sequence has T₃ = 12 and T₆ = 96. Divide: ar⁵/ar² = r³ = 8 → r = 2.</span></div><div class="example-step"><span class="step-num">3</span><span>Then a = 12/r² = 3, so T₁₀ = 3 × 2⁹ = 1 536.</span></div><div class="example-step"><span class="step-num">4</span><span>Sum of the first 10 terms: S₁₀ = 3(2¹⁰ − 1)/(2 − 1) = 3 069.</span></div></div><div class="tip-box"><span class="tip-icon">💡</span><span><strong>Exam tip:</strong> Dividing two terms of a geometric sequence eliminates a and gives a power of r, for example T₅ ÷ T₂ = r³. This is quicker than substituting.</span></div>
         `
       },
       questions: [
@@ -250,7 +250,7 @@ MathMagician.registerChapter(1, {
         { type: "input", text: "Geometric series: a = 3, r = 2, n = 5. Find S₅.", answer: "93", topic: "Series — arithmetic, geometric & infinite" },
         { type: "mc", text: "Infinite geometric series: a = 12, r = ⅓. Find S∞.", options: ["18", "24", "36", "6"], answer: 0, topic: "Series — arithmetic, geometric & infinite" },
         { type: "mc", text: "Σᵢ₌₁⁴ (3i) = ", options: ["30", "24", "36", "42"], answer: 0, topic: "Series — arithmetic, geometric & infinite" },
-        { type: "mc", text: "For which value of r does an infinite geometric series converge?", options: ["r = 1", "r = −2", "r = 0.8", "r = −1.1"], answer: 2, topic: "Series — arithmetic, geometric & infinite" },
+        { type: "mc", text: "For which value of r does an infinite geometric series converge?", options: ["r = 1", "r = −2", "r = 0,8", "r = −1,1"], answer: 2, topic: "Series — arithmetic, geometric & infinite" },
         { type: "input", text: "The sum of the first n terms of an arithmetic series is Sₙ = 4n² + 3n. Find the 5th term (T₅).", answer: "39", topic: "Series — arithmetic, geometric & infinite" },
         { type: "input", text: "A ball is dropped from a height of 8 m. After each bounce it rises to 3/4 of the height it fell from. What total vertical distance does it travel before it comes to rest? (m)", answer: "56", topic: "Series — arithmetic, geometric & infinite" }
       ]
@@ -434,7 +434,7 @@ MathMagician.registerChapter(1, {
         { type: "mc", text: "In deriving Sₙ for an arithmetic series, the key technique is to:", options: ["Write Sₙ forwards and backwards, then add", "Multiply Sₙ by r and subtract", "Take logs of both sides", "Differentiate Sₙ"], answer: 0, topic: "Deriving series formulae & applications" },
         { type: "mc", text: "In deriving Sₙ for a geometric series, we multiply Sₙ by r and then:", options: ["Add the two equations", "Subtract the two equations", "Divide the two equations", "Take the square root"], answer: 1, topic: "Deriving series formulae & applications" },
         { type: "mc", text: "The condition for an infinite geometric series to converge is:", options: ["r > 1", "r < 0", "−1 < r < 1", "r = 0"], answer: 2, topic: "Deriving series formulae & applications" },
-        { type: "input", text: "Express 0,555... as a fraction using the infinite geometric series (a=0.5, r=0.1).", answer: "5/9", topic: "Deriving series formulae & applications" },
+        { type: "input", text: "Express 0,555... as a fraction using the infinite geometric series (a=0,5, r=0,1).", answer: "5/9", topic: "Deriving series formulae & applications" },
         { type: "mc", text: "As n → ∞ with −1 < r < 1, rⁿ approaches:", options: ["1", "r", "0", "∞"], answer: 2, topic: "Deriving series formulae & applications" },
         { type: "input", text: "Express 0,181818... as a fraction in simplest form.", answer: "2/11", topic: "Deriving series formulae & applications" },
         { type: "input", text: "A geometric series has a = 9 and S∞ = 12. Find r.", answer: "1/4", topic: "Deriving series formulae & applications" },
@@ -480,7 +480,7 @@ MathMagician.registerChapter(1, {
       1: { a: "d=(44−19)/5=5; a=19−3(5)=4", b: "T₂₀=4+19(5)=99", c: "S₂₀=20/2·(8+95)=10·103=1030" },
       2: { a: "r²=54/6=9→r=3 (because r > 0); a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → diverges, no infinite sum" },
       3: { a: "3, 7, 11, … arithmetic series, a=3, d=4", b: "S₁₀=10/2·(6+36)=210" },
-      4: { a: "6, 3.6, 2.16, … geometric r=0.6", b: "Down: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Up: same starting from 6m=6/(1−0.6)=15m; Total=10+2(15)=40m" },
+      4: { a: "6; 3,6; 2,16, … geometric r=0,6", b: "Down: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Up: same starting from 6m=6/(1−0.6)=15m; Total=10+2(15)=40m" },
       5: {
         a: "r = 1102,50 ÷ 1050,00 = 1,05",
         b: "a = 1000 (the deposit before interest); Tₙ = 1000(1,05)ⁿ",

@@ -53,7 +53,7 @@ MathMagician.registerChapter(10, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer P(A), P(B), en P(A∩B) in — toets onafhanklikheid en bereken voorwaardelike waarskynlikhede.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g11c10pa" type="number" value="0.4" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g11c10pb" type="number" value="0.3" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g11c10pb" type="number" value="0,3" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g11c10pab" type="number" value="0.12" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c10Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Toets</button>
             </div>
@@ -93,8 +93,8 @@ MathMagician.registerChapter(10, {
       questions: [
         {
           type: "mc",
-          text: "P(A) = 0.4, P(B) = 0.3, P(A∩B) = 0.12. Is A en B onafhanklik?",
-          options: ["Ja — P(A)×P(B)=0.12=P(A∩B)", "Nee — P(A∩B) behoort 0.7 te wees", "Ja — hulle is uitsluitend", "Nee — 0.12 ≠ 0"],
+          text: "P(A) = 0,4, P(B) = 0,3, P(A∩B) = 0,12. Is A en B onafhanklik?",
+          options: ["Ja — P(A)×P(B)=0,12=P(A∩B)", "Nee — P(A∩B) behoort 0,7 te wees", "Ja — hulle is uitsluitend", "Nee — 0,12 ≠ 0"],
           answer: 0,
           topic: "Onafhanklike & afhanklike gebeurtenisse"
         },
@@ -107,8 +107,8 @@ MathMagician.registerChapter(10, {
         },
         {
           type: "input",
-          text: "P(A) = 0.5, P(B) = 0.6, en A en B is onafhanklik. Bereken P(A∩B).",
-          answer: "0.3",
+          text: "P(A) = 0,5, P(B) = 0,6, en A en B is onafhanklik. Bereken P(A∩B).",
+          answer: "0,3",
           altAnswers: ["0,3"],
           topic: "Onafhanklike & afhanklike gebeurtenisse"
         },
@@ -175,7 +175,7 @@ MathMagician.registerChapter(10, {
             | Geen sport | 30 | 40 | 70 |<br>
             | Totaal | 60 | 90 | 150 |<br><br>
             P(Sport) = 80/150; P(Musiek) = 60/150<br>
-            P(Sport)×P(Musiek) = 0.213 ≠ P(Sport∩Musiek) = 30/150 = 0.2 → NIE onafhanklik nie</p>
+            P(Sport)×P(Musiek) = 0,213 ≠ P(Sport∩Musiek) = 30/150 = 0,2 → NIE onafhanklik nie</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"venn","sets":["Sport","Musiek"],"vals":{"A":50,"AB":30,"B":30,"out":40},"S":"n = 150","cap":"Dieselfde inligting as die tabel, in &#39;n Venndiagram"}'></div>
 
@@ -239,14 +239,14 @@ MathMagician.registerChapter(10, {
         {
           type: "mc",
           text: "In 'n boomdiagram moet die waarskynlikhede op alle takke vanaf enige nodus optel tot:",
-          options: ["0", "0.5", "1", "100"],
+          options: ["0", "0,5", "1", "100"],
           answer: 2,
           topic: "Venn-diagramme, boomdiagramme & kontingensietabelle"
         },
         {
           type: "mc",
-          text: "'n Kontingensietabel toon P(A∩B) = 0.15, P(A) = 0.5, P(B) = 0.3. Is A en B onafhanklik?",
-          options: ["Ja, aangesien 0.5×0.3=0.15", "Nee, aangesien 0.15≠0.3−0.5", "Nee, aangesien P(A)+P(B)≠1", "Kan nie bepaal word nie"],
+          text: "'n Kontingensietabel toon P(A∩B) = 0,15, P(A) = 0,5, P(B) = 0,3. Is A en B onafhanklik?",
+          options: ["Ja, aangesien 0,5×0,3=0,15", "Nee, aangesien 0,15≠0,3−0,5", "Nee, aangesien P(A)+P(B)≠1", "Kan nie bepaal word nie"],
           answer: 0,
           topic: "Venn-diagramme, boomdiagramme & kontingensietabelle"
         },
@@ -273,7 +273,7 @@ MathMagician.registerChapter(10, {
         {
           type: "input",
           text: "Van 200 studente studeer 90 Wiskunde, 70 Wetenskap, en 130 studeer ten minste een van die twee vakke. Bereken P('n student studeer beide Wiskunde en Wetenskap), as 'n desimaal.",
-          answer: "0.15",
+          answer: "0,15",
           altAnswers: ["0,15"],
           topic: "Venn-diagramme, boomdiagramme & kontingensietabelle"
         }
@@ -568,10 +568,10 @@ MathMagician.registerChapter(10, {
         d: "P(WS)+P(SW)=4/7×3/6+3/7×4/6=12/42+12/42=24/42=4/7"
       },
       2: {
-        a: "45/200=0.225",
-        b: "115/200=0.575",
-        c: "(100/200)×(115/200)=0.5×0.575=0.2875",
-        d: "0.225≠0.2875 → NIE onafhanklik nie (hoë SM-gebruik korreleer met swakker uitslae)"
+        a: "45/200=0,225",
+        b: "115/200=0,575",
+        c: "(100/200)×(115/200)=0,5×0,575=0,2875",
+        d: "0,225≠0,2875 → NIE onafhanklik nie (hoë SM-gebruik korreleer met swakker uitslae)"
       },
       3: {
         a: "P(A)=0,6 vertak na defek(0,05)/nie(0,95); P(B)=0,4 vertak na defek(0,08)/nie(0,92). P(A∩defek)=0,6×0,05=0,03",

@@ -33,7 +33,7 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example</div>
             <p>Data: 4, 7, 7, 9, 12, 15, 18<br>
-            Mean = (4+7+7+9+12+15+18)/7 = 72/7 ≈ 10.3<br>
+            Mean = (4+7+7+9+12+15+18)/7 = 72/7 ≈ 10,3<br>
             Median = 9 (4th value of 7)<br>
             Mode = 7</p>
           </div>
@@ -135,7 +135,7 @@ Total           30                    720</div>
         {
           type: "input",
           text: "The mean of 5 values is 12. One value of 14 is removed. Find the new mean.",
-          answer: "11.5",
+          answer: "11,5",
           altAnswers: ["11,5"],
           topic: "Measures of central tendency"
         },
@@ -148,7 +148,7 @@ Total           30                    720</div>
         {
           type: "input",
           text: "A grouped frequency table has class intervals 0–9 (freq 2), 10–19 (freq 6), 20–29 (freq 8), 30–39 (freq 4). Estimate the mean using midpoints.",
-          answer: "21.5",
+          answer: "21,5",
           altAnswers: ["21,5"],
           topic: "Measures of central tendency"
         },
@@ -194,7 +194,7 @@ Total           30                    720</div>
             <div class="example-box-title">✏️ Example: Five-number summary</div>
             <p>Data (ordered): 2, 5, 7, 8, 11, 14, 16, 20<br>
             Min = 2, Max = 20<br>
-            Median = (8+11)/2 = 9.5<br>
+            Median = (8+11)/2 = 9,5<br>
             Q1 = median of {2, 5, 7, 8} = (5+7)/2 = 6<br>
             Q3 = median of {11, 14, 16, 20} = (14+16)/2 = 15<br>
             IQR = 15 − 6 = 9</p>
@@ -202,7 +202,7 @@ Total           30                    720</div>
 
           <div class="def-box">
             <div class="def-box-title">💡 Outliers</div>
-            <p>A data point is a suspected outlier if it is more than 1.5 × IQR below Q1 or above Q3.</p>
+            <p>A data point is a suspected outlier if it is more than 1,5 × IQR below Q1 or above Q3.</p>
           </div>
 
           <div class="def-box">
@@ -212,7 +212,7 @@ Total           30                    720</div>
           <div class="mf-fig" data-fig='{"t":"box","five":[2,6,9.5,15,20],"min":0,"max":20,"step":2,"cap":"Q1 = 25th percentile, median = 50th, Q3 = 75th: each part holds a quarter of the data."}'></div>
           <div class="example-box">
             <div class="example-box-title">✏️ Example: percentiles</div>
-            <p>Thandi's test mark is at the 80th percentile. This means 80% of the class scored lower than she did; it does <em>not</em> mean she scored 80%.<br>For the data above, IQR = 15 − 6 = 9, so the semi-interquartile range = 9 ÷ 2 = <strong>4.5</strong>.</p>
+            <p>Thandi's test mark is at the 80th percentile. This means 80% of the class scored lower than she did; it does <em>not</em> mean she scored 80%.<br>For the data above, IQR = 15 − 6 = 9, so the semi-interquartile range = 9 ÷ 2 = <strong>4,5</strong>.</p>
           </div>
           <div class="example-box"><div class="example-box-title">✏️ Example: Test for an outlier: Q1 = 18 and Q3 = 30</div><div class="example-step"><span class="step-num">1</span><span>IQR = 30 − 18 = 12, and 1,5 × IQR = 18.</span></div><div class="example-step"><span class="step-num">2</span><span>Lower fence = Q1 − 18 = 0. Upper fence = Q3 + 18 = 48.</span></div><div class="example-step"><span class="step-num">3</span><span>A value of 52 is above 48, so it is an outlier. A value of 45 is not.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -288,7 +288,7 @@ Total           30                    720</div>
         {
           type: "mc",
           text: "For data: 2, 5, 8, 11, 14, 17, 20, 23, what is Q1?",
-          options: ["5", "6.5", "8", "5.5"],
+          options: ["5", "6,5", "8", "5,5"],
           answer: 1,
           topic: "Dispersion & five-number summary"
         },
@@ -309,13 +309,13 @@ Total           30                    720</div>
         {
           type: "input",
           text: "Data (ordered): 3, 6, 9, 10, 14, 18, 21, 25, 30 (n = 9). Find the IQR.",
-          answer: "15.5",
+          answer: "15,5",
           altAnswers: ["15,5"],
           topic: "Dispersion & five-number summary"
         },
         {
           type: "mc",
-          text: "A data set has Min=5, Q1=10, Median=15, Q3=20, Max=50. Using the 1.5×IQR rule, is 50 a suspected outlier?",
+          text: "A data set has Min=5, Q1=10, Median=15, Q3=20, Max=50. Using the 1,5×IQR rule, is 50 a suspected outlier?",
           options: ["Yes — 50 is above the upper fence of 35", "No — 50 is below the upper fence", "Cannot be determined", "Only the minimum can ever be an outlier"],
           answer: 0,
           topic: "Dispersion & five-number summary"
@@ -489,7 +489,7 @@ Total           30                    720</div>
         },
         {
           type: "input",
-          text: "A box plot shows Min=8, Q1=15, Median=19, Q3=27, Max=40. Using the 1.5×IQR rule, calculate the upper outlier fence.",
+          text: "A box plot shows Min=8, Q1=15, Median=19, Q3=27, Max=40. Using the 1,5×IQR rule, calculate the upper outlier fence.",
           answer: "45",
           topic: "Box-and-whisker diagrams"
         },
@@ -537,7 +537,7 @@ Total           30                    720</div>
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Effect of an outlier</div>
             <p>Salaries (in R'000s) at a small company: 18, 19, 20, 21, 22, 95 (owner).<br>
-            Mean = 32.5 (pulled upward by the outlier); Median = 20.5.<br>
+            Mean = 32,5 (pulled upward by the outlier); Median = 20,5.<br>
             The median gives a far more realistic picture of what a "typical" employee earns.</p>
           </div>
 
@@ -646,12 +646,12 @@ Total           30                    720</div>
     answers: {
       1: {
         a: "Ordered: 18,22,28,29,34,34,34,37,40,41,41,45; Mean = 403/12 ≈ 33,6; Median=(34+34)/2=34; Mode=34",
-        b: "Min=18; Q1=(28+29)/2=28.5; Median=34; Q3=(40+41)/2=40.5; Max=45",
+        b: "Min=18; Q1=(28+29)/2=28,5; Median=34; Q3=(40+41)/2=40,5; Max=45",
         c: "IQR=12",
-        d: "Box from 28.5 to 40.5, median line at 34, whiskers to 18 and 45"
+        d: "Box from 28,5 to 40,5, median line at 34, whiskers to 18 and 45"
       },
       2: {
-        a: "Midpoints: 14.5,24.5,34.5,44.5,54.5; Mean=(4×14.5+11×24.5+9×34.5+5×44.5+1×54.5)/30 = (58+269.5+310.5+222.5+54.5)/30 = 914.5/30 ≈ 30.5",
+        a: "Midpoints: 14,5; 24,5; 34,5; 44,5; 54,5; Mean=(4×14,5+11×24,5+9×34,5+5×44,5+1×54,5)/30 = (58+269,5+310,5+222,5+54,5)/30 = 914,5/30 ≈ 30,5",
         b: "Modal class: 20–29",
         c: "30 members"
       },

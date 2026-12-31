@@ -13,12 +13,12 @@ MMHelp.add(12, 2, {
   ],
   "201": [
     ["K","m4:1","125 = 5³.","125 = 5³.",["x = 3"],["x = 3"]],
-    ["R","i:5.64","Take logs of both sides.","Neem logs aan albei kante.",["x = log 50 ÷ log 2","≈ 5.64"],["x = log 50 ÷ log 2","≈ 5,64"]],
+    ["R","i:5.64","Take logs of both sides.","Neem logs aan albei kante.",["x = log 50 ÷ log 2","≈ 5,64"],["x = log 50 ÷ log 2","≈ 5,64"]],
     ["R","m4:0","Write in exponential form.","Skryf in eksponensiële vorm.",["x − 1 = 3² = 9","x = 10"],["x − 1 = 3² = 9","x = 10"]],
     ["K","m4:2","The argument may not be 0.","Die argument mag nie 0 wees nie.",["x + 2 = 0 → x = −2"],["x + 2 = 0 → x = −2"]],
     ["R","m4:0","Use log(ab) = log a + log b and log aⁿ = n log a.","Gebruik log(ab) = log a + log b en log aⁿ = n log a.",["log a² + log b³","= 2log a + 3log b"],["log a² + log b³","= 2log a + 3log b"]],
     ["C","i:2","Combine the logs, then check the domain.","Kombineer die logs en kontroleer dan die definisieversameling.",["log₂[x(x + 6)] = 4 → x² + 6x = 16","(x + 8)(x − 2) = 0 → x = 2 (x = −8 is not allowed)"],["log₂[x(x + 6)] = 4 → x² + 6x = 16","(x + 8)(x − 2) = 0 → x = 2 (x = −8 is nie toegelaat nie)"]],
-    ["C","i:9","Solve 12 500(1.11)ⁿ > 30 000 with logs.","Los op: 12 500(1,11)ⁿ > 30 000 met logs.",["1.11ⁿ > 2.4 → n > log 2.4 ÷ log 1.11 ≈ 8.39","Minimum full years: 9"],["1,11ⁿ > 2,4 → n > log 2,4 ÷ log 1,11 ≈ 8,39","Minimum volle jare: 9"]],
+    ["C","i:9","Solve 12 500(1,11)ⁿ > 30 000 with logs.","Los op: 12 500(1,11)ⁿ > 30 000 met logs.",["1,11ⁿ > 2,4 → n > log 2,4 ÷ log 1,11 ≈ 8,39","Minimum full years: 9"],["1,11ⁿ > 2,4 → n > log 2,4 ÷ log 1,11 ≈ 8,39","Minimum volle jare: 9"]],
     ["P","i:3","Combine the logs, then check the answers in the original equation.","Kombineer die logs en kontroleer dan die antwoorde in die oorspronklike vergelyking.",["log₂[(x − 2)(x + 5)] = 3 → (x − 2)(x + 5) = 8 → x² + 3x − 18 = 0","(x + 6)(x − 3) = 0 → x = 3 (x = −6 makes x − 2 negative)"],["log₂[(x − 2)(x + 5)] = 3 → (x − 2)(x + 5) = 8 → x² + 3x − 18 = 0","(x + 6)(x − 3) = 0 → x = 3 (x = −6 maak x − 2 negatief)"]]
   ],
   "202": [

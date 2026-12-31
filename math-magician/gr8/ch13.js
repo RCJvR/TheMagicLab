@@ -111,7 +111,7 @@ MathMagician.registerChapter(13, {
             <div class="example-box-title">✏️ Worked example — equilateral triangle</div>
             <div class="example-step"><span class="step-num">1</span><span>Equilateral triangle with side 10. Find height.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Height bisects base: half-base = 5.</span></div>
-            <div class="example-step"><span class="step-num">3</span><span><span class="math">h² = 10² − 5² = 100 − 25 = 75 → h = √75 = 5√3 ≈ 8.66</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">h² = 10² − 5² = 100 − 25 = 75 → h = √75 = 5√3 ≈ 8,66</span></span></div>
           </div>
           <div class="g8-sim" data-sim="1302"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In an isosceles triangle, the perpendicular height from the apex bisects the base exactly. In an equilateral triangle, it also bisects the base angle.</span></div>
@@ -122,7 +122,7 @@ MathMagician.registerChapter(13, {
         { type: "mc", text: "An equilateral triangle has side 6 cm. Which expression gives its height?", options: ["√(36−9)", "√(36−18)", "√(36−36)", "√(18−9)"], answer: 0, topic: "Pythagoras" },
         { type: "input", text: "A triangle has base 16 cm. The perpendicular height from apex is 6 cm. Find the equal sides if it is isosceles. (Each slant side in cm)", answer: "10", topic: "Pythagoras" },
         { type: "mc", text: "Pythagoras' theorem can ONLY be applied to:", options: ["Isosceles triangles", "Equilateral triangles", "Any triangle", "Right-angled triangles"], answer: 3, topic: "Pythagoras" },
-        { type: "input", text: "An equilateral triangle has side 8 cm. Calculate the height to 2 decimal places.", answer: "6.93", topic: "Pythagoras" },
+        { type: "input", text: "An equilateral triangle has side 8 cm. Calculate the height to 2 decimal places.", answer: "6,93", topic: "Pythagoras" },
         { type: "input", text: "An isosceles triangle has a perimeter of 36 cm and a base of 10 cm. Find its height in cm.", answer: "12", topic: "Pythagoras" },
       ]
     },
@@ -147,7 +147,7 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">1</span><span>A square has a diagonal of 6 cm. Find the length of a side.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>The diagonal is the hypotenuse, and the two sides s are equal: <span class="math">s² + s² = 6²</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">2s² = 36</span>, so <span class="math">s² = 18</span> and <span class="math">s = √18 cm</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>√18 is not a whole number. A root that you leave like this is called a surd. It is the exact answer. A calculator gives about 4.24 cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>√18 is not a whole number. A root that you leave like this is called a surd. It is the exact answer. A calculator gives about 4,24 cm.</span></div>
           </div>
           <div class="def-box">
             <div class="def-box-title">📖 Distance formula</div>
@@ -242,7 +242,7 @@ MathMagician.registerChapter(13, {
         answers: [
           { num: "Q1a", ans: "c = 17", note: "c²=64+225=289 → c=17" },
           { num: "Q1b", ans: "a = 12", note: "a²=400−256=144 → a=12" },
-          { num: "Q1c", ans: "c = 7√2 ≈ 9.9", note: "c²=98 → c=√98=7√2" },
+          { num: "Q1c", ans: "c = 7√2 ≈ 9,9", note: "c²=98 → c=√98=7√2" },
           { num: "Q1d", ans: "Yes, right-angled", note: "9²+40²=81+1600=1681=41² ✓" },
         ]
       },
@@ -252,8 +252,8 @@ MathMagician.registerChapter(13, {
           { num: "Q2a", ans: "60 cm", note: "d²=48²+36²=2304+1296=3600 → d=60" },
           { num: "Q2b", ans: "240 cm²", note: "h²=26²−10²=576 → h=24; A=½×20×24=240" },
           { num: "Q2c", ans: "PQ = 10", note: "√(6²+8²)=√(36+64)=√100=10" },
-          { num: "Q3a", ans: "≈ 4.6 m", note: "h²=5²−2²=25−4=21 → h=√21≈4.6" },
-          { num: "Q3b", ans: "≈ 0.3 m higher", note: "h²=5²−1²=24 → h=√24≈4.9; 4.9−4.6=0.3" },
+          { num: "Q3a", ans: "≈ 4,6 m", note: "h²=5²−2²=25−4=21 → h=√21≈4,6" },
+          { num: "Q3b", ans: "≈ 0,3 m higher", note: "h²=5²−1²=24 → h=√24≈4,9; 4,9−4,6=0,3" },
         ]
       },
     ]

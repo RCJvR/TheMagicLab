@@ -164,7 +164,7 @@ MathMagician.registerChapter(7, {
         {
           type: "input",
           text: "'n Sfeer met radius 5 cm word uit die middelpunt van 'n soliede kubus met sy 10 cm verwyder, wat 'n sferiese holte laat. Bepaal die TOTALE blootgestelde oppervlak (buitenste kubusvlakke plus die binneste sferiese holte), korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"pad\":30,\"pts\":{\"A\":[-5,-5],\"B\":[5,-5],\"C\":[5,5],\"D\":[-5,5],\"O\":[0,0],\"E\":[5,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"10 cm\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"O\",\"E\",\"ac\",null,\"5 cm\"]],\"circ\":[[\"O\",5]],\"dots\":[\"O\"],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\",\"E\"]}'></div>",
-          answer: "914.16",
+          answer: "914,16",
           altAnswers: ["914,16"],
           topic: "Oppervlak van saamgestelde vaste stowwe"
         }
@@ -316,8 +316,8 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "V van 'n sfeer met r = 3 cm (tot 2 desimale plekke, gebruik π ≈ 3.14159).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"sphere\",\"w\":200,\"h\":180,\"labels\":{\"r\":\"3 cm\"}}'></div>",
-          answer: "113.10",
+          text: "V van 'n sfeer met r = 3 cm (tot 2 desimale plekke, gebruik π ≈ 3,14159).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"sphere\",\"w\":200,\"h\":180,\"labels\":{\"r\":\"3 cm\"}}'></div>",
+          answer: "113,10",
           altAnswers: ["113.1", "113,10"],
           topic: "Volume & die effek van skaalfaktor k"
         },
@@ -331,7 +331,7 @@ MathMagician.registerChapter(7, {
         {
           type: "input",
           text: "'n Sfeer en 'n keël het gelyke volumes. Die keël het r = 6 cm en h = 8 cm. Bepaal die radius van die sfeer, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.7,\"labels\":{\"r\":\"6 cm\",\"h\":\"8 cm\"}}'></div>",
-          answer: "4.16",
+          answer: "4,16",
           altAnswers: ["4,16"],
           topic: "Volume & die effek van skaalfaktor k"
         },
@@ -363,16 +363,16 @@ MathMagician.registerChapter(7, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Silo-inhoud</div>
             <p>'n Graansilo is 'n silinder (r = 3 m, h = 6 m) met 'n keël bo-op (dieselfde radius, hoogte 2 m).<br>
-            Volume = silinder + keël = π(3)²(6) + ⅓π(3)²(2) = 54π + 6π = 60π ≈ 188.5 m³<br>
-            In liter: 188.5 m³ × 1000 = 188 496 ℓ (met 'n meer akkurate waarde van π)</p>
+            Volume = silinder + keël = π(3)²(6) + ⅓π(3)²(2) = 54π + 6π = 60π ≈ 188,5 m³<br>
+            In liter: 188,5 m³ × 1000 = 188 496 ℓ (met 'n meer akkurate waarde van π)</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":200,"h":220,"view":[-4.5,-0.8,4.5,9],"pts":{"a":[-3,0],"b":[3,0],"c":[3,6],"d":[-3,6],"t":[0,8]},"nolab":["a","b","c","d","t"],"seg":[["a","b","ln",null,"r = 3 m"],["b","c","ln",null,"6 m"],["d","a"],["d","c","mu dash"],["d","t"],["t","c"],[[0,6],"t","mu dash"]],"txt":[[0.9,6.7,"2 m","or","start"]],"cap":"Silinder + keël, dieselfde radius"}'></div>
 
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Materiaal en koste</div>
-            <p>'n Reghoekige watertenk sonder deksel (oop bo) is 2 m × 1.5 m × 1 m. Sinkplaat kos R185/m².<br>
-            Oppervlak (basis + 4 kante, geen bokant) = (2×1.5) + 2(2×1) + 2(1.5×1) = 3 + 4 + 3 = 10 m²<br>
+            <p>'n Reghoekige watertenk sonder deksel (oop bo) is 2 m × 1,5 m × 1 m. Sinkplaat kos R185/m².<br>
+            Oppervlak (basis + 4 kante, geen bokant) = (2×1,5) + 2(2×1) + 2(1,5×1) = 3 + 4 + 3 = 10 m²<br>
             Koste = 10 × R185 = R1 850</p>
           </div>
 
@@ -433,20 +433,20 @@ MathMagician.registerChapter(7, {
         {
           type: "mc",
           text: "'n Toe reghoekige boks 40 cm × 30 cm × 20 cm hou water. Sy inhoud in liter is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":290,\"h\":180,\"bw\":120,\"hh\":62,\"ox\":44,\"oy\":30,\"labels\":{\"l\":\"40 cm\",\"b\":\"30 cm\",\"h\":\"20 cm\"}}'></div>",
-          options: ["24 ℓ", "2.4 ℓ", "240 ℓ", "0.24 ℓ"],
+          options: ["24 ℓ", "2,4 ℓ", "240 ℓ", "0,24 ℓ"],
           answer: 0,
           topic: "Saamgestelde vorms in konteks"
         },
         {
           type: "mc",
-          text: "'n Silo is 'n silinder (r = 2 m, h = 5 m) met 'n keël (r = 2 m, h = 1.5 m) bo-op. Totale volume (in terme van π):<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":240,\"pad\":58,\"pts\":{\"A\":[-2,0],\"B\":[2,0],\"C\":[2,5],\"D\":[-2,5],\"T\":[0,6.5],\"M\":[0,5],\"N\":[0,0],\"E\":[2.5,5],\"F\":[2.5,6.5]},\"seg\":[[\"A\",\"N\"],[\"N\",\"B\",\"or\",null,\"2 m\"],[\"B\",\"C\",\"ln\",null,\"5 m\"],[\"D\",\"A\"],[\"D\",\"C\",\"mu dash\"],[\"D\",\"T\"],[\"T\",\"C\"],[\"M\",\"T\",\"mu dash\"],[\"C\",\"E\",\"mu dash\"],[\"T\",\"F\",\"mu dash\"],[\"E\",\"F\",\"ac\",null,\"1.5 m\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"T\",\"M\",\"N\",\"E\",\"F\"]}'></div>",
+          text: "'n Silo is 'n silinder (r = 2 m, h = 5 m) met 'n keël (r = 2 m, h = 1,5 m) bo-op. Totale volume (in terme van π):<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":240,\"pad\":58,\"pts\":{\"A\":[-2,0],\"B\":[2,0],\"C\":[2,5],\"D\":[-2,5],\"T\":[0,6.5],\"M\":[0,5],\"N\":[0,0],\"E\":[2.5,5],\"F\":[2.5,6.5]},\"seg\":[[\"A\",\"N\"],[\"N\",\"B\",\"or\",null,\"2 m\"],[\"B\",\"C\",\"ln\",null,\"5 m\"],[\"D\",\"A\"],[\"D\",\"C\",\"mu dash\"],[\"D\",\"T\"],[\"T\",\"C\"],[\"M\",\"T\",\"mu dash\"],[\"C\",\"E\",\"mu dash\"],[\"T\",\"F\",\"mu dash\"],[\"E\",\"F\",\"ac\",null,\"1.5 m\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"T\",\"M\",\"N\",\"E\",\"F\"]}'></div>",
           options: ["22π m³", "20π m³", "24π m³", "26π m³"],
           answer: 0,
           topic: "Saamgestelde vorms in konteks"
         },
         {
           type: "input",
-          text: "'n Oop (geen deksel) kubustenk het sy 1.2 m. Plaat kos R150/m². Bepaal die totale koste (tot die naaste rand). [Oppervlak = 5 vlakke]<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":230,\"h\":180,\"bw\":84,\"hh\":84,\"ox\":40,\"oy\":28,\"labels\":{\"l\":\"1.2 m\",\"b\":\"1.2 m\",\"h\":\"1.2 m\"}}'></div>",
+          text: "'n Oop (geen deksel) kubustenk het sy 1,2 m. Plaat kos R150/m². Bepaal die totale koste (tot die naaste rand). [Oppervlak = 5 vlakke]<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":230,\"h\":180,\"bw\":84,\"hh\":84,\"ox\":40,\"oy\":28,\"labels\":{\"l\":\"1.2 m\",\"b\":\"1.2 m\",\"h\":\"1.2 m\"}}'></div>",
           answer: "1080",
           topic: "Saamgestelde vorms in konteks"
         },
@@ -459,28 +459,28 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "'n Silindriese blik (r = 7 cm, h = 15 cm, toe aan albei kante) moet met papier oorplak word. Bepaal die oppervlak tot die naaste cm² (gebruik π ≈ 3.142).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":220,\"labels\":{\"r\":\"7 cm\",\"h\":\"15 cm\"}}'></div>",
+          text: "'n Silindriese blik (r = 7 cm, h = 15 cm, toe aan albei kante) moet met papier oorplak word. Bepaal die oppervlak tot die naaste cm² (gebruik π ≈ 3,142).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":220,\"labels\":{\"r\":\"7 cm\",\"h\":\"15 cm\"}}'></div>",
           answer: "968",
           altAnswers: ["967", "969"],
           topic: "Saamgestelde vorms in konteks"
         },
         {
           type: "mc",
-          text: "'n Reghoekige swembad 8 m × 4 m × 1.5 m (diep) word met water gevul. Die volume water benodig, in kiloliter (1 kℓ = 1 m³), is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":310,\"h\":150,\"bw\":140,\"hh\":32,\"ox\":56,\"oy\":34,\"labels\":{\"l\":\"8 m\",\"b\":\"4 m\",\"h\":\"1.5 m\"}}'></div>",
-          options: ["48 kℓ", "480 kℓ", "4.8 kℓ", "12 kℓ"],
+          text: "'n Reghoekige swembad 8 m × 4 m × 1,5 m (diep) word met water gevul. Die volume water benodig, in kiloliter (1 kℓ = 1 m³), is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":310,\"h\":150,\"bw\":140,\"hh\":32,\"ox\":56,\"oy\":34,\"labels\":{\"l\":\"8 m\",\"b\":\"4 m\",\"h\":\"1.5 m\"}}'></div>",
+          options: ["48 kℓ", "480 kℓ", "4,8 kℓ", "12 kℓ"],
           answer: 0,
           topic: "Saamgestelde vorms in konteks"
         },
         {
           type: "input",
-          text: "'n Toe silindriese tenk (r = 1.4 m, h = 2.5 m) moet van buite geverf word (bokant, onderkant, en geboë oppervlak). Verf bedek 6 m² per liter. Gebruik π ≈ 3.142 en bepaal die minimum heelgetal liter verf benodig.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":210,\"labels\":{\"r\":\"1.4 m\",\"h\":\"2.5 m\"}}'></div>",
+          text: "'n Toe silindriese tenk (r = 1,4 m, h = 2,5 m) moet van buite geverf word (bokant, onderkant, en geboë oppervlak). Verf bedek 6 m² per liter. Gebruik π ≈ 3,142 en bepaal die minimum heelgetal liter verf benodig.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":210,\"labels\":{\"r\":\"1.4 m\",\"h\":\"2.5 m\"}}'></div>",
           answer: "6",
           topic: "Saamgestelde vorms in konteks"
         },
         {
           type: "input",
           text: "'n Waterreservoir is in die vorm van 'n keël met die punt na onder, boradius 3 m en hoogte 4 m. Dit word met water gevul tot 'n diepte van 2 m (gemeet vanaf die punt). Bepaal die volume water, in terme van π (gebruik gelykvormige driehoeke om eers die radius van die watervlak te vind).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":230,\"h\":230,\"pad\":36,\"pts\":{\"A\":[-3,4],\"B\":[3,4],\"V\":[0,0],\"C\":[-1.5,2],\"D\":[1.5,2],\"M\":[0,4],\"N\":[0,2]},\"poly\":[[\"C\",\"D\",\"V\",\"fl\"]],\"seg\":[[\"A\",\"V\"],[\"B\",\"V\"],[\"A\",\"B\"],[\"M\",\"B\",\"ac\",null,\"3 m\"],[\"C\",\"D\",\"ac\"],[\"M\",\"V\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"V\",\"C\",\"D\",\"M\",\"N\"],\"txt\":[[-0.2,3,\"4 m\",\"len\",\"end\"],[1.75,0.9,\"2 m\",\"ac\",\"start\"]]}'></div>",
-          answer: "1.5π",
+          answer: "1,5π",
           topic: "Saamgestelde vorms in konteks"
         },
         { type: "input", text: "'n Halfsferiese bak met 'n radius van 9 cm is vol sop. Die sop word in silindriese bekers met 'n radius van 3 cm en 'n hoogte van 6 cm geskink. Hoeveel bekers kan heeltemal vol gemaak word?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":170,\"pad\":24,\"view\":[-9.5,-9.4,19,2],\"pts\":{\"A\":[-9,0],\"B\":[9,0],\"M\":[0,0],\"P\":[12,-9],\"Q\":[18,-9],\"U\":[18,-3],\"V\":[12,-3],\"W\":[15,-3]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"ac\",null,\"9 cm\"],[\"P\",\"Q\"],[\"Q\",\"U\",\"ln\",null,\"6\"],[\"U\",\"V\"],[\"V\",\"P\"],[\"W\",\"U\",\"ac\",null,\"3\"]],\"arc\":[[\"M\",9,180,360,\"ln\"]],\"nolab\":[\"A\",\"B\",\"M\",\"P\",\"Q\",\"U\",\"V\",\"W\"]}'></div>", answer: "9", topic: "Saamgestelde vorms in konteks" }
@@ -509,9 +509,9 @@ MathMagician.registerChapter(7, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Keëlhoogte vanaf 'n hoek by die basis</div>
             <p>'n Keël het basisradius 6 cm. Die skuinssy maak 'n hoek van 65° met die basis.<br>
-            Fase 1: tan(65°) = h/6 → h = 6 tan(65°) ≈ 12.867 cm<br>
-            Skuinshoogte l = 6/cos(65°) ≈ 14.197 cm<br>
-            Fase 2: Volume = ⅓π(6)²(12.867) ≈ 485.1 cm³</p>
+            Fase 1: tan(65°) = h/6 → h = 6 tan(65°) ≈ 12,867 cm<br>
+            Skuinshoogte l = 6/cos(65°) ≈ 14,197 cm<br>
+            Fase 2: Volume = ⅓π(6)²(12,867) ≈ 485,1 cm³</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":220,"h":230,"pts":{"A":[-6,0],"B":[6,0],"T":[0,12.87],"O":[0,0]},"nolab":["A","O"],"seg":[["A","B"],["B","T","ac",null,"l"],["T","A"],["O","T","mu dash",null,"h"],["O","B","or",null,"6"]],"ang":[["T","B","A","65°","gn",20]],"ra":[["B","O","T"]],"lab":{"T":"n","B":"se"},"cap":"Deursnee: tan 65° = h/6 en cos 65° = 6/s"}'></div>
 
@@ -519,8 +519,8 @@ MathMagician.registerChapter(7, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Prisma-dwarssnee met die oppervlakte-reël</div>
             <p>'n Driehoekige prisma het lengte 12 cm. Sy driehoekige dwarssnee het twee sye 8 cm en 10 cm met 'n ingeslote hoek van 50°.<br>
-            Dwarssnee-oppervlakte = ½(8)(10)sin(50°) ≈ 30.64 cm²<br>
-            Volume = oppervlakte × lengte ≈ 30.64 × 12 ≈ 367.7 cm³</p>
+            Dwarssnee-oppervlakte = ½(8)(10)sin(50°) ≈ 30,64 cm²<br>
+            Volume = oppervlakte × lengte ≈ 30,64 × 12 ≈ 367,7 cm³</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Behou volle sakrekenaar-akkuraatheid vir trigonometriese waardes deur Fase 1 — rond eers die finale antwoord in Fase 2 af, anders vermeerder afrondingsfoute mekaar.</span></div>
@@ -576,14 +576,14 @@ MathMagician.registerChapter(7, {
         {
           type: "mc",
           text: "'n Driehoekige prisma (lengte 10 cm) het 'n dwarssnee met twee sye 6 cm en 9 cm en 'n ingeslote hoek van 40°. Sy volume is die naaste aan:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[4.596,3.857]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"9 cm\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ln\",null,\"6 cm\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",26]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          options: ["173.6 cm³", "270 cm³", "347.2 cm³", "54 cm³"],
+          options: ["173,6 cm³", "270 cm³", "347,2 cm³", "54 cm³"],
           answer: 0,
           topic: "Meting met trigonometrie"
         },
         {
           type: "input",
           text: "'n Keël het radius 4 cm en die skuinssy maak 'n hoek van 70° met die basis. Bepaal die hoogte (tot 2 desimale plekke).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":270,\"pad\":32,\"pts\":{\"A\":[-4,0],\"B\":[4,0],\"T\":[0,10.99],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"4 cm\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"70°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
-          answer: "10.99",
+          answer: "10,99",
           altAnswers: ["10,99"],
           topic: "Meting met trigonometrie"
         },
@@ -604,14 +604,14 @@ MathMagician.registerChapter(7, {
         {
           type: "input",
           text: "'n Regte piramide het 'n vierkantige basis met sy 10 cm. Elke driehoekige vlak maak 'n hoek van 68° met die basis. Bepaal die hoogte van die piramide, korrek tot 2 desimale plekke. (Wenk: gebruik die apotema — die helfte van die basissy.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":270,\"pad\":32,\"pts\":{\"A\":[-5,0],\"B\":[5,0],\"T\":[0,12.375],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"5 cm\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,\"h\"]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"68°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
-          answer: "12.38",
+          answer: "12,38",
           altAnswers: ["12,38"],
           topic: "Meting met trigonometrie"
         },
         {
           type: "input",
-          text: "'n Keëlvormige tent het basisradius 3.5 m, en die seil maak 'n hoek van 55° met die grond. Bepaal die oppervlakte seil benodig (slegs die geboë oppervlak), korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":220,\"pad\":32,\"pts\":{\"A\":[-3.5,0],\"B\":[3.5,0],\"T\":[0,4.999],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"3.5 m\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"55°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
-          answer: "67.10",
+          text: "'n Keëlvormige tent het basisradius 3,5 m, en die seil maak 'n hoek van 55° met die grond. Bepaal die oppervlakte seil benodig (slegs die geboë oppervlak), korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":220,\"pad\":32,\"pts\":{\"A\":[-3.5,0],\"B\":[3.5,0],\"T\":[0,4.999],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"3.5 m\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"55°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
+          answer: "67,10",
           altAnswers: ["67,10"],
           topic: "Meting met trigonometrie"
         },
@@ -644,14 +644,14 @@ MathMagician.registerChapter(7, {
     ],
     answers: {
       1: {
-        a: "l = √(25+9) = √34 ≈ 5.83 cm",
-        b: "Onderste sirkel: 25π; silinder geboë: 80π; keël geboë: 5√34·π; Totaal = (105 + 5√34)π ≈ 421.5 cm²",
-        c: "Silinder: π(25)(8)=200π; Keël: ⅓π(25)(3)=25π; Totaal=225π≈706.9 cm³"
+        a: "l = √(25+9) = √34 ≈ 5,83 cm",
+        b: "Onderste sirkel: 25π; silinder geboë: 80π; keël geboë: 5√34·π; Totaal = (105 + 5√34)π ≈ 421,5 cm²",
+        c: "Silinder: π(25)(8)=200π; Keël: ⅓π(25)(3)=25π; Totaal=225π≈706,9 cm³"
       },
       2: {
         a: "V = (4/3)π(216) = 288π cm³",
         b: "r=9; V=(4/3)π(729)=972π cm³",
-        c: "972π/288π = 3.375 = (3/2)³ = k³ waar k=1.5 ✓"
+        c: "972π/288π = 3,375 = (3/2)³ = k³ waar k=1,5 ✓"
       },
       3: { a: "Silinder: π(3)²(10) = 90π; halfbol: ⅔π(3)³ = 18π; totaal 108π = 339,29 m³", b: "Geboë silinder: 2π(3)(10) = 60π; halfbol: 2π(3)² = 18π; totaal 78π = 245,04 m²", c: "Volumefaktor (1/50)³ = 1/125 000; 339,29 ÷ 125 000 = 0,002714 m³ = 2 714 cm³ (tot die naaste cm³)", d: "Skuinshoogte = √(4² + 3²) = 5 m; totale buite-oppervlakte = 6² + 4 × ½ × 6 × 5 = 36 + 60 = 96 m²" }
     }

@@ -499,7 +499,7 @@ MathMagician.registerChapter(3, {
         a: "d = (34−14)/(8−3) = 4",
         b: "T₁ = 14 − 2(4) = 6",
         c: "Tₙ = 4n + 2",
-        d: "4n+2=100 → n=24.5 → not a whole number → 100 is NOT a term"
+        d: "4n+2=100 → n=24,5 → not a whole number → 100 is NOT a term"
       },
       3: {
         a: "5, 9, 13, 17",

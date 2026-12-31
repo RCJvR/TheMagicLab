@@ -27,10 +27,10 @@ MathMagician.registerChapter(19, {
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Worked example</div>
-            <div class="example-step"><span class="step-num">1</span><span>A fair die: theoretical P(rolling a 6) = <span class="math">1/6 ≈ 0.167</span></span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Rolled 30 times, a 6 appears 3 times → relative frequency = <span class="math">3/30 = 0.10</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Rolled 300 times, a 6 appears 52 times → relative frequency = <span class="math">52/300 ≈ 0.173</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>With more trials, the relative frequency (0.173) is much closer to the theoretical value (0.167) than with only 30 trials (0.10).</span></div>
+            <div class="example-step"><span class="step-num">1</span><span>A fair die: theoretical P(rolling a 6) = <span class="math">1/6 ≈ 0,167</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rolled 30 times, a 6 appears 3 times → relative frequency = <span class="math">3/30 = 0,10</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Rolled 300 times, a 6 appears 52 times → relative frequency = <span class="math">52/300 ≈ 0,173</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>With more trials, the relative frequency (0,173) is much closer to the theoretical value (0,167) than with only 30 trials (0,10).</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ How many can you expect?</div>
@@ -71,11 +71,11 @@ MathMagician.registerChapter(19, {
         `
       },
       questions: [
-        { type: "input", text: "A fair coin is flipped. What is the theoretical P(heads)? (as a decimal)", answer: "0.5", topic: "Probability" },
+        { type: "input", text: "A fair coin is flipped. What is the theoretical P(heads)? (as a decimal)", answer: "0,5", topic: "Probability" },
         { type: "mc", text: "A die is rolled 40 times; a 6 comes up 9 times. The relative frequency of rolling a 6 is:", options: ["1/6", "9/40", "6/40", "40/9"], answer: 1, topic: "Probability" },
         { type: "mc", text: "As the number of trials in an experiment increases, relative frequency generally:", options: ["Moves further from the theoretical probability", "Gets closer to the theoretical probability", "Becomes exactly 1", "Has no relationship to theoretical probability"], answer: 1, topic: "Probability" },
-        { type: "input", text: "A spinner is spun 250 times; red appears 62 times. What is the relative frequency of red, as a decimal (round to 2 dp)?", answer: "0.25", topic: "Probability" },
-        { type: "mc", text: "A coin is flipped 20 times giving 16 heads. A learner concludes 'this coin is definitely biased.' The best response is:", options: ["Agree — 16/20 proves it is biased", "20 trials is a small sample; more trials are needed before concluding bias", "Relative frequency must always equal 0.5", "The result is impossible"], answer: 1, topic: "Probability" },
+        { type: "input", text: "A spinner is spun 250 times; red appears 62 times. What is the relative frequency of red, as a decimal (round to 2 dp)?", answer: "0,25", topic: "Probability" },
+        { type: "mc", text: "A coin is flipped 20 times giving 16 heads. A learner concludes 'this coin is definitely biased.' The best response is:", options: ["Agree — 16/20 proves it is biased", "20 trials is a small sample; more trials are needed before concluding bias", "Relative frequency must always equal 0,5", "The result is impossible"], answer: 1, topic: "Probability" },
         { type: "input", text: "A bag of sweets is tested by drawing with replacement 500 times; a red sweet is drawn 175 times. If a large batch actually contains 2 000 sweets and the true proportion of red matches this relative frequency, estimate how many red sweets are in the batch.", answer: "700", topic: "Probability" },
       ]
     },
@@ -164,7 +164,7 @@ MathMagician.registerChapter(19, {
         { type: "mc", text: "In a two-way table, the 'grand total' refers to:", options: ["The largest single cell", "The sum of one row only", "The sum of all cells in the table", "The number of columns"], answer: 2, topic: "Two-way tables" },
         { type: "input", text: "Table: Row 1 = {8, 12}, Row 2 = {10, 20}. What is the grand total?", answer: "50", topic: "Two-way tables" },
         { type: "mc", text: "Using the transport example (Boys: Bus 12, Walk 8; Girls: Bus 10, Walk 20; total 50), what is P(boy who takes the bus)?", options: ["12/20", "12/50", "22/50", "20/50"], answer: 1, topic: "Two-way tables" },
-        { type: "input", text: "In a two-way table, Column A total = 22 and grand total = 50. What is P(Column A), as a decimal (2 dp)?", answer: "0.44", topic: "Two-way tables" },
+        { type: "input", text: "In a two-way table, Column A total = 22 and grand total = 50. What is P(Column A), as a decimal (2 dp)?", answer: "0,44", topic: "Two-way tables" },
         { type: "input", text: "In a survey of 80 learners: Sport & Bus = 15, Sport & Walk = 25, No Sport & Bus = 10, No Sport & Walk = 30. Of the learners who play sport, what fraction walk to school? (as a fraction, e.g. 2/3)", answer: "5/8", topic: "Two-way tables" },
         { type: "input", text: "In a class of 30, 18 learners walk to school. 10 of the walkers are girls, and there are 14 girls in the class. A learner is chosen at random. What is the probability that it is a boy who does not walk? Give a fraction in simplest form.", answer: "4/15", topic: "Two-way tables" }
       ]
@@ -234,8 +234,8 @@ MathMagician.registerChapter(19, {
       },
       questions: [
         {"type": "input", "text": "A die is rolled. What is P(a number greater than 4)? Give a fraction.", "answer": "1/3", "altAnswers": ["2/6"], "topic": "Ch 19 Exam focus"},
-        {"type": "input", "text": "A spinner landed on red 18 times in 60 spins. What is the relative frequency of red? Give a decimal.", "answer": "0.3", "altAnswers": ["0,3", "3/10"], "topic": "Ch 19 Exam focus"},
-        {"type": "input", "text": "P(rain) = 0,35. What is P(no rain)?", "answer": "0.65", "altAnswers": ["0,65"], "topic": "Ch 19 Exam focus"},
+        {"type": "input", "text": "A spinner landed on red 18 times in 60 spins. What is the relative frequency of red? Give a decimal.", "answer": "0,3", "altAnswers": ["0,3", "3/10"], "topic": "Ch 19 Exam focus"},
+        {"type": "input", "text": "P(rain) = 0,35. What is P(no rain)?", "answer": "0,65", "altAnswers": ["0,65"], "topic": "Ch 19 Exam focus"},
         {"type": "input", "text": "Two dice are rolled. What is P(a total of 7)? Give a fraction.", "answer": "1/6", "altAnswers": ["6/36"], "topic": "Ch 19 Exam focus"},
         {"type": "mc", "text": "When the number of trials gets very large, the relative frequency:", "options": ["gets close to the theoretical probability", "becomes 0", "becomes 1", "changes more and more"], "answer": 0, "topic": "Ch 19 Exam focus"},
         { type: "input", text: "A bag holds red and blue counters, and P(red) = 3/8. After 4 more red counters are added, P(red) = 1/2. How many counters were in the bag at first?", answer: "16", topic: "Ch 19 Exam focus" }
@@ -317,11 +317,11 @@ MathMagician.registerChapter(19, {
       {
         name: "Relative frequency vs theoretical probability",
         answers: [
-          { num: "Q1a", ans: "P(3) = 1/5 = 0.2", note: "5 equally likely sections" },
-          { num: "Q1b", ans: "Relative frequency = 52/200 = 0.26", note: "" },
-          { num: "Q1c", ans: "0.26 is reasonably close to 0.20; with 200 trials some difference is expected by chance — the spinner is probably fair but could be checked with more trials", note: "Accept reasoned answers" },
+          { num: "Q1a", ans: "P(3) = 1/5 = 0,2", note: "5 equally likely sections" },
+          { num: "Q1b", ans: "Relative frequency = 52/200 = 0,26", note: "" },
+          { num: "Q1c", ans: "0,26 is reasonably close to 0,20; with 200 trials some difference is expected by chance — the spinner is probably fair but could be checked with more trials", note: "Accept reasoned answers" },
           { num: "Q2a", ans: "24/120 = 1/5 = 0,2", note: "Reading the table: frequency for face 5 is 24" },
-          { num: "Q2b", ans: "Face 4, least rolled (17 times); relative frequency = 17/120 ≈ 0,142", note: "17/120 = 0.14166..." },
+          { num: "Q2b", ans: "Face 4, least rolled (17 times); relative frequency = 17/120 ≈ 0,142", note: "17/120 = 0,14166..." },
           { num: "Q2c", ans: "Both 0,2 (face 5) and 0,142 (face 4) are reasonably close to the theoretical 0,167 for a fair die — the small differences are consistent with normal chance variation over 120 trials, so the die appears fair", note: "Accept reasoned answers referencing the Law of Large Numbers" },
         ]
       },

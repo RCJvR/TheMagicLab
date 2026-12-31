@@ -5895,9 +5895,11 @@ async function _initDashboard() {
              || session?.user?.email?.split('@')[0] || 'Teacher';
   document.getElementById('teacher-greeting').textContent = `Welcome back, ${name}`;
 
-  await Promise.all([_loadClasses(), _loadTrainingProgress()]);
+  // these two need nothing from the server, so they do not wait for it
   _initATPPlanner();
-  _populateGameToolPicker();
+  _waitFor(() => window.ML_QUESTION_BANK, 20000).catch(() => {}).then(_populateGameToolPicker);
+  await Promise.all([_loadClasses(), _loadTrainingProgress()]);
+  if (_atpView === 'cycle') _renderATPView();   // it lists the classes
   _waitFor(() => window.MagicLabHelpChat).then(_loadHelpThreads).catch(() => {});
 }
 
@@ -6108,15 +6110,15 @@ async function openClassDetail(cls) {
 }
 
 const TOOL_META = {
-  'java-genie':    { name:'Java Drawing', total:12 },
-  'web-wizard':    { name:'Web Page Builder', total:10 },
-  'code-conjurer': { name:'Java for IT', total:18 },
-  'math-magician': { name:'Mathematics', total:19 },
-  'computer-codex':{ name:'CAT, IT and Coding', total:160 },
+  'java-genie':    { name:'Java Drawing', what:'tutorial', total:1 },
+  'web-wizard':    { name:'Web Page Builder', what:'tutorial', total:1 },
+  'code-conjurer': { name:'Java for IT', total:21 },
+  'math-magician': { name:'Mathematics', total:282 },
+  'computer-codex':{ name:'CAT, IT and Coding', total:229 },
   'ai-oracle':     { name:'How AI Works', total:9 },
   'robot-realm':   { name:'Robot Simulator', what:'challenges', total:4 },
   'model-mage':    { name:'Circuits and 3D Design', what:'7 circuit tutorials and an exported 3D model', total:8 },
-  'drawing-druid': { name:'Engineering Graphics and Design', what:'constructions', total:408 },
+  'drawing-druid': { name:'Engineering Graphics and Design', what:'constructions', total:134 },
   'spike-spellcaster': { name:'SPIKE Robot Coding', what:'programs run', runs:true },
 };
 
@@ -6171,8 +6173,8 @@ function _renderStudentTable(students, progress, classId) {
                   const n = r?.code_runs || 0;
                   return `<td class="td-nw">${n ? `${n} run${n === 1 ? '' : 's'}` : '–'}</td>`;
                 }
-                const done = r?.topics_complete || 0;
                 const tot  = TOOL_META[toolId].total;
+                const done = Math.min(tot, r?.topics_complete || 0);   // doing a lesson again does not count twice
                 const pct  = Math.min(100, Math.round((done/tot)*100));
                 return `<td class="td-nw">${done > 0
                   ? `${done} of ${tot}<div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>`
@@ -6503,7 +6505,8 @@ document.getElementById('createAssignmentModal').addEventListener('click', e => 
 // ══════════════════════════════════════════════════════════
 function _populateGameToolPicker() {
   const select = document.getElementById('lg-tool');
-  if (!select || !window.ML_QUESTION_BANK) return;
+  if (!select) return;
+  if (!window.ML_QUESTION_BANK) { document.getElementById('lg-topic-picker').innerHTML = '<div class="lesson-picker-empty">The questions could not load. Refresh the page to try again.</div>'; return; }
   select.innerHTML = Object.keys(window.ML_QUESTION_BANK)
     .map(t => `<option value="${t}">${_toolLabel(t)}</option>`).join('');
   _populateGameQuestionPicker();

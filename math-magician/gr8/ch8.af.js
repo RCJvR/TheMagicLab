@@ -91,7 +91,7 @@ MathMagician.registerChapter(8, {
         { type: "input", text: "Wat is die komplement van 'n hoek van 38°?", answer: "52", topic: "Notasie" },
         { type: "mc", text: "Twee hoeke is supplementêr. Een hoek is 115°. Wat is die ander een?", options: ["75°", "65°", "25°", "155°"], answer: 1, topic: "Notasie" },
         { type: "mc", text: "In △PQR is die sy teenoor hoekpunt P:", options: ["PR", "QR", "PQR", "PQ"], answer: 1, topic: "Notasie" },
-        { type: "input", text: "'n Hoek is 3 keer sy komplement. Bepaal die hoek in grade.", answer: "67.5", topic: "Notasie" },
+        { type: "input", text: "'n Hoek is 3 keer sy komplement. Bepaal die hoek in grade.", answer: "67,5", topic: "Notasie" },
         { type: "input", text: "Twee komplementêre hoeke is in die verhouding 2 : 3. Bepaal die grootte van die groter hoek.", answer: "54", topic: "Notasie" },
         { type: "input", text: "Die supplement van 'n hoek is 4 keer sy komplement. Bepaal die hoek in grade.", answer: "60", topic: "Notasie" },
       ]
@@ -144,7 +144,7 @@ MathMagician.registerChapter(8, {
       questions: [
         { type: "mc", text: "Watter hoek vorm 'n middelloodlyn met die oorspronklike lynstuk?", options: ["45°", "60°", "90°", "180°"], answer: 2, topic: "Konstruksies" },
         { type: "mc", text: "Wanneer 'n middelloodlyn gekonstrueer word, word die passer eers by punt A geplaas. Wat moet die passeropening wees?", options: ["Gelyk aan AB", "Presies die helfte van AB", "Minder as die helfte van AB", "Meer as die helfte van AB"], answer: 3, topic: "Konstruksies" },
-        { type: "input", text: "Die middelloodlyn van AB gaan deur die middelpunt M. As AB = 8,4 cm, wat is AM in cm?", answer: "4.2", topic: "Konstruksies" },
+        { type: "input", text: "Die middelloodlyn van AB gaan deur die middelpunt M. As AB = 8,4 cm, wat is AM in cm?", answer: "4,2", topic: "Konstruksies" },
         { type: "mc", text: "Watter gereedskap word vir meetkundige konstruksies gebruik?", options: ["Passer en liniaal", "Passer en gradeboog", "Liniaal en driehoek-liniaal alleen", "Gradeboog en liniaal"], answer: 0, topic: "Konstruksies" },
         { type: "mc", text: "Nadat 'n middelloodlyn gekonstrueer is, wat moet jy NIE doen nie?", options: ["Vee die konstruksieboë uit", "Kontroleer dat die hoek 90° is", "Benoem die middelpunt", "Trek die lyn deur beide boogsnypunte"], answer: 0, topic: "Konstruksies" },
         { type: "input", text: "M is die middelpunt van AB op sy middelloodlyn. AM = (3x − 1) cm en MB = (x + 7) cm. Los op vir x, en bereken dan die lengte van AB in cm.", answer: "22", topic: "Konstruksies" },

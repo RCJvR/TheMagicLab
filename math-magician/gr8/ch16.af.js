@@ -34,7 +34,7 @@ MathMagician.registerChapter(16, {
             <div class="example-box-title">✏️ Bou van 'n frekwensietabel</div>
             <div class="example-step"><span class="step-num">1</span><span>Rou data (toetstellings): 7, 5, 8, 7, 6, 9, 5, 7, 8, 6, 7, 10, 5, 6, 8</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Tel elke waarde: 5→3, 6→3, 7→4, 8→3, 9→1, 10→1. Totaal = 15.</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Relatiewe frekwensie: elke frekwensie ÷ 15. bv. 7 → 4/15 ≈ 0.27.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Relatiewe frekwensie: elke frekwensie ÷ 15. bv. 7 → 4/15 ≈ 0,27.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Frekwensietabel-bouer</div>
@@ -108,7 +108,7 @@ MathMagician.registerChapter(16, {
           <div class="example-box">
             <div class="example-box-title">✏️ Uitgewerkte voorbeeld</div>
             <div class="example-step"><span class="step-num">1</span><span>Data: <span class="math">4, 7, 2, 9, 4, 6, 4, 8</span></span></div>
-            <div class="example-step"><span class="step-num">2</span><span><strong>Gemiddelde:</strong> <span class="math">44 ÷ 8 = 5.5</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span><strong>Gemiddelde:</strong> <span class="math">44 ÷ 8 = 5,5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><strong>Mediaan (gesorteer):</strong> 2,4,4,4,6,7,8,9 → <span class="math">(4+6)÷2 = 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><strong>Modus:</strong> 4 &nbsp;&nbsp; <strong>Variasiewydte:</strong> <span class="math">9−2=7</span></span></div>
           </div>
@@ -161,12 +161,12 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Bereken die gemiddelde van: 12, 15, 9, 18, 6.", answer: "12", topic: "Sentrale neiging" },
-        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. Wat is die mediaan?", options: ["9", "7.5", "7", "8"], answer: 3, topic: "Sentrale neiging" },
+        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. Wat is die mediaan?", options: ["9", "7,5", "7", "8"], answer: 3, topic: "Sentrale neiging" },
         { type: "input", text: "Data: 5, 8, 5, 3, 5, 9, 8. Wat is die modus?", answer: "5", topic: "Sentrale neiging" },
         { type: "mc", text: "'n Datastel het gemiddelde 14 met 5 waardes. 'n 6de waarde van 14 word bygevoeg. Wat is die nuwe gemiddelde?", options: ["Kan nie bepaal word nie", "14", "13", "15"], answer: 1, topic: "Sentrale neiging" },
         { type: "input", text: "Data: 2, 6, 10, 14, 18. Wat is die variasiewydte?", answer: "16", topic: "Sentrale neiging" },
         { type: "input", text: "'n Stel van 6 getalle het 'n gemiddelde van 15. Vyf van die getalle is 12, 14, 16, 18, en 10. Bepaal die sesde getal.", answer: "20", topic: "Sentrale neiging" },
-        { type: "input", text: "Die gemiddelde van 8 getalle is 22. Een getal, 46, word verwyder. Wat is die gemiddelde van die oorblywende 7 getalle, tot 2 desimale plekke?", answer: "18.57", topic: "Sentrale neiging" },
+        { type: "input", text: "Die gemiddelde van 8 getalle is 22. Een getal, 46, word verwyder. Wat is die gemiddelde van die oorblywende 7 getalle, tot 2 desimale plekke?", answer: "18,57", topic: "Sentrale neiging" },
       ]
     },
     {
@@ -243,7 +243,7 @@ MathMagician.registerChapter(16, {
       questions: [
         { type: "mc", text: "Watter grafiek is die mees geskikte om te wys hoe 'n leerder se punte oor 6 maande verander het?", options: ["Staafgrafiek", "Sirkelgrafiek", "Lyngrafiek", "Histogram"], answer: 2, topic: "Grafieke" },
         { type: "input", text: "'n Kategorie het frekwensie 9 uit 'n totaal van 36. Wat is die sirkelgrafiek-sektorhoek in grade?", answer: "90", topic: "Grafieke" },
-        { type: "mc", text: "In 'n stam-en-blaar-uitleg verteenwoordig die inskrywing 4 | 2 5 8:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4.2, 4.5, 4.8"], answer: 1, topic: "Grafieke" },
+        { type: "mc", text: "In 'n stam-en-blaar-uitleg verteenwoordig die inskrywing 4 | 2 5 8:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4,2; 4,5; 4,8"], answer: 1, topic: "Grafieke" },
         { type: "mc", text: "Wat onderskei 'n histogram van 'n staafgrafiek?", options: ["Histogram-stawe raak (aaneenlopende data)", "Staafgrafieke kan nie frekwensies wys nie", "Hulle is identies", "Histogramme gebruik sirkels"], answer: 0, topic: "Grafieke" },
         { type: "input", text: "Vier kategorieë het frekwensies 6, 9, 12, 3. Wat is die totaal?", answer: "30", topic: "Grafieke" },
         { type: "input", text: "'n Sirkelgrafiek wys 4 kategorieë met hoeke 144°, 90°, 72°, en x°. Bepaal x, en gee dan aan watter persentasie van die totaal dit verteenwoordig.", answer: "15", topic: "Grafieke" },
@@ -315,10 +315,10 @@ MathMagician.registerChapter(16, {
       questions: [
         { type: "mc", text: "Data: 5, 6, 7, 7, 8, 50. Watter maatstaf word die meeste deur die uitskieter 50 geraak?", options: ["Modus", "Mediaan", "Gemiddelde", "Slegs variasiewydte"], answer: 2, topic: "Interpretasie" },
         { type: "mc", text: "'n Staafgrafiek se y-as begin by 95 in plaas van 0. Dit:", options: ["Is nodig wanneer waardes naby mekaar is", "Beïnvloed slegs sirkelgrafieke", "Verbeter duidelikheid", "Mislei deur verskille te oordryf"], answer: 3, topic: "Interpretasie" },
-        { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. Wat is die mediaan?", answer: "5.5", topic: "Interpretasie" },
+        { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. Wat is die mediaan?", answer: "5,5", topic: "Interpretasie" },
         { type: "mc", text: "Toetstellings oor 5 weke: 40, 55, 62, 70, 68. Die algemene neiging is:", options: ["Konstant", "Afnemend", "Geen neiging nie", "Toenemend, dan effens afnemend"], answer: 3, topic: "Interpretasie" },
         { type: "mc", text: "Watter een sal NIE 'n grafiek misleidend maak nie?", options: ["3D-effekte op 'n staafgrafiek", "Om 'n opskrif weg te laat", "Albei asse duidelik benoem", "Y-as by 50 laat begin"], answer: 2, topic: "Interpretasie" },
-        { type: "input", text: "Datastel: 4, 6, 6, 8, 9, 47. Bereken die gemiddelde (tot 2 d.p.).", answer: "13.33", topic: "Interpretasie" },
+        { type: "input", text: "Datastel: 4, 6, 6, 8, 9, 47. Bereken die gemiddelde (tot 2 d.p.).", answer: "13,33", topic: "Interpretasie" },
         { type: "input", text: "'n Winkel teken daaglikse verkope (in Rand) vir 'n week aan: 800, 850, 900, 820, 780, 3200, 830. Identifiseer die uitskieter en bereken die gemiddelde verkope SONDER dit (rond af tot die naaste Rand).", answer: "830", topic: "Interpretasie" },
       ]
     },
@@ -431,12 +431,12 @@ MathMagician.registerChapter(16, {
         answers: [
           { num: "Q1a", ans: "11→1, 12→2, 13→1, 14→4, 15→1, 16→1, 17→3, 18→1, 19→1; Totaal=15", note: "Al 15 waardes verantwoord" },
           { num: "Q1b", ans: "Modus = 14", note: "Kom 4 keer voor" },
-          { num: "Q1c", ans: "Gemiddelde ≈ 14.87", note: "Som=223; 223÷15=14.87" },
+          { num: "Q1c", ans: "Gemiddelde ≈ 14,87", note: "Som=223; 223÷15=14,87" },
           { num: "Q1d", ans: "Mediaan = 14", note: "15 waardes gesorteer; 8ste = 14" },
           { num: "Q1e", ans: "Variasiewydte = 8", note: "19−11=8" },
           { num: "Q2a", ans: "Wiskunde 108°; Wetenskap 90°; Engels 72°; Geskiedenis 54°; Kuns 36°", note: "(f÷40)×360 vir elk" },
           { num: "Q2b", ans: "Sirkelgrafiek met al 5 sektore benoem; hoeke som tot 360°", note: "Kontroleer benoeming" },
-          { num: "Q2c", ans: "30%", note: "12÷40=0.30" },
+          { num: "Q2c", ans: "30%", note: "12÷40=0,30" },
         ]
       },
       {
@@ -447,12 +447,12 @@ MathMagician.registerChapter(16, {
           { num: "Q3c", ans: "Gemiddelde = 58", note: "348÷6=58" },
           { num: "Q3d", ans: "April tot Mei (+15 punte)", note: "55→70" },
           { num: "Q4a", ans: "Uitskieters: 12 en 90", note: "Albei ver van die 25–32 groepering" },
-          { num: "Q4b", ans: "Met al 8: gemiddelde=34.6; sonder 12 en 90: gemiddelde=29.2", note: "277÷8=34.6; 175÷6=29.2" },
-          { num: "Q4c", ans: "Mediaan (≈29.5) verteenwoordig die data beter", note: "Gemiddelde vervorm deur uitskieters 12 en 90" },
+          { num: "Q4b", ans: "Met al 8: gemiddelde=34,6; sonder 12 en 90: gemiddelde=29,2", note: "277÷8=34,6; 175÷6=29,2" },
+          { num: "Q4c", ans: "Mediaan (≈29,5) verteenwoordig die data beter", note: "Gemiddelde vervorm deur uitskieters 12 en 90" },
           { num: "Q5a", ans: "30 leerders", note: "3+8+10+6+3 = 30" },
           { num: "Q5b", ans: "90–99 (3 leerders in albei klasse)", note: "Enigste reeks waar 8A en 8B presies ooreenstem" },
           { num: "Q5c", ans: "19 leerders", note: "8A: 6+3=9; 8B: 7+3=10; totaal = 9+10 = 19" },
-          { num: "Q5d", ans: "30.0%", note: "9÷30×100 = 30%" },
+          { num: "Q5d", ans: "30,0%", note: "9÷30×100 = 30%" },
         ]
       },
     ]

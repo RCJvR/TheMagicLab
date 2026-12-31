@@ -130,15 +130,26 @@
     // attacker-controlled `next` value bounce a visitor off-site.
     const safeNext = (next && next.startsWith('/') && !next.startsWith('//')) ? next : null;
 
+    // The answer from auth.js can arrive before auth-modal.js has loaded, or
+    // not at all on a bad connection, so the prompt waits for the modal and
+    // not the other way round.
+    let asked = false;
+    function ask() {
+      if (asked || window.MagicLabAuth?.getProfile()) return;
+      if (!window.MagicLabModal) { setTimeout(ask, 100); return; }
+      asked = true;
+      // tool pages' "Create a free account" asks for the sign-up tab
+      window.MagicLabModal.open(params.get('mode') === 'signup' ? 'signup' : 'signin');
+      const sub = document.getElementById('ml-modal-sub');
+      if (sub && params.get('mode') !== 'signup') sub.textContent = 'Sign in to continue to that tool.';
+    }
+    let hasSession = false;
+    try { hasSession = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (e) { /* private mode */ }
+    if (hasSession) setTimeout(ask, 10000); else ask();
+
     document.addEventListener('magiclab:auth:ready', ({ detail }) => {
-      if (detail.profile) {
-        if (safeNext) location.replace(safeNext);
-      } else {
-        // tool pages' "Create a free account" asks for the sign-up tab
-        window.MagicLabModal?.open(params.get('mode') === 'signup' ? 'signup' : 'signin');
-        const sub = document.getElementById('ml-modal-sub');
-        if (sub && params.get('mode') !== 'signup') sub.textContent = 'Sign in to continue to that tool.';
-      }
+      if (!detail.profile) ask();
+      else if (safeNext) location.replace(safeNext);
     }, { once: true });
 
     document.addEventListener('magiclab:auth:change', ({ detail }) => {

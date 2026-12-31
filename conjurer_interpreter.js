@@ -136,10 +136,22 @@ function parse(tokens) {
     return (peek().type === TT.KW && ['int','double','long','float','boolean','char','void','String'].includes(v))
         || (peek().type === TT.IDENT);
   };
+  const isEntry = () => check(TT.IDENT, 'Map') && peek(1).type === TT.DOT && peek(2).val === 'Entry';
+  // look-ahead: the place after <...> that starts at off (off itself when there is none), or -1 when it is not a type
+  const generics = off => {
+    if (peek(off).type !== TT.LT) return off;
+    for (let j = off, deep = 0; ; j++) {
+      const k = peek(j);
+      if (k.type === TT.LT) deep++;
+      else if (k.type === TT.GT) { if (!--deep) return j + 1; }
+      else if (![TT.IDENT, TT.COMMA, TT.DOT, TT.LBRACKET, TT.RBRACKET, TT.QUESTION].includes(k.type) && !(k.type === TT.KW && ['int','double','long','float','boolean','char','String','extends','super'].includes(k.val))) return -1;
+    }
+  };
   // look-ahead: is this a var declaration?
   const isVarDecl = () => {
     if (!isType()) return false;
     let j = 1;
+    if (peek().type === TT.IDENT) { if (isEntry()) j = 3; if ((j = generics(j)) < 0) return false; }
     // skip array brackets []
     while (peek(j).type === TT.LBRACKET && peek(j+1).type === TT.RBRACKET) j += 2;
     return peek(j).type === TT.IDENT;
@@ -147,10 +159,26 @@ function parse(tokens) {
 
   function parseType() {
     if (!isType()) throw { message: `Expected a type but got '${peek().val}'`, line: peek().line };
-    const base = tokens[pos++].val;
-    let arr = 0;
+    const line = peek().line, entry = isEntry();
+    let base = tokens[pos++].val, arr = 0;
+    if (entry) { pos += 2; base = 'Map.Entry'; }
+    if (check(TT.LT)) base += parseTypeArgs(line);
     while (check(TT.LBRACKET) && peek(1).type === TT.RBRACKET) { pos += 2; arr++; }
     return arr ? { base, arr } : base;
+  }
+
+  // <String, Integer> as text; <> stays <>
+  function parseTypeArgs(line) {
+    const out = [];
+    expect(TT.LT);
+    if (!check(TT.GT)) do {
+      if (at(TT.QUESTION)) { if (at(TT.KW, 'extends') || at(TT.KW, 'super')) parseType(); out.push('?'); continue; }
+      const t = parseType();
+      if (['int','double','long','float','boolean','char'].includes(t)) throw { message: `unexpected type: a class such as ${Object.keys(BOXES).find(k => BOXES[k] === t)} is needed between < and >, not ${t}`, line };
+      out.push(showType(t));
+    } while (at(TT.COMMA));
+    expect(TT.GT);
+    return `<${out.join(',')}>`;
   }
 
   // ── Statements ──────────────────────────────────────────────────────────
@@ -422,7 +450,8 @@ function parse(tokens) {
     }
     if (t.type === TT.KW && t.val === 'new') {
       pos++;
-      const typeName = tokens[pos++].val;
+      let typeName = tokens[pos++].val;
+      if (check(TT.LT)) typeName += parseTypeArgs(t.line);
       // array: new int[size], new int[r][c] or new int[]{1, 2, 3}
       if (check(TT.LBRACKET)) {
         const dims = [];
@@ -453,14 +482,15 @@ function parse(tokens) {
   // ── Top-level: class definition ──────────────────────────────────────────
   const MODS = ['public','private','protected','static','final','abstract'];
   const parseMods = () => { const m = []; while (check(TT.KW) && MODS.includes(peek().val)) m.push(tokens[pos++].val); return m; };
+  const iface = () => { const n = expect(TT.IDENT).val; if (check(TT.LT)) parseTypeArgs(peek().line); return n; };   // Comparable<Learner>
   function parseClass(outer = null) {
     const cmods = parseMods(), isInterface = at(TT.KW, 'interface');
     if (!isInterface) expect(TT.KW, 'class');
     const name = expect(TT.IDENT).val, ifaces = [];
     let superName = null;
     const cls = { name, outer, isInterface, isAbstract: isInterface || cmods.includes('abstract'), fields: [], methods: [], constructors: [], ifaces };
-    if (at(TT.KW, 'extends')) { if (isInterface) do ifaces.push(expect(TT.IDENT).val); while (at(TT.COMMA)); else superName = expect(TT.IDENT).val; }
-    if (at(TT.KW, 'implements')) do ifaces.push(expect(TT.IDENT).val); while (at(TT.COMMA));
+    if (at(TT.KW, 'extends')) { if (isInterface) do ifaces.push(iface()); while (at(TT.COMMA)); else superName = expect(TT.IDENT).val; }
+    if (at(TT.KW, 'implements')) do ifaces.push(iface()); while (at(TT.COMMA));
     cls.superName = superName;
     expect(TT.LBRACE);
     while (!check(TT.RBRACE) && !check(TT.EOF)) {
@@ -530,6 +560,10 @@ class Dbl { constructor(v, f = false) { this.v = f ? Math.fround(v) : v; this.f 
 class Chr { constructor(code) { this.code = code & 0xffff; } toString() { return String.fromCharCode(this.code); } }
 class Obj { constructor(cls) { this.cls = cls; this.fields = Object.create(null); this.msg = null; } }
 class Native { constructor(cls) { this.cls = cls; } }
+// ArrayList, HashMap ... : the items of a list, or the entries { k, v, h } of a set or map
+class Coll extends Native {
+  constructor(cls, targs) { super(cls); this.targs = targs && targs.length ? targs : null; this.items = []; this.byHash = new Map(); this.mod = 0; this.cap = 16; this.fixed = false; }
+}
 class ClassRef { constructor(name) { this.name = name; } }
 
 const arrayOf  = t => typeof t === 'object' ? { base: t.base, arr: t.arr + 1 } : { base: t, arr: 1 };
@@ -538,6 +572,16 @@ const showType = t => typeof t === 'object' ? t.base + '[]'.repeat(t.arr) : t;
 const makeArr  = (items, t) => { items.t = t; return items; };
 const isNum    = v => typeof v === 'number' || typeof v === 'bigint' || v instanceof Dbl || v instanceof Chr;
 const num      = v => v instanceof Dbl ? v.v : v instanceof Chr ? v.code : Number(v);
+const rawType  = t => typeof t === 'string' && t.includes('<') ? t.slice(0, t.indexOf('<')) : t;
+// 'Map<String,List<Integer>>' → ['String', 'List<Integer>']; 'int[]' → an array type
+const typeArgs = t => {
+  if (typeof t !== 'string' || !t.includes('<')) return [];
+  const out = []; let deep = 0, cur = '';
+  for (const c of t.slice(t.indexOf('<') + 1, -1)) { if (c === ',' && !deep) { out.push(cur); cur = ''; } else { deep += c === '<' ? 1 : c === '>' ? -1 : 0; cur += c; } }
+  if (cur) out.push(cur);
+  return out;
+};
+const readType = t => { let n = 0; while (t.endsWith('[]')) { t = t.slice(0, -2); n++; } return n ? { base: t, arr: n } : t; };
 const kind = v =>
   typeof v === 'number' ? 'int' : typeof v === 'bigint' ? 'long' : typeof v === 'string' ? 'String' : typeof v === 'boolean' ? 'boolean' :
   v instanceof Dbl ? (v.f ? 'float' : 'double') : v instanceof Chr ? 'char' : v == null ? '<null>' : Array.isArray(v) ? showType(v.t || 'Object[]') : v.cls || 'Object';
@@ -552,11 +596,20 @@ const EXC = {
   ArrayIndexOutOfBoundsException: ['IndexOutOfBoundsException', 'java.lang'], StringIndexOutOfBoundsException: ['IndexOutOfBoundsException', 'java.lang'],
   IllegalArgumentException: ['RuntimeException', 'java.lang'], NumberFormatException: ['IllegalArgumentException', 'java.lang'],
   IllegalFormatException: ['IllegalArgumentException', 'java.util'], IllegalFormatConversionException: ['IllegalFormatException', 'java.util'], MissingFormatArgumentException: ['IllegalFormatException', 'java.util'],
+  ConcurrentModificationException: ['RuntimeException', 'java.util'],
   NoSuchElementException: ['RuntimeException', 'java.util'], InputMismatchException: ['NoSuchElementException', 'java.util'],
   IOException: ['Exception', 'java.io'], FileNotFoundException: ['IOException', 'java.io'], InterruptedException: ['Exception', 'java.lang'], CloneNotSupportedException: ['Exception', 'java.lang']
 };
-const STATIC_CLASSES = new Set(['System', 'Math', 'String', 'Arrays', 'Object', ...Object.keys(BOXES)]);
-const NATIVE_CLASSES = new Set(['Scanner', 'Random']);
+const STATIC_CLASSES = new Set(['System', 'Math', 'String', 'Arrays', 'Object', 'Collections', 'List', 'Set', 'Map', ...Object.keys(BOXES)]);
+// class or interface → what it is as well
+const COLL = {
+  ArrayList: ['List', 'Collection', 'Iterable'], List: ['Collection', 'Iterable'], Collection: ['Iterable'], Iterable: [],
+  HashSet: ['Set', 'Collection', 'Iterable'], LinkedHashSet: ['HashSet', 'Set', 'Collection', 'Iterable'], TreeSet: ['Set', 'Collection', 'Iterable'], Set: ['Collection', 'Iterable'],
+  HashMap: ['Map'], LinkedHashMap: ['HashMap', 'Map'], TreeMap: ['Map'], Map: [], 'Map.Entry': [], Iterator: []
+};
+const MAKES = new Set(['ArrayList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'HashMap', 'LinkedHashMap', 'TreeMap']);
+const isMap = c => c.endsWith('Map'), isSet = c => c.endsWith('Set');
+const NATIVE_CLASSES = new Set(['Scanner', 'Random', 'Comparable', ...Object.keys(COLL)]);
 
 const compileError = message => ({ message });          // Java would refuse to compile this
 const javaError = (type, msg = null) => {               // a Java exception that a program can catch
@@ -582,6 +635,7 @@ function dblStr(d) {
 
 // + - * / % with Java's rules for int, long, float and double
 function arith(op, l, r) {
+  if ((l === null && isNum(r)) || (r === null && isNum(l))) throw javaError('NullPointerException');   // an Integer that is null
   if (!isNum(l) || !isNum(r)) throw compileError(`bad operand types for binary operator '${op}': ${kind(l)} and ${kind(r)}`);
   if (l instanceof Dbl || r instanceof Dbl) {
     const a = num(l), b = num(r), f = !((l instanceof Dbl && !l.f) || (r instanceof Dbl && !r.f));
@@ -726,6 +780,8 @@ class JavaInterpreter {
   methodsOf(name, method) { const all = this.chain(name).flatMap(c => c.methods); return method ? all.filter(m => m.name === method) : all; }
   builtinRoot(name) { let c = this.classes[name]; while (c && this.classes[c.superName]) c = this.classes[c.superName]; return c ? c.superName : name; }
   isA(cls, t) {
+    t = rawType(t);
+    if (COLL[cls]) return t === 'Object' || cls === t || COLL[cls].includes(t);
     if (t === 'Object' || cls === t || this.chain(cls).some(c => c.name === t || c.ifaces.includes(t))) return true;
     for (let e = this.builtinRoot(cls); EXC[e]; e = EXC[e][0]) if (e === t) return true;
     return false;
@@ -764,6 +820,7 @@ class JavaInterpreter {
       throw bad(from, t);
     }
     if (v === undefined) throw bad('void', t);
+    if (v === null && this.primitive(t) && node && node.kind !== 'Literal') throw javaError('NullPointerException');
     switch (t) {
       case 'var': case 'Object': return v;
       case 'int': if (typeof v === 'number') return v; if (v instanceof Chr) return v.code; break;
@@ -776,7 +833,13 @@ class JavaInterpreter {
       case 'String': if (typeof v === 'string' || v === null) return v; throw bad(from, t);
       default:
         if (BOXES[t]) { if (v === null || from === BOXES[t] || (typeof v === 'number' && (t === 'Short' || t === 'Byte'))) return v; throw bad(from, t); }
-        if (!this.classes[t] && !EXC[t] && !NATIVE_CLASSES.has(t)) throw noSymbol(`class ${t}`);
+        if (!this.classes[rawType(t)] && !EXC[t] && !NATIVE_CLASSES.has(rawType(t))) throw noSymbol(`class ${rawType(t)}`);
+        if (v instanceof Coll && this.isA(v.cls, t)) {
+          const want = typeArgs(t);
+          if (want.length && !v.targs) v.targs = want;                 // new ArrayList<>() gets its type here
+          if (want.some((w, i) => w !== '?' && v.targs[i] !== undefined && v.targs[i] !== w)) throw bad(`${v.cls}<${v.targs.join(',')}>`, t);
+          return v;
+        }
         if (v === null || ((v instanceof Obj || v instanceof Native) && this.isA(v.cls, t))) return v;
         throw bad(from, t);
     }
@@ -821,6 +884,18 @@ class JavaInterpreter {
       case 'ForEach': {
         const arr = await this.evalExpr(node.iter, env);
         if (arr === null) throw javaError('NullPointerException');
+        if (arr instanceof Coll) {
+          if (isMap(arr.cls)) throw compileError('for-each not applicable to a ' + arr.cls + ': use its keySet(), values() or entrySet()');
+          for (const next = this.walk(arr); next.more();) {
+            this.step();
+            const scope = new Env(env);
+            scope.declare(node.name, node.type, this.coerce(next.next(), node.type, node.iter));
+            const r = await this.execStmt(node.body, scope);
+            if (r === BREAK) return;
+            if (r && r !== CONTINUE) return r;
+          }
+          return;
+        }
         if (!Array.isArray(arr)) throw compileError('for-each not applicable to expression type: ' + kind(arr) + ' is not an array');
         for (let i = 0; i < arr.length; i++) {
           this.step();
@@ -1171,6 +1246,7 @@ class JavaInterpreter {
     }
     if (typeof obj === 'string') return this.stringMethod(obj, name, args);
     if (obj instanceof Obj) return this.callOn(obj, name, args, env);
+    if (obj instanceof Coll) return this.collMethod(obj, name, args, node, env);
     if (obj instanceof Native) return this.nativeMethod(obj, name, args);
     if (Array.isArray(obj)) {
       if (name === 'clone') return makeArr(obj.slice(), obj.t);
@@ -1187,7 +1263,9 @@ class JavaInterpreter {
   }
 
   async evalNewObj(node, env) {
-    const args = await this.evalArgs(node.args, env), name = node.typeName;
+    const args = await this.evalArgs(node.args, env), name = rawType(node.typeName);
+    if (MAKES.has(name) && !this.classes[name]) return this.newColl(name, typeArgs(node.typeName), args);
+    if (COLL[name] && !this.classes[name]) throw compileError(`${name} is abstract; cannot be instantiated`);
     if (this.classes[name]) {
       const c = this.classes[name];
       if (c.isAbstract) throw compileError(`${name} is abstract; cannot be instantiated`);
@@ -1230,6 +1308,12 @@ class JavaInterpreter {
   async strOrNull(v) { return v === null ? null : this.str(v); }
   async str(v) {
     if (v instanceof Obj) { const s = await this.callOn(v, 'toString', [], this._lastEnv); return s === null ? 'null' : s; }
+    if (v instanceof Coll) {
+      const out = [], self = x => x === v ? '(this Collection)' : this.str(x);
+      for (const x of this.sorted(v)) out.push(isMap(v.cls) ? await self(x.k) + '=' + await self(x.v) : await self(v.set ? x.k : x));
+      return isMap(v.cls) ? `{${out.join(', ')}}` : `[${out.join(', ')}]`;
+    }
+    if (v instanceof Native && v.cls === 'Map.Entry') return await this.str(v.e.k) + '=' + await this.str(v.e.v);
     return this.show(v);
   }
   arrName(v) { const code = { int: 'I', double: 'D', char: 'C', boolean: 'Z', long: 'J', float: 'F', short: 'S', byte: 'B' }[v.t.base]; return '['.repeat(v.t.arr) + (code || `L${v.t.base === 'String' ? 'java.lang.String' : v.t.base};`) + '@' + this.hash(v).toString(16); }
@@ -1250,9 +1334,234 @@ class JavaInterpreter {
   // for the variable inspector: the variables of main when the program ended
   variables() {
     const text = v => Array.isArray(v) ? '[' + v.slice(0, 8).map(text).join(', ') + (v.length > 8 ? ', ...' : '') + ']' :
+      v instanceof Coll ? (l => (isMap(v.cls) ? '{' : '[') + l.slice(0, 8).map(x => isMap(v.cls) ? text(x.k) + '=' + text(x.v) : text(v.set ? x.k : x)).join(', ') + (l.length > 8 ? ', ...' : '') + (isMap(v.cls) ? '}' : ']'))(this.sorted(v)) :
       v instanceof Obj ? (Object.keys(v.fields).length ? v.cls + ' { ' + Object.values(v.fields).map(f => f.name + ' = ' + (f.v instanceof Obj ? f.v.cls : text(f.v))).join(', ') + ' }' : v.cls) : v === undefined ? 'no value yet' : this.show(v);
     const env = this._lastEnv, main = env && this.classes[env.frame.cls].methods.find(m => m.name === 'main');
     return env ? Object.values(env.vars).filter(x => !main.params[0] || x.name !== main.params[0].name).map(x => ({ name: x.name, type: showType(x.t), text: text(x.v) })) : [];
+  }
+
+  // ── ArrayList, HashMap and the other collections ─────────────────────────
+  async newColl(name, targs, args) {
+    const c = new Coll(name, targs), from = args[0]; c.set = isSet(name);
+    if (from === null) throw javaError('NullPointerException');
+    if (typeof from === 'number') { if (from < 0) throw javaError('IllegalArgumentException', `Illegal ${name === 'ArrayList' ? 'Capacity' : 'initial capacity'}: ${from}`); while (c.cap < from) c.cap *= 2; if (from <= 8 && name !== 'ArrayList') { c.cap = 1; while (c.cap < from) c.cap *= 2; } }
+    else if (from instanceof Coll) {
+      if (isMap(name) !== isMap(from.cls)) throw bad(from.cls, name);
+      if (!c.targs) c.targs = from.targs;
+      const n = from.items.length, want = isMap(name) ? n / 0.75 + 1 : Math.max(Math.trunc(n / 0.75) + 1, 16);
+      if (n) { c.cap = 1; while (c.cap < Math.trunc(want)) c.cap *= 2; }
+      for (const x of this.sorted(from)) await (isMap(name) ? this.put(c, x.k, x.v) : this.addTo(c, from.set ? x.k : x));
+    } else if (args.length) throw noSymbol(`constructor ${name}(${args.map(kind).join(',')})`);
+    return c;
+  }
+  elem(c, v, i = 0, node) { return c.targs && c.targs[i] !== undefined && c.targs[i] !== '?' ? this.coerce(v, readType(c.targs[i]), node) : v; }
+
+  async hashOf(v) {
+    if (v === null) return 0;
+    if (typeof v === 'string') return this.stringMethod(v, 'hashCode', []);
+    if (typeof v === 'boolean') return v ? 1231 : 1237;
+    if (typeof v === 'bigint') return Number(BigInt.asIntN(32, v ^ (BigInt.asUintN(64, v) >> 32n)));
+    if (v instanceof Dbl) { const d = new DataView(new ArrayBuffer(8)); if (v.f) { d.setFloat32(0, v.v); return d.getInt32(0); } d.setFloat64(0, v.v); return d.getInt32(0) ^ d.getInt32(4); }
+    if (isNum(v)) return num(v);
+    if (v instanceof Obj) return this.callOn(v, 'hashCode', [], this._lastEnv);
+    if (v instanceof Coll) {
+      let h = isMap(v.cls) || v.set ? 0 : 1;
+      for (const x of v.items) h = isMap(v.cls) ? (h + (await this.hashOf(x.k) ^ await this.hashOf(x.v))) | 0 : v.set ? (h + await this.hashOf(x.k)) | 0 : (Math.imul(31, h) + await this.hashOf(x)) | 0;
+      return h;
+    }
+    return this.hash(v);
+  }
+  // a.equals(b)
+  async equal(a, b) {
+    if (a === null || b === null) return a === b;
+    if (a instanceof Obj) return this.callOn(a, 'equals', [b], this._lastEnv);
+    if (isNum(a) || typeof a !== 'object') return kind(a) === kind(b) && (isNum(a) ? num(a) === num(b) && (typeof a !== 'bigint' || a === b) : a === b);
+    if (a === b) return true;
+    if (!(a instanceof Coll) || !(b instanceof Coll) || isMap(a.cls) !== isMap(b.cls) || !!a.set !== !!b.set || a.items.length !== b.items.length) return false;
+    for (let i = 0; i < a.items.length; i++) {
+      const x = a.items[i];
+      if (isMap(a.cls)) { const e = await this.entry(b, x.k); if (!e || !await this.equal(x.v, e.v)) return false; }
+      else if (a.set ? !await this.entry(b, x.k) : !await this.equal(x, b.items[i])) return false;
+    }
+    return true;
+  }
+  // Java's natural order
+  async compare(a, b) {
+    this.step();
+    if (a === null || b === null) throw javaError('NullPointerException');
+    if (typeof a === 'string' && typeof b === 'string') return a < b ? -1 : a > b ? 1 : 0;
+    if (isNum(a) && isNum(b)) return num(a) - num(b);
+    if (a instanceof Obj && this.isA(a.cls, 'Comparable')) return this.callOn(a, 'compareTo', [b], this._lastEnv);
+    if (typeof a === 'boolean' && typeof b === 'boolean') return a - b;
+    throw compileError(`${kind(a)} has no order: let the class implement Comparable<${kind(a)}> and write compareTo()`);
+  }
+  async sortList(list) {                                   // a stable merge sort, as in Java
+    if (list.length < 2) return list;
+    const m = list.length >> 1, a = await this.sortList(list.slice(0, m)), b = await this.sortList(list.slice(m)), out = [];
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) out.push(await this.compare(a[i], b[j]) <= 0 ? a[i++] : b[j++]);
+    return out.concat(a.slice(i), b.slice(j));
+  }
+  // the order in which Java walks through it: a HashMap by hash, a TreeMap is kept sorted, the others as added
+  sorted(c) {
+    if (!/^Hash/.test(c.cls)) return c.items;
+    const spot = e => (e.h ^ (e.h >>> 16)) & (c.cap - 1);
+    return c.items.map((e, i) => [spot(e), i, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  }
+  async entry(c, k) {
+    if (c.cls.startsWith('Tree')) { for (const e of c.items) if (!await this.compare(k, e.k)) return e; return null; }
+    for (const e of c.byHash.get(await this.hashOf(k)) || []) if (await this.equal(k, e.k)) return e;
+    return null;
+  }
+  async put(c, k, v) {
+    const old = await this.entry(c, k);
+    if (old) { const was = old.v; old.v = v; return was; }
+    if (c.cls.startsWith('Tree')) {
+      await this.compare(k, k);
+      let i = 0; while (i < c.items.length && await this.compare(c.items[i].k, k) < 0) i++;
+      c.items.splice(i, 0, { k, v });
+    } else {
+      const h = await this.hashOf(k), e = { k, v, h };
+      c.items.push(e); c.byHash.set(h, (c.byHash.get(h) || []).concat(e));
+      while (c.items.length > c.cap * 0.75) c.cap *= 2;
+    }
+    c.mod++; return null;
+  }
+  drop(c, e) {
+    c.items.splice(c.items.indexOf(e), 1); c.mod++;
+    if (c.byHash.has(e.h)) c.byHash.set(e.h, c.byHash.get(e.h).filter(x => x !== e));
+  }
+  async addTo(c, v) {
+    if (!c.set) { c.items.push(v); c.mod++; return true; }
+    if (await this.entry(c, v)) return false;
+    await this.put(c, v, true); return true;
+  }
+  // one step at a time, with Java's error when the collection changes on the way
+  walk(c) {
+    const src = c.of || c, list = c.set || c.of ? this.sorted(c).slice() : null;
+    let i = 0, mod = src.mod, last;
+    return {
+      more: () => i !== (list ? list.length : c.items.length),
+      next: () => {
+        if (src.mod !== mod) throw javaError('ConcurrentModificationException');
+        if (i >= (list ? list.length : c.items.length)) throw javaError('NoSuchElementException');
+        last = i++; return list ? (c.set ? list[last].k : list[last]) : c.items[last];
+      },
+      remove: async () => {
+        if (last === undefined) throw javaError('IllegalStateException');
+        if (!list) { c.items.splice(last, 1); src.mod++; i = last; }
+        else { const e = c.of ? c.entries[last] : list[last]; this.drop(src, e); }
+        mod = src.mod; last = undefined;
+      }
+    };
+  }
+  // a list or set of values made from a map: keySet(), values(), entrySet()
+  view(map, what) {
+    const c = new Coll('ArrayList', map.targs && (what === 'keySet' ? [map.targs[0]] : what === 'values' ? [map.targs[1]] : [`Map.Entry<${map.targs.join(',')}>`]));
+    c.entries = this.sorted(map).slice();
+    c.items = c.entries.map(e => { if (what === 'keySet') return e.k; if (what === 'values') return e.v; const n = new Native('Map.Entry'); n.e = e; n.map = map; return n; });
+    c.of = map; c.fixed = 'view'; c.cls = what === 'values' ? 'Collection' : 'Set';
+    return c;
+  }
+
+  async collMethod(c, name, args, node, env) {
+    const L = c.items, n = args.length, a = args[0], no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${c.cls}`);
+    const at = (i, max = L.length - 1) => { i = this.coerce(i, 'int', node.args[0]); if (i < 0 || i > max) throw javaError('IndexOutOfBoundsException', max === L.length ? `Index: ${i}, Size: ${L.length}` : `Index ${i} out of bounds for length ${L.length}`); return i; };
+    const coll = v => { if (v === null) throw javaError('NullPointerException'); if (!(v instanceof Coll) || isMap(v.cls)) throw bad(kind(v), 'Collection'); return this.sorted(v).map(x => v.set ? x.k : x); };
+    const list = this.isA(c.cls, 'List');
+    if (name === 'size' && !n) return L.length;
+    if (name === 'isEmpty' && !n) return !L.length;
+    if (name === 'toString' && !n) return this.str(c);
+    if (name === 'hashCode' && !n) return this.hashOf(c);
+    if (name === 'equals' && n === 1) return this.equal(c, a);
+    if (name === 'getClass' && !n) { const k = new Native('Class'); k.of = c.cls; return k; }
+    if (c.fixed && (c.fixed !== 'sized' || !['set'].includes(name)) && ['add', 'addAll', 'remove', 'removeAll', 'retainAll', 'clear', 'set', 'put', 'putAll', 'putIfAbsent'].includes(name)) {
+      if (c.fixed === 'view') throw compileError(`${name}() on the keys or values of a map does not work here: change the map itself`);
+      throw javaError('UnsupportedOperationException');
+    }
+    if (name === 'clear' && !n) { L.length = 0; c.byHash.clear(); c.mod++; return undefined; }
+
+    if (isMap(c.cls)) {
+      const key = () => { if (a === null && c.cls === 'TreeMap') throw javaError('NullPointerException'); return this.entry(c, a); };
+      switch (name + n) {
+        case 'put2': return this.put(c, this.elem(c, a, 0, node.args[0]), this.elem(c, args[1], 1, node.args[1]));
+        case 'putIfAbsent2': { const e = await key(); if (e && e.v !== null) return e.v; await this.put(c, this.elem(c, a), this.elem(c, args[1], 1)); return null; }
+        case 'putAll1': if (!(a instanceof Coll) || !isMap(a.cls)) throw bad(kind(a), 'Map'); for (const e of this.sorted(a)) await this.put(c, this.elem(c, e.k), this.elem(c, e.v, 1)); return undefined;
+        case 'get1': { const e = await key(); return e ? e.v : null; }
+        case 'getOrDefault2': { const e = await key(); return e ? e.v : this.elem(c, args[1], 1, node.args[1]); }
+        case 'containsKey1': return !!await key();
+        case 'containsValue1': for (const e of L) if (await this.equal(a, e.v)) return true; return false;
+        case 'remove1': { const e = await key(); if (!e) return null; this.drop(c, e); return e.v; }
+        case 'keySet0': case 'values0': case 'entrySet0': return this.view(c, name);
+        case 'firstKey0': case 'lastKey0': if (c.cls !== 'TreeMap') break; if (!L.length) throw javaError('NoSuchElementException'); return L[name === 'firstKey' ? 0 : L.length - 1].k;
+      }
+      throw no();
+    }
+
+    switch (name + n) {
+      case 'contains1': if (c.set) return !!await this.entry(c, a); for (const x of L) if (await this.equal(a, x)) return true; return false;
+      case 'containsAll1': for (const x of coll(a)) if (!await this.collMethod(c, 'contains', [x], node, env)) return false; return true;
+      case 'iterator0': { const it = new Native('Iterator'); it.walk = this.walk(c); return it; }
+      case 'add1': return this.addTo(c, this.elem(c, a, 0, node.args[0]));
+      case 'addAll1': { let any = false; for (const x of coll(a)) any = await this.addTo(c, this.elem(c, x)) || any; return any; }
+      case 'removeAll1': case 'retainAll1': {
+        const keep = name === 'retainAll', other = a, was = L.length; coll(a);
+        for (const x of L.slice()) if (await this.collMethod(other, 'contains', [c.set ? x.k : x], node, env) !== keep) { if (c.set) this.drop(c, x); else L.splice(L.indexOf(x), 1); }
+        if (L.length !== was) c.mod++; return L.length !== was;
+      }
+      case 'toArray0': return makeArr(coll(c), { base: 'Object', arr: 1 });
+      case 'toArray1': if (!Array.isArray(a)) break; return makeArr(coll(c), a.t);
+      case 'first0': case 'last0': if (c.cls !== 'TreeSet') break; if (!L.length) throw javaError('NoSuchElementException'); return L[name === 'first' ? 0 : L.length - 1].k;
+      case 'remove1': {
+        if (c.set) { const e = await this.entry(c, a); if (e) this.drop(c, e); return !!e; }
+        if (!list) break;
+        // remove(2) takes out place 2; remove("Sam") and remove(Integer.valueOf(2)) take out that item
+        const arg = node.args[0], boxed = arg.kind === 'Cast' ? !this.primitive(arg.type) : arg.kind === 'MethodCall' ? arg.method === 'valueOf' || (arg.method === 'get' && !(await this.evalExpr(arg.obj, env) instanceof Obj)) :
+          arg.kind === 'Var' ? !this.primitive((this.lookup(arg.name, env) || {}).t) : false;
+        if ((typeof a === 'number' || a instanceof Chr) && !boxed) { c.mod++; return L.splice(at(a), 1)[0]; }
+        for (let i = 0; i < L.length; i++) if (await this.equal(a, L[i])) { L.splice(i, 1); c.mod++; return true; }
+        return false;
+      }
+    }
+    if (list) switch (name + n) {
+      case 'get1': return L[at(a)];
+      case 'set2': { const i = at(a), was = L[i]; L[i] = this.elem(c, args[1], 0, node.args[1]); return was; }
+      case 'add2': L.splice(at(a, L.length), 0, this.elem(c, args[1], 0, node.args[1])); c.mod++; return undefined;
+      case 'addAll2': L.splice(at(a, L.length), 0, ...coll(args[1]).map(x => this.elem(c, x))); c.mod++; return coll(args[1]).length > 0;
+      case 'indexOf1': for (let i = 0; i < L.length; i++) if (await this.equal(a, L[i])) return i; return -1;
+      case 'lastIndexOf1': for (let i = L.length; i--;) if (await this.equal(a, L[i])) return i; return -1;
+      case 'subList2': {
+        const [from, to] = args.map(x => this.coerce(x, 'int'));
+        if (from < 0) throw javaError('IndexOutOfBoundsException', `fromIndex = ${from}`); if (to > L.length) throw javaError('IndexOutOfBoundsException', `toIndex = ${to}`); if (from > to) throw javaError('IllegalArgumentException', `fromIndex(${from}) > toIndex(${to})`);
+        const s = new Coll('ArrayList', c.targs); s.items = L.slice(from, to); return s;
+      }
+      case 'sort1': if (a !== null) break; L.splice(0, L.length, ...await this.sortList(L)); c.mod++; return undefined;
+    }
+    throw no();
+  }
+
+  async collections(cls, name, args, no) {
+    const c = args[0], make = (items, fixed) => { const l = new Coll('ArrayList'); l.items = items; l.fixed = fixed; const k = new Set(items.map(kind)); if (k.size === 1 && !k.has('<null>')) l.targs = [Object.keys(BOXES).find(b => BOXES[b] === [...k][0]) || [...k][0]]; return l; };
+    const items = args.length === 1 && Array.isArray(c) && !this.primitive(c.t.base) ? c.slice() : args;
+    if (cls === 'Arrays') return make(items, 'sized');
+    if (cls === 'List' && name === 'of') { if (items.includes(null)) throw javaError('NullPointerException'); return make(items, 'all'); }
+    if (cls === 'List' && name === 'copyOf' && c instanceof Coll) return make(this.sorted(c).map(x => c.set ? x.k : x), 'all');
+    if (cls !== 'Collections') throw no();
+    if (c === null) throw javaError('NullPointerException');
+    if (!(c instanceof Coll) || isMap(c.cls)) throw no();
+    const L = c.items, vals = this.sorted(c).map(x => c.set ? x.k : x), key = name + args.length;
+    if (key === 'max1' || key === 'min1') { if (!L.length) throw javaError('NoSuchElementException'); let best = vals[0]; for (const v of vals.slice(1)) { const d = await this.compare(v, best); if (name === 'max' ? d > 0 : d < 0) best = v; } return best; }
+    if (key === 'frequency2') { let k = 0; for (const v of vals) if (await this.equal(v, args[1])) k++; return k; }
+    if (!this.isA(c.cls, 'List')) throw no();
+    if (c.fixed === 'all' && ['sort', 'reverse', 'shuffle', 'swap'].includes(name)) throw javaError('UnsupportedOperationException');
+    if (key === 'sort1') { L.splice(0, L.length, ...await this.sortList(L)); c.mod++; return undefined; }
+    if (key === 'reverse1') { L.reverse(); return undefined; }
+    if (key === 'shuffle1' || key === 'shuffle2') {
+      const rnd = args[1] || await this.evalNewObj({ typeName: 'Random', args: [] }, this._lastEnv);
+      for (let i = L.length; i > 1; i--) { const j = await this.nativeMethod(rnd, 'nextInt', [i]); [L[i - 1], L[j]] = [L[j], L[i - 1]]; } return undefined;
+    }
+    if (key === 'swap3') { const [i, j] = args.slice(1).map(x => this.coerce(x, 'int')); for (const x of [i, j]) if (x < 0 || x >= L.length) throw javaError('IndexOutOfBoundsException', `Index ${x} out of bounds for length ${L.length}`); [L[i], L[j]] = [L[j], L[i]]; return undefined; }
+    throw no();
   }
 
   // ── Built-in classes ─────────────────────────────────────────────────────
@@ -1265,7 +1574,12 @@ class JavaInterpreter {
       if (name === 'flush') return undefined;
     }
     if (o.cls === 'Class') { if (name === 'getSimpleName') return o.of; if (name === 'getName') return this.fullName(o.of); }
-    if (o.cls === 'Scanner') return this.scannerMethod(o, name);
+    if (o.cls === 'Scanner') return this.scannerMethod(o, name, args);
+    if (o.cls === 'Map.Entry') {
+      if (name === 'getKey') return o.e.k; if (name === 'getValue') return o.e.v; if (name === 'toString') return this.str(o);
+      if (name === 'setValue' && args.length === 1) { const was = o.e.v; o.e.v = this.elem(o.map, args[0], 1); return was; }
+    }
+    if (o.cls === 'Iterator') { if (name === 'hasNext') return o.walk.more(); if (name === 'next') return o.walk.next(); if (name === 'remove') return o.walk.remove(); }
     if (o.cls === 'Random') {
       const next = bits => { o.seed = (o.seed * 0x5DEECE66Dn + 0xBn) & ((1n << 48n) - 1n); return Number(BigInt.asIntN(32, o.seed >> BigInt(48 - bits))); };
       if (name === 'nextInt') {
@@ -1289,9 +1603,26 @@ class JavaInterpreter {
   }
 
   // Like Java, nextInt() leaves the Enter key waiting for the next nextLine()
-  async scannerMethod(s, name) {
-    const more = async () => { if (s.fixed) { if (s.done) return false; s.done = true; s.buf += '\n'; return true; } s.buf += String(await this.inputFn('Input:')) + '\n'; this.step(); return true; };
+  async scannerMethod(s, name, args = []) {
+    if (name === 'useDelimiter' && args.length === 1) { s.delim = this.regex(args[0]).source; return s; }
+    const more = async () => { if (s.fixed) { if (s.done || !s.buf || s.delim) return false; s.done = true; s.buf += '\n'; return true; } s.buf += String(await this.inputFn('Input:')) + '\n'; this.step(); return true; };
+    // after useDelimiter: skip one delimiter, then read up to the next one
+    const piece = async take => {
+      const skip = new RegExp('^(?:' + s.delim + ')'), find = new RegExp(s.delim, 'g');
+      for (;;) {
+        const m = skip.exec(s.buf), from = m ? m[0].length : 0;
+        let hit = null; find.lastIndex = from;
+        while ((hit = find.exec(s.buf)) && !hit[0].length) { if (hit.index > from) break; find.lastIndex++; }
+        if ((hit && from < s.buf.length) || !await more()) {
+          if (from >= s.buf.length) { if (take) throw javaError('NoSuchElementException'); return null; }
+          const end = hit ? hit.index : s.buf.length, t = s.buf.slice(from, end);
+          if (take) s.buf = s.buf.slice(end);
+          return t;
+        }
+      }
+    };
     const token = async take => {
+      if (s.delim) return piece(take);
       for (;;) {
         const m = /^\s*(\S+)(?=\s)/.exec(s.buf);
         if (m) { if (take) s.buf = s.buf.slice(m[0].length); return m[1]; }
@@ -1387,6 +1718,7 @@ class JavaInterpreter {
 
   async staticMethod(cls, name, args) {
     const a = args[0], b = args[1], no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${cls}`);
+    if (['Collections', 'List', 'Set', 'Map'].includes(cls) || (cls === 'Arrays' && name === 'asList')) return this.collections(cls, name, args, no);
     if (cls === 'Math') {
       const d = i => this.coerce(args[i], 'double').v, one = ['sqrt', 'floor', 'ceil', 'log', 'log10', 'exp', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'cbrt'];
       if (one.includes(name) && args.length === 1) return new Dbl(Math[name](d(0)));
@@ -1453,7 +1785,7 @@ class JavaInterpreter {
     if (cls === 'String') {
       if (name === 'valueOf' || name === 'copyValueOf') return Array.isArray(a) && showType(a.t) === 'char[]' ? a.join('') : this.str(a);
       if (name === 'format') return this.format(args);
-      if (name === 'join') { const parts = Array.isArray(b) ? b : args.slice(1), out = []; for (const p of parts) out.push(await this.str(p)); return out.join(this.need(a)); }
+      if (name === 'join') { const parts = Array.isArray(b) ? b : b instanceof Coll ? this.sorted(b).map(x => b.set ? x.k : x) : args.slice(1), out = []; for (const p of parts) out.push(await this.str(p)); return out.join(this.need(a)); }
       throw no();
     }
     if (cls === 'System') {

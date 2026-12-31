@@ -159,6 +159,7 @@ for (const [d, glob, pre] of [['science-sage', 'SS_LESSON_INDEX', 'sc'], ['tech-
   const w = {}; vm.runInNewContext(read(d + '/lesson-index.js'), { window: w });
   for (const [g, m] of Object.entries(w[glob])) for (const [k, name] of Object.entries(m)) {
     const [strand, file] = k.split('/'), f = `${d}/gr${g}/${k}.html`; if (!fs.existsSync(ROOT + f)) continue;
+    if (pre === 'te' && +g === 7) continue; // six questions a topic and no learner answers to reply to yet: too few for a check
     const S = pre === 'te' ? ['technology', 'Technology'] : +g <= 6 ? ['nst', 'Natural Sciences and Technology'] : +g <= 9 ? ['ns', 'Natural Sciences'] : strand === 'life' ? ['life', 'Life Sciences'] : ['physical', 'Physical Sciences'];
     const deck = cards[`${d}/gr${g}/${k}`] || [];
     add(S[0], S[1], +g, 'Grade ' + g, S[0] === 'life' ? 'Topics' : STR[strand] || strand, { id: `${pre}-${g}-${file}`, name: plain(name), q: [...lessonQuestions(f), ...(bank[f] || [])], deck, cards: deck.length ? null : callouts(read(f)).map(t => ['', t]), lessons: [{ t: plain(name), u: '/' + f }] });

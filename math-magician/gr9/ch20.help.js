@@ -32,7 +32,7 @@ MMHelp.add(9, 20, {
     ["K","m4:1","The gradient is the coefficient of x.","Die gradiënt is die koëffisiënt van x.",["y = −2x + 5 → m = −2"],["y = −2x + 5 → m = −2"]],
     ["R","m4:3","Find m; c is the y-intercept.","Vind m; c is die y-afsnit.",["m = (8 − 2) ÷ (3 − 0) = 2","c = 2 → y = 2x + 2"],["m = (8 − 2) ÷ (3 − 0) = 2","c = 2 → y = 2x + 2"]],
     ["C","m4:2","Substitute the point into y = 2x + c.","Vervang die punt in y = 2x + c.",["1 = 2(3) + c","c = −5 → y = 2x − 5"],["1 = 2(3) + c","c = −5 → y = 2x − 5"]],
-    ["P","i:-1.5","Find the equation first, then set y = 0.","Vind eers die vergelyking en stel dan y = 0.",["m = (15 − 7) ÷ (6 − 2) = 2 → 7 = 2(2) + c → c = 3","y = 2x + 3 = 0 → x = −1.5"],["m = (15 − 7) ÷ (6 − 2) = 2 → 7 = 2(2) + c → c = 3","y = 2x + 3 = 0 → x = −1,5"]]
+    ["P","i:-1.5","Find the equation first, then set y = 0.","Vind eers die vergelyking en stel dan y = 0.",["m = (15 − 7) ÷ (6 − 2) = 2 → 7 = 2(2) + c → c = 3","y = 2x + 3 = 0 → x = −1,5"],["m = (15 − 7) ÷ (6 − 2) = 2 → 7 = 2(2) + c → c = 3","y = 2x + 3 = 0 → x = −1,5"]]
   ],
   "2005": [
     ["K","m4:1","Parallel lines have the same gradient.","Ewewydige lyne het dieselfde gradiënt.",["m = −3 → y = −3x − 7"],["m = −3 → y = −3x − 7"]],
@@ -40,6 +40,6 @@ MMHelp.add(9, 20, {
     ["K","m4:1","The graph turns from going down to going up.","Die grafiek draai van afgaan na opgaan.",["That lowest turning point is a minimum."],["Daardie laagste draaipunt is 'n minimum."]],
     ["K","i:0","A horizontal line does not rise.","'n Horisontale lyn styg nie.",["Change in y = 0, so m = 0."],["Verandering in y = 0, dus m = 0."]],
     ["R","i:5","Substitute (1 ; 7).","Vervang (1 ; 7).",["7 = 2(1) + c","c = 5"],["7 = 2(1) + c","c = 5"]],
-    ["P","i:1.5","They meet where the two graphs cross.","Hulle ontmoet waar die twee grafieke sny.",["Tom: d = 4t; Sam: d = 12(t − 1)","4t = 12t − 12 → 8t = 12 → t = 1.5 h (both 6 km from home)"],["Tom: d = 4t; Sam: d = 12(t − 1)","4t = 12t − 12 → 8t = 12 → t = 1,5 h (albei 6 km van die huis af)"]]
+    ["P","i:1.5","They meet where the two graphs cross.","Hulle ontmoet waar die twee grafieke sny.",["Tom: d = 4t; Sam: d = 12(t − 1)","4t = 12t − 12 → 8t = 12 → t = 1,5 h (both 6 km from home)"],["Tom: d = 4t; Sam: d = 12(t − 1)","4t = 12t − 12 → 8t = 12 → t = 1,5 h (albei 6 km van die huis af)"]]
   ]
 });

@@ -18,7 +18,7 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title">📖 Rational numbers (ℚ)</div>
             <p>A number is <strong>rational</strong> if it can be written as <span class="math">p/q</span> where p, q ∈ ℤ and q ≠ 0.<br>
             This includes: integers, fractions, terminating decimals, and <em>recurring</em> decimals.<br>
-            Examples: <span class="math">3, −7, ½, 0.75, 0.3̄</span></p>
+            Examples: <span class="math">3; −7; ½; 0,75; 0,3̄</span></p>
           </div>
 
           <div class="def-box">
@@ -40,7 +40,7 @@ MathMagician.registerChapter(1, {
             <p><strong>(a)</strong> <span class="math">√49</span> → 7 ✓ (rational — perfect square)<br>
             <strong>(b)</strong> <span class="math">√50</span> → <span class="math">√(25 × 2) = 5√2</span> (irrational surd)<br>
             <strong>(c)</strong> <span class="math">√(4/9)</span> → <span class="math">2/3</span> (rational)<br>
-            <strong>(d)</strong> <span class="math">0.121212…</span> → rational (recurring decimal = 12/99 = 4/33)</p>
+            <strong>(d)</strong> <span class="math">0,121212…</span> → rational (recurring decimal = 12/99 = 4/33)</p>
           </div>
 
           <div class="def-box">
@@ -106,7 +106,7 @@ MathMagician.registerChapter(1, {
         {
           type: "mc",
           text: "Which of the following is an irrational number?",
-          options: ["0.625", "√36", "√11", "−¾"],
+          options: ["0,625", "√36", "√11", "−¾"],
           answer: 2,
           topic: "Real numbers & surds"
         },
@@ -704,7 +704,7 @@ MathMagician.registerChapter(1, {
         text: "Classify each of the following as rational or irrational. If rational, write as a fraction in simplest form.",
         parts: [
           { label: "a", text: "√144", marks: 1 },
-          { label: "b", text: "0.363636…", marks: 2 },
+          { label: "b", text: "0,363636…", marks: 2 },
           { label: "c", text: "π − 3", marks: 1 },
           { label: "d", text: "√(8/2)", marks: 2 }
         ]

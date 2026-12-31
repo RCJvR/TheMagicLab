@@ -126,7 +126,7 @@ MathMagician.registerChapter(3, {
       },
       questions: [
         { type: "mc", text: "Skryf 0,375 as 'n breuk in eenvoudigste vorm:", options: ["375/1000", "3/8", "37/100", "7/20"], answer: 1, topic: "Desimale" },
-        { type: "input", text: "Skakel 7/8 om na 'n desimaal.", answer: "0.875", topic: "Desimale" },
+        { type: "input", text: "Skakel 7/8 om na 'n desimaal.", answer: "0,875", topic: "Desimale" },
         { type: "mc", text: "Skryf 0,2̇ (= 0,222̇) as 'n breuk:", options: ["2/9", "1/5", "2/10", "2/99"], answer: 0, topic: "Desimale" },
         { type: "input", text: "Skakel 0,45 om na 'n persentasie.", answer: "45", topic: "Desimale" },
         { type: "mc", text: "Watter desimaal is ekwivalent aan 5/12?", options: ["0,416̇", "0,41̇6̇", "0,4166̇", "Beide a) en c)"], answer: 3, topic: "Desimale" },
@@ -163,8 +163,8 @@ MathMagician.registerChapter(3, {
       questions: [
         {"type": "input", "text": "Bereken (3/5)². Gee 'n breuk.", "answer": "9/25", "altAnswers": ["0.36", "0,36"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
         {"type": "input", "text": "Bereken √(36/121). Gee 'n breuk.", "answer": "6/11", "topic": "Kwadrate, derdemagte en wortels van breuke"},
-        {"type": "input", "text": "Bereken (0,2)³.", "answer": "0.008", "altAnswers": ["0,008"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
-        {"type": "input", "text": "Bereken √0,49.", "answer": "0.7", "altAnswers": ["0,7"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
+        {"type": "input", "text": "Bereken (0,2)³.", "answer": "0,008", "altAnswers": ["0,008"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
+        {"type": "input", "text": "Bereken √0,49.", "answer": "0,7", "altAnswers": ["0,7"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
         {"type": "mc", "text": "∛(−27/64) =", "options": ["−3/4", "3/4", "−9/16", "nie reëel nie"], "answer": 0, "topic": "Kwadrate, derdemagte en wortels van breuke"},
         {"type": "input", "text": "Bereken √(6 1/4). Gee 'n gemengde getal of 'n desimale breuk.", "answer": "2 1/2", "altAnswers": ["2.5", "2,5", "5/2"], "topic": "Kwadrate, derdemagte en wortels van breuke"},
         {"type": "mc", "text": "Watter een is die grootste?", "options": ["0,6²", "0,6³", "√0,64", "0,6"], "answer": 2, "topic": "Kwadrate, derdemagte en wortels van breuke"},
@@ -230,7 +230,7 @@ MathMagician.registerChapter(3, {
         {"type": "input", "text": "Bereken 2 1/2 ÷ 1 1/4.", "answer": "2", "topic": "Hfst 3 Eksamenfokus"},
         {"type": "input", "text": "Bereken 3/4 van 2/9. Gee 'n breuk in eenvoudigste vorm.", "answer": "1/6", "topic": "Hfst 3 Eksamenfokus"},
         {"type": "mc", "text": "0,36 herhalend (0,363636…) as 'n breuk is:", "options": ["9/25", "36/100", "4/11", "1/3"], "answer": 2, "topic": "Hfst 3 Eksamenfokus"},
-        {"type": "input", "text": "Bereken 1,2 × 0,05.", "answer": "0.06", "altAnswers": ["0,06"], "topic": "Hfst 3 Eksamenfokus"},
+        {"type": "input", "text": "Bereken 1,2 × 0,05.", "answer": "0,06", "altAnswers": ["0,06"], "topic": "Hfst 3 Eksamenfokus"},
         {"type": "input", "text": "Bereken (1/2)² + √(1/9). Gee 'n breuk.", "answer": "7/12", "topic": "Hfst 3 Eksamenfokus"},
         {"type": "input", "text": "'n Selfoon van R1 500 word met 12% opgemerk. Wat is die nuwe prys? (R)", "answer": "1680", "topic": "Hfst 3 Eksamenfokus"},
         { type: "input", text: "'n Watertenk is 3/5 vol. Nadat 24 liter gebruik is, is dit 1/3 vol. Hoeveel liter hou die vol tenk?", answer: "90", topic: "Hfst 3 Eksamenfokus" }

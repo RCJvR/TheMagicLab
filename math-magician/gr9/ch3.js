@@ -126,7 +126,7 @@ MathMagician.registerChapter(3, {
       },
       questions: [
         { type: "mc", text: "Write 0,375 as a fraction in simplest form:", options: ["375/1000", "3/8", "37/100", "7/20"], answer: 1, topic: "Decimals" },
-        { type: "input", text: "Convert 7/8 to a decimal.", answer: "0.875", topic: "Decimals" },
+        { type: "input", text: "Convert 7/8 to a decimal.", answer: "0,875", topic: "Decimals" },
         { type: "mc", text: "Express 0,2̇ (= 0,222̇) as a fraction:", options: ["2/9", "1/5", "2/10", "2/99"], answer: 0, topic: "Decimals" },
         { type: "input", text: "Convert 0,45 to a percentage.", answer: "45", topic: "Decimals" },
         { type: "mc", text: "Which decimal is equivalent to 5/12?", options: ["0,416̇", "0,41̇6̇", "0,4166̇", "Both a) and c)"], answer: 3, topic: "Decimals" },
@@ -163,8 +163,8 @@ MathMagician.registerChapter(3, {
       questions: [
         {"type": "input", "text": "Calculate (3/5)². Give a fraction.", "answer": "9/25", "altAnswers": ["0.36", "0,36"], "topic": "Squares, cubes and roots of fractions"},
         {"type": "input", "text": "Calculate √(36/121). Give a fraction.", "answer": "6/11", "topic": "Squares, cubes and roots of fractions"},
-        {"type": "input", "text": "Calculate (0,2)³.", "answer": "0.008", "altAnswers": ["0,008"], "topic": "Squares, cubes and roots of fractions"},
-        {"type": "input", "text": "Calculate √0,49.", "answer": "0.7", "altAnswers": ["0,7"], "topic": "Squares, cubes and roots of fractions"},
+        {"type": "input", "text": "Calculate (0,2)³.", "answer": "0,008", "altAnswers": ["0,008"], "topic": "Squares, cubes and roots of fractions"},
+        {"type": "input", "text": "Calculate √0,49.", "answer": "0,7", "altAnswers": ["0,7"], "topic": "Squares, cubes and roots of fractions"},
         {"type": "mc", "text": "∛(−27/64) =", "options": ["−3/4", "3/4", "−9/16", "not real"], "answer": 0, "topic": "Squares, cubes and roots of fractions"},
         {"type": "input", "text": "Calculate √(6 1/4). Give a mixed number or a decimal.", "answer": "2 1/2", "altAnswers": ["2.5", "2,5", "5/2"], "topic": "Squares, cubes and roots of fractions"},
         {"type": "mc", "text": "Which is the biggest?", "options": ["0,6²", "0,6³", "√0,64", "0,6"], "answer": 2, "topic": "Squares, cubes and roots of fractions"},
@@ -230,7 +230,7 @@ MathMagician.registerChapter(3, {
         {"type": "input", "text": "Calculate 2 1/2 ÷ 1 1/4.", "answer": "2", "topic": "Ch 3 Exam focus"},
         {"type": "input", "text": "Calculate 3/4 of 2/9. Give a fraction in simplest form.", "answer": "1/6", "topic": "Ch 3 Exam focus"},
         {"type": "mc", "text": "0,36 recurring (0,363636…) as a fraction is:", "options": ["9/25", "36/100", "4/11", "1/3"], "answer": 2, "topic": "Ch 3 Exam focus"},
-        {"type": "input", "text": "Calculate 1,2 × 0,05.", "answer": "0.06", "altAnswers": ["0,06"], "topic": "Ch 3 Exam focus"},
+        {"type": "input", "text": "Calculate 1,2 × 0,05.", "answer": "0,06", "altAnswers": ["0,06"], "topic": "Ch 3 Exam focus"},
         {"type": "input", "text": "Calculate (1/2)² + √(1/9). Give a fraction.", "answer": "7/12", "topic": "Ch 3 Exam focus"},
         {"type": "input", "text": "A R1 500 cellphone is marked up by 12%. What is the new price? (R)", "answer": "1680", "topic": "Ch 3 Exam focus"},
         { type: "input", text: "A water tank is 3/5 full. After 24 litres are used, it is 1/3 full. How many litres does the full tank hold?", answer: "90", topic: "Ch 3 Exam focus" }

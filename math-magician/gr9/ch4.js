@@ -199,7 +199,7 @@ MathMagician.registerChapter(4, {
         { type: "mc", text: "Write 0,000052 in scientific notation:", options: ["5,2 × 10⁴", "5,2 × 10⁻⁵", "52 × 10⁻⁶", "0,52 × 10⁻⁴"], answer: 1, topic: "Exponents" },
         { type: "input", text: "Write 7 890 000 in scientific notation. Give the exponent of 10.", answer: "6", topic: "Exponents" },
         { type: "mc", text: "Calculate, and give the answer in scientific notation: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Exponents" },
-        { type: "input", text: "Write 2,04 × 10⁻³ as a decimal.", answer: "0.00204", topic: "Exponents" },
+        { type: "input", text: "Write 2,04 × 10⁻³ as a decimal.", answer: "0,00204", topic: "Exponents" },
         { type: "mc", text: "Simplify: (6 × 10⁶) ÷ (2 × 10²)", options: ["3 × 10⁴", "3 × 10²", "4 × 10⁴", "3 × 10⁸"], answer: 0, topic: "Exponents" },
       ]
     },
@@ -250,7 +250,7 @@ MathMagician.registerChapter(4, {
         {"type": "input", "text": "Calculate (2/5)⁻². Give a fraction.", "answer": "25/4", "altAnswers": ["6.25", "6,25", "6 1/4"], "topic": "Simplifying with several laws"},
         {"type": "input", "text": "Solve for x: 2ˣ = 64", "answer": "6", "topic": "Simplifying with several laws"},
         {"type": "input", "text": "Solve for x: 5ˣ⁺¹ = 125", "answer": "2", "topic": "Simplifying with several laws"},
-        {"type": "input", "text": "Calculate 4⁰ + 4⁻¹ + 4¹. Give a fraction or decimal.", "answer": "5.25", "altAnswers": ["5,25", "21/4", "5 1/4"], "topic": "Simplifying with several laws"},
+        {"type": "input", "text": "Calculate 4⁰ + 4⁻¹ + 4¹. Give a fraction or decimal.", "answer": "5,25", "altAnswers": ["5,25", "21/4", "5 1/4"], "topic": "Simplifying with several laws"},
         {"type": "mc", "text": "Which is equal to 1/x³?", "options": ["x⁻⁽¹ᐟ³⁾", "x⁻³", "−x³", "3x⁻¹"], "answer": 1, "topic": "Simplifying with several laws"},
         { type: "input", text: "Find x if 2ˣ × 4³ = 8⁵.", answer: "9", topic: "Simplifying with several laws" }
       ]
@@ -289,7 +289,7 @@ MathMagician.registerChapter(4, {
         {"type": "input", "text": "Calculate (4 × 10⁶) × (2 × 10⁻²). Give the answer as an ordinary number.", "answer": "80000", "altAnswers": ["8 × 10^4", "8×10^4", "8 x 10^4"], "topic": "Problems with scientific notation"},
         {"type": "mc", "text": "(6 × 10⁸) ÷ (3 × 10²) =", "options": ["2 × 10⁶", "2 × 10⁴", "3 × 10⁶", "2 × 10¹⁰"], "answer": 0, "topic": "Problems with scientific notation"},
         {"type": "mc", "text": "South Africa has about 63 000 000 people. In scientific notation that is:", "options": ["63 × 10⁶", "6,3 × 10⁶", "6,3 × 10⁷", "0,63 × 10⁸"], "answer": 2, "topic": "Problems with scientific notation"},
-        {"type": "input", "text": "A virus is 1,2 × 10⁻⁷ m long. Write this as an ordinary number. (m)", "answer": "0.00000012", "altAnswers": ["0,00000012"], "topic": "Problems with scientific notation"},
+        {"type": "input", "text": "A virus is 1,2 × 10⁻⁷ m long. Write this as an ordinary number. (m)", "answer": "0,00000012", "altAnswers": ["0,00000012"], "topic": "Problems with scientific notation"},
         {"type": "input", "text": "Sound travels 3,4 × 10² m per second. How far does it travel in 5 seconds? Give an ordinary number. (m)", "answer": "1700", "topic": "Problems with scientific notation"},
         { type: "input", text: "Light travels at 3 × 10⁸ m/s. The Sun is 1,5 × 10¹¹ m from Earth. How long does sunlight take to reach Earth, to the nearest minute?", answer: "8", topic: "Problems with scientific notation" }
       ]

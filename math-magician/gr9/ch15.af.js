@@ -234,8 +234,8 @@ MathMagician.registerChapter(15, {
         {"type": "input", "text": "Herlei 3 m³ na liter.", "answer": "3000", "topic": "Inhoudsmaat en eenhede van volume"},
         {"type": "input", "text": "'n Boks hou 8 000 cm³. Hoeveel liter is dit?", "answer": "8", "topic": "Inhoudsmaat en eenhede van volume"},
         {"type": "input", "text": "'n Tenk is 50 cm × 40 cm × 30 cm. Wat is sy inhoudsmaat in liter?", "answer": "60", "topic": "Inhoudsmaat en eenhede van volume"},
-        {"type": "input", "text": "'n Silinder het r = 10 cm en h = 30 cm. Wat is sy inhoudsmaat in liter, tot 2 desimale plekke?", "answer": "9.42", "altAnswers": ["9,42"], "topic": "Inhoudsmaat en eenhede van volume"},
-        {"type": "input", "text": "Herlei 4 500 mm³ na cm³.", "answer": "4.5", "altAnswers": ["4,5"], "topic": "Inhoudsmaat en eenhede van volume"},
+        {"type": "input", "text": "'n Silinder het r = 10 cm en h = 30 cm. Wat is sy inhoudsmaat in liter, tot 2 desimale plekke?", "answer": "9,42", "altAnswers": ["9,42"], "topic": "Inhoudsmaat en eenhede van volume"},
+        {"type": "input", "text": "Herlei 4 500 mm³ na cm³.", "answer": "4,5", "altAnswers": ["4,5"], "topic": "Inhoudsmaat en eenhede van volume"},
         { type: "input", text: "'n Reghoekige vistenk is 60 cm lank, 30 cm breed en 40 cm hoog. Dit word gevul tot 5 cm onder die bokant. Hoeveel liter water is daarin?", answer: "63", topic: "Inhoudsmaat en eenhede van volume" }
       ]
     },
@@ -287,10 +287,10 @@ kubus sy 4 cm: BO = 6 × 16 = 96 cm² (× 4),  V = 64 cm³ (× 8)</div>
       questions: [
         {"type": "input", "text": "'n Driehoekige prisma het 'n driehoek met basis 6 cm en hoogte 4 cm, en lengte 10 cm. Wat is sy volume? (cm³)", "answer": "120", "topic": "Hfst 15 Eksamenfokus"},
         {"type": "input", "text": "Wat is die buite-oppervlakte van 'n kubus met sye van 5 cm? (cm²)", "answer": "150", "topic": "Hfst 15 Eksamenfokus"},
-        {"type": "input", "text": "'n Silinder het r = 3 cm en h = 7 cm. Wat is sy volume, tot 2 desimale plekke? (cm³)", "answer": "197.92", "altAnswers": ["197,92"], "topic": "Hfst 15 Eksamenfokus"},
+        {"type": "input", "text": "'n Silinder het r = 3 cm en h = 7 cm. Wat is sy volume, tot 2 desimale plekke? (cm³)", "answer": "197,92", "altAnswers": ["197,92"], "topic": "Hfst 15 Eksamenfokus"},
         {"type": "input", "text": "Wat is die buite-oppervlakte van 'n reghoekige prisma van 8 cm × 5 cm × 3 cm? (cm²)", "answer": "158", "topic": "Hfst 15 Eksamenfokus"},
         {"type": "mc", "text": "1 kl is gelyk aan:", "options": ["100 l", "1 000 cm³", "1 m³", "10 m³"], "answer": 2, "topic": "Hfst 15 Eksamenfokus"},
-        { type: "input", text: "'n Silindriese glas (radius 3 cm, hoogte 10 cm) is vol water. Die water word in 'n leë reghoekige houer met 'n basis van 10 cm × 6 cm gegooi. Hoe diep is die water in die houer, tot 1 desimale plek? (cm, gebruik π = 3,14)", answer: "4.7", altAnswers: ["4,7"], topic: "Hfst 15 Eksamenfokus" }
+        { type: "input", text: "'n Silindriese glas (radius 3 cm, hoogte 10 cm) is vol water. Die water word in 'n leë reghoekige houer met 'n basis van 10 cm × 6 cm gegooi. Hoe diep is die water in die houer, tot 1 desimale plek? (cm, gebruik π = 3,14)", answer: "4,7", altAnswers: ["4,7"], topic: "Hfst 15 Eksamenfokus" }
       ]
     },
   ],
