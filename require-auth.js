@@ -168,12 +168,12 @@
       return af
         ? `<p class="w-eyebrow">Hou aan lees</p><p class="w-title">Die res van hierdie les is vir lede.</p>
            <ul><li>Die volledige les, in Engels en Afrikaans</li><li>Interaktiewe simulasies</li><li>Oefenvrae en ’n werkboek</li></ul>
-           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" data-ml-wall="signup">Skep ’n gratis rekening</a>
-           <a class="w-alt" href="/index.html?auth=required&next=${next}" data-ml-wall="signin">Het jy reeds ’n rekening? Teken in</a>`
+           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" rel="nofollow" data-ml-wall="signup">Skep ’n gratis rekening</a>
+           <a class="w-alt" href="/index.html?auth=required&next=${next}" rel="nofollow" data-ml-wall="signin">Het jy reeds ’n rekening? Teken in</a>`
         : `<p class="w-eyebrow">Keep going</p><p class="w-title">The rest of this lesson is for members.</p>
            <ul><li>The full lesson, in English and Afrikaans</li><li>Interactive simulations</li><li>Practice questions and a workbook</li></ul>
-           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" data-ml-wall="signup">Create a free account</a>
-           <a class="w-alt" href="/index.html?auth=required&next=${next}" data-ml-wall="signin">Already have an account? Sign in</a>`;
+           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" rel="nofollow" data-ml-wall="signup">Create a free account</a>
+           <a class="w-alt" href="/index.html?auth=required&next=${next}" rel="nofollow" data-ml-wall="signin">Already have an account? Sign in</a>`;
     }
 
     function lock(kind) {

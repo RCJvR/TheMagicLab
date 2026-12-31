@@ -434,6 +434,9 @@ def main():
               'Disallow: /mockups/\n'
               'Disallow: /*.sql$\n'
               'Disallow: /*.md$\n'
+              # sign-in links and flashcard links on every lesson: hundreds of addresses with nothing to list
+              'Disallow: /*?auth=required\n'
+              'Disallow: /memory-mirror.html?lesson=\n'
               '\n'
               f'Sitemap: {SITE}/sitemap.xml\n')
     for name, body in (('sitemap.xml', sitemap), ('robots.txt', robots)):

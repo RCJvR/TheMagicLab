@@ -5,5 +5,7 @@ Disallow: /scripts/
 Disallow: /mockups/
 Disallow: /*.sql$
 Disallow: /*.md$
+Disallow: /*?auth=required
+Disallow: /memory-mirror.html?lesson=
 
 Sitemap: https://themagiclab.co.za/sitemap.xml
