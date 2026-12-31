@@ -136,6 +136,16 @@
     .vcp-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .vcp-hint { font-size: 12.5px; color: var(--text-3); }
     .vc-dot { display: inline-block; min-width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 9px; margin-left: 6px; font-size: 11px; background: var(--warn); color: var(--ink-900); }
+    .sch { flex-wrap: wrap; }
+    .sch .btn { text-decoration: none; text-align: center; }
+    .sch-row .btn { flex: 0 0 auto; width: auto; white-space: nowrap; }
+    .sch-more { flex-basis: 100%; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+    .sch-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+    .sch-row span { flex: 1 1 200px; }
+    .sch-row input { flex: 1 1 200px; min-width: 0; min-height: 40px; font: inherit; font-size: 16px; color: var(--text); background: var(--ink-900); border: 1px solid var(--line-hard); border-radius: 8px; padding: 7px 11px; }
+    .sch-msg { font-size: 14px; color: var(--text-2); margin: 0; }
+    #schMsg { min-height: 1.5em; margin: 12px 0; } .sch-msg.bad { color: #f5a3a3; }
+    @media (max-width: 600px) { .sch .card-actions { flex-wrap: wrap; } .sch-row label, .sch-row span { flex-basis: 100%; } .sch .sch-more { flex-direction: column; } }
     .btn-verify { border-color: rgba(74,207,127,0.42); background: rgba(74,207,127,0.12); color: var(--good); }
     .btn-verify:hover { background: rgba(74,207,127,0.22); }
     /* Turning somebody away is the consequential one, so it is allowed to
@@ -217,6 +227,7 @@
   <div class="section-nav">
     <button class="section-btn active" data-section="cdv">CDV Verification</button>
     <button class="section-btn" data-section="teachers">Teacher Requests</button>
+    <button class="section-btn" data-section="schools">Schools</button>
     <button class="section-btn" data-section="mats">Mat planner</button>
     <button class="section-btn" data-section="trials">Trials</button>
     <button class="section-btn" data-section="funnel">Funnel</button>
@@ -244,6 +255,14 @@
       <button class="tab-btn" data-status="rejected">Rejected</button>
     </div>
     <div id="teacherList"></div>
+  </section>
+
+  <section id="schoolsSection" hidden>
+    <div class="page-title">Schools</div>
+    <div class="page-sub">Add a school and choose who looks after it. A school admin confirms teachers and sees classes and class lists, but never marks. Teachers choose their school on their Account page.</div>
+    <form class="sch-row" id="schAdd"><label for="schName">New school</label><input id="schName" required minlength="2" maxlength="100" autocomplete="off"><button class="btn btn-verify">Add</button></form>
+    <p class="sch-msg" id="schMsg" role="status"></p>
+    <div id="schList"></div>
   </section>
 
   <section id="matSection" hidden>
@@ -697,6 +716,8 @@ document.querySelectorAll('.section-btn').forEach(btn => {
     const section = btn.dataset.section;
     document.getElementById('cdvSection').hidden   = section !== 'cdv';
     document.getElementById('teacherSection').hidden = section !== 'teachers';
+    document.getElementById('schoolsSection').hidden = section !== 'schools';
+    if (section === 'schools') loadSchools();
     document.getElementById('matSection').hidden = section !== 'mats';
     document.getElementById('trialSection').hidden = section !== 'trials';
     document.getElementById('funnelSection').hidden = section !== 'funnel';
@@ -705,6 +726,73 @@ document.querySelectorAll('.section-btn').forEach(btn => {
     if (section === 'mats') loadMatTeams();
     if (section === 'trials' && trialRows === null) loadTrials();  // fetch once, then filter client-side
   });
+});
+
+// ── Schools ──────────────────────────────────────────────────
+let schRows = [];
+const schSay = (t, bad) => { const m = document.getElementById('schMsg'); m.textContent = t || ''; m.classList.toggle('bad', !!bad); };
+const schRpc = async (fn, args) => {
+  const { data, error } = await window.MagicLabAuth._supabase().rpc(fn, args);
+  if (!error) return { data };
+  const t = error.code === '23505' ? 'There is already a school with that name.' : error.code === '23514' ? 'Use 2 to 100 characters for the name.'
+    : /not empty/.test(error.message) ? 'This school still has teachers or classes, so it cannot be deleted.' : 'Error: ' + error.message;
+  schSay(t, true); return { failed: true };
+};
+async function loadSchools() {
+  const { data, failed } = await schRpc('site_schools');
+  if (failed) return;
+  schRows = data || [];
+  const n = (x, one, many) => x + ' ' + (x === 1 ? one : many);
+  document.getElementById('schList').innerHTML = schRows.map(s => `
+    <div class="card sch" data-school="${s.id}">
+      <div class="card-info">
+        <div class="card-name">${escapeHtml(s.name)}</div>
+        <div class="card-meta">${n(s.teachers, 'teacher', 'teachers')} · ${s.waiting} waiting · ${n(s.classes, 'class', 'classes')}</div>
+      </div>
+      <div class="card-actions">
+        <a class="btn" href="/school-admin.html?school=${s.id}">Open</a>
+        <button class="btn" data-do="rename">Rename</button>
+        ${s.teachers + s.waiting + s.classes ? '' : '<button class="btn btn-reject" data-do="delete">Delete</button>'}
+      </div>
+      <div class="sch-more">
+        ${s.admins.length ? s.admins.map(a => `<div class="sch-row"><span>${escapeHtml(a.name || '(no name)')} · ${escapeHtml(a.email)}</span><button class="btn btn-reject" data-do="drop" data-user="${a.id}">Remove as admin</button></div>`).join('') : '<p class="sch-msg">No school admin yet.</p>'}
+        <form class="sch-row"><label for="em-${s.id}">Email of the new school admin</label><input id="em-${s.id}" type="email" required autocomplete="off"><button class="btn btn-verify">Make school admin</button></form>
+      </div>
+    </div>`).join('') || '<div class="empty-state">No schools yet.</div>';
+}
+document.getElementById('schAdd').addEventListener('submit', async e => {
+  e.preventDefault();
+  const i = document.getElementById('schName'), name = i.value.trim();
+  if ((await schRpc('site_school_save', { p_id: null, p_name: name })).failed) return;
+  i.value = ''; schSay(name + ' was added.'); loadSchools();
+});
+document.getElementById('schList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const id = b.closest('[data-school]').dataset.school, s = schRows.find(x => x.id === id); let r, done;
+  if (b.dataset.do === 'rename') {
+    const name = prompt('New name for this school', s.name); if (!name || name.trim() === s.name) return;
+    r = await schRpc('site_school_save', { p_id: id, p_name: name }); done = 'Renamed.';
+  } else if (b.dataset.do === 'delete') {
+    if (!confirm(`Delete ${s.name}? Its history is deleted too.`)) return;
+    r = await schRpc('site_school_delete', { p_id: id }); done = s.name + ' was deleted.';
+  } else {
+    const a = s.admins.find(x => x.id === b.dataset.user);
+    if (!confirm(`Remove ${a.name || a.email} as school admin of ${s.name}? They stay a teacher there if they are one.`)) return;
+    r = await schRpc('site_school_admin_remove', { p_school: id, p_user: a.id }); done = 'Removed as school admin.';
+  }
+  if (!r.failed) { schSay(done); loadSchools(); }
+});
+document.getElementById('schList').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = e.target.closest('[data-school]').dataset.school, s = schRows.find(x => x.id === id), email = e.target.querySelector('input').value.trim();
+  const add = sure => schRpc('site_school_admin_add', { p_school: id, p_email: email, p_sure: sure });
+  let r = await add(false); if (r.failed) return;
+  if (r.data.result === 'none') return schSay('No confirmed account uses that email. Ask them to sign up first.', true);
+  if (r.data.result === 'learner') {
+    if (!confirm(`${r.data.name || email} has a learner account${r.data.grade ? ', Grade ' + r.data.grade : ''}. A school admin sees the names of everyone at ${s.name}. Are you sure?`)) return;
+    r = await add(true); if (r.failed) return;
+  }
+  schSay(r.data.result === 'already' ? 'They are already a school admin here.' : `${r.data.name || email} now looks after ${s.name}.`); loadSchools();
 });
 
 // ── Unread replies: badge on the section button and in the tab title ──

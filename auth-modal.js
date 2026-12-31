@@ -487,6 +487,26 @@
     document.querySelectorAll('.ml-user-menu.ml-open').forEach(_closeUserMenu);
   });
 
+  // The School admin link shows only for the people who look after a school. Asked once per
+  // visit and remembered. Like the Admin link it is a convenience: the database does the checking.
+  let _schoolAsk = null;
+  function _schoolAdminLink(target, profile) {
+    const link = target.querySelector('[data-ml-school-link]'), key = 'ml-school-admin:' + profile.id;
+    let known = null;
+    try { known = sessionStorage.getItem(key); } catch (e) {}
+    if (known !== null) { link.style.display = known === '1' ? '' : 'none'; link.hidden = known !== '1'; return; }
+    link.style.display = 'none';
+    const client = window.MagicLabAuth?._supabase?.();
+    if (!client) return;
+    _schoolAsk = _schoolAsk || client.rpc('my_school');
+    _schoolAsk.then(({ data, error }) => {
+      if (error || !data) { _schoolAsk = null; return; }
+      const yes = (data.admin_of || []).length > 0;
+      try { sessionStorage.setItem(key, yes ? '1' : '0'); } catch (e) {}
+      if (yes) { link.hidden = false; link.style.display = ''; }
+    }, () => { _schoolAsk = null; });
+  }
+
   function _renderNavAuth(profile) {
     // Use a stable wrapper approach instead of outerHTML replacement.
     // outerHTML destroys the element reference, making subsequent
@@ -524,10 +544,13 @@
             <a href="/dashboard-student.html" class="ml-user-menu-item"><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span> My dashboard</a>
             <a href="/dashboard-student.html#notebook" class="ml-user-menu-item"><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></span> My notebook</a>
             ${isTeacher ? '<a href="/dashboard-teacher.html" class="ml-user-menu-item"><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span> Teacher Dashboard</a>' : ''}
+            ${isAdmin ? '' : '<a href="/school-admin.html" class="ml-user-menu-item" data-ml-school-link hidden><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg></span> School admin</a>'}
             ${isAdmin ? '<a href="/admin.html" class="ml-user-menu-item"><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Admin</a>' : ''}
             <div class="ml-user-menu-sep"></div>
             <button class="ml-user-menu-item ml-user-menu-signout" id="ml-signout-btn" type="button"><span class="ml-umi-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span> Sign out</button>
           </div>`;
+
+        if (!isAdmin) _schoolAdminLink(target, profile);
 
         const chipBtn = target.querySelector('#ml-user-chip-btn');
         const menu    = target.querySelector('#ml-user-menu');

@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- © 2026 Ruhan Janse van Rensburg. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<script src="/assets/theme.js"></script>
+<script>document.documentElement.style.visibility='hidden';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0c0b">
+  <title>School admin | The Magic Lab</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/magic-lab.css">
+  <link rel="stylesheet" href="/auth-modal.css">
+  <link rel="stylesheet" href="/assets/workshop/workshop.css" media="screen" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/workshop/study.css" media="screen" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/skills-seer.css" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/teacher-check.css" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/school-admin.css" data-ml-no-theme>
+  <script src="/assets/workshop/workshop.js" data-tool="teacher"></script>
+</head>
+<body>
+  <a class="ml-skip" href="#ml-main">Skip to content</a>
+  <nav class="ml-nav" data-ml-bar="teacher" data-ml-home="/school-admin.html" data-ml-help="Confirm the teachers at your school, see its classes and class lists, move a class to another teacher, and take off people who have left. Marks are not shown here.">
+    <div class="ml-shell ml-nav-inner">
+      <a data-ml-brand id="saBrand" href="/school-admin.html">School admin</a>
+      <div class="ml-nav-right">
+        <button class="ml-pill" id="mlLangToggle" type="button" lang="af">Afrikaans</button>
+        <button class="ml-pill ml-auth-btn" data-ml-auth onclick="window.MagicLabModal?.open()">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="ml-main" tabindex="-1" class="st-ground"><div id="app" class="tc sa"></div></main>
+
+  <footer class="ml-footer"><p>© 2026 Ruhan Janse van Rensburg. All rights reserved.</p></footer>
+
+<script defer src="/auth.js"></script>
+<script>window.MLSkipPaywall = true;</script>
+<script defer src="/require-auth.js"></script>
+<script defer src="/auth-modal.js"></script>
+<script src="/assets/school-admin.js"></script>
+<script src="/contact-button.js" defer></script>
+<script defer src="/assets/ml-bar.js"></script>
+</body>
+</html>

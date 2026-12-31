@@ -110,6 +110,9 @@
       color: var(--paper); text-decoration: underline; text-underline-offset: 3px;
     }
 
+    .school-text { font-size: 14.5px; line-height: 1.6; color: var(--text-2); margin-bottom: var(--space-4); }
+    #school-pick { margin-bottom: var(--space-4); }
+
     /* ── Payment history ────────────────────────────────────────────────── */
     .pay-row {
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
@@ -223,6 +226,13 @@
       <button class="save-btn" id="save-btn">Save changes</button>
       <div class="ml-msg ml-msg-error"   id="save-err"></div>
       <div class="ml-msg ml-msg-success" id="save-ok"></div>
+    </div>
+
+    <!-- ── My school (teachers) ── -->
+    <div class="card" id="school-card" hidden>
+      <h2>My school on The Magic Lab</h2>
+      <div id="school-body"></div>
+      <div class="ml-msg ml-msg-error" id="school-err" role="alert"></div>
     </div>
 
     <!-- ── Payment history ── -->
@@ -384,11 +394,43 @@
       }
     });
 
+    // ── My school: a teacher chooses their school, the school's admin confirms them ──
+    async function _fillSchool() {
+      const db = window.MagicLabAuth._supabase(), card = document.getElementById('school-card');
+      const body = document.getElementById('school-body'), err = document.getElementById('school-err');
+      const { data: me, error } = await db.rpc('my_school');
+      if (error || !me || (!me.can_ask && !me.staff)) { card.hidden = true; return; }
+      const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; body.append(e); return e; };
+      const run = async (btn, fn, args) => {
+        btn.disabled = true; err.classList.remove('ml-show');
+        const { error: bad } = await db.rpc(fn, args);
+        if (bad) { err.textContent = 'That did not work. Please try again.'; err.classList.add('ml-show'); btn.disabled = false; return; }
+        _fillSchool();
+      };
+      body.replaceChildren();
+      if (me.staff && me.staff.status === 'confirmed') {
+        add('p', 'You are confirmed as a teacher at ' + me.staff.name + '. The school admin can see your classes and class lists, but not marks or learners’ work.', 'school-text');
+      } else if (me.staff) {
+        add('p', 'You asked to join ' + me.staff.name + '. The school admin still has to confirm you.', 'school-text');
+        const b = add('button', 'Cancel my request', 'save-btn'); b.type = 'button'; b.onclick = () => run(b, 'school_ask_cancel');
+      } else {
+        const { data: list, error: bad } = await db.rpc('list_schools');
+        if (bad || !list || !list.length) { card.hidden = true; return; }
+        add('p', 'If your school is on the list, choose it and the school admin will confirm you. They can then see your classes and class lists, and can move a class to another teacher. They cannot see marks or learners’ work.', 'school-text');
+        const l = add('label', 'Choose your school', 'ml-label'); l.htmlFor = 'school-pick';
+        const s = add('select', '', 'ml-input'); s.id = 'school-pick'; s.add(new Option('Choose…', '')); list.forEach(x => s.add(new Option(x.name, x.id)));
+        const b = add('button', 'Ask to join', 'save-btn'); b.type = 'button'; b.disabled = true;
+        s.onchange = () => { b.disabled = !s.value; }; b.onclick = () => run(b, 'school_ask', { p_school: s.value });
+      }
+      card.hidden = false;
+    }
+
     document.addEventListener('magiclab:auth:ready', ({ detail: { profile } }) => {
       if (!profile) return; // require-auth.js handles the redirect
       _fillDetails(profile);
       _fillForm(profile);
       _fillPayments();
+      _fillSchool();
     });
   </script>
 

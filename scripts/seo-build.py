@@ -137,7 +137,7 @@ HUBS = {
                         'Sketch and 3D-print parts in a browser-based CAD workshop, or build working circuits and program a microcontroller in the Circuit Simulator. For Grades 8–12.'),
 }
 NOINDEX = ['account.html', 'admin.html', 'dashboard-student.html', 'dashboard-teacher.html',
-           'payment-success.html', 'payment-cancelled.html', 'reset-password.html',
+           'payment-success.html', 'payment-cancelled.html', 'reset-password.html', 'school-admin.html',
            'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html']
 # interactive Drawing Druid chapters (resources and exam tasks stay members-only)
 TOOLS = {'science-sage': 'Science', 'tech-tower': 'Technology', 'drawing-druid': 'Engineering Graphics and Design', 'coding-cauldron': 'Block Coding'}

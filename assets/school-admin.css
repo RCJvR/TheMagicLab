@@ -1,0 +1,21 @@
+/* The Magic Lab — school-admin.html. The look comes from assets/workshop/, skills-seer.css and teacher-check.css. */
+.sa .st-slab .st-row { flex-direction: column; }
+.sa .st-slab .st-row > button { text-align: left; font-size: 18px; min-height: 48px; }
+.sa-item { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.sa-top { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+.sa-top > div:first-child { flex: 1 1 260px; min-width: 0; }
+.sa-item b { font: var(--h3); color: var(--tx); display: block; }
+.sa-item p { margin: 4px 0 0; font-size: 16px; color: var(--soft); }
+.sa-item p.sa-warn { color: var(--tx); font-weight: 700; }
+.sa-list { list-style: none; margin: 14px 0 0; padding: 0 0 0 16px; border-left: 4px solid var(--c); }
+.sa-list li { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 4px 0; }
+.sa-list li > span:first-child { flex: 1 1 180px; min-width: 0; }
+.sa-ask { margin: 14px 0 0; padding: 16px; background: var(--ed); border-radius: var(--r); max-width: 46em; }
+.sa .sa-ask p { margin: 0 0 14px; color: var(--tx); font-size: 17px; }
+.sa-ask label { display: block; font-weight: 700; margin: 0 0 6px; }
+.sa-ask select { width: min(360px, 100%); margin: 0 0 14px; }
+.sa .st-work h2 { font: var(--h2); color: var(--head); margin: 32px 0 4px; }
+.sa .sa-say + h2 { margin-top: 0; }
+.sa-say { margin: 0 0 16px; font-weight: 700; color: var(--good); }
+.sa-say.bad { color: var(--tx); }
+.sa .sa-say:empty { display: none; }
