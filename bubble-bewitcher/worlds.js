@@ -9,7 +9,7 @@
     { id: 'wood', name: 'Firefly Wood', kind: 'star', twist: 'Free every firefly to win. You need not clear the rest.' },
     { id: 'peak', name: 'Thunder Peak', kind: 'bolt', twist: 'Pop a lightning bubble and its whole row goes with it.' },
     { id: 'jungle', name: 'Jungle Ruins', kind: 'seed', twist: 'Seeds grow a new bubble every fourth shot. Pop them early.' },
-    { id: 'volcano', name: 'Sleepy Volcano', kind: 'press', twist: 'The ceiling sinks after every few shots. Watch the counter beside the cauldron.' },
+    { id: 'volcano', name: 'Sleepy Volcano', kind: 'press', twist: 'The ceiling sinks after every few shots. Watch the counter beside the crossbow.' },
     { id: 'moor', name: 'Misty Moor', kind: 'hide', twist: 'Misty bubbles show their colour once something lands or pops beside them.' },
     { id: 'clock', name: 'Clock Tower', kind: 'turn', twist: 'Clockwork bubbles change to the next colour after every shot. The small dot shows which.' },
     { id: 'cave', name: 'Crystal Cave', kind: 'fuse', twist: 'Cursed bubbles count down. At zero they turn their neighbours to stone.' },

@@ -62,9 +62,10 @@
     const d = c.width = c.height = Math.round(220 * DPR()), k = c.getContext('2d'), r = d / 2;
     k.save(); k.beginPath(); k.arc(r, r, r * 0.95, 0, 7); k.clip(); A.scene(k, d, d, WORLDS[w].id);
     if (!open) { k.globalCompositeOperation = 'saturation'; k.globalAlpha = 0.35; k.fillStyle = '#888'; k.fillRect(0, 0, d, d); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; k.fillStyle = 'rgba(213,235,221,.42)'; k.fillRect(0, 0, d, d); }
-    let g = k.createRadialGradient(r * 0.8, r * 0.7, r * 0.4, r, r, r * 0.96); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.8, 'rgba(255,255,255,.04)'); g.addColorStop(1, 'rgba(255,255,255,.6)'); k.fillStyle = g; k.fillRect(0, 0, d, d); k.restore();
+    let g = k.createRadialGradient(r * 0.72, r * 0.62, r * 0.3, r * 0.92, r * 0.9, r * 1.12); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(0.45, 'rgba(23,13,54,0)'); g.addColorStop(1, 'rgba(23,13,54,.42)'); k.fillStyle = g; k.fillRect(0, 0, d, d);
+    g = k.createRadialGradient(r * 0.8, r * 0.76, r * 0.86, r * 0.8, r * 0.76, r * 1.24); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.7, 'rgba(255,255,255,.34)'); g.addColorStop(1, 'rgba(255,255,255,.1)'); k.fillStyle = g; k.fillRect(0, 0, d, d); k.restore();
     k.lineWidth = d * 0.018; k.strokeStyle = open ? '#ffffff' : '#f0f8f2'; k.beginPath(); k.arc(r, r, r * 0.95, 0, 7); k.stroke();
-    k.fillStyle = 'rgba(255,255,255,.8)'; k.beginPath(); k.ellipse(r * 0.52, r * 0.38, r * 0.23, r * 0.1, -0.7, 0, 7); k.fill(); k.beginPath(); k.arc(r * 0.29, r * 0.66, r * 0.04, 0, 7); k.fill();
+    g = k.createLinearGradient(r * 0.42, r * 0.26, r * 0.62, r * 0.52); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,.22)'); k.fillStyle = g; k.beginPath(); k.ellipse(r * 0.52, r * 0.38, r * 0.25, r * 0.115, -0.7, 0, 7); k.fill(); k.beginPath(); k.arc(r * 0.29, r * 0.66, r * 0.04, 0, 7); k.fill();
   }
   function showHome() {
     keep(); let stars = 0; for (const k in save.won) stars += save.won[k]; $('allStars').textContent = stars;
@@ -76,9 +77,9 @@
       if (open) btn.onclick = () => go('#' + W.id); else btn.setAttribute('aria-disabled', 'true');
       li.append(btn); list.append(li);
     });
-    const c = $('pot'), d = DPR(), r = c.getBoundingClientRect(); c.width = r.width * d; c.height = r.height * d; const k = c.getContext('2d'), u = c.width / 7.2;
-    [[0, 0.9, -2.8, 0], [1, 0.62, -1.7, 1.7], [2, 0.74, -1.2, -1.75], [3, 0.42, -4.1, 1.1], [5, 0.34, -3.7, -1.3]].forEach(([q, s, y, x]) => { const b = A.bubble(u * s, { c: q, k: '' }); k.drawImage(b, c.width / 2 + x * u - b.width / 2, c.height - 3.1 * u + y * u - b.height / 2 + u * 0.9); });
-    A.cauldron(k, c.width / 2, c.height - 3 * u, u);
+    const c = $('bow'), d = DPR(), r = c.getBoundingClientRect(); c.width = r.width * d; c.height = r.height * d; const k = c.getContext('2d'), u = Math.min(c.width / 7.6, c.height / 8.4);
+    const x0 = c.width / 2 - 0.4 * u, y0 = c.height - 3.5 * u, ball = (q, s, x, y) => { const b = A.bubble(u * s, { c: q, k: '' }); k.drawImage(b, x - b.width / 2, y - b.height / 2); };
+    A.crossbow(k, x0, y0, u, { angle: 1.15, pull: 1 }); ball(0, 1, x0, y0); [[1, 0.8, 1.5, -4], [2, 0.58, 3.1, -3.5], [4, 0.44, 0.1, -4.4], [3, 0.36, 3.2, -4.6]].forEach(([q, s, x, y]) => ball(q, s, x0 + x * u, y0 + y * u));
   }
 
   /* ---- one world: its levels packed like bubbles ---- */
@@ -103,13 +104,13 @@
   }
 
   /* ---- the level being played ---- */
-  const view = $('view'), ctx = view.getContext('2d'), stage = $('stage'), S = E.SHOOT, NEXT = { x: S.x - 4.9, y: S.y + 0.9 };
-  let game = null, tries = {}, angle = Math.PI / 2, aiming = false, armed = null, sight = false, flight = null, before = null, ents = [], jolt = null, shift = 0, ended = 0, swapT = 0, clock = 0, tour = null, bank = {}, u = 10, ox = 0, oy = 0, W = 0, H = 0, freedSeen = 0, dropped = 0, pressT = 0;
+  const view = $('view'), ctx = view.getContext('2d'), stage = $('stage'), S = E.SHOOT, NEXT = { x: S.x - 5.7, y: S.y + 1.1 };
+  let game = null, tries = {}, angle = Math.PI / 2, aiming = false, armed = null, sight = false, flight = null, before = null, ents = [], jolt = null, shift = 0, ended = 0, swapT = 0, clock = 0, tour = null, bank = {}, u = 10, ox = 0, oy = 0, W = 0, H = 0, freedSeen = 0, dropped = 0, pressT = 0, pull = 1, kick = 0, wind = 0;
   const X = x => ox + x * u, Y = y => oy + y * u;
   function load(i) {
     level = i; const L = LEVELS[i]; tries[i] = tries[i] == null ? 0 : tries[i] + 1;
     game = new E.Game({ rows: L[0].split('/'), shots: L[1], seed: L[2], goal: L[3] ? 'free' : 'clear', press: L[4], colours: L[7], bag: L[8] }, tries[i]);
-    angle = Math.PI / 2; aiming = !touchy.matches; armed = null; sight = false; flight = before = jolt = null; ents = []; shift = game.shift; ended = 0; freedSeen = 0; dropped = 0; pressT = 0; tour = i === 0 ? { step: 0 } : null;
+    angle = Math.PI / 2; aiming = !touchy.matches; armed = null; sight = false; flight = before = jolt = null; ents = []; shift = game.shift; ended = 0; freedSeen = 0; dropped = 0; pressT = 0; pull = 1; kick = 0; tour = i === 0 ? { step: 0 } : null;
     $('playT').textContent = WORLDS[world].name + ' ' + (i % PER + 1); document.title = $('playT').textContent + ' | Bubble Bewitcher';
     size(); status(); gifts(); powers(); teach(); keep(); if (document.activeElement) document.activeElement.blur();
     if (i % PER === 0 && i && !save.met[world]) { save.met[world] = 1; keep(); ask({ title: WORLDS[world].name, text: WORLDS[world].twist, pic: k => { A.scene(k, 240, 120, WORLDS[world].id); const kind = { stone: { c: -1 }, wild: { c: -1 }, press: { c: 0 }, mix: { c: 4 } }[WORLDS[world].kind] || { c: 2 }, b = A.bubble(40, Object.assign({ n: 9 }, kind, { k: WORLDS[world].kind === 'press' ? '' : WORLDS[world].kind === 'mix' ? 'star' : WORLDS[world].kind }), 3); k.drawImage(b, 120 - b.width / 2, 60 - b.height / 2); }, buttons: [{ text: 'Play', main: true }] }); }
@@ -155,7 +156,7 @@
   const TOUR = [
     { spots: [[0, 7], [0, 8], [1, 7]], c: 0, tip: () => touchy.matches ? 'Drag to aim at the red bubbles, then let go to shoot.' : 'Move the mouse to aim at the red bubbles, then click.' },
     { spots: [[0, 3], [0, 4]], c: 1, tip: () => 'Three or more of one colour pop. Hit the two yellow ones: what hangs below will fall.' },
-    { spots: [], c: 2, tip: () => touchy.matches ? 'No red left up there. Tap the small bubble beside the cauldron to swap.' : 'No red left up there. Right-click to swap with the bubble that comes next.' },
+    { spots: [], c: 2, tip: () => touchy.matches ? 'No red left up there. Tap the small bubble beside the crossbow to swap.' : 'No red left up there. Right-click to swap with the bubble that comes next.' },
     { spots: [[0, 0], [0, 1], [1, 0]], c: 2, tip: () => 'Now finish off the blue ones.' }
   ];
   function teach() {
@@ -171,7 +172,7 @@
     if (!game || flight || ended || game.state !== 'play' || box.open) return;
     if (!mayShoot()) { play('no'); return; }
     const colour = game.now, power = armed, snap = game.rows.map(r => r.map(b => b && Object.assign({}, b))), from = game.shift, o = game.shoot(angle, power); if (!o) return;
-    before = { rows: snap, shift: from }; flight = { o, colour, power, t: 0, len: o.run }; armed = null; if (power) { spend(power); powers(); } play(power === 'lance' ? 'lance' : 'launch'); $('tip').hidden = true;
+    before = { rows: snap, shift: from }; flight = { o, colour, power, t: 0, len: o.run }; armed = null; if (!calm.matches) { pull = 0; kick = 1; } if (power) { spend(power); powers(); } play(power === 'lance' ? 'lance' : 'launch'); $('tip').hidden = true;
     if (!power) swapT = 1;
   }
   function along(path, d) { for (let i = 1; i < path.length; i++) { const a = path[i - 1], b = path[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= l || i === path.length - 1) { const t = l ? Math.min(1, d / l) : 1; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } d -= l; } return path[0]; }
@@ -204,7 +205,7 @@
         buttons: [{ text: 'All levels', go: () => go('#' + WORLDS[world].id) }].concat(next < LEVELS.length && levelOpen(next) ? [{ text: 'Next level', main: true, go: () => toLevel(next) }] : [{ text: 'All worlds', main: true, go: () => go('') }]) });
     } else {
       play('lost'); const low = game.state === 'low', n = 5, price = 50;
-      ask({ title: low ? 'They reached the cauldron' : 'Out of bubbles', text: low ? 'Sweep away the lowest rows and carry on, or start again.' : game.goal === 'free' ? plural(game.stars - game.freed, 'firefly', 'fireflies') + ' still to free.' : 'So close. ' + $('playP').textContent + '.', must: true,
+      ask({ title: low ? 'They reached the crossbow' : 'Out of bubbles', text: low ? 'Sweep away the lowest rows and carry on, or start again.' : game.goal === 'free' ? plural(game.stars - game.freed, 'firefly', 'fireflies') + ' still to free.' : 'So close. ' + $('playP').textContent + '.', must: true,
         buttons: [{ text: low ? 'Sweep' : plural(n, 'more bubble'), price, go() { game.rescue(n); shift = game.shift; ended = 0; status(); if (game.state === 'won') ended = 0.001; } }, { text: 'Try again', main: true, go: () => load(level) }] });
     }
   }
@@ -222,9 +223,9 @@
   function put(b, x, y, scale, big) { const s = sprite(b, big), w = s.width / DPR() * (scale || 1); ctx.drawImage(s, X(x) - w / 2, Y(y) - w / 2, w, w); }
   function guide() {
     if (!aiming || flight || ended || box.open || game.state !== 'play') return; if (tour && tour.step === 2) return;
-    if (armed === 'lance') { const dx = Math.cos(angle), dy = -Math.sin(angle); ctx.strokeStyle = 'rgba(255,228,138,.4)'; ctx.lineWidth = 2.1 * u; ctx.beginPath(); ctx.moveTo(X(S.x + dx * 1.6), Y(S.y + dy * 1.6)); ctx.lineTo(X(S.x + dx * 60), Y(S.y + dy * 60)); ctx.stroke(); return; }
+    if (armed === 'lance') { const dx = Math.cos(angle), dy = -Math.sin(angle), far = Math.min(60, dx ? (E.WIDE / 2 - 0.6) / Math.abs(dx) : 60); ctx.strokeStyle = 'rgba(255,228,138,.4)'; ctx.lineWidth = 2.1 * u; ctx.beginPath(); ctx.moveTo(X(S.x + dx * 2.9), Y(S.y + dy * 2.9)); ctx.lineTo(X(S.x + dx * far), Y(S.y + dy * far)); ctx.stroke(); return; }
     const far = sight || tour ? 0 : 27 - 13 * level / LEVELS.length, t = game.trace(angle, far); let i = 0;
-    ctx.fillStyle = armed ? '#ffd35c' : '#ffffff'; for (let d = 1.9 + (calm.matches ? 0 : clock * 2.4 % 1.15); d < t.run - 0.6; d += 1.15) { const p = along(t.path, d); ctx.globalAlpha = far ? 0.95 - 0.7 * d / t.run : 0.9; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), u * 0.17, 0, 7); ctx.fill(); if (++i > 90) break; }
+    ctx.fillStyle = armed ? '#ffd35c' : '#ffffff'; for (let d = 3.1 + (calm.matches ? 0 : clock * 2.4 % 1.15); d < t.run - 0.6; d += 1.15) { const p = along(t.path, d); ctx.globalAlpha = far ? 0.95 - 0.7 * d / t.run : 0.9; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), u * 0.17, 0, 7); ctx.fill(); if (++i > 90) break; }
     ctx.globalAlpha = 1;
     if (t.cell) { const x = X(game.x(t.cell[0], t.cell[1])), y = Y(game.y(t.cell[0])); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = u * 0.14; ctx.setLineDash([u * 0.42, u * 0.3]); ctx.beginPath(); ctx.arc(x, y, u * (armed === 'bomb' ? 4.2 : 0.86), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
   }
@@ -239,22 +240,24 @@
     // the line that must not be reached
     const low = game.lowest() - game.shift, line = Y(yy(shift + E.DEAD) - 0.95); ctx.strokeStyle = low >= E.DEAD - 3 ? 'rgba(255,120,110,' + (0.6 + 0.35 * Math.sin(clock * 5)) + ')' : 'rgba(255,255,255,.26)'; ctx.lineWidth = u * 0.12; ctx.setLineDash([u * 0.5, u * 0.5]); ctx.beginPath(); ctx.moveTo(X(0), line); ctx.lineTo(X(E.WIDE), line); ctx.stroke(); ctx.setLineDash([]);
     if (jolt) { jolt.t += dt; if (jolt.t > 0.3) jolt = null; }
+    ctx.fillStyle = 'rgba(6,10,24,.34)'; ctx.beginPath(); rows.forEach((q, r) => { const y = yy(r); if (Y(y + 1) < top) return; q.forEach((b, c) => { if (!b) return; const x = X(game.x(r, c) + 0.13), z = Y(y + 0.27); ctx.moveTo(x + u * 0.95, z); ctx.arc(x, z, u * 0.95, 0, 7); }); }); ctx.fill();
     rows.forEach((q, r) => { const y = yy(r); if (Y(y + 1) < top) return; q.forEach((b, c) => { if (!b) return; let x = game.x(r, c), z = y; if (jolt && !calm.matches) { const dx = x - jolt.x, dy = y - jolt.y, d = Math.hypot(dx, dy); if (d > 0.3 && d < 5) { const a = 0.34 * Math.sin(jolt.t / 0.3 * Math.PI) * (1 - d / 5) / d; x += dx * a; z += dy * a; } } put(b, x, z); }); });
     if (tour && !flight && TOUR[tour.step]) { ctx.strokeStyle = '#fff'; ctx.lineWidth = u * 0.2; TOUR[tour.step].spots.forEach(([r, c]) => { if (!game.at(r, c)) return; ctx.beginPath(); ctx.arc(X(game.x(r, c)), Y(yy(r)), u * (1.02 + 0.12 * Math.sin(clock * 5)), 0, 7); ctx.stroke(); }); }
     guide();
     if (flight) { const p = along(flight.o.path, flight.t); if (flight.power === 'lance') { const a = flight.o.path[0]; ctx.strokeStyle = '#ffe48a'; ctx.lineCap = 'round'; ctx.lineWidth = u * 0.9; ctx.beginPath(); ctx.moveTo(X(p[0] + (a[0] - p[0]) * 0.35), Y(p[1] + (a[1] - p[1]) * 0.35)); ctx.lineTo(X(p[0]), Y(p[1])); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = u * 0.35; ctx.stroke(); } else if (flight.power === 'bomb') mark('bomb', p[0], p[1], 1.25); else put({ c: flight.colour, k: '' }, p[0], p[1]); }
-    drawEnts(dt); ctx.restore(); drawPot(dt);
+    drawEnts(dt); ctx.restore(); drawBow(dt);
   }
-  function mark(p, x, y, s) { ctx.save(); ctx.translate(X(x), Y(y)); ctx.scale(u * s, u * s); if (p === 'lance') { ctx.fillStyle = '#26314a'; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill(); } A.POWERS[p](ctx); ctx.restore(); }
-  function drawPot(dt) {
-    swapT = Math.max(0, swapT - dt * 6); A.cauldron(ctx, X(S.x), Y(S.y + 0.55), u * 0.88);
-    const e = swapT * swapT, playing = game.state === 'play';
-    if (playing && game.shots > 1) { ctx.fillStyle = 'rgba(19,26,43,.85)'; ctx.beginPath(); ctx.arc(X(NEXT.x), Y(NEXT.y), u * 1.15, 0, 7); ctx.fill(); put({ c: game.next, k: '' }, NEXT.x + (S.x - NEXT.x) * e, NEXT.y + (S.y - 0.25 - NEXT.y) * e, 0.8);
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = u * 0.17; ctx.lineCap = ctx.lineJoin = 'round'; const x = NEXT.x + 1.75, y = NEXT.y; [[1, -0.3], [-1, 0.3]].forEach(([d, z]) => { ctx.beginPath(); ctx.moveTo(X(x - d * 0.42), Y(y + z)); ctx.lineTo(X(x + d * 0.42), Y(y + z)); ctx.lineTo(X(x + d * 0.18), Y(y + z - 0.22 * d)); ctx.stroke(); }); }
-    if (playing && game.shots > 0 && !(flight && !flight.power && flight.t < 3)) { const bob = calm.matches ? 0 : Math.sin(clock * 2.4) * 0.07; if (armed) mark(armed, S.x, S.y - 0.35 + bob, 1.25); else put({ c: game.now, k: '' }, S.x + (NEXT.x - S.x) * e, S.y - 0.25 + bob + (NEXT.y - S.y) * e); }
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 ' + u * 1.25 + 'px "Cabinet Grotesk", "Segoe UI", sans-serif'; ctx.fillText(game.shots, X(S.x), Y(S.y + 2.02));
-    const L = LEVELS[level]; [0, L[6], L[5]].forEach((n, i) => { ctx.save(); ctx.translate(X(S.x + 4.3 + i * 1.6), Y(S.y + 1.7)); ctx.scale(u * 1.55, u * 1.55); A.draw(ctx, A.SIGN[1], '#131a2b'); ctx.scale(0.76, 0.76); A.draw(ctx, A.SIGN[1], game.shots >= n ? '#ffc93a' : '#5c6884'); ctx.restore(); });
-    if (game.level.press) { const n = game.level.press - game.fired % game.level.press, x = X(S.x + 5.9), y = Y(S.y - 0.15); pressT = Math.max(0, pressT - dt * 2); ctx.fillStyle = n === 1 ? '#e23f46' : '#131a2b'; ctx.beginPath(); ctx.roundRect(x - u * 2.3, y - u * 0.8, u * 4.6, u * 1.6, u * 0.8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 ' + u * 0.9 + 'px "Cabinet Grotesk", "Segoe UI", sans-serif'; ctx.fillText('sinks in ' + n, x, y + u * 0.05); }
+  function mark(p, x, y, s) { ctx.save(); ctx.translate(X(x), Y(y)); ctx.scale(u * s, u * s); A.POWERS[p](ctx); ctx.restore(); }
+  function drawBow(dt) {
+    swapT = Math.max(0, swapT - dt * (pull < 1 ? 3.6 : 6)); kick = Math.max(0, kick - dt * 5);
+    if (pull < 1 && kick < 0.7) { const was = pull; pull = Math.min(1, pull + dt * 4.2); wind += (pull - was) * 1.1; }
+    const e = swapT * swapT, playing = game.state === 'play', eased = pull * pull * (3 - 2 * pull);
+    A.crossbow(ctx, X(S.x), Y(S.y), u, { angle, pull: eased, kick: kick * kick, wind, shots: game.shots, load: armed === 'lance' ? k => { k.save(); k.scale(1.75, 1.75); k.translate(0, -0.15); k.rotate(-Math.PI / 4); A.POWERS.lance(k); k.restore(); } : null });
+    if (playing && game.shots > 1) { A.socket(ctx, X(NEXT.x), Y(NEXT.y), u * 1.22); put({ c: game.next, k: '' }, NEXT.x + (S.x - NEXT.x) * e, NEXT.y + (S.y - NEXT.y) * e, 0.86);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = u * 0.17; ctx.lineCap = ctx.lineJoin = 'round'; const x = NEXT.x + 1.95, y = NEXT.y; [[1, -0.3], [-1, 0.3]].forEach(([d, z]) => { ctx.beginPath(); ctx.moveTo(X(x - d * 0.42), Y(y + z)); ctx.lineTo(X(x + d * 0.42), Y(y + z)); ctx.lineTo(X(x + d * 0.18), Y(y + z - 0.22 * d)); ctx.stroke(); }); }
+    if (playing && game.shots > 0 && armed !== 'lance' && !(flight && !flight.power && flight.t < 3)) { if (armed) mark(armed, S.x, S.y, 1.35); else put({ c: game.now, k: '' }, S.x + (NEXT.x - S.x) * e, S.y + (NEXT.y - S.y) * e); }
+    const L = LEVELS[level]; [0, L[6], L[5]].forEach((n, i) => { ctx.save(); ctx.translate(X(S.x + 4.5 + i * 1.7), Y(S.y + 1.9)); ctx.scale(u * 1.75, u * 1.75); A.star(ctx, game.shots >= n); ctx.restore(); });
+    if (game.level.press) { const n = game.level.press - game.fired % game.level.press, x = X(S.x + 6.4), y = Y(S.y - 0.15); pressT = Math.max(0, pressT - dt * 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = n === 1 ? '#e23f46' : '#131a2b'; ctx.beginPath(); ctx.roundRect(x - u * 2.3, y - u * 0.8, u * 4.6, u * 1.6, u * 0.8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 ' + u * 0.9 + 'px "Cabinet Grotesk", "Segoe UI", sans-serif'; ctx.fillText('sinks in ' + n, x, y + u * 0.05); }
   }
   function drawEnts(dt) {
     const pan = v => v / E.WIDE * 2 - 1;
@@ -270,7 +273,7 @@
       }
       if (q.kind === 'fall') {
         q.vy += 62 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.x < 1 || q.x > 21) q.vx *= -1; put(q.b, q.x, q.y);
-        if (q.y > S.y - 0.4 && !q.in) { q.in = 1; if (q.i < 9) play('drop', q.i, pan(q.x)); if (Math.abs(q.x - S.x) < 2.6) { ents.push({ kind: 'puff', x: q.x, y: S.y, t: 0, c: '#c4f7d8' }); return false; } }
+        if (q.y > S.y - 0.4 && !q.in) { q.in = 1; if (q.i < 9) play('drop', q.i, pan(q.x)); }
         return q.y < E.TALL + 3;
       }
       if (q.kind === 'puff' || q.kind === 'chip') { const p = t / 0.35; if (p >= 1) return false; ctx.globalAlpha = 1 - p; ctx.fillStyle = q.c || (q.kind === 'chip' ? '#e6f8ff' : '#dfe8e4'); for (let i = 0; i < 6; i++) { const a = i * 1.047 + 0.4, d = 0.6 + p * 1.2; ctx.beginPath(); if (q.kind === 'chip') { const x = X(q.x + Math.cos(a) * d), y = Y(q.y + Math.sin(a) * d + p * p); ctx.moveTo(x, y - u * 0.3); ctx.lineTo(x + u * 0.2, y + u * 0.2); ctx.lineTo(x - u * 0.2, y + u * 0.1); } else ctx.arc(X(q.x + Math.cos(a) * d), Y(q.y + Math.sin(a) * d), u * 0.42 * (1 - p), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; return true; }

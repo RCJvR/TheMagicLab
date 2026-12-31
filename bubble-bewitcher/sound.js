@@ -33,7 +33,7 @@
     const pluck = (n, when, vol, at) => { const f = SCALE[Math.max(0, Math.min(SCALE.length - 1, n))]; touch([[f, 1, 1.5], [f * 2.01, 0.16, 0.8], [f * 5.4, 0.04, 0.14]], when, vol, at, 0.7); };
     const bowl = (f, when, vol) => touch([[f, 1, 4], [f * 1.006, 0.7, 4], [f * 2.72, 0.12, 2]], when, vol, 0, 0.6, 0.25);
     return {
-      launch: () => { breath(0, 0.22, 0.2, 500, 1500, 0); touch([[190, 1, 0.09, 290]], 0, 0.07, 0, 0.2); },
+      launch: () => { breath(0, 0.2, 0.15, 500, 1400, 0); touch([[165, 1, 0.1, 112]], 0, 0.11, 0, 0.2); touch([[220, 0.7, 0.4], [441, 0.16, 0.2]], 0.008, 0.045, 0, 0.35); },     // a soft wooden knock and the string
       stick: at => touch([[330, 1, 0.07, 240], [660, 0.2, 0.04]], 0, 0.11, at, 0.3),
       // a run of round pops, each a little higher than the one before
       pop(count, at) {
