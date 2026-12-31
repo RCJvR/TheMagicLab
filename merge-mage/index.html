@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- © 2026 Ruhan Janse van Rensburg. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#cdd8ea">
+<title>Merge Mage</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
+<link rel="stylesheet" href="game.css?v=1">
+</head>
+<body data-at="home">
+
+<section id="home" aria-labelledby="homeT">
+  <header>
+    <canvas id="logo" aria-hidden="true"></canvas>
+    <div>
+      <h1 id="homeT">Merge Mage</h1>
+      <p id="homeP"></p>
+      <button class="main" id="goOn"></button>
+    </div>
+    <button class="round snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </header>
+  <h2>Start a new ring from</h2>
+  <ol id="rows"></ol>
+  <h2>Your elements</h2>
+  <ol id="table"></ol>
+  <p class="note">In the game, two atoms that match make the element that comes next. Real atoms do not join this easily: that takes the heat and pressure inside a star.</p>
+</section>
+
+<section id="play" aria-label="The ring" hidden>
+  <header>
+    <button class="round" id="bBack" aria-label="Your elements"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <dl><div><dt>Score</dt><dd id="score">0</dd></div><div><dt>Best</dt><dd id="most">0</dd></div><div><dt>Heaviest</dt><dd id="top">H</dd></div></dl>
+    <button class="round" id="bAgain" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
+    <button class="round snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </header>
+  <div id="stage" tabindex="0" role="application" aria-label="The ring of atoms. Left and right arrows move, space places the atom, P turns a lifted atom into a plus."><canvas id="view" aria-hidden="true"></canvas></div>
+  <div id="note"><b id="noteT"></b><span id="noteP"></span></div>
+</section>
+<div id="say" class="sr" role="status"></div>
+
+<dialog id="box" aria-labelledby="boxT">
+  <canvas id="boxPic" width="240" height="240" hidden></canvas>
+  <h2 id="boxT"></h2>
+  <p id="boxP"></p>
+  <div class="row" id="boxRow"></div>
+</dialog>
+
+<script src="engine.js?v=1"></script>
+<script src="elements.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="sound.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

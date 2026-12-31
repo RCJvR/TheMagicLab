@@ -1,0 +1,71 @@
+/* Merge Mage */
+:root { --page: #cdd8ea; --ink: #18203f; --soft: #3d4869; --paper: #f7f8fb; --brass: #d9a441; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--page); color: var(--ink); font: 500 16px/1.45 "Cabinet Grotesk", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+ol { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.main, .round, .row button, #rows button, #play dl { box-shadow: inset 0 1.5px 0 #ffffff38, inset 0 -3px 0 #00000038, 0 2px 4px #0000002e; }
+.main { min-height: 50px; padding: 0 24px; border-radius: 25px; background: var(--ink); color: #fff; font-weight: 800; font-size: 17px; }
+.main:hover, .round:hover { background: #2c3868; }
+.round { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; }
+.round svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.snd[aria-pressed="false"] .on, .snd[aria-pressed="true"] .off { display: none; }
+
+#home { min-height: 100%; max-width: 1120px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 48px; }
+#home header { position: relative; display: flex; align-items: center; gap: 24px; padding: 4px 54px 0 0; }
+#home header .round { position: absolute; right: 0; top: 0; }
+#logo { flex: none; width: 200px; height: 200px; }
+h1 { font-size: clamp(40px, 7vw, 72px); }
+#homeP { margin: 8px 0 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#home h2 { font-size: 22px; margin: 26px 0 10px; }
+#rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+#rows button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 5px 18px 5px 7px; border-radius: 29px; background: var(--paper); text-align: left; line-height: 1.15; }
+#rows button:hover { background: #fff; }
+#rows canvas { width: 46px; height: 46px; }
+#rows b { display: block; font-weight: 800; }
+#rows span span { display: block; font-size: 14px; color: var(--soft); }
+#rows [aria-disabled="true"] { background: #dbe3f0; box-shadow: none; cursor: default; }
+#table { display: grid; grid-template-columns: repeat(18, 1fr); gap: 5px; }
+#table li { grid-column: var(--c); grid-row: var(--r); }
+#table li.long { translate: 0 10px; }
+#table button { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 24%; background: #dde4f0; color: #59658a; font-weight: 700; font-size: clamp(15px, 1.75vw, 20px); line-height: 1; }
+#table button small { position: absolute; left: 5px; top: 4px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#table .found { color: var(--on); background: var(--of); font-weight: 800; box-shadow: inset 0 2px 1px #ffffff59, inset 0 -4px 3px #00000033, 0 2px 3px #0000003d; }
+#table button:hover { filter: brightness(1.06); }
+.note { max-width: 62ch; margin-top: 30px; font-size: 15px; color: var(--soft); }
+
+#play { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+#play header { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 620px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 10px 0; }
+#play dl { flex: 1; min-width: 0; display: flex; justify-content: space-around; padding: 4px 12px 6px; border-radius: 23px; background: var(--ink); color: #fff; text-align: center; }
+#play dt { font-size: 13px; line-height: 1.1; color: #c5d0ec; }
+#play dd { font-size: 19px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#stage { position: relative; flex: 1; min-height: 0; touch-action: none; cursor: pointer; outline-offset: -4px; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+#note { width: min(94%, 520px); min-height: 92px; margin: 0 auto; padding: 0 6px calc(14px + env(safe-area-inset-bottom)); text-align: center; text-wrap: balance; }
+#note b { display: block; font-size: 21px; font-weight: 800; line-height: 1.2; }
+#note span { line-height: 1.35; }
+#note.lesson { background: var(--ink); color: #fff; border-radius: 22px; padding: 12px 18px 14px; margin-bottom: calc(12px + env(safe-area-inset-bottom)); }
+#skip { display: block; margin: 4px auto 0; padding: 4px 14px; min-height: 32px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+#note.lesson :focus-visible { outline-color: #fff; }
+
+dialog { margin: auto; border: 0; border-radius: 28px; padding: 22px; width: min(92vw, 390px); max-height: 92dvh; overflow: auto; background: var(--paper); color: var(--ink); text-align: center; }
+dialog::backdrop { background: rgba(20, 28, 60, .55); }
+dialog h2 { font-size: 28px; margin-bottom: 6px; text-wrap: balance; }
+dialog p { margin-bottom: 18px; text-wrap: pretty; white-space: pre-line; }
+#boxPic { display: block; width: 120px; height: 120px; margin: 0 auto 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.row button { flex: 1 1 130px; min-height: 50px; padding: 0 16px; border-radius: 25px; font-weight: 800; background: #d5dcea; }
+.row button:hover { background: #c6cfe2; }
+.row .main { background: var(--ink); } .row .main:hover { background: #2c3868; }
+
+@media (max-width: 760px) {
+  #logo { width: 116px; height: 116px; } #home header { gap: 14px; align-items: flex-start; }
+  #table { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; } #table li { grid-column: auto; grid-row: auto; } #table li.long { translate: 0 0; } #table button { font-size: 18px; }
+}
+@media (max-height: 480px) and (orientation: landscape) { #note, #note.lesson { position: absolute; right: max(12px, env(safe-area-inset-right)); top: 54%; translate: 0 -50%; width: 28%; min-height: 0; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
