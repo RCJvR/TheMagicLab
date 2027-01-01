@@ -31,8 +31,21 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title">📖 Surds</div>
             <p>A <strong>surd</strong> is an irrational root expression such as <span class="math">√5</span> or <span class="math">∛7</span>.<br>
             <span class="math">√9 = 3</span> is <em>not</em> a surd — it simplifies to a rational number.<br>
-            <span class="math">√8 = 2√2</span> — always simplify by extracting perfect square factors.</p>
+            <span class="math">√8 = 2√2</span> — always simplify by taking perfect square factors out of the root. The next part shows how.</p>
           </div>
+
+          <div class="def-box">
+            <div class="def-box-title">📖 Simplifying surds: take the squares out</div>
+            <p>A root of a product can be split into a product of roots: <span class="math">√(a × b) = √a × √b</span> (a, b ≥ 0).<br>
+            If one of the factors is a perfect square, its root is a whole number, so it can move outside: <span class="math">√(k² × m) = √k² × √m = k√m</span> (k ≥ 0).<br>
+            Look for these squares: <span class="math">4; 9; 16; 25; 36; 49; 64; 81; 100</span>.<br>
+            The square itself does not come out; its <strong>root</strong> does. In <span class="math">√(25 × 2)</span> the 25 comes out as 5, so the answer is <span class="math">5√2</span>, not <span class="math">25√2</span>.</p>
+          </div>
+
+          <div class="example-box"><div class="example-box-title">✏️ Example: Simplify √48</div><div class="example-step"><span class="step-num">1</span><span>Find the largest perfect square that divides into 48: 48 = 16 × 3.</span></div><div class="example-step"><span class="step-num">2</span><span>Split the root: √48 = √(16 × 3) = √16 × √3.</span></div><div class="example-step"><span class="step-num">3</span><span>Take the root of the square and write it in front: √16 = 4, so √48 = 4√3.</span></div><div class="example-step"><span class="step-num">4</span><span>Check by squaring: (4√3)² = 16 × 3 = 48 ✓</span></div><div class="example-step"><span class="step-num">5</span><span>If you used a smaller square, keep going: √48 = √(4 × 12) = 2√12 = 2 × √(4 × 3) = 2 × 2√3 = 4√3.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Simplify √180 with prime factors</div><div class="example-step"><span class="step-num">1</span><span>This works well when you cannot see the largest square. Write 180 as prime factors: 180 = 2 × 2 × 3 × 3 × 5.</span></div><div class="example-step"><span class="step-num">2</span><span>Group equal factors in pairs: √180 = √(2² × 3² × 5).</span></div><div class="example-step"><span class="step-num">3</span><span>Each pair comes out as one number: 2² gives 2 and 3² gives 3. The 5 has no partner, so it stays inside.</span></div><div class="example-step"><span class="step-num">4</span><span>Multiply the numbers outside: √180 = 2 × 3 × √5 = 6√5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Simplify 5√12</div><div class="example-step"><span class="step-num">1</span><span>Simplify the surd first: √12 = √(4 × 3) = 2√3.</span></div><div class="example-step"><span class="step-num">2</span><span>The number that comes out is multiplied by the number already in front: 5√12 = 5 × 2√3 = 10√3.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> only products can be split, not sums. √(9 + 16) = √25 = 5, but √9 + √16 = 3 + 4 = 7.</span></div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Classify and simplify</div>
