@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> Follow the values</h2>
+    <p class="big-idea">If the output is wrong, <strong>trace</strong>: write down the input, follow every line, and compare with what <strong>should</strong> happen.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Marks</th><th>Should say</th><th>Says</th></tr>
+      <tr><td>80 and 60</td><td>mathematician</td><td>scientist</td></tr>
+      <tr><td>50 and 70</td><td>scientist</td><td>mathematician</td></tr>
+      <tr><td>70 and 70</td><td>good at both</td><td>scientist</td></tr>
+    </table></div>
+    <p>Always exactly the opposite! That is a strong hint: the condition is the wrong way round.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="cmp"></div>
+    <p>Did you notice the last row? People who test forget equal values very easily.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the program</button>
+
+    <h2><span class="num">2</span> From working to good</h2>
+    <p class="big-idea">A program that works is only the beginning. Ask: <strong>how can it help the user better?</strong></p>
+    <p>Mary’s first version:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="mary"></div>
+    <p>Her sister says: “If I’m wrong, it just keeps quiet. And I have to keep clicking the flag.” Two complaints, two improvements:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="better"></div>
+    <ul>
+      <li><strong>if … then … else</strong> gives an answer in both cases.</li>
+      <li><strong>repeat 12</strong> asks twelve questions with one click.</li>
+      <li>“Set number to pick random” stands <strong>inside</strong> the loop, otherwise it’s always the same sum.</li>
+    </ul>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Improve the quiz</button>
+
+    <h2><span class="num">3</span> Judge like a programmer</h2>
+    <p class="big-idea">Two programs can have the same output, and yet one is better. Look at four things.</p>
+    <ol>
+      <li>Is it <strong>correct</strong>, also for strange input?</li>
+      <li>Is it <strong>short</strong>, without repeated blocks?</li>
+      <li>Is it <strong>readable</strong>, with good names?</li>
+      <li>Is it <strong>friendly</strong> to the user?</li>
+    </ol>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Test your testers</h3>
+      <p>Let a younger learner use the quiz, and don’t say a word. Watch and make notes: where do they hesitate? What do they type that you didn’t expect? Choose one improvement and build it.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Judge the programs</button>

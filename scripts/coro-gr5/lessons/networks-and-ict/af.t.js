@@ -1,0 +1,20 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: volg ’n boodskap van foon tot foon, sorteer die vyf dele van ’n IKT-stelsel, en soek die toevoer en die afvoer.",
+s1tag: "Verken 1 · Volg",
+s1title: "Die Reis van ’n Boodskap",
+s1how: "Musa in Durban stuur “Veels geluk!” vir Lerato in Kimberley. Wat gebeur in daardie twee sekondes?",
+s1predict: "<strong>Dink eers:</strong> Hoe weet die boodskap na watter foon dit moet gaan? <strong>Sit dan die reis in volgorde.</strong>",
+s2tag: "Verken 2 · Sorteer",
+s2title: "Vyf Dele Werk Saam",
+s2how: "’n IKT-stelsel het hardeware, sagteware, data, ’n netwerk en mense.",
+s2predict: "<strong>Dink eers:</strong> Kan jy aan ’n toep raak? <strong>Sorteer dan.</strong>",
+s3tag: "Verken 3 · Dink",
+s3title: "In, Werk, Uit",
+s3how: "Elke program het toevoer, verwerking en afvoer. Party dinge word ook in berging gehou.",
+s3predict: "<strong>Dink eers:</strong> Jy neem ’n foto met ’n foon. Wat is die toevoer? <strong>Antwoord dan.</strong>",
+o1: {"ask":"Wat gebeur eerste?","s":[["Musa tik die boodskap en tik op Stuur","Toevoer: die letters gaan in die foon in."],["Musa se foon verander die boodskap in data en voeg Lerato se adres by","Sonder ’n adres weet niemand waarheen nie."],["Die data gaan met radiogolwe na die naaste selfoontoring","Vir hierdie deel is geen draad nodig nie."],["Van die toring af gee die netwerk dit deur kabels aan, van een rekenaar na die volgende","Soos ’n briefie wat in die klas aangegee word."],["Dit bereik die toring naaste aan Lerato, wat dit na haar foon stuur","Net haar foon het daardie adres."],["Lerato se foon verander die data terug in woorde op die skerm","Afvoer: sy kan dit lees."]]},
+o2: {"ask":"Watter deel van die IKT-stelsel is dit?","tip":"Haal enige een van die vyf weg, en die stelsel werk nie meer nie.","n":10,"b":[["h","Hardeware","blue"],["s","Sagteware","yellow"],["d","Data","green"],["n","Netwerk","pink"],["p","Mense","yellow"]],"d":[["die drukker by die skool","h","Jy kan daaraan raak.",""],["’n tablet","h","Dit is ’n toestel wat jy kan vashou.",""],["’n tekenprogram","s","Dit is instruksies vir die toestel.",""],["die bedryfstelsel","s","Dit is die program wat die hele rekenaar laat werk.",""],["’n lys punte","d","Dit is feite waarmee die rekenaar werk.",""],["’n foto van jou hond","d","’n Foto word as data in ’n lêer gestoor.",""],["die skool se wifi","n","Dit verbind die toestelle met mekaar.",""],["die internet","n","Dit verbind netwerke oor die hele wêreld.",""],["die leerder wat ’n storie tik","p","Iemand moet die stelsel gebruik.",""],["die tegnikus wat die netwerk herstel","p","Mense bou dit en hou dit aan die gang.",""]]},
+o3: {"ask":"Kies die regte antwoord.","tip":"Vra: wat gaan in, wat gebeur daarmee, en wat kom uit?","c":[["Die uil vra jou naam, voeg dit by “Hallo ” en sê die sin. Wat is die verwerking?",["die naam tik","die twee woorde saamvoeg","die uil se prent","die praatborrel"],1,"Die program doen iets met die toevoer: dit voeg saam."],["’n Kasregister skandeer ’n strepieskode en wys die prys. Wat is die strepieskode?",["afvoer","berging","toevoer","’n netwerk"],2,"Dit word ingelees. Die prys op die skerm is die afvoer."],["Jy maak vetkoek. Wat is die toevoer?",["die eet","die braai","die reuk","meel, suurdeeg, water, sout en olie"],3,"Die bestanddele gaan in, die resep is die verwerking, en vetkoek kom uit."],["Hoekom het elke toestel in ’n netwerk sy eie adres nodig?",["sodat die data by die regte toestel aankom","sodat dit beter lyk","om dit vinniger te maak","om dit af te skakel"],0,"Net soos elke huis in ’n straat sy eie nommer het."]]},
+f1: {"aria":"Die pad van ’n boodskap: foon, toring, netwerk, toring, foon","list":[["Foon","Musa","#cfe3ff"],["Toring","Durban","#ffe9a8"],["Netwerk","kabels","#e2d6f5"],["Toring","Kimberley","#ffe9a8"],["Foon","Lerato","#c9efd2"]]}
+}

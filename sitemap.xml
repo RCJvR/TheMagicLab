@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://themagiclab.co.za/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/album.html</loc>
@@ -447,6 +447,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/activate-the-robot.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/clues-and-squares.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/fix-the-maze.af.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/fix-the-maze.html"/>
@@ -459,6 +473,104 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/fix-the-maze.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/fix-the-maze.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/fix-the-maze.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/follow-the-mouse.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/four-thinking-tools.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/join-and-length.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/letters-are-numbers.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/maze-pattern.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/milk-and-juice.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/one-if-is-enough.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/pick-a-random-number.af.html</loc>
@@ -475,6 +587,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/pick-a-random-number.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/shorter-code.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/twinkle-copies.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/two-sprites.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/coding/where-will-it-land.af.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/where-will-it-land.html"/>
@@ -487,6 +641,20 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/where-will-it-land.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/where-will-it-land.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/coding/where-will-it-land.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/choose-your-path.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/files-and-folders.af.html</loc>
@@ -517,6 +685,90 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/good-digital-citizen.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/networks-and-ict.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/secret-squares.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/stop-cyberbullying.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/techville.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/think-before-you-share.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/undo-the-code.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/digital/what-is-a-computer.af.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/what-is-a-computer.html"/>
@@ -529,6 +781,62 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/what-is-a-computer.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/what-is-a-computer.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/digital/what-is-a-computer.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/build-a-fan.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/flip-a-coin.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/grippers-and-motors.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/inside-a-robot.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/kinds-of-robots.af.html</loc>
@@ -559,6 +867,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/light-a-bulb.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/my-animal-robot.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/play-a-song.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/robot-on-a-grid.af.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robot-on-a-grid.html"/>
@@ -571,6 +907,552 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robot-on-a-grid.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robot-on-a-grid.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robot-on-a-grid.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-and-ai.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/robots-at-work.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr5/robotics/the-led-screen.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/a-variable-remembers.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/check-the-number.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/clear-instructions.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/colours-and-effects.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/count-with-a-variable.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/dance-and-patterns.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/odd-or-even.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/plan-a-party.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/send-a-message.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/swap-and-shine.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/times-table-test.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/triangles-and-circles.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/two-variables.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/coding/wait-until.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/computers-big-and-small.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/connect-the-board.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/dangers-online.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/digital-footprint.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/fake-news.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/ict-everywhere.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/messages-in-patterns.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/paths-and-secrets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/screen-time.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/digital/smart-plant.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/ai-in-robots.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/clap-for-light.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/dice-and-games.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/friendly-monster.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/good-and-bad-of-robots.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/heat-and-alarm.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/how-robots-decide.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/move-with-a-servo.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/pedestrian-crossing.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/real-microcontroller.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/robot-senses.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.af.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr6/robotics/servo-step-by-step.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/countdown-timer.html</loc>
@@ -4418,7 +5300,7 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/tools/coding-cauldron.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tools/computer-codex.html</loc>

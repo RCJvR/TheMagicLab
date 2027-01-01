@@ -1,0 +1,4 @@
+{ "slug": "screen-time", "dir": "digital", "num": 35, "term": 4, "bodyClass": "third-yellow", "strand": { "en": "Digital Concepts", "af": "Digitale Konsepte" }
+,
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}

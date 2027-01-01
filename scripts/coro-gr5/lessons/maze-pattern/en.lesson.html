@@ -1,0 +1,30 @@
+    <h2><span class="num">1</span> A robot with three words</h2>
+    <p class="big-idea"><strong>F</strong> is one square forward, <strong>R</strong> is turn right and <strong>L</strong> is turn left. A turn never changes the square, only the direction.</p>
+    <p>“Right” is the robot’s right, and not yours. If the robot looks down, its right is on the left side of the paper! Turn the book round, or stand behind the robot in your thoughts.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>It looks</th><th>After R</th><th>After L</th></tr>
+      <tr><td>right →</td><td>down ↓</td><td>up ↑</td></tr>
+      <tr><td>down ↓</td><td>left ←</td><td>right →</td></tr>
+      <tr><td>left ←</td><td>up ↑</td><td>down ↓</td></tr>
+      <tr><td>up ↑</td><td>right →</td><td>left ←</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Plan with F, R and L</button>
+
+    <h2><span class="num">2</span> Where does it begin again?</h2>
+    <p class="big-idea">A pattern is complete when the robot stands in the <strong>same place on the next step</strong> and looks in the <strong>same direction</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="stairs"></div>
+    <p>Write out the whole way: F R F L F R F L F R F L F R F L. You see it at once: <strong>F R F L</strong>, four times. So 16 commands become a loop with four blocks.</p>
+    <p>For a staircase with five steps you change only one number:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="loop"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Walk down the stairs</button>
+
+    <h2><span class="num">3</span> A puzzle of blocks</h2>
+    <p class="big-idea">In a <strong>Parsons puzzle</strong> you get all the blocks, but not the order. First plan on paper, and then click them together.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="wave"></div>
+    <p>This maze goes down, up and down again. Say it out loud as you follow the path: F, R, F F, L, F F, L, F F, R, F. Count the turns: two to the left and two to the right. So the robot looks to the right again at the end, and the next round can begin.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be the robot</h3>
+      <p>Draw a maze with chalk on the playground. One learner is the robot and obeys only F, R and L. Another one reads the program out loud. Did the robot step on a line? Then look for the first wrong command.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the broken program</button>

@@ -1,0 +1,37 @@
+    <h2><span class="num">1</span> Print a copy</h2>
+    <p class="big-idea"><strong>Stamp</strong> prints a picture of the sprite on the stage. The print stays there, while the sprite itself moves on.</p>
+    <p>This is Twinkle’s first spell. She wanted five butterflies, but she saw only one. Can you see why?</p>
+    <div class="stage wide" data-ml-no-theme data-fig="bug"></div>
+    <p>There <strong>are</strong> five prints, but all of them are on the same spot. “Go to random position” stands outside the loop, so it happens only once.</p>
+    <p>Ask this question about every block: must it happen <strong>once</strong>, or <strong>every time</strong>? Once goes outside the loop. Every time goes inside.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the spell</button>
+
+    <h2><span class="num">2</span> What changes in a pattern?</h2>
+    <p class="big-idea">In a pattern something stays the same, and something changes by the same amount in every round.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grow"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Round</th><th>x</th><th>size</th></tr>
+      <tr><td>1</td><td>−185</td><td>50</td></tr>
+      <tr><td>2</td><td>−115</td><td>60</td></tr>
+      <tr><td>3</td><td>−45</td><td>70</td></tr>
+      <tr><td>4</td><td>?</td><td>?</td></tr>
+    </table></div>
+    <p>Because you know the pattern, you can <strong>predict</strong> round 4 without running the program: x is 25 and the size is 80.</p>
+    <p>The first blocks bring everything back to the start: a clean stage, the first size, the first colour and the first place. Without them, the second run would begin where the first one ended.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Stamp a pattern</button>
+
+    <h2><span class="num">3</span> A code of letters</h2>
+    <p class="big-idea">Code does not need blocks. A letter and a number can be an instruction too.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Code</th><th>What the rabbit does</th></tr>
+      <tr><td>F3</td><td>goes forward, one square at a time, three times</td></tr>
+      <tr><td>P1</td><td>picks up the carrot on this square</td></tr>
+      <tr><td>J1</td><td>jumps over one square and lands on the next</td></tr>
+    </table></div>
+    <p>To <strong>debug</strong> such a code, you trace it. Put a finger on the rabbit, read one instruction, and do exactly what it says. The place where it goes wrong is the place to repair.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Code on the floor</h3>
+      <p>Draw eight squares with chalk. Put stones on two of them, and two things to pick up. Write a code with F, P and J on paper. A friend is the rabbit and follows it exactly, mistakes and all.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Debug the rabbit’s code</button>

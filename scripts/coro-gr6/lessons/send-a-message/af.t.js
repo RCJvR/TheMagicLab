@@ -1,0 +1,19 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: ’n afrigter en atlete, ’n onderwyser met ’n fout, en ’n vasvra oor wie stuur en wie ontvang.",
+s1tag: "Verken 1 · Kodeer",
+s1title: "Die Afrigter Roep",
+s1how: "Die afrigter roep Op! en stuur <b>boodskap 1</b>. Dan roep die afrigter Af! en stuur <b>boodskap 2</b>.",
+s1predict: "<strong>Dink eers:</strong> Hoekom vlieg die atleet al hoe hoër? <strong>Kyk na die atleet se kode, en maak dit dan reg.</strong>",
+s2tag: "Verken 2 · Ontfout",
+s2title: "Onderwyser Uil en die Kubus",
+s2how: "Die uil bereken die oppervlakte van ’n vierkant. Vir ’n sy van 5 cm sê dit 10 vierkante sentimeter. Iets is verkeerd!",
+s2predict: "<strong>Dink eers:</strong> Wat is die formule vir die oppervlakte van ’n vierkant? <strong>Vind dan die verkeerde blok.</strong>",
+s3tag: "Verken 3 · Dink",
+s3title: "Wie Stuur, Wie Ontvang?",
+s3how: "Lees die twee stukke kode, en stel jou die verhoog voor.",
+s3predict: "<strong>Dink eers:</strong> Wat gebeur as niemand na ’n boodskap luister nie? <strong>Antwoord dan.</strong>",
+m1: [{"goal":"Die <b>atleet</b> moet ook afkom: <b>wanneer ek boodskap 2 ontvang</b>, <b>verander y met -40</b>.","tip":"Tik op die atleet. Sleep ’n tweede “wanneer ek … ontvang” in, kies boodskap 2, en klik “verander y met -40” onder dit in.","win":"Op, af, op, af. So word jy fiks!","h":["Die atleet luister nog nie na boodskap 2 nie.","Na “Af!” moet die atleet net so laag wees soos aan die begin: verander y met -40."]},{"goal":"Nou doen ’n <b>tweede atleet</b> mee. Gee vir die <b>hardloper</b> dieselfde twee stukke kode. <b>Moenie die afrigter verander nie!</b>","tip":"Tik op die hardloper. Maak “wanneer ek boodskap 1 ontvang, verander y met 40” en “wanneer ek boodskap 2 ontvang, verander y met -40”.","win":"Een boodskap, twee luisteraars. Die afrigter hoef nie eens te weet hoeveel daar is nie.","h":["Die hardloper moet met boodskap 1 opgaan.","Die hardloper moet met boodskap 2 afkom, net so ver as wat dit opgegaan het.","Die eerste atleet moet steeds die oefening doen, en die afrigter bly soos dit was."]}],
+m2: [{"goal":"Die <b>oppervlakte</b> is <b>sy x sy</b>. Vir 5 moet die uil <b>25</b> sê, en vir 9 moet dit <b>81</b> sê.","tip":"In “stel oppervlakte op” is ’n plusblok. Vervang dit met die maalblok.","win":"Een teken het die verskil gemaak. ’n Toets met 2 sou dit nie eens gewys het nie: 2 + 2 = 2 x 2!","h":["Sy maal sy, nie sy plus sy nie."]},{"goal":"’n Kubus het <b>6</b> gelyke vlakke. Laat die uil die <b>buiteoppervlakte</b> sê: <b>sy x sy x 6</b>. Dan moet dit <b>boodskap 1</b> stuur, sodat die <b>vorms</b> verskyn.","tip":"Sit die blok “sy x sy” in nog ’n maalblok met 6. Onder die laaste “sê”: stuur boodskap 1.","win":"Jy het ’n les vir jonger leerders geprogrammeer.","h":["Vir ’n sy van 5 is die buiteoppervlakte 5 x 5 x 6 = 150.","Die vorms wag vir boodskap 1. Wie moet dit stuur?"]}],
+o3: {"ask":"Wat is reg?","tip":"“Stuur boodskap” stuur. “Wanneer ek … ontvang” is ’n hoedblok: dit luister.","c":[["Die trom het die eerste stuk, en die danser het die tweede. Wie stuur die boodskap?",["die danser","die trom","albei","die rekenaarmuis"],1,"In sy kode is “stuur boodskap”."],["Die trom stuur boodskap 1, maar hierdie danser luister na boodskap 2. Wat gebeur?",["die danser dans","die trom stop","die danser beweeg nie","albei verdwyn"],2,"Die name moet presies ooreenstem."],["Tien dansers het almal “wanneer ek boodskap 1 ontvang”. Die trom stuur dit een keer. Wat sien jy?",["een danser na die ander","net die eerste een dans","niks","al tien begin tegelyk"],3,"Dit heet parallelisme: dinge gebeur op dieselfde tyd."],["Jy kan ook elke karakter ’n sekere aantal sekondes laat wag. Hoekom is ’n boodskap beter?",["dit is harder","dit pas steeds as iets langer of korter duur","wag is verbode","’n boodskap kos niks"],1,"Die boodskap kom presies wanneer die sender gereed is."]]}
+}

@@ -1,0 +1,19 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: a coach and athletes, a teacher with a bug, and a quiz about who sends and who receives.",
+s1tag: "Explore 1 · Code",
+s1title: "The Coach Calls",
+s1how: "The coach calls Up! and broadcasts <b>message 1</b>. Then the coach calls Down! and broadcasts <b>message 2</b>.",
+s1predict: "<strong>Think first:</strong> Why does the athlete fly higher and higher? <strong>Look at the athlete’s code, and then repair it.</strong>",
+s2tag: "Explore 2 · Debug",
+s2title: "Teacher Owl and the Cube",
+s2how: "The owl calculates the area of a square. For a side of 5 cm it says 10 square centimetres. Something’s wrong!",
+s2predict: "<strong>Think first:</strong> What is the formula for the area of a square? <strong>Then find the wrong block.</strong>",
+s3tag: "Explore 3 · Think",
+s3title: "Who Sends, Who Receives?",
+s3how: "Read the two pieces of code, and imagine the stage.",
+s3predict: "<strong>Think first:</strong> What happens if nobody listens to a message? <strong>Then answer.</strong>",
+m1: [{"goal":"The <b>athlete</b> must come down too: <b>when I receive message 2</b>, <b>change y by -40</b>.","tip":"Tap the athlete. Drag in a second “when I receive”, choose message 2, and click “change y by -40” below it.","win":"Up, down, up, down. That’s how you get fit!","h":["The athlete isn’t listening to message 2 yet.","After “Down!” the athlete must be just as low as at the beginning: change y by -40."]},{"goal":"Now a <b>second athlete</b> joins in. Give the <b>runner</b> the same two pieces of code. <b>Don’t change the coach!</b>","tip":"Tap the runner. Make “when I receive message 1, change y by 40” and “when I receive message 2, change y by -40”.","win":"One message, two listeners. The coach doesn’t even need to know how many there are.","h":["The runner has to go up with message 1.","The runner has to come down with message 2, just as far as it went up.","The first athlete must still do the exercise, and the coach stays as it was."]}],
+m2: [{"goal":"The <b>area</b> is <b>side x side</b>. For 5 the owl must say <b>25</b>, and for 9 it must say <b>81</b>.","tip":"In “set area to” there is a plus block. Replace it with the times block.","win":"One sign made the difference. Testing with 2 wouldn’t even have shown it: 2 + 2 = 2 x 2!","h":["Side times side, not side plus side."]},{"goal":"A cube has <b>6</b> equal faces. Let the owl say the <b>surface area</b>: <b>side x side x 6</b>. Then it must broadcast <b>message 1</b>, so that the <b>solid shapes</b> appear.","tip":"Put the block “side x side” into another times block with 6. Below the last “say”: broadcast message 1.","win":"You have programmed a lesson for younger learners.","h":["For a side of 5 the surface area is 5 x 5 x 6 = 150.","The shapes are waiting for message 1. Who has to send it?"]}],
+o3: {"ask":"What is right?","tip":"“Broadcast” sends. “When I receive” is a hat block: it listens.","c":[["The drum has the first piece, and the dancer has the second one. Who sends the message?",["the dancer","the drum","both","the computer mouse"],1,"In its code is “broadcast”."],["The drum sends message 1, but this dancer listens to message 2. What happens?",["the dancer dances","the drum stops","the dancer doesn’t move","both of them disappear"],2,"The names must match exactly."],["Ten dancers all have “when I receive message 1”. The drum sends it once. What do you see?",["one dancer after another","only the first one dances","nothing","all ten begin at the same time"],3,"This is called parallelism: things happen at the same time."],["You could also let every sprite wait a certain number of seconds. Why is a message better?",["it is louder","it still fits if something takes longer or shorter","waiting is forbidden","a message costs nothing"],1,"The message comes exactly when the sender is ready."]]}
+}

@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> A variable that turns</h2>
+    <p class="big-idea">If the <strong>angle</strong> is in a <strong>variable</strong>, a loop can change it a little in every round.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="up"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Round</th><th>Servo goes to</th><th>angle afterwards</th></tr>
+      <tr><td>1</td><td>0</td><td>10</td></tr>
+      <tr><td>2</td><td>10</td><td>20</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td></tr>
+      <tr><td>19</td><td>180</td><td>190</td></tr>
+    </table></div>
+    <p>Now 190 is greater than 180, and the loop stops. Without that limit the servo would want to turn further than it can.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Turn it gently</button>
+
+    <h2><span class="num">2</span> Repeat until</h2>
+    <p class="big-idea"><strong>Repeat until</strong> looks at the condition <strong>before every round</strong>. As soon as it’s true, the loop ends.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="till"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Loop</th><th>Stops …</th></tr>
+      <tr><td>repeat 10</td><td>after 10 rounds</td></tr>
+      <tr><td>forever</td><td>never</td></tr>
+      <tr><td>repeat until …</td><td>as soon as the condition is true</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Blink until morning</button>
+
+    <h2><span class="num">3</span> A sensor answers</h2>
+    <p class="big-idea">“Ask” gets an <strong>answer</strong> from a person. A <strong>sensor</strong> gives an answer about the world. You can store both in a <strong>variable</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="box"></div>
+    <p>Choose a name that says what is inside: light, temp, position.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="sun"></div>
+    <p>There is only one “turn servo” block here. If you want to change something about the movement, you need to do it in only one place.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A meter for your classroom</h3>
+      <p>Stick a paper pointer on a servo, and draw a half circle on cardboard with three areas: cold, pleasant and hot. Write a program in which the variable temp decides on the angle. Test it with an ice pack and with your warm hand near the sensor.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Point to the sun</button>

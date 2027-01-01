@@ -1,0 +1,19 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: ’n termometer wat waarsku, ’n alarm met ’n bewegingsensor, en ’n inspeksie van die drade.",
+s1tag: "Verken 1 · Kodeer",
+s1title: "Die Klaskamertermometer",
+s1how: "Daar is ’n temperatuursensor binne-in die bord. Sleep die skuif om dit warmer of kouer te maak.",
+s1predict: "<strong>Dink eers:</strong> Hoe dikwels moet ’n termometer meet? <strong>Kodeer dit dan.</strong>",
+s2tag: "Verken 2 · Kodeer",
+s2title: "Wie Is by die Koekies?",
+s2how: "’n Bewegingsensor by die koekieblik merk as ’n warm liggaam beweeg. Druk “Iemand beweeg” om dit te toets.",
+s2predict: "<strong>Dink eers:</strong> Moet die alarm stop sodra die dief stilstaan? <strong>Kodeer dan die alarm.</strong>",
+s3tag: "Verken 3 · Inspekteer",
+s3title: "Kyk Eers na die Drade",
+s3how: "’n Verkeerde draad kan ’n sensor beskadig. Ingenieurs kyk na elke verbinding voordat die krag aankom.",
+s3predict: "<strong>Dink eers:</strong> Wat beteken die letters GND en VCC? <strong>Inspekteer dan vier borde.</strong>",
+m1: [{"goal":"<b>Vir altyd</b>: <b>wys</b> die <b>temperatuur</b>, en <b>wag 1 sekonde</b>.","tip":"In ’n “vir altyd”-lus: wys getal temperatuur, en dan wag 1.","win":"Regte metings, elke sekonde.","h":["Die getal op die skerm moet die sensor se temperatuur wees.","As die temperatuur verander, moet die skerm ook verander. Gebruik ’n vir-altyd-lus."]},{"goal":"Nou ’n waarskuwing: <b>as</b> die temperatuur <b>groter as 25</b> is, gaan die rooi LED by <b>pen 0</b> <b>aan</b> en verskyn ’n <b>hartseer</b> gesig. <b>Anders</b> is die LED <b>af</b> en die gesig <b>bly</b>.","tip":"Gebruik “as … dan … anders” in die lus, in plaas van die getal. Elke deel het ’n LED-blok en ’n prentblok.","win":"Te warm? Maak die venster oop!","h":["By 30 grade moet die LED aan wees, met ’n hartseer gesig.","By 20 grade moet die LED af wees, met ’n bly gesig.","Presies 25 is nog nie te warm nie: gebruik “groter as”."]}],
+m2: [{"goal":"<b>As iemand beweeg</b>: wys <b>kwaad</b> en speel die noot <b>C</b>. <b>Anders</b> wys <b>bly</b>. Kyk dit <b>vir altyd</b> na.","tip":"In vir altyd: as (iemand beweeg) dan prent kwaad en noot C, anders prent bly.","win":"Met ’n hand in die blik gevang!","h":["As iemand beweeg, moet die kwaad gesig en die noot C kom.","As niemand beweeg nie, is die gesig bly en is dit stil."]},{"goal":"’n Regte alarm <b>hou aan</b>, selfs al staan die dief stil. As iemand beweeg, stel <b>alarm</b> op <b>1</b>. Terwyl <b>alarm = 1</b> is, is daar die kwaad gesig en die noot. <b>Knoppie B</b> stel alarm op <b>0</b>.","tip":"In vir altyd: eers “as iemand beweeg, stel alarm op 1”. Gebruik dan alarm = 1 as die voorwaarde van die as-anders. Apart: wanneer B gedruk word, stel alarm op 0.","win":"Die veranderlike onthou dat iemand daar was.","h":["Na die beweging moet die alarm aanhou lui. Laat die veranderlike alarm dit onthou.","Knoppie B moet die alarm afskakel.","Solank niemand beweeg het nie, is die gesig bly en is dit stil."]}],
+o3: {"ask":"Is dit reg verbind?","tip":"GND gaan na GND, VCC gaan na 3V, en OUT gaan na ’n pen met ’n nommer.","c":[["Bord 1",["reg: skakel dit aan","GND en VCC is omgeruil","die seindraad is op die verkeerde plek","’n draad kort"],0,"GND na GND, VCC na 3V, OUT na pen 1."],["Bord 2",["reg: skakel dit aan","GND en VCC is omgeruil","die seindraad is op die verkeerde plek","’n draad kort"],1,"Die elektrisiteit sou verkeerd om deur die sensor vloei. Moenie dit aanskakel nie!"],["Bord 3",["reg: skakel dit aan","GND en VCC is omgeruil","die seindraad is op die verkeerde plek","’n draad kort"],3,"Sonder GND is daar nie ’n volledige stroombaan nie."],["Bord 4. Die program lees pen 1.",["reg: skakel dit aan","GND en VCC is omgeruil","die seindraad is op die verkeerde plek","’n draad kort"],2,"Die sein kom by pen 2 aan, maar die program luister na pen 1."]]}
+}

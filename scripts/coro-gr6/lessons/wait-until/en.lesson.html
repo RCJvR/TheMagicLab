@@ -1,0 +1,30 @@
+    <h2><span class="num">1</span> Two ways to wait</h2>
+    <p class="big-idea"><strong>Wait … seconds</strong> stops for a fixed time. <strong>Wait until …</strong> stops until a condition is <strong>true</strong>.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Question</th><th>wait 3 seconds</th><th>wait until …</th></tr>
+      <tr><td>looks at</td><td>the clock</td><td>a condition</td></tr>
+      <tr><td>how long?</td><td>always 3 seconds</td><td>nobody knows beforehand</td></tr>
+      <tr><td>example</td><td>show a picture</td><td>until somebody presses</td></tr>
+    </table></div>
+    <p>The six-sided slot in the block takes the same conditions as “if”: touching, =, <, >, and, or, not.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="hop"></div>
+    <p>Read it aloud: “Forever: hop 30 steps, bounce if you are at the edge, and wait until somebody touches you.”</p>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Clock or event?</button>
+
+    <h2><span class="num">2</span> The little word “not”</h2>
+    <p class="big-idea"><strong>Not</strong> turns a condition round: true becomes false, and false becomes true.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="not"></div>
+    <p>What does this program do? It draws as long as the mouse is <strong>not</strong> touching the butterfly. Hold the mouse on it, and it stops.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Catch the butterfly</button>
+
+    <h2><span class="num">3</span> Working together</h2>
+    <p class="big-idea">Two sprites stay in step if one <strong>waits for a value</strong> that the other one changes.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="two"></div>
+    <p>The counter and the rocket start at the same time. The rocket keeps an eye on <strong>n</strong>. Whether it counts from 5 or from 50: at 0 the rocket leaves.</p>
+    <p>You could do the same with a broadcast. Which one do you find clearer?</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Human wait-until</h3>
+      <p>Play in groups of four. Everybody gets a card with “wait until …”: until somebody claps, until the first person sits, until nobody is talking. Begin, and watch the chain reaction. What happens if two people wait for each other?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Launch the rocket</button>

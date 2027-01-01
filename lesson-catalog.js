@@ -252,6 +252,356 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 5, Term 2",
+      "lessons": [
+        {
+          "value": "Milk and Juice",
+          "label": "Milk and Juice",
+          "ref": "cc:5:coding/milk-and-juice"
+        },
+        {
+          "value": "Join and Count",
+          "label": "Join and Count",
+          "ref": "cc:5:coding/join-and-length"
+        },
+        {
+          "value": "Follow the Mouse",
+          "label": "Follow the Mouse",
+          "ref": "cc:5:coding/follow-the-mouse"
+        },
+        {
+          "value": "Copies That Stay",
+          "label": "Copies That Stay",
+          "ref": "cc:5:coding/twinkle-copies"
+        },
+        {
+          "value": "Inside a Robot",
+          "label": "Inside a Robot",
+          "ref": "cc:5:robotics/inside-a-robot"
+        },
+        {
+          "value": "Robots at Work",
+          "label": "Robots at Work",
+          "ref": "cc:5:robotics/robots-at-work"
+        },
+        {
+          "value": "Build a Fan",
+          "label": "Build a Fan",
+          "ref": "cc:5:robotics/build-a-fan"
+        },
+        {
+          "value": "Stop Cyberbullying",
+          "label": "Stop Cyberbullying",
+          "ref": "cc:5:digital/stop-cyberbullying"
+        },
+        {
+          "value": "Connected",
+          "label": "Connected",
+          "ref": "cc:5:digital/networks-and-ict"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 5, Term 3",
+      "lessons": [
+        {
+          "value": "Clues in Order",
+          "label": "Clues in Order",
+          "ref": "cc:5:coding/clues-and-squares"
+        },
+        {
+          "value": "Two Sprites Talk",
+          "label": "Two Sprites Talk",
+          "ref": "cc:5:coding/two-sprites"
+        },
+        {
+          "value": "Shorter and Better",
+          "label": "Shorter and Better",
+          "ref": "cc:5:coding/shorter-code"
+        },
+        {
+          "value": "Hands and Muscles",
+          "label": "Hands and Muscles",
+          "ref": "cc:5:robotics/grippers-and-motors"
+        },
+        {
+          "value": "A Screen of 25 Lights",
+          "label": "A Screen of 25 Lights",
+          "ref": "cc:5:robotics/the-led-screen"
+        },
+        {
+          "value": "Play a Song",
+          "label": "Play a Song",
+          "ref": "cc:5:robotics/play-a-song"
+        },
+        {
+          "value": "Choose Your Path",
+          "label": "Choose Your Path",
+          "ref": "cc:5:digital/choose-your-path"
+        },
+        {
+          "value": "Secret Squares",
+          "label": "Secret Squares",
+          "ref": "cc:5:digital/secret-squares"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 5, Term 4",
+      "lessons": [
+        {
+          "value": "Four Thinking Tools",
+          "label": "Four Thinking Tools",
+          "ref": "cc:5:coding/four-thinking-tools"
+        },
+        {
+          "value": "One If Is Enough",
+          "label": "One If Is Enough",
+          "ref": "cc:5:coding/one-if-is-enough"
+        },
+        {
+          "value": "Letters Are Numbers",
+          "label": "Letters Are Numbers",
+          "ref": "cc:5:coding/letters-are-numbers"
+        },
+        {
+          "value": "The Maze Pattern",
+          "label": "The Maze Pattern",
+          "ref": "cc:5:coding/maze-pattern"
+        },
+        {
+          "value": "Robots and AI",
+          "label": "Robots and AI",
+          "ref": "cc:5:robotics/robots-and-ai"
+        },
+        {
+          "value": "Flip a Coin",
+          "label": "Flip a Coin",
+          "ref": "cc:5:robotics/flip-a-coin"
+        },
+        {
+          "value": "My Animal Robot",
+          "label": "My Animal Robot",
+          "ref": "cc:5:robotics/my-animal-robot"
+        },
+        {
+          "value": "The Town That Changed",
+          "label": "The Town That Changed",
+          "ref": "cc:5:digital/techville"
+        },
+        {
+          "value": "Think Before You Share",
+          "label": "Think Before You Share",
+          "ref": "cc:5:digital/think-before-you-share"
+        },
+        {
+          "value": "Undo the Code",
+          "label": "Undo the Code",
+          "ref": "cc:5:digital/undo-the-code"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 6, Term 1",
+      "lessons": [
+        {
+          "value": "Say It Clearly",
+          "label": "Say It Clearly",
+          "ref": "cc:6:coding/clear-instructions"
+        },
+        {
+          "value": "Check the Number",
+          "label": "Check the Number",
+          "ref": "cc:6:coding/check-the-number"
+        },
+        {
+          "value": "Colours and Effects",
+          "label": "Colours and Effects",
+          "ref": "cc:6:coding/colours-and-effects"
+        },
+        {
+          "value": "Triangles and Circles",
+          "label": "Triangles and Circles",
+          "ref": "cc:6:coding/triangles-and-circles"
+        },
+        {
+          "value": "How Robots Sense",
+          "label": "How Robots Sense",
+          "ref": "cc:6:robotics/robot-senses"
+        },
+        {
+          "value": "Blink, Sense, Play",
+          "label": "Blink, Sense, Play",
+          "ref": "cc:6:robotics/real-microcontroller"
+        },
+        {
+          "value": "The Pedestrian Crossing",
+          "label": "The Pedestrian Crossing",
+          "ref": "cc:6:robotics/pedestrian-crossing"
+        },
+        {
+          "value": "Computers Big and Small",
+          "label": "Computers Big and Small",
+          "ref": "cc:6:digital/computers-big-and-small"
+        },
+        {
+          "value": "Is It Really True?",
+          "label": "Is It Really True?",
+          "ref": "cc:6:digital/fake-news"
+        },
+        {
+          "value": "Paths and Secret Messages",
+          "label": "Paths and Secret Messages",
+          "ref": "cc:6:digital/paths-and-secrets"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 6, Term 2",
+      "lessons": [
+        {
+          "value": "Plan a Party",
+          "label": "Plan a Party",
+          "ref": "cc:6:coding/plan-a-party"
+        },
+        {
+          "value": "A Variable Remembers",
+          "label": "A Variable Remembers",
+          "ref": "cc:6:coding/a-variable-remembers"
+        },
+        {
+          "value": "Two Variables",
+          "label": "Two Variables",
+          "ref": "cc:6:coding/two-variables"
+        },
+        {
+          "value": "The Times Table Test",
+          "label": "The Times Table Test",
+          "ref": "cc:6:coding/times-table-test"
+        },
+        {
+          "value": "How Robots Decide",
+          "label": "How Robots Decide",
+          "ref": "cc:6:robotics/how-robots-decide"
+        },
+        {
+          "value": "Dice and Games",
+          "label": "Dice and Games",
+          "ref": "cc:6:robotics/dice-and-games"
+        },
+        {
+          "value": "Move with a Servo",
+          "label": "Move with a Servo",
+          "ref": "cc:6:robotics/move-with-a-servo"
+        },
+        {
+          "value": "Dangers Online",
+          "label": "Dangers Online",
+          "ref": "cc:6:digital/dangers-online"
+        },
+        {
+          "value": "Connect the Board",
+          "label": "Connect the Board",
+          "ref": "cc:6:digital/connect-the-board"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 6, Term 3",
+      "lessons": [
+        {
+          "value": "Dance and Patterns",
+          "label": "Dance and Patterns",
+          "ref": "cc:6:coding/dance-and-patterns"
+        },
+        {
+          "value": "Odd or Even?",
+          "label": "Odd or Even?",
+          "ref": "cc:6:coding/odd-or-even"
+        },
+        {
+          "value": "Count with a Variable",
+          "label": "Count with a Variable",
+          "ref": "cc:6:coding/count-with-a-variable"
+        },
+        {
+          "value": "Robots: Good and Bad",
+          "label": "Robots: Good and Bad",
+          "ref": "cc:6:robotics/good-and-bad-of-robots"
+        },
+        {
+          "value": "Heat and Alarm",
+          "label": "Heat and Alarm",
+          "ref": "cc:6:robotics/heat-and-alarm"
+        },
+        {
+          "value": "Clap for Light",
+          "label": "Clap for Light",
+          "ref": "cc:6:robotics/clap-for-light"
+        },
+        {
+          "value": "Your Digital Footprint",
+          "label": "Your Digital Footprint",
+          "ref": "cc:6:digital/digital-footprint"
+        },
+        {
+          "value": "The Smart Plant",
+          "label": "The Smart Plant",
+          "ref": "cc:6:digital/smart-plant"
+        },
+        {
+          "value": "Messages in Patterns",
+          "label": "Messages in Patterns",
+          "ref": "cc:6:digital/messages-in-patterns"
+        }
+      ]
+    },
+    {
+      "group": "Coding & Robotics · Grade 6, Term 4",
+      "lessons": [
+        {
+          "value": "Send a Message",
+          "label": "Send a Message",
+          "ref": "cc:6:coding/send-a-message"
+        },
+        {
+          "value": "Wait Until …",
+          "label": "Wait Until …",
+          "ref": "cc:6:coding/wait-until"
+        },
+        {
+          "value": "Swap and Shine",
+          "label": "Swap and Shine",
+          "ref": "cc:6:coding/swap-and-shine"
+        },
+        {
+          "value": "AI in Robots",
+          "label": "AI in Robots",
+          "ref": "cc:6:robotics/ai-in-robots"
+        },
+        {
+          "value": "Servo Step by Step",
+          "label": "Servo Step by Step",
+          "ref": "cc:6:robotics/servo-step-by-step"
+        },
+        {
+          "value": "The Friendly Monster",
+          "label": "The Friendly Monster",
+          "ref": "cc:6:robotics/friendly-monster"
+        },
+        {
+          "value": "Screen Time",
+          "label": "Screen Time",
+          "ref": "cc:6:digital/screen-time"
+        },
+        {
+          "value": "ICT Everywhere",
+          "label": "ICT Everywhere",
+          "ref": "cc:6:digital/ict-everywhere"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

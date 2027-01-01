@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> Remember two, then decide</h2>
+    <p class="big-idea">A program can only compare what it still <strong>remembers</strong>. That’s why each answer goes into a variable first.</p>
+    <p>From words to code:</p>
+    <ol>
+      <li>Ask the user’s name, and remember it.</li>
+      <li>Ask the user’s age, and remember it.</li>
+      <li>If the age is under 19, say that the person is still at school.</li>
+      <li>Otherwise say that the person is finished with school.</li>
+    </ol>
+    <div class="stage wide" data-ml-no-theme data-fig="school"></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the algorithm</button>
+
+    <h2><span class="num">2</span> Blocks in a heap</h2>
+    <p class="big-idea">In a <strong>Parsons puzzle</strong> you already have every block. Your job is to find the right <strong>order</strong>.</p>
+    <p>Three questions help:</p>
+    <ul>
+      <li>Which block <strong>starts</strong> the program?</li>
+      <li>Which blocks belong <strong>together</strong>, such as a question and its variable?</li>
+      <li>What must already be known before the <strong>decision</strong>?</li>
+    </ul>
+    <p>You can also compare two variables with each other, and not only with a number: <strong>packets < friends</strong>. Then the program works for every party.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Solve the puzzle</button>
+
+    <h2><span class="num">3</span> A trace table</h2>
+    <p class="big-idea"><strong>Tracing</strong> means: you are the computer. Do exactly what each line says, and write down every change.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Line</th><th>friends</th><th>packets</th></tr>
+      <tr><td>at the beginning</td><td>0</td><td>0</td></tr>
+      <tr><td>set friends to 8</td><td>8</td><td>0</td></tr>
+      <tr><td>set packets to 5</td><td>8</td><td>5</td></tr>
+      <tr><td>packets < friends?</td><td>5 < 8 is true</td></tr>
+      <tr><td>then: say “Buy more!”</td><td>8</td><td>5</td></tr>
+    </table></div>
+    <p>Comparing changes nothing. Only “set” and “change” alter a variable.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Human blocks</h3>
+      <p>Write each line of a program on its own sheet of paper, and give the sheets to different learners. They stand in the right order without talking. One learner walks past as the computer and does what each sheet says.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Be the computer</button>

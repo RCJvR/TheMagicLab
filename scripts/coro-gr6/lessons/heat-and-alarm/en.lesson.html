@@ -1,0 +1,31 @@
+    <h2><span class="num">1</span> Measure, and measure again</h2>
+    <p class="big-idea">A sensor gives the value <strong>at this moment</strong>. To follow changes, you have to measure <strong>forever</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="show"></div>
+    <p>Without the “wait” the numbers would chase each other so fast that nobody could read them.</p>
+    <p>A number is precise, but you have to read it. A warning light you notice straight away, even from the back of the class:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="warn"></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the thermometer</button>
+
+    <h2><span class="num">2</span> The sensor that feels warmth</h2>
+    <p class="big-idea">A <strong>PIR sensor</strong> notices when something warm, such as a person or a dog, moves in front of it.</p>
+    <p>You know it from alarms and from lights that go on by themselves. It gives only two values: <strong>1</strong> for movement and <strong>0</strong> for none. So it is a digital sensor.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="wires"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>On the sensor</th><th>Goes to</th><th>Why</th></tr>
+      <tr><td>VCC</td><td>3V</td><td>power</td></tr>
+      <tr><td>GND</td><td>GND</td><td>the way back</td></tr>
+      <tr><td>OUT</td><td>pin 1</td><td>the signal: 0 or 1</td></tr>
+    </table></div>
+    <p class="big-idea">Always check the letters <strong>on your own sensor</strong>. Other makers use another order!</p>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Inspect the wires</button>
+
+    <h2><span class="num">3</span> An alarm that remembers</h2>
+    <p class="big-idea">With a <strong>variable</strong> the alarm remembers that something happened, even if it’s over.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="alarm"></div>
+    <p>Such a variable with only two values is called a <strong>flag</strong>: 1 is up, and 0 is down. The sensor raises the flag, and the button lowers it.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Guard the biscuits</button>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Pressure alarm made of cardboard</h3>
+      <p>Fold a piece of cardboard in two. Stick a strip of aluminium foil on each inner side, so that they touch only when somebody steps on it. Connect one strip to 3V and the other one to pin 1. Put it under a mat. Read pin 1: if it is 1, play a tone. Which alarm is better for your bedroom door, and why?</p>
+    </div>

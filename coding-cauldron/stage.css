@@ -37,3 +37,5 @@
 /* the app */
 .cc-page{flex:1;padding:0 12px 14px;min-width:0}.cc-app{max-width:1500px;margin:0 auto}.cc-app .cc-ws{height:max(480px,calc(100vh - 92px))}@container (max-width:719.9px){.cc-app .cc-ws{height:480px}}
 .cc-ex{height:44px;border:0;border-radius:var(--r,10px);background:var(--btn);color:var(--tx);font:700 16px/1 var(--fig);padding:0 10px;width:176px;min-width:0}@media (max-width:1150px){.cc-ex{width:122px}}
+
+.cc-sense{align-items:center}.cc-sense label{flex:1 1 100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:16px;font-weight:700}.cc-sense input[type=range]{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:#ffd23f}.cc-sense button[aria-pressed=true]{background:#ffd23f;color:#14151c}

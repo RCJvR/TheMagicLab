@@ -1,0 +1,21 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: repair a magic spell, stamp a pattern that grows, and find the mistake in a rabbit’s code.",
+s1tag: "Explore 1 · Debug",
+s1title: "Twinkle’s Broken Spell",
+s1how: "Twinkle wants to leave five copies of herself, each at a different place. “Stamp” prints a copy that stays on the stage.",
+s1predict: "<strong>Think first:</strong> Run the spell. How many copies can you see? <strong>Then find the bug.</strong>",
+s2tag: "Explore 2 · Patterns",
+s2title: "A Row That Grows",
+s2how: "A pattern is something that happens again and again in the same way.",
+s2predict: "<strong>Think first:</strong> In a row of flowers, each one is a little bigger. What must change in every round? <strong>Then build it.</strong>",
+s3tag: "Explore 3 · Debug",
+s3title: "The Rabbit’s Code",
+s3how: "F = forward one square, P = pick up, J = jump over one square. The number says how many times. So F2 P1 means: forward, forward, pick up.",
+s3predict: "<strong>Think first:</strong> The rabbit begins on square 1. On which square is it after J1? <strong>Then find the mistakes.</strong>",
+trA: "A row of five squares: rabbit, carrot, rock, carrot, X",
+trB: "A row of eight squares: rabbit, empty, carrot, rock, carrot, empty, rock, X",
+m1: [{"goal":"Repair the spell so that there are <b>5 stamps, each at a different place</b>.","tip":"Both things must happen five times: go to a random position, and stamp.","win":"The spell works: move, stamp, move, stamp …","h":["All the copies lie on top of each other. Put “go to random position” inside the loop too.","You need exactly five stamps, so one “stamp” in a loop of 5."]},{"goal":"Jimmy sees another bug: if he presses Start again, there are 10 butterflies, then 15! Let the spell <b>begin on a clean stage</b> every time.","tip":"Stamps stay until you wipe them. Which pink block does that? It must come before the loop.","win":"Always five, however many times you press Start.","h":["Use the “erase all” block.","Put “erase all” before the loop. Inside the loop it wipes out the stamps that you have just made."]}],
+m2: [{"goal":"Stamp <b>6 flowers in a row</b>, with the <b>same distance</b> between them.","tip":"In the loop: stamp, and then “change x by 70”.","win":"Six flowers, one loop.","h":["Use “stamp” inside a loop of 6.","The flowers must stand next to each other. Change x by the same number in every round."]},{"goal":"Now let every flower be <b>bigger than the one before</b>, and let it <b>change colour</b>.","tip":"Add two purple blocks to the loop: “change size by 10” and “change colour effect by 25”.","win":"Three things change in every round, always by the same amount. That is a pattern!","h":["The flowers are still the same size. Use “change size by” in the loop.","Now the colour: use “change colour effect by” in the loop.","Keep the six stamps and the same distance."]}],
+o3: {"ask":"Put your finger on the rabbit and follow the code.","tip":"Trace the code with your finger, one letter at a time. Where the picture and the code don’t agree, there is the bug.","c":[["The rabbit must pick up both carrots and end on X. It may not land on a rock. Which code works?",["F1 P1 F2 P1 F1","F1 P1 J1 P1 F1","J1 P1 F1 P1 J1","F2 P1 J1 P1 F1"],1,"F1 to the carrot on 2, J1 over the rock to 4, and F1 to X on 5."],["This code has one mistake: F2 P1 J1 F1 P1 J1. Where is it?",["F2 is too far","The second P1 is on an empty square","The rabbit hits a rock","There are too few jumps"],1,"F2 takes it to 3, J1 to 5, and F1 to 6. But the carrot is on 5, so “P1” must come before “F1”."],["Which code is the same as F1 F1 F1 P1?",["F1 P3","P1 F3","F3 P1","F4"],2,"The same step three times can be written shorter, with a number."],["The rabbit does J3 from square 1. Where does it land?",["4","3","6","7"],3,"Every jump is two squares: 1, 3, 5, 7."]]}
+}

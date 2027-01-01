@@ -1,0 +1,35 @@
+    <h2><span class="num">1</span> Break the problem down</h2>
+    <p class="big-idea">A plant needs <strong>three</strong> things from the system: water, light and the right temperature. Solve them <strong>one by one</strong>.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Input</th><th>Processing</th><th>Output</th></tr>
+      <tr><td>soil moisture</td><td>below 60%?</td><td>pump on</td></tr>
+      <tr><td>light</td><td>below 800 lux?</td><td>lamp on</td></tr>
+      <tr><td>temperature</td><td>above 25 °C?</td><td>fan on</td></tr>
+    </table></div>
+    <p>This is an <strong>IPO table</strong>: input, processing, output. Make one before you code, and half of the work is done.</p>
+    <p>Our board doesn’t measure light in lux, but with a number from 0 to 255. So we test which number suits: here 100.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Fill in the columns</button>
+
+    <h2><span class="num">2</span> Three ifs in one loop</h2>
+    <p class="big-idea">Every output gets its <strong>own if-else</strong>. They stand <strong>below each other</strong>, not inside each other.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="one"></div>
+    <p>Why does the “else” part matter? Without it the pump would go on once and never stop again. The plant would drown!</p>
+    <p>What about less than 20 °C? Then the plant is cold. An extra output, such as a heater, could solve that. How would you add it?</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the greenhouse</button>
+
+    <h2><span class="num">3</span> Small computers everywhere</h2>
+    <p class="big-idea">A <strong>microcontroller</strong> is a small computer on one chip. Its <strong>CPU</strong> is the brain, and its <strong>pins</strong> connect it to the world.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Machine</th><th>Input</th><th>Output</th></tr>
+      <tr><td>microwave oven</td><td>buttons, door</td><td>heat, beep</td></tr>
+      <tr><td>washing machine</td><td>buttons, water level</td><td>motor, tap</td></tr>
+      <tr><td>remote control</td><td>buttons</td><td>light signal</td></tr>
+      <tr><td>traffic light</td><td>clock, button</td><td>three lamps</td></tr>
+    </table></div>
+    <p>They are small and cheap, they use little power, and they do the same thing precisely, day and night.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Microcontroller hunt</h3>
+      <p>Look for ten machines at home that probably have a microcontroller inside. Clues: buttons, a beep, a small light, a timer, or it stops by itself. Write input, processing and output for your three favourites. Don’t open anything!</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Find the hidden computers</button>

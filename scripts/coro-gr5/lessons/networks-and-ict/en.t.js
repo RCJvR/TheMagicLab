@@ -1,0 +1,20 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: follow a message from phone to phone, sort the five parts of an ICT system, and find the input and the output.",
+s1tag: "Explore 1 · Follow",
+s1title: "The Journey of a Message",
+s1how: "Musa in Durban sends “Happy birthday!” to Lerato in Kimberley. What happens in those two seconds?",
+s1predict: "<strong>Think first:</strong> How does the message know which phone it must go to? <strong>Then put the journey in order.</strong>",
+s2tag: "Explore 2 · Sort",
+s2title: "Five Parts Work Together",
+s2how: "An ICT system has hardware, software, data, a network and people.",
+s2predict: "<strong>Think first:</strong> Can you touch an app? <strong>Then sort.</strong>",
+s3tag: "Explore 3 · Think",
+s3title: "In, Work, Out",
+s3how: "Every program has input, processing and output. Some things are also kept in storage.",
+s3predict: "<strong>Think first:</strong> You take a photo with a phone. What is the input? <strong>Then answer.</strong>",
+o1: {"ask":"What happens first?","s":[["Musa types the message and taps Send","Input: the letters go into the phone."],["Musa’s phone turns the message into data and adds Lerato’s address","Without an address nobody knows where to go."],["The data goes by radio waves to the nearest cellphone tower","No wire is needed for this part."],["From the tower, the network passes it on through cables, from one computer to the next","Like a note that is passed on in class."],["It reaches the tower closest to Lerato, which sends it to her phone","Only her phone has that address."],["Lerato’s phone turns the data back into words on the screen","Output: she can read it."]]},
+o2: {"ask":"Which part of the ICT system is this?","tip":"Take away any one of the five, and the system doesn’t work any more.","n":10,"b":[["h","Hardware","blue"],["s","Software","yellow"],["d","Data","green"],["n","Network","pink"],["p","People","yellow"]],"d":[["the printer at school","h","You can touch it.",""],["a tablet","h","It is a device that you can hold.",""],["a drawing app","s","It is a program: instructions for the device.",""],["the operating system","s","It is the program that makes the whole computer work.",""],["a list of marks","d","These are facts that the computer works with.",""],["a photo of your dog","d","A photo is stored as data in a file.",""],["the school’s Wi-Fi","n","It connects the devices with each other.",""],["the internet","n","It connects networks all over the world.",""],["the learner who types a story","p","Somebody must use the system.",""],["the technician who repairs the network","p","People build it and keep it working.",""]]},
+o3: {"ask":"Choose the right answer.","tip":"Ask: what goes in, what happens to it, and what comes out?","c":[["The owl asks your name, joins it to “Hello ” and says the sentence. What is the processing?",["typing the name","joining the two words","the owl’s picture","the speech bubble"],1,"The program does something with the input: it joins."],["A till scans a barcode and shows the price. What is the barcode?",["output","storage","input","a network"],2,"It is read in. The price on the screen is the output."],["You make vetkoek. What is the input?",["the eating","the frying","the smell","flour, yeast, water, salt and oil"],3,"The ingredients go in, the recipe is the processing, and vetkoek comes out."],["Why does every device in a network need its own address?",["so that the data arrives at the right device","so that it looks better","to make it faster","to switch it off"],0,"Just like every house in a street has its own number."]]},
+f1: {"aria":"The way of a message: phone, tower, network, tower, phone","list":[["Phone","Musa","#cfe3ff"],["Tower","Durban","#ffe9a8"],["Network","cables","#e2d6f5"],["Tower","Kimberley","#ffe9a8"],["Phone","Lerato","#c9efd2"]]}
+}

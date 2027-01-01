@@ -1,0 +1,35 @@
+    <h2><span class="num">1</span> A box with a name</h2>
+    <p class="big-idea">A <strong>variable</strong> is a place in the computer’s memory with a <strong>name</strong> and a <strong>value</strong>. It can hold only <strong>one value at a time</strong>.</p>
+    <p>Look at a scoreboard. The names stay the same, and the values change during the match:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="board"></div>
+    <p>When the second goal is scored, the 1 disappears and a 2 takes its place. We say the old value is <strong>overwritten</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="keys"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Block</th><th>What happens if the score is 2</th></tr>
+      <tr><td>set score to 5</td><td>it becomes 5: the 2 is forgotten</td></tr>
+      <tr><td>change score by 5</td><td>it becomes 7: 2 + 5</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the scoreboard</button>
+
+    <h2><span class="num">2</span> Names that everybody understands</h2>
+    <p class="big-idea">A good name <strong>describes the value</strong>.</p>
+    <ul>
+      <li>no spaces: theName, and not “the name”</li>
+      <li>no number in front: team2, and not 2team</li>
+      <li>no special characters such as ! @ # % &</li>
+      <li>each name only once</li>
+      <li>each new word with a capital letter: scoreBafana. This is called <strong>camel case</strong>, because of the humps.</li>
+    </ul>
+    <p>Some programmers put a small letter in front that tells you the kind of value: <strong>i</strong> for a whole number (iAge) and <strong>t</strong> for text (tName).</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Judge the names</button>
+
+    <h2><span class="num">3</span> Why isn’t “answer” enough?</h2>
+    <p class="big-idea">“Answer” remembers only the <strong>last</strong> thing that was typed. A variable keeps a value for <strong>as long as you need it</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="name"></div>
+    <p>Read it slowly: ask, <strong>put away immediately</strong>, ask again. If you put the name away only after the second question, it is too late.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Cups and papers</h3>
+      <p>Write a name on each of two paper cups: price and money. Put one piece of paper with a number in each. Let a friend read out instructions: “set price to 12”, “change money by 5”, “set money to price”. After every instruction there may be only one piece of paper in each cup. What happens to the number in price if you “set money to price”?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Help the owl</button>

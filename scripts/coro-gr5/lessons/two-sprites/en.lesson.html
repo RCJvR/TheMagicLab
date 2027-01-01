@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> Two programs, one clock</h2>
+    <p class="big-idea">Every sprite has its <strong>own</strong> program. When you press the flag, all the programs start <strong>at the same time</strong>.</p>
+    <p>In a good conversation people take turns. Sprites do that with the “wait” block. While the one talks, the other one waits just as long.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="talk"></div>
+    <p>The left program is the dog’s, the right one is the cow’s. Trace them together with a timetable:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Seconds</th><th>Dog</th><th>Cow</th></tr>
+      <tr><td>0 to 2</td><td>says hello</td><td>waits</td></tr>
+      <tr><td>2 to 4</td><td>waits</td><td>answers</td></tr>
+      <tr><td>4 to 6</td><td>asks something</td><td>has finished</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Write a conversation</button>
+
+    <h2><span class="num">2</span> Which way may it turn?</h2>
+    <p class="big-idea">The <strong>rotation style</strong> decides how a sprite turns when its direction changes.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Style</th><th>What you see</th></tr>
+      <tr><td>left-right</td><td>the sprite looks left or right, and never stands on its head</td></tr>
+      <tr><td>all around</td><td>the sprite turns like the hand of a clock</td></tr>
+      <tr><td>don’t rotate</td><td>the sprite always looks the same, whichever way it goes</td></tr>
+    </table></div>
+    <p>A horse and a person need “left-right”. For a beetle or a car that you see from above, “all around” is better.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="rot"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Put the horse back on its feet</button>
+
+    <h2><span class="num">3</span> Is the mouse on me?</h2>
+    <p class="big-idea">“Touching mouse-pointer?” is a condition. It is true when the pointer is on the sprite.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pick"></div>
+    <p>This program starts with a key and not with the flag. It runs once for every press. At that moment it looks where the mouse is, and chooses one of the two roads.</p>
+    <p>Games use this all the time: is the pointer on the button? Is the player touching the treasure?</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Play a program</h3>
+      <p>Write a short conversation for three animals on paper, with the seconds next to it. Three learners each play one animal. A fourth counts the seconds out loud. Did anybody interrupt?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Teach the meerkat to look</button>

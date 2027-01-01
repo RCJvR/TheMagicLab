@@ -1,0 +1,30 @@
+    <h2><span class="num">1</span> Look, step, look again</h2>
+    <p class="big-idea"><strong>Point towards</strong> turns a sprite so that it looks straight at something: the mouse-pointer or another sprite.</p>
+    <p>The mouse moves all the time. So looking once doesn’t help. The beetle must look again before every step, and that is a job for a loop that never stops.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="follow"></div>
+    <p>The order inside the loop is important: first look, then step. And the steps are small. If the beetle took steps of 100, it would jump right over the mouse.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Make the beetle hungry</button>
+
+    <h2><span class="num">2</span> A pen under the beetle</h2>
+    <p class="big-idea"><strong>Pen down</strong> lets a sprite draw a line wherever it goes. <strong>Pen up</strong> stops the line.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pen"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Block</th><th>What it does</th></tr>
+      <tr><td>erase all</td><td>wipes the stage clean</td></tr>
+      <tr><td>pen down</td><td>puts the pen on the paper</td></tr>
+      <tr><td>pen up</td><td>lifts the pen</td></tr>
+      <tr><td>set pen colour to, set pen size to</td><td>chooses the colour and the thickness</td></tr>
+    </table></div>
+    <p>Lines stay on the stage when the program stops, and even when you press Start again. That is why a drawing program nearly always begins with “erase all”.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Draw with the beetle</button>
+
+    <h2><span class="num">3</span> Directions are numbers</h2>
+    <p class="big-idea">Up is 0, right is 90, down is 180 and left is −90. Everything between has a number too.</p>
+    <p>If the mouse sits up and to the right, “point towards” may give 30 or 62. You don’t have to work it out. The computer does it for you, 30 times a second.</p>
+    <p>Programmers use this block in many games: a cat that runs after a mouse, a goalkeeper that watches the ball, or an arrow that always shows the way home.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be the beetle</h3>
+      <p>One of you is the mouse and walks slowly through the classroom. The other is the beetle: look at the mouse, take one small step, stop, and look again. Now play it with your eyes closed after the first look. What goes wrong?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Which way does it look?</button>

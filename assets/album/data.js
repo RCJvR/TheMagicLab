@@ -1,5 +1,5 @@
 /* The Magic Lab — what is in the Grade 4–6 science albums. One page per term, one sticker per lesson.
-   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4 and gr5), in the same form.
+   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4 to gr6), in the same form.
    Lesson: [file, number, sticker, name, name in Afrikaans, stickers for the lesson's fact blocks ('-' keeps the icon), what the page says at each section [en, af]] */
 window.ML_ALBUM = {
 4: [
@@ -142,7 +142,7 @@ window.ML_ALBUM = {
 ],
 };
 
-/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4 and coro-gr5. A term without lessons has no page yet. */
+/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4 to coro-gr6. A term without lessons has no page yet. */
 window.ML_ALBUM_CODE = {
 4: [
  [
@@ -236,6 +236,148 @@ window.ML_ALBUM_CODE = {
     [["Inside this torch are cells, a bulb and a switch.", "Binne-in hierdie flits is selle, ’n gloeilamp en ’n skakelaar."], ["If there is a gap anywhere, the light goes out.", "As daar enige plek ’n opening is, gaan die lig dood."], ["Never experiment with a wall socket. A cell is enough.", "Moet nooit met ’n muurprop eksperimenteer nie. ’n Sel is genoeg."]]],
   ["robotics/robot-on-a-grid", 10, "dung-beetle", "A Robot on a Grid", "’n Robot op ’n Rooster", ''.split(' '),
     [["If a dung beetle meets a stone, it goes around it. Your robot can learn that too.", "As ’n miskruier ’n klip kry, loop dit daar om. Jou robot kan dit ook leer."], ["A dung beetle can find its way with the light of the Milky Way.", "’n Miskruier kan met die lig van die Melkweg sy pad vind."], ["A robot can use colours on the floor as signs.", "’n Robot kan kleure op die vloer as tekens gebruik."]]]
+ ],
+ [
+  ["coding/milk-and-juice", 11, "milk", "Milk and Juice", "Melk en Sap", ''.split(' '),
+    [["You rinse the glass so that the two drinks never meet.", "Jy spoel die glas uit sodat die twee drankies mekaar nooit ontmoet nie."], ["A plan is only good if somebody else can follow it.", "’n Plan is net goed as iemand anders dit kan volg."], ["One sum that you know for sure opens the next one.", "Een som wat jy seker weet, maak die volgende een oop."]]],
+  ["coding/join-and-length", 12, "owl", "Join and Count", "Voeg Saam en Tel", ''.split(' '),
+    [["An owl can turn its head three quarters of the way round.", "’n Uil kan sy kop driekwart van die pad omdraai."], ["For three pieces you need two joins.", "Vir drie stukke het jy twee voeg-saam-blokke nodig."], ["A password is checked with “length of” too.", "’n Wagwoord word ook met “lengte van” nagegaan."]]],
+  ["coding/follow-the-mouse", 13, "mouse", "Follow the Mouse", "Volg die Muis", ''.split(' '),
+    [["This mouse has whiskers. Yours has a button.", "Hierdie muis het snorbaarde. Joune het ’n knoppie."], ["A line stays on the stage until you erase it.", "’n Lyn bly op die verhoog totdat jy dit uitvee."], ["Up is 0 and right is 90.", "Op is 0 en regs is 90."]]],
+  ["coding/twinkle-copies", 14, "butterfly", "Copies That Stay", "Afdrukke Wat Bly", ''.split(' '),
+    [["The two wings of a butterfly are nearly copies of each other.", "Die twee vlerke van ’n skoenlapper is amper kopieë van mekaar."], ["In a pattern you can predict what comes next.", "In ’n patroon kan jy voorspel wat volgende kom."], ["In 1947 a real moth was found inside a computer.", "In 1947 is ’n regte mot binne-in ’n rekenaar gevind."]]],
+  ["robotics/inside-a-robot", 15, "robot", "Inside a Robot", "Binne-in ’n Robot", ''.split(' '),
+    [["Sense, think, do. That is how every robot works.", "Voel, dink, doen. So werk elke robot."], ["A touch sensor tells the robot that something is in its way.", "’n Aanraaksensor sê vir die robot dat iets in sy pad is."], ["If one part breaks, the whole robot stops.", "As een deel breek, staan die hele robot stil."]]],
+  ["robotics/robots-at-work", 16, "tractor", "Robots at Work", "Robotte aan die Werk", ''.split(' '),
+    [["Some tractors can plough a field by themselves.", "Party trekkers kan ’n land self ploeg."], ["A robot can lift. Only a person can care.", "’n Robot kan optel. Net ’n mens kan omgee."], ["A good question is the beginning of a discovery.", "’n Goeie vraag is die begin van ’n ontdekking."]]],
+  ["robotics/build-a-fan", 17, "fan", "Build a Fan", "Bou ’n Waaier", ''.split(' '),
+    [["Draw it first, and build it afterwards.", "Teken dit eers, en bou dit daarna."], ["Swap the two wires, and the motor turns the other way.", "Ruil die twee drade om, en die motor draai anderkant toe."], ["A test that fails shows you what to improve.", "’n Toets wat misluk, wys jou wat om te verbeter."]]],
+  ["digital/stop-cyberbullying", 18, "hand", "Stop Cyberbullying", "Stop Kuberboelies", ''.split(' '),
+    [["A hand can say stop, and it can help somebody up.", "’n Hand kan stop sê, en dit kan iemand ophelp."], ["Stop, save, tell, block.", "Stop, bêre, vertel, blok."], ["The one who sees it can change the story.", "Die een wat dit sien, kan die storie verander."]]],
+  ["digital/networks-and-ict", 19, "radio-dish", "Connected", "Verbind", ''.split(' '),
+    [["This dish catches signals from space.", "Hierdie skottel vang seine uit die ruimte op."], ["Without people there is no ICT system.", "Sonder mense is daar nie ’n IKT-stelsel nie."], ["First ask what goes in and what must come out.", "Vra eers wat ingaan en wat moet uitkom."]]]
+ ],
+ [
+  ["coding/clues-and-squares", 20, "lighthouse", "Clues in Order", "Leidrade in Volgorde", ''.split(' '),
+    [["Every lighthouse has its own pattern of flashes, so sailors know which one it is.", "Elke vuurtoring het sy eie patroon van flitse, sodat seelui weet watter een dit is."], ["Begin with the clue that leaves only one possibility.", "Begin met die leidraad wat net een moontlikheid laat."], ["A famous number puzzle, sudoku, is built on Latin squares.", "’n Beroemde getallelegkaart, sudoku, is op Latynse vierkante gebou."]]],
+  ["coding/two-sprites", 21, "dog", "Two Sprites Talk", "Twee Karakters Gesels", ''.split(' '),
+    [["In a good conversation one talks and the other one listens.", "In ’n goeie gesprek praat een en die ander een luister."], ["All the programs below the green flag start together.", "Al die programme onder die groen vlag begin saam."], ["Left-right keeps a horse off its head.", "Links-regs hou ’n perd van sy kop af."]]],
+  ["coding/shorter-code", 22, "elephant", "Shorter and Better", "Korter en Beter", ''.split(' '),
+    [["An elephant walks the same path again and again, until it becomes a road.", "’n Olifant loop dieselfde pad oor en oor, totdat dit ’n voetpad word."], ["First correct, then short.", "Eers reg, dan kort."], ["In a loop you repair a mistake only once.", "In ’n lus maak jy ’n fout net een keer reg."]]],
+  ["robotics/grippers-and-motors", 23, "octopus", "Hands and Muscles", "Hande en Spiere", ''.split(' '),
+    [["The arm of an octopus is full of suction cups. Engineers copied the idea for grippers.", "Die arm van ’n seekat is vol suigdoppe. Ingenieurs het die idee vir grypers geleen."], ["There is no best gripper, only the best one for the job.", "Daar is nie ’n beste gryper nie, net die beste een vir die werk."], ["Define, plan, code, test, upload, execute, refine.", "Beskryf, beplan, kodeer, toets, laai op, voer uit, verfyn."]]],
+  ["robotics/the-led-screen", 24, "light-switch", "A Screen of 25 Lights", "’n Skerm van 25 Liggies", ''.split(' '),
+    [["A switch knows only two things: on and off. That is enough for a picture.", "’n Skakelaar ken net twee dinge: aan en af. Dit is genoeg vir ’n prent."], ["Two buttons give you three inputs.", "Twee knoppies gee jou drie soorte toevoer."], ["Two pictures after each other look like movement.", "Twee prente na mekaar lyk soos beweging."]]],
+  ["robotics/play-a-song", 25, "marimba", "Play a Song", "Speel ’n Liedjie", ''.split(' '),
+    [["On a marimba the longest bars make the lowest notes.", "Op ’n marimba maak die langste houte die laagste note."], ["A note says how high and how long.", "’n Noot sê hoe hoog en hoe lank."], ["Silence is also part of music.", "Stilte is ook deel van musiek."]]],
+  ["digital/choose-your-path", 26, "traffic-light", "Choose Your Path", "Kies Jou Pad", ''.split(' '),
+    [["A traffic light is a choice too: if it is red, then you stop.", "’n Verkeerslig is ook ’n keuse: as dit rooi is, dan stop jy."], ["All ICT is IT, but not all technology is IT.", "Alle IKT is IT, maar nie alle tegnologie is IT nie."], ["Look down both roads before you walk.", "Kyk in albei paaie af voordat jy loop."]]],
+  ["digital/secret-squares", 27, "paper", "Secret Squares", "Geheime Blokke", ''.split(' '),
+    [["Secret messages are thousands of years older than computers.", "Geheime boodskappe is duisende jare ouer as rekenaars."], ["The key is what you must keep secret.", "Die sleutel is wat jy geheim moet hou."], ["HELLO is b3 a5 c2 c2 c5.", "HELLO is b3 a5 c2 c2 c5."]]]
+ ],
+ [
+  ["coding/four-thinking-tools", 28, "rabbit", "Four Thinking Tools", "Vier Dinkgereedskap", ''.split(' '),
+    [["Three carrots, one “say” block. That is repetition.", "Drie wortels, een “sê”-blok. Dit is herhaling."], ["You already think like a computer scientist when you pack your school bag.", "Jy dink reeds soos ’n rekenaarwetenskaplike as jy jou skooltas pak."], ["Sequence, selection, repetition: with these three you can build every program.", "Opeenvolging, keuse, herhaling: met hierdie drie kan jy elke program bou."]]],
+  ["coding/one-if-is-enough", 29, "meerkat", "One If Is Enough", "Een As Is Genoeg", ''.split(' '),
+    [["While the others eat, one meerkat keeps watch. That is a forever loop.", "Terwyl die ander eet, hou een meerkat wag. Dit is ’n vir-altyd-lus."], ["Test just below, exactly on, and just above the boundary.", "Toets net onder, presies op, en net bo die grens."], ["Else means: in every other case.", "Anders beteken: in elke ander geval."]]],
+  ["coding/letters-are-numbers", 30, "abacus", "Letters Are Numbers", "Letters Is Getalle", ''.split(' '),
+    [["An abacus knows only numbers, and so does a computer.", "’n Telraam ken net getalle, en ’n rekenaar ook."], ["A is 65 and a is 97. The difference is always 32.", "A is 65 en a is 97. Die verskil is altyd 32."], ["For a computer Zulu comes before apple.", "Vir ’n rekenaar kom Zulu voor appel."]]],
+  ["coding/maze-pattern", 31, "ant", "The Maze Pattern", "Die Doolhofpatroon", ''.split(' '),
+    [["An ant finds its way back by following a trail of smell.", "’n Mier vind sy pad terug deur ’n reukspoor te volg."], ["Two turns to the left and two to the right: you look ahead again.", "Twee draaie na links en twee na regs: jy kyk weer vorentoe."], ["In a Parsons puzzle you have all the blocks, but not the order.", "In ’n Parsons-raaisel het jy al die blokke, maar nie die volgorde nie."]]],
+  ["robotics/robots-and-ai", 32, "wind-up-robot", "Robots and AI", "Robotte en KI", ''.split(' '),
+    [["This robot has a spring, and no AI at all.", "Hierdie robot het ’n veer, en geen KI nie."], ["AI learns from examples. If something is missing there, it guesses.", "KI leer uit voorbeelde. As iets daar kort, raai dit."], ["A machine can sound sure and still be wrong.", "’n Masjien kan seker klink en steeds verkeerd wees."]]],
+  ["robotics/flip-a-coin", 33, "coins", "Flip a Coin", "Gooi ’n Muntstuk", ''.split(' '),
+    [["A coin has no memory. Every throw begins from scratch.", "’n Muntstuk het nie ’n geheue nie. Elke gooi begin van voor af."], ["Random from 0 to 1 is a coin for computers.", "Lukraak van 0 tot 1 is ’n muntstuk vir rekenaars."], ["Picture by picture, and your eye sees movement.", "Prent vir prent, en jou oog sien beweging."]]],
+  ["robotics/my-animal-robot", 34, "crocodile", "My Animal Robot", "My Dierrobot", ''.split(' '),
+    [["The mouth of a crocodile opens and closes. A servo can do that too.", "’n Krokodil se bek gaan oop en toe. ’n Servo kan dit ook doen."], ["A face and a sound together make a character.", "’n Gesig en ’n klank saam maak ’n karakter."], ["If it breaks, you have found out what to improve.", "As dit breek, het jy uitgevind wat om te verbeter."]]],
+  ["digital/techville", 35, "cow", "The Town That Changed", "Die Dorp Wat Verander Het", ''.split(' '),
+    [["Some cows wear a collar that tells the farmer when they are ill.", "Party koeie dra ’n halsband wat vir die boer sê wanneer hulle siek is."], ["No device is the best at everything.", "Geen toestel is die beste met alles nie."], ["Without power a card machine is only a box.", "Sonder krag is ’n kaartmasjien net ’n boks."]]],
+  ["digital/think-before-you-share", 36, "speech-bubbles", "Think Before You Share", "Dink Voor Jy Deel", ''.split(' '),
+    [["Is it mine? Is it kind? Is it allowed?", "Is dit myne? Is dit gaaf? Mag dit?"], ["Silence is not a yes.", "Stilte is nie ’n ja nie."], ["A real apology has no “if” and no “but”.", "’n Regte verskoning het geen “as” en geen “maar” nie."]]],
+  ["digital/undo-the-code", 37, "leather-shoe", "Undo the Code", "Ontrafel die Kode", ''.split(' '),
+    [["Shoes come off before socks. That is how you undo a cipher.", "Skoene kom voor sokkies af. So ontrafel jy ’n syfer."], ["The opposite steps, in the opposite order.", "Die teenoorgestelde stappe, in die omgekeerde volgorde."], ["A code replaces words, a cipher changes letters.", "’n Kode vervang woorde, ’n syfer verander letters."]]]
+ ]
+],
+6: [
+ [
+  ["coding/clear-instructions", 1, "kite", "Say It Clearly", "Sê Dit Duidelik", ''.split(' '),
+    [["The crossbar of a kite must be exactly in the right place, or it won’t fly.", "’n Vlieër se dwarsstok moet presies op die regte plek wees, anders vlieg dit nie."], ["One step, one task, one meaning.", "Een stap, een taak, een betekenis."], ["A computer never guesses what you mean.", "’n Rekenaar raai nooit wat jy bedoel nie."]]],
+  ["coding/check-the-number", 2, "radio", "Check the Number", "Kyk Na die Nommer", ''.split(' '),
+    [["One wrong digit, and you hear a different station, or reach a stranger.", "Een verkeerde syfer, en jy hoor ’n ander stasie, of bereik ’n vreemdeling."], ["Five pieces need four joins.", "Vyf stukke het vier keer saamvoeg nodig."], ["Not turns true into false.", "Nie maak waar onwaar."]]],
+  ["coding/colours-and-effects", 3, "chameleon", "Colours and Effects", "Kleure en Effekte", ''.split(' '),
+    [["A chameleon also changes its colour in small steps.", "’n Verkleurmannetjie verander ook sy kleur in klein stappies."], ["Set to forgets the old value. Change by adds to it.", "Stel op vergeet die ou waarde. Verander met tel daarby."], ["Clean up the effects at the start of each program.", "Ruim die effekte aan die begin van elke program op."]]],
+  ["coding/triangles-and-circles", 4, "spider", "Triangles and Circles", "Driehoeke en Sirkels", ''.split(' '),
+    [["A spider spins its web with the same turn, again and again.", "’n Spinnekop spin sy web met dieselfde draai, oor en oor."], ["360 shared by the corners gives the turn.", "360 gedeel deur die hoeke gee die draai."], ["Begin with the places that have only two roads.", "Begin by die plekke met net twee paaie."]]],
+  ["robotics/robot-senses", 5, "bat", "How Robots Sense", "Hoe Robotte Waarneem", ''.split(' '),
+    [["A bat measures with echoes, just like an ultrasonic sensor.", "’n Vlermuis meet met eggo’s, net soos ’n ultrasoniese sensor."], ["An echo travels there and back, so halve it.", "’n Eggo gaan heen en terug, so halveer dit."], ["Turns times distance per turn: that is how far you drove.", "Draaie maal afstand per draai: so ver het jy gery."]]],
+  ["robotics/real-microcontroller", 6, "bulb", "Blink, Sense, Play", "Flikker, Voel, Speel", ''.split(' '),
+    [["The long leg of an LED goes to the pin.", "’n LED se lang beentjie gaan na die pen."], ["Digital is on or off. Analogue has steps in between.", "Digitaal is aan of af. Analoog het trappe tussenin."], ["Two stacks run at the same time.", "Twee stapels loop tegelyk."]]],
+  ["robotics/pedestrian-crossing", 7, "zebra", "The Pedestrian Crossing", "Die Voetoorgang", ''.split(' '),
+    [["The stripes on the road are named after this animal.", "Die strepe op die pad lyk soos hierdie dier s’n."], ["Yellow gives drivers time to brake.", "Geel gee bestuurders tyd om te rem."], ["Draw a time line before you program.", "Teken ’n tydlyn voordat jy programmeer."]]],
+  ["digital/computers-big-and-small", 8, "birthday-cake", "Computers Big and Small", "Rekenaars Groot en Klein", ''.split(' '),
+    [["Salt instead of sugar: rubbish in, rubbish out.", "Sout in plaas van suiker: gemors in, gemors uit."], ["The cloud is a building full of computers.", "Die wolk is ’n gebou vol rekenaars."], ["Input, processing, output, storage: big and small computers do it.", "Invoer, verwerking, uitvoer, berging: groot en klein rekenaars doen dit."]]],
+  ["digital/fake-news", 9, "magnifying-glass", "Is It Really True?", "Is Dit Regtig Waar?", ''.split(' '),
+    [["Look closely before you believe it.", "Kyk mooi voordat jy dit glo."], ["How do you know that? This question stops false news.", "Hoe weet jy dit? Hierdie vraag stop vals nuus."], ["Misinformation is a mistake, disinformation is a lie.", "Waninligting is ’n fout, disinligting is ’n leuen."]]],
+  ["digital/paths-and-secrets", 10, "owl", "Paths and Secret Messages", "Paaie en Geheime Boodskappe", ''.split(' '),
+    [["An owl finds its way in the dark. You find your files with a path.", "’n Uil kry sy pad in die donker. Jy kry jou lêers met ’n lêerpad."], ["The part after the dot says what kind of file it is.", "Die deel na die punt sê watter soort lêer dit is."], ["With key 3, A becomes D.", "Met sleutel 3 word A ’n D."]]]
+ ],
+ [
+  ["coding/plan-a-party", 11, "helium-balloon", "Plan a Party", "Beplan ’n Partytjie", ''.split(' '),
+    [["Blow up balloons one day before, not one month before!", "Blaas ballonne een dag voor die tyd op, nie een maand nie!"], ["Odd corners are where a one-line drawing begins and ends.", "By onewe hoeke begin en eindig ’n tekening in een lyn."], ["Break a big plan into small tasks with a date.", "Breek ’n groot plan op in klein take met ’n datum."]]],
+  ["coding/a-variable-remembers", 12, "elephant", "A Variable Remembers", "’n Veranderlike Onthou", ''.split(' '),
+    [["They say an elephant never forgets. A variable forgets its old value straight away.", "Hulle sê ’n olifant vergeet nooit. ’n Veranderlike vergeet sy ou waarde dadelik."], ["Set replaces. Change adds.", "Stel op vervang. Verander tel by."], ["No spaces in the name of a variable.", "Geen spasies in ’n veranderlike se naam nie."]]],
+  ["coding/two-variables", 13, "scales", "Two Variables", "Twee Veranderlikes", ''.split(' '),
+    [["A scale compares two things, just like the less-than block.", "’n Skaal vergelyk twee dinge, net soos die kleiner-as-blok."], ["Put each answer away before you ask again.", "Bêre elke antwoord voordat jy weer vra."], ["A trace table shows every value, line by line.", "’n Volgtabel wys elke waarde, lyn vir lyn."]]],
+  ["coding/times-table-test", 14, "stopwatch", "The Times Table Test", "Die Tafeltoets", ''.split(' '),
+    [["Twelve questions, one loop.", "Twaalf vrae, een lus."], ["If the answer is always the opposite, look at the condition.", "As die antwoord altyd die teenoorgestelde is, kyk na die voorwaarde."], ["Good feedback helps you to learn.", "Goeie terugvoer help jou leer."]]],
+  ["robotics/how-robots-decide", 15, "sheep", "How Robots Decide", "Hoe Robotte Besluit", ''.split(' '),
+    [["A sheep is a lawnmower too, but without a program.", "’n Skaap is ook ’n grassnyer, maar sonder ’n program."], ["Sense, perceive, think, act, and look again.", "Waarneem, herken, dink, doen, en kyk weer."], ["Feedback tells the robot whether it worked.", "Terugvoer sê vir die robot of dit gewerk het."]]],
+  ["robotics/dice-and-games", 16, "solid-shapes", "Dice and Games", "Dobbelstene en Speletjies", ''.split(' '),
+    [["A die is a cube with six equal faces.", "’n Dobbelsteen is ’n kubus met ses gelyke vlakke."], ["Throw once, and keep the throw in a variable.", "Gooi een keer, en hou die gooi in ’n veranderlike."], ["A die that sings can be played by everybody.", "’n Dobbelsteen wat sing, kan deur almal gespeel word."]]],
+  ["robotics/move-with-a-servo", 17, "hippo", "Move with a Servo", "Beweeg met ’n Servo", ''.split(' '),
+    [["A hippo opens its mouth even wider than our monster.", "’n Seekoei maak sy bek nog wyer oop as ons monster."], ["A servo turns to the angle that you ask for.", "’n Servo draai na die hoek wat jy vra."], ["The end effector is the hand of the robot.", "Die eindeffektor is die robot se hand."]]],
+  ["digital/dangers-online", 18, "shark", "Dangers Online", "Gevare Aanlyn", ''.split(' '),
+    [["Most of the sea is wonderful too, and you still look out for sharks.", "Die see is ook meestal wonderlik, en jy kyk tog uit vir haaie."], ["Stop, don’t answer, keep proof, tell somebody.", "Stop, moenie antwoord nie, hou bewyse, vertel vir iemand."], ["Childline is free: 116.", "Childline is gratis: 116."]]],
+  ["digital/connect-the-board", 19, "plug-socket", "Connect the Board", "Verbind die Bord", ''.split(' '),
+    [["The USB cable carries power and data.", "Die USB-kabel dra krag en data."], ["Hardware, software, data and people: one missing, and nothing works.", "Hardeware, sagteware, data en mense: as een kort, werk niks nie."], ["The recycle bin is a safety net, until you empty it.", "Die asblik is ’n veiligheidsnet, totdat jy dit leegmaak."]]]
+ ],
+ [
+  ["coding/dance-and-patterns", 20, "leg-rattles", "Dance and Patterns", "Dans en Patrone", ''.split(' '),
+    [["Leg rattles let you hear every step of the dance.", "Met beenratels hoor jy elke tree van die dans."], ["Put the shortest piece that repeats into the loop.", "Sit die kortste stuk wat herhaal in die lus."], ["If the dancers go wrong, improve the words.", "As die dansers verkeerd gaan, verbeter die woorde."]]],
+  ["coding/odd-or-even", 21, "sweets", "Odd or Even?", "Ewe of Onewe?", ''.split(' '),
+    [["Share fairly, and mod tells you what is left over.", "Deel regverdig, en mod sê vir jou wat oorbly."], ["Number mod 2 = 0? Then it’s even.", "Getal mod 2 = 0? Dan is dit ewe."], ["Times and divide come before plus and minus.", "Maal en deel kom voor plus en minus."]]],
+  ["coding/count-with-a-variable", 22, "abacus", "Count with a Variable", "Tel met ’n Veranderlike", ''.split(' '),
+    [["An abacus counts with beads, and a loop counts with a variable.", "’n Telraam tel met krale, en ’n lus tel met ’n veranderlike."], ["Set before the loop, and change inside it.", "Stel voor die lus, en verander daarin."], ["Long code with the same line over and over? Make a loop.", "Lang kode met dieselfde lyn oor en oor? Maak ’n lus."]]],
+  ["robotics/good-and-bad-of-robots", 23, "moon-rover", "Robots: Good and Bad", "Robotte: Goed en Sleg", ''.split(' '),
+    [["A rover goes where people can’t.", "’n Verkenner gaan waar mense nie kan nie."], ["Every benefit has another side.", "Elke voordeel het ’n ander kant."], ["People are responsible, never the machine.", "Mense is verantwoordelik, nooit die masjien nie."]]],
+  ["robotics/heat-and-alarm", 24, "biscuit", "Heat and Alarm", "Hitte en Alarm", ''.split(' '),
+    [["The biscuits are safe as long as the alarm is on.", "Die koekies is veilig solank die alarm aan is."], ["A variable remembers that somebody was there.", "’n Veranderlike onthou dat iemand daar was."], ["Check the wires before the power comes on.", "Kyk na die drade voordat die krag aankom."]]],
+  ["robotics/clap-for-light", 25, "street-light", "Clap for Light", "Klap vir Lig", ''.split(' '),
+    [["Clap once, and the street is light.", "Klap een keer, en die straat is lig."], ["Test the limit: not too low, and not too high.", "Toets die grens: nie te laag nie, en nie te hoog nie."], ["Every light is a piece of three: on, wait, off.", "Elke lig is ’n stuk van drie: aan, wag, af."]]],
+  ["digital/digital-footprint", 26, "paw-prints", "Your Digital Footprint", "Jou Digitale Voetspoor", ''.split(' '),
+    [["Even a leopard leaves tracks.", "Selfs ’n luiperd laat spore."], ["What you share can stay for ever.", "Wat jy deel, kan vir altyd bly."], ["Look yourself up once a term.", "Soek jouself een keer per kwartaal op."]]],
+  ["digital/smart-plant", 27, "tomato", "The Smart Plant", "Die Slim Plant", ''.split(' '),
+    [["A happy tomato plant needs water, light and 20 to 25 °C.", "’n Gelukkige tamatieplant het water, lig en 20 tot 25 °C nodig."], ["Input, processing, output: make the table first.", "Toevoer, verwerking, afvoer: maak eers die tabel."], ["Without “else” the pump never stops.", "Sonder “anders” stop die pomp nooit nie."]]],
+  ["digital/messages-in-patterns", 28, "lighthouse", "Messages in Patterns", "Boodskappe in Patrone", ''.split(' '),
+    [["A lighthouse speaks with light: every one has its own pattern.", "’n Vuurtoring praat met lig: elkeen het sy eie patroon."], ["SOS: three short, three long, three short.", "SOS: drie kort, drie lank, drie kort."], ["Few words and a clear picture make a good sign.", "Min woorde en ’n duidelike prent maak ’n goeie bord."]]]
+ ],
+ [
+  ["coding/send-a-message", 29, "vuvuzela", "Send a Message", "Stuur ’n Boodskap", ''.split(' '),
+    [["One vuvuzela, and the whole stadium hears it.", "Een vuvuzela, en die hele stadion hoor dit."], ["Broadcast sends, and “when I receive” listens.", "Stuur boodskap stuur, en “wanneer ek … ontvang” luister."], ["One message can wake up many sprites.", "Een boodskap kan baie karakters wakker maak."]]],
+  ["coding/wait-until", 30, "butterfly", "Wait Until …", "Wag Totdat …", ''.split(' '),
+    [["Whoever sits still catches the butterfly.", "Wie stilsit, vang die skoenlapper."], ["Wait … seconds looks at the clock. Wait until looks at the world.", "Wag … sekondes kyk na die horlosie. Wag totdat kyk na die wêreld."], ["The little word “not” turns everything round.", "Die woordjie “nie” draai alles om."]]],
+  ["coding/swap-and-shine", 31, "truck", "Swap and Shine", "Ruil en Skyn", ''.split(' '),
+    [["A truck waits for the container that the crane lifts.", "’n Vragmotor wag vir die houer wat die hyskraan oplig."], ["To swap two things you need an empty place.", "Om twee dinge om te ruil, het jy ’n leë plek nodig."], ["Red, green and blue light together give white.", "Rooi, groen en blou lig saam gee wit."]]],
+  ["robotics/ai-in-robots", 32, "octopus", "AI in Robots", "KI in Robotte", ''.split(' '),
+    [["An octopus is clever without a computer: it thinks with its arms too.", "’n Seekat is slim sonder ’n rekenaar: dit dink met sy arms ook."], ["Sense, think, act: every robot can do that.", "Voel, dink, doen: elke robot kan dit."], ["AI can be wrong, so people keep checking.", "KI kan verkeerd wees, so mense bly kyk."]]],
+  ["robotics/servo-step-by-step", 33, "snail", "Servo Step by Step", "Servo Stap vir Stap", ''.split(' '),
+    [["The snail gets there as well, step by step.", "Die slak kom ook daar, stap vir stap."], ["Change the angle a little in every round.", "Verander die hoek in elke rondte ’n bietjie."], ["Repeat until stops as soon as the condition is true.", "Herhaal totdat stop sodra die voorwaarde waar is."]]],
+  ["robotics/friendly-monster", 34, "crocodile", "The Friendly Monster", "Die Vriendelike Monster", ''.split(' '),
+    [["A crocodile also waits quietly, and then it opens its mouth.", "’n Krokodil wag ook stil, en maak dan sy bek oop."], ["Test every part on its own.", "Toets elke deel op sy eie."], ["Change only one thing at a time.", "Verander net een ding op ’n slag."]]],
+  ["digital/screen-time", 35, "sleeping-child", "Screen Time", "Skermtyd", ''.split(' '),
+    [["You need 9 to 12 hours of sleep. Your phone doesn’t need any.", "Jy het 9 tot 12 uur slaap nodig. Jou foon het niks nodig nie."], ["First the work, then the fun.", "Eers die werk, dan die pret."], ["You are the boss, not the app.", "Jy is die baas, nie die toep nie."]]],
+  ["digital/ict-everywhere", 36, "bread-loaf", "ICT Everywhere", "IKT Oral", ''.split(' '),
+    [["A loaf of bread has a number too: its bar code.", "’n Brood het ook ’n nommer: sy strepieskode."], ["Wrong price in, wrong slip out.", "Verkeerde prys in, verkeerde strokie uit."], ["People are part of every ICT system.", "Mense is deel van elke IKT-stelsel."]]]
  ]
 ]
 };
@@ -266,7 +408,8 @@ window.MLAlbum = (function () {
     { id: 'c3', name: ['Make it move', 'Laat dit beweeg'], term: ['Term 3', 'Kwartaal 3'] },
     { id: 'c4', name: ['Games and robots', 'Speletjies en robotte'], term: ['Term 4', 'Kwartaal 4'] }
   ];
-  const CODE5 = [['Computers and robots', 'Rekenaars en robotte']], codeOf = g => +g === 5 ? CODE.map((p, i) => CODE5[i] ? { ...p, name: CODE5[i] } : p) : CODE;
+  const CODE56 = { 5: [['Computers and robots', 'Rekenaars en robotte'], ['Join and build', 'Voeg saam en bou'], ['Sprites and screens', 'Karakters en skerms'], ['Think like a coder', 'Dink soos ’n kodeerder']],
+    6: [['Real robots', 'Regte robotte'], ['Remember and play', 'Onthou en speel'], ['Count and sense', 'Tel en voel'], ['Inventors', 'Uitvinders']] }, codeOf = g => CODE56[g] ? CODE.map((p, i) => ({ ...p, name: CODE56[g][i] })) : CODE;
   const ALBUM = t => (t === 'cc' ? window.ML_ALBUM_CODE : window.ML_ALBUM) || {};
   const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
   const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;

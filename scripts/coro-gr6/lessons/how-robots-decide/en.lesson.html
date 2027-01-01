@@ -1,0 +1,29 @@
+    <h2><span class="num">1</span> How a robot is controlled</h2>
+    <p class="big-idea">A robot gets <strong>input</strong>, <strong>processes</strong> it, and gives <strong>output</strong>. Then it looks again.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Part</th><th>Job</th></tr>
+      <tr><td>human operator</td><td>gives the task, with buttons, an app or a remote control</td></tr>
+      <tr><td>sensors</td><td>tell what is happening around the robot</td></tr>
+      <tr><td>controller</td><td>the brain: compares, calculates and decides</td></tr>
+      <tr><td>actuators</td><td>the muscles: motors, grippers, wheels</td></tr>
+    </table></div>
+    <p>You know many kinds of robots: arms in factories, robots on wheels, robots with legs, flying drones and robots under water. Inside, all of them work like this.</p>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Who does what?</button>
+
+    <h2><span class="num">2</span> From seeing to doing</h2>
+    <div class="stage wide" data-ml-no-theme data-fig="loop"></div>
+    <p class="big-idea"><strong>Sensing</strong> is collecting data. <strong>Perceiving</strong> is understanding what it means.</p>
+    <p>A camera sees only millions of coloured dots. Only the program says: “These dots together are a tomato.” That step is called <strong>perception</strong>. Then comes <strong>cognition</strong>, which means thinking: what should I do with it?</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> One second of a robot</button>
+
+    <h2><span class="num">3</span> Feedback</h2>
+    <p class="big-idea"><strong>Feedback</strong> means: after acting, the robot uses its sensors to check whether it worked, and adjusts.</p>
+    <p>You do it too. Close your eyes and touch the tip of your nose, and then a pencil on your desk. Without your eyes the second one is hard, because you get no feedback.</p>
+    <p>In code the circle is simply a <strong>forever</strong> loop with a decision in it:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="mow"></div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Human robot</h3>
+      <p>One learner is the robot, with a scarf over the eyes. One is the sensor and may only say “free” or “wall”. One is the controller and gives commands: “one step”, “turn right”. Cross the classroom safely. Who made the mistakes, and why? Swap roles.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Program the lawnmower</button>
