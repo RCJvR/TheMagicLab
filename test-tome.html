@@ -675,6 +675,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
 <script src="auth.js"></script>
 <script defer src="require-auth.js"></script>
 <script src="lang-toggle.js"></script>
+<script defer src="/assets/symbol-keys.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1034,8 +1035,10 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   function wordShow(acc) { return [].concat(acc)[0]; }
   // A numeric answer is right within q.tol (default 1% of the answer); a decimal comma, spaces
   // and a unit typed after the number are fine.
+  // 3 × 10⁸, 3 x 10^8 and 3e8 are the same number.
   function numVal(v) {
-    var m = String(v == null ? '' : v).replace(/\s/g, '').replace(/^[a-z]=/i, '').replace(/\u2212/g, '-').replace(',', '.').match(/^[-+]?\d*\.?\d+(e[-+]?\d+)?/i);
+    var m = String(v == null ? '' : v).replace(/\s/g, '').replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207b\u207a]+/g, function (e) { return '^' + e.normalize('NFKD'); })
+      .replace(/[x\u00d7*\u00b7]10\^\(?([-\u2212+]?\d+)\)?/i, 'e$1').replace(/^[a-z]=/i, '').replace(/\u2212/g, '-').replace(',', '.').match(/^[-+]?\d*\.?\d+(e[-+]?\d+)?/i);
     return m ? parseFloat(m[0]) : NaN;
   }
   function numOk(q, v) {
@@ -1264,8 +1267,18 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   }
   function setAnswer(it, v) { att.answers[it.id] = v; save(); updateBar(); }
 
+  // which symbol keys a typed answer gets (assets/symbol-keys.js), if any
+  function symbolsFor(q) {
+    var s = String((quiz && quiz.subject) || ''), typed = /^(word|num|blank|written)$/.test(q.type);
+    if (!typed) return '';
+    if (/^(Math|Wisk)/i.test(s)) return 'maths ' + quiz.grade;
+    if (/^(Physical|Fisiese)/i.test(s)) return 'science ' + quiz.grade;
+    if (/^(Natural|Natuur)/i.test(s) && /num|written/.test(q.type)) return 'science ' + quiz.grade;
+    return '';
+  }
   function questionEl(it) {
-    var q = it.q, el = document.createElement('div'), a = att.answers[it.id];
+    var q = it.q, el = document.createElement('div'), a = att.answers[it.id], sym = symbolsFor(q);
+    if (sym) el.dataset.symbols = sym;
     el.className = 'tt-q' + (it.scen ? ' tt-sub-q' : ''); el.id = 'q-' + it.id;
     el.innerHTML = head(it) + '<div class="tt-body">' + figure(q) + code(q.code) + calcLink(q) + '</div>' + confRow(it);
     var body = el.querySelector('.tt-body'), name = 'q' + it.id.replace(/\./g, '_');

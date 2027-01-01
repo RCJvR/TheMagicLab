@@ -423,6 +423,7 @@ const urlsToCache = [
   '/math-magician/toolbox-data.js',
   '/math-magician/plotter-link.js',
   '/math-magician/answer-check.js',
+  '/assets/symbol-keys.js',
   '/math-magician/figs.js',
   '/math-magician/figs.css',
   '/math-magician/practice-help.js',
