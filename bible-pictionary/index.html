@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14121f">
+<meta name="theme-color" content="#0b0c0b">
 <title>Bible Pictionary</title>
 <script>
 // The plain link opens on the rules; their Start button comes back here with ?play.
@@ -18,8 +18,8 @@ if (!/[?&](play|example)(=|&|$)/.test(location.search)) location.replace("rules/
     min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3vh; padding: 3vh 16px;
-    background: #14121f; color: #f4f1ea;
-    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #0b0c0b; color: #fbf6ea;
+    font-family: Figtree, "Segoe UI", sans-serif;
   }
   h1 { font-size: clamp(1.6rem, 5vh, 2.8rem); text-align: center; }
   #stage { width: min(960px, 100%); min-height: 56vh; display: flex; flex-direction: column; justify-content: center; }
@@ -27,7 +27,7 @@ if (!/[?&](play|example)(=|&|$)/.test(location.search)) location.replace("rules/
   #label { text-align: center; color: #b9b4cc; margin-bottom: 2vh; font-size: 1.2rem; }
   #items { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
   .item {
-    background: #fffdf7; color: #1d1a2b; border-radius: 18px; border-top: 10px solid var(--c);
+    background: #fbf6ea; color: #10130f; border-radius: 0; border-top: 10px solid var(--c);
     padding: 3vh 16px; text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 1.2vh;
   }
@@ -38,10 +38,10 @@ if (!/[?&](play|example)(=|&|$)/.test(location.search)) location.replace("rules/
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   button {
     font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer;
-    padding: 14px 34px; border-radius: 999px; border: 2px solid #ffc83d;
-    background: #ffc83d; color: #1d1a2b;
+    padding: 14px 34px; border-radius: 0; border: 2px solid #ffd23f;
+    background: #ffd23f; color: #10130f;
   }
-  button.quiet { background: transparent; color: #ffc83d; }
+  button.quiet { background: transparent; color: #ffd23f; }
   button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .rules { color: #b9b4cc; font-size: 1.1rem; }
   [hidden] { display: none !important; }
@@ -56,7 +56,7 @@ if (!/[?&](play|example)(=|&|$)/.test(location.search)) location.replace("rules/
       display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; row-gap: 2px;
       align-content: center; align-items: center; text-align: left;
       min-height: 86px; padding: 8px 12px;
-      border-top: 0; border-left: 8px solid var(--c); border-radius: 14px;
+      border-top: 0; border-left: 8px solid var(--c); border-radius: 0;
     }
     .item svg { grid-row: span 2; width: 40px; height: 40px; }
     .item small { font-size: .72rem; }
@@ -66,6 +66,8 @@ if (!/[?&](play|example)(=|&|$)/.test(location.search)) location.replace("rules/
     .rules { font-size: .95rem; }
   }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&family=Figtree:wght@400;500;700&display=swap">
+<style>h1,h2{font-family:"Big Shoulders",Figtree,sans-serif;font-weight:900;letter-spacing:0;line-height:1}</style>
 </head>
 <body>
 <h1>Bible Pictionary</h1>

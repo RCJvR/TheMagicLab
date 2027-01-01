@@ -184,35 +184,29 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const CSS = `
-  #ml-welcome{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,9,11,.78);opacity:0;transition:opacity 200ms ease}
+  #ml-welcome{--b:#1a1c18;--k:#2a2d28;--t:#fbf6ea;--s:#d3d5cb;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,12,11,.86);opacity:0;transition:opacity 200ms ease}
+  html[data-theme="light"] #ml-welcome{--b:#fbf6ea;--k:#e4dcc8;--t:#10130f;--s:#33372f}
   #ml-welcome.on{opacity:1}
-  #ml-welcome .mw-card{position:relative;width:100%;max-width:500px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:26px 26px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:#111418;color:#e3e8ef;font:15px/1.5 "Cabinet Grotesk","Segoe UI",system-ui,sans-serif;box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
-  #ml-welcome .mw-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer}
-  #ml-welcome .mw-kicker{font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8b94a1}
-  #ml-welcome h2{margin:4px 40px 2px 0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#f2f5f9}
-  #ml-welcome .mw-grade{font:12px "JetBrains Mono",ui-monospace,monospace;color:#8b94a1}
-  #ml-welcome .mw-tabs{display:inline-flex;gap:4px;margin:18px 0 6px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
-  #ml-welcome .mw-tab{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;border:0;background:transparent;color:#aab3bf;cursor:pointer}
-  #ml-welcome .mw-tab[aria-selected="true"]{background:#f2f5f9;color:#0b0d10}
-  #ml-welcome ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px;counter-reset:mw}
-  #ml-welcome li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;counter-increment:mw}
-  #ml-welcome li::before{content:counter(mw);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);font:700 13px "JetBrains Mono",ui-monospace,monospace;color:#f2f5f9}
-  #ml-welcome li b{display:block;font-size:15px;color:#f2f5f9}
-  #ml-welcome li span{display:block;font-size:14px;color:#aab3bf}
-  #ml-welcome .mw-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
-  #ml-welcome .mw-note{font-size:12.5px;color:#8b94a1}
+  #ml-welcome .mw-card{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:26px 28px 26px;background:var(--b);color:var(--t);font:400 17px/1.45 var(--fig,Figtree,sans-serif);border-radius:var(--r,0)}
+  #ml-welcome .mw-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:var(--r,0);background:var(--k);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+  #ml-welcome .mw-kicker,#ml-welcome .mw-grade{font:500 16px/1.4 inherit;font-family:inherit;color:var(--s)}
+  #ml-welcome h2{margin:4px 56px 4px 0;font:900 42px/1 var(--big,"Big Shoulders",Figtree,sans-serif);font-synthesis:none;letter-spacing:0;color:var(--t)}
+  html:is(.ws-room,.ws-album) #ml-welcome h2{font-weight:400;font-size:34px}
+  #ml-welcome .mw-tabs{display:inline-flex;margin:18px 0 6px;background:var(--k);border-radius:var(--r,0);overflow:hidden}
+  #ml-welcome .mw-tab{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border:0;background:none;color:inherit;cursor:pointer}
+  #ml-welcome .mw-tab[aria-selected="true"]{background:var(--t);color:var(--b)}
+  #ml-welcome ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px;counter-reset:mw}
+  #ml-welcome li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;counter-increment:mw}
+  #ml-welcome li::before{content:counter(mw);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--r,0);background:var(--c,#ffd23f);color:#10130f;font:900 24px/1 var(--big,"Big Shoulders",Figtree,sans-serif)}
+  html.ws.ws #ml-welcome li::before{background:none}
+  #ml-welcome li b{display:block;font-size:18px}
+  #ml-welcome li span{display:block;font-size:16px;color:var(--s)}
+  #ml-welcome .mw-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px}
+  #ml-welcome .mw-note{font-size:16px;color:var(--s)}
   #ml-welcome .mw-note a{color:inherit;text-decoration:underline}
-  #ml-welcome .mw-go{font:inherit;font-size:14px;font-weight:700;padding:10px 20px;border-radius:999px;border:1px solid #f2f5f9;background:#f2f5f9;color:#0b0d10;cursor:pointer}
-  #ml-welcome button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}
-  html[data-theme="light"] #ml-welcome{background:rgba(22,24,29,.45)}
-  html[data-theme="light"] #ml-welcome .mw-card{background:#fff;color:#16181d;border-color:rgba(0,0,0,.12)}
-  html[data-theme="light"] #ml-welcome h2,html[data-theme="light"] #ml-welcome li b{color:#0b0d10}
-  html[data-theme="light"] #ml-welcome li span{color:#4a525e}
-  html[data-theme="light"] #ml-welcome .mw-close,html[data-theme="light"] #ml-welcome .mw-tabs,html[data-theme="light"] #ml-welcome li::before{border-color:rgba(0,0,0,.16)}
-  html[data-theme="light"] #ml-welcome li::before{color:#0b0d10}
-  html[data-theme="light"] #ml-welcome .mw-tab{color:#4a525e}
-  html[data-theme="light"] #ml-welcome .mw-tab[aria-selected="true"],html[data-theme="light"] #ml-welcome .mw-go{background:#16181d;border-color:#16181d;color:#fff}
-  @media (max-width:480px){#ml-welcome .mw-card{padding:22px 18px 18px}#ml-welcome h2{font-size:22px}#ml-welcome .mw-foot{flex-direction:column-reverse;align-items:stretch}}
+  #ml-welcome .mw-go{font:700 18px/1 inherit;font-family:inherit;min-height:52px;padding:0 26px;border:0;border-radius:var(--r,0);background:var(--c,#ffd23f);color:#10130f;cursor:pointer;flex:none}
+  #ml-welcome button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+  @media (max-width:480px){#ml-welcome .mw-card{padding:20px 18px}#ml-welcome h2{font-size:34px}#ml-welcome .mw-foot{flex-direction:column-reverse;align-items:stretch}}
   @media (prefers-reduced-motion:reduce){#ml-welcome{transition:none}}`;
 
   function isTeacher() {

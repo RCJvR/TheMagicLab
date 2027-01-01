@@ -8,7 +8,6 @@
 <title>EGD — Cam &amp; Loci Simulator — The Magic Lab</title>
 <link rel="icon" type="image/svg+xml" href="/assets/subjects/drawing-druid.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -94,6 +93,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;}
   </style>
 <script defer src="../../auth.js"></script>
 <script defer src="../../require-auth.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&family=Figtree:wght@400;500;700&display=swap">
+<style data-ml-no-theme>
+/* The site's look: flat grounds, square corners, the engineering drawing teal. */
+:root{--fd:Figtree,sans-serif;--fm:Figtree,sans-serif;--c-bg:#0b0c0b;--c-t:#1f221d;--c-b:#2a2d28;--c-x:#fbf6ea;--c-s:#d3d5cb;--c-a:#17c4c0}
+html[data-theme="light"]{--c-bg:#fbf6ea;--c-t:#eee7d6;--c-b:#ddd5c1;--c-x:#10130f;--c-s:#33372f;--c-a:#08605e}
+html,body{background:var(--c-bg);color:var(--c-x)}
+html :is([data-ml-bar],[data-mlb-ready]) :is(a,button),[data-mlb-ready] .mlb-act,[data-mlb-ready] .mlb-end :is([data-ml-auth],.ml-auth-btn):not(.ml-user-chip-wrap){border-radius:0!important}
+body :is(div,button,select,input,a,canvas,nav):not(.seg-dot){border-radius:0!important;box-shadow:none!important}
+.app-icon,.ml-app-icon{display:none!important}.panel-controls,.panel-controls~*>:not(.canvas-wrap){background:var(--c-bg)!important}.app-title{font:900 30px/1 "Big Shoulders",Figtree,sans-serif;letter-spacing:0;color:var(--c-a)}.app-sub,.ctrl-label,.scrub-label,.dwell-info,.warn-box{font-size:14px;letter-spacing:0;text-transform:none;color:var(--c-s)}
+.ctrl-label .val{color:var(--c-a)}.btn,.toggle-btn,.nav-pill{min-height:40px;font-size:15px;background:var(--c-b)!important;color:var(--c-x)!important;border:0}
+.toggle-btn.active,.btn-primary,.btn.primary{background:#17c4c0!important;color:#10130f!important}
+input[type=number],select{min-height:40px;font-size:15px;background:var(--c-b);color:var(--c-x);border:0}input[type=range]{accent-color:#17c4c0}.seg-card,.dwell-info{background:var(--c-t);border:0}.canvas-wrap{border:0}
+[data-mlb-ready] :is(.mlb-act,.mlb-help,.mlb-back,.ml-theme-toggle,.ml-auth-btn,[data-ml-auth]){border-radius:0!important;border:0!important}[data-mlb-ready] :is(.mlb-act,.mlb-help,.mlb-back,.ml-theme-toggle){background:var(--c-b)!important;color:var(--c-x)!important}[data-mlb-ready],.app-header,header,nav,.controls,.sidebar,aside,footer,.legend,.bar{background:var(--c-bg)!important}
+.seg-move,.seg-remove{width:32px;height:32px;background:var(--c-b);border:0;color:var(--c-x)}
+</style>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>

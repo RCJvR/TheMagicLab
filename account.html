@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ws-pg">
 <head>
 <script src="/assets/theme.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
@@ -154,6 +154,12 @@
       .detail-value { text-align: left; }
     }
   </style>
+<!-- the site's look -->
+<link media="screen" rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
+<link media="screen" rel="stylesheet" href="/assets/workshop/study.css" data-ml-no-theme>
+<link media="screen" rel="stylesheet" href="/assets/workshop/pages.css" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="site" data-look="poster"></script>
+<!-- /look -->
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -167,13 +173,13 @@
     </div>
   </nav>
 
-  <main id="ml-main" tabindex="-1">
+  <main id="ml-main" class="ws-acc" tabindex="-1">
     <h1>My Account</h1>
     <p class="page-sub">View your account details and keep your profile up to date.</p>
 
     <!-- ── Account details (read-only) ── -->
     <div class="card">
-      <h2>🪪 Account details</h2>
+      <h2>Account details</h2>
       <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value" id="acc-email">—</span></div>
       <div class="detail-row"><span class="detail-label">Role</span><span class="detail-value" id="acc-role">—</span></div>
       <div class="detail-row"><span class="detail-label">Plan</span><span class="detail-value" id="acc-plan">—</span></div>
@@ -183,7 +189,7 @@
 
     <!-- ── Edit profile ── -->
     <div class="card">
-      <h2>✏️ Edit my details</h2>
+      <h2>Edit my details</h2>
 
       <div class="ml-field">
         <label class="ml-label" for="edit-name">Display name</label>
@@ -237,7 +243,7 @@
 
     <!-- ── Payment history ── -->
     <div class="card">
-      <h2>💳 Payment history</h2>
+      <h2>Payment history</h2>
       <div id="pay-list"><p class="pay-empty">Loading…</p></div>
       <p class="cancel-note" id="cancel-note" style="display:none;">
         To cancel or change your subscription, email
@@ -256,9 +262,9 @@
       if (team) document.getElementById('acc-email').previousElementSibling.textContent = 'Username';
       document.getElementById('acc-email').textContent = team || profile.email || session?.user?.email || '—';
       document.getElementById('acc-role').textContent =
-        profile.role === 'teacher' ? '👩‍🏫 Teacher'
-        : profile.teacher_request === 'pending' ? '👩‍🏫 Teacher (awaiting approval)'
-        : '🎓 Student' + (profile.grade ? ` · Gr ${profile.grade}` : '');
+        profile.role === 'teacher' ? 'Teacher'
+        : profile.teacher_request === 'pending' ? 'Teacher (awaiting approval)'
+        : 'Student' + (profile.grade ? ` · Gr ${profile.grade}` : '');
 
       const planEl = document.getElementById('acc-plan');
       const pkg = profile.package || 'free';
@@ -294,7 +300,7 @@
       if (profile.role === 'teacher') {
         const dash = document.getElementById('nav-dash-link');
         dash.href = 'dashboard-teacher.html';
-        dash.textContent = '🎓 My Classes';
+        dash.textContent = 'My Classes';
       }
     }
 

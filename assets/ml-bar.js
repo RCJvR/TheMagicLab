@@ -44,29 +44,29 @@
     'html[data-theme="light"] .mlb-back:hover{border-color:rgba(0,0,0,.36)}' +
     '.mlb-help svg{display:block;width:16px;height:16px}' +
     '.mlb-home:focus-visible,.mlb-help:focus-visible,.mlb-back:focus-visible,.mlb-pop a:focus-visible,.mlb-pop button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}' +
-    '.mlb-pop{position:fixed;z-index:10000;width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#111418;color:#e3e8ef;box-shadow:0 14px 34px -14px rgba(0,0,0,.75);font:14px/1.5 "Cabinet Grotesk","Segoe UI",system-ui,sans-serif;text-align:left}' +
-    '.mlb-pop h2{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.01em;color:#f2f5f9}' +
-    '.mlb-pop p{margin:0 0 12px;color:#aab3bf}' +
+    '.mlb-pop{position:fixed;z-index:10000;width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border:0;border-radius:0;background:#2a2d28;color:#fbf6ea;font:16px/1.45 Figtree,"Segoe UI",system-ui,sans-serif;text-align:left}' +
+    '.mlb-pop h2{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:0;color:#fbf6ea}' +
+    '.mlb-pop p{margin:0 0 12px;color:#d3d5cb}' +
     '.mlb-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}' +
-    '.mlb-pop a,.mlb-pop li>button{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:0;background:rgba(255,255,255,.04);color:#e3e8ef;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;text-align:left}' +
-    '.mlb-pop a:hover,.mlb-pop li>button:hover{background:rgba(255,255,255,.09)}' +
+    '.mlb-pop a,.mlb-pop li>button{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:0;border:0;background:#3b3f38;color:#fbf6ea;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;text-align:left}' +
+    '.mlb-pop a:hover,.mlb-pop li>button:hover{background:#4a4f46;text-decoration:underline}' +
     'html[data-theme="light"] .mlb-home:hover{background:rgba(0,0,0,.06)}' +
     'html[data-theme="light"] .mlb-sep{color:rgba(22,24,29,.35)}' +
     'html[data-theme="light"] .mlb-help{border-color:rgba(0,0,0,.18)}' +
     'html[data-theme="light"] .mlb-help:hover{border-color:rgba(0,0,0,.36)}' +
-    'html[data-theme="light"] .mlb-pop{background:#fff;color:#16181d;border-color:rgba(0,0,0,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.25)}' +
+    'html[data-theme="light"] .mlb-pop{background:#e4dcc8;color:#10130f}' +
     'html[data-theme="light"] .mlb-pop h2{color:#0b0d10}' +
     'html[data-theme="light"] .mlb-pop p{color:#4a525e}' +
     'html[data-theme="light"] .mlb-pop a,html[data-theme="light"] .mlb-pop li>button{background:rgba(0,0,0,.04);color:#16181d}' +
     'html[data-theme="light"] .mlb-pop a:hover,html[data-theme="light"] .mlb-pop li>button:hover{background:rgba(0,0,0,.08)}' +
     // One button style for every tool's own header buttons (overrides each page's
     // pill, chip or coloured button), and one for the account button.
-    '[data-mlb-ready] .mlb-act{align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:0 14px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.16)!important;background:transparent!important;color:#e3e8ef!important;font:600 14.5px/1 "Cabinet Grotesk","Segoe UI",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}' +
+    '[data-mlb-ready] .mlb-act{align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:0 14px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.16)!important;background:transparent!important;color:#e3e8ef!important;font:600 14.5px/1 Figtree,"Segoe UI",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}' +
     '[data-mlb-ready] .mlb-act:not(.hidden):not([hidden]){display:inline-flex}' +
     '[data-mlb-ready] .mlb-act:hover{border-color:rgba(255,255,255,.34)!important;background:rgba(255,255,255,.05)!important}' +
     '[data-mlb-ready] .mlb-act svg{width:14px!important;height:14px!important;flex-shrink:0;margin:0!important}' +
     '[data-mlb-ready] .mlb-act:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}' +
-    '[data-mlb-ready] .mlb-end :is([data-ml-auth],.ml-auth-btn):not(.ml-user-chip-wrap){display:inline-flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:0 15px!important;border-radius:999px!important;border:1px solid #f2f5f9!important;background:#f2f5f9!important;color:#0b0d10!important;font:700 14.5px/1 "Cabinet Grotesk","Segoe UI",system-ui,sans-serif!important;text-decoration:none!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}' +
+    '[data-mlb-ready] .mlb-end :is([data-ml-auth],.ml-auth-btn):not(.ml-user-chip-wrap){display:inline-flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:0 15px!important;border-radius:999px!important;border:1px solid #f2f5f9!important;background:#f2f5f9!important;color:#0b0d10!important;font:700 14.5px/1 Figtree,"Segoe UI",system-ui,sans-serif!important;text-decoration:none!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}' +
     '[data-mlb-ready] .mlb-end :is([data-ml-auth],.ml-auth-btn):not(.ml-user-chip-wrap) svg{width:14px!important;height:14px!important;margin:0!important}' +
     'html[data-theme="light"] [data-mlb-ready] .mlb-act{border-color:rgba(0,0,0,.18)!important;color:#16181d!important}' +
     'html[data-theme="light"] [data-mlb-ready] .mlb-act:hover{border-color:rgba(0,0,0,.36)!important;background:rgba(0,0,0,.04)!important}' +

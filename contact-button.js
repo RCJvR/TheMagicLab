@@ -23,8 +23,8 @@
       '.ml-contact:hover{text-decoration-thickness:2px}' +
       '.ml-contact:focus-visible{outline:2px solid #6ea8ff;outline-offset:3px;border-radius:3px}' +
       'footer .ml-contact,.app-footer .ml-contact{margin-left:12px}' +
-      '.ml-contact-line{padding:28px 20px 32px;text-align:center;font:14px "Cabinet Grotesk","Segoe UI",system-ui,sans-serif;color:#9aa3af}' +
-      'html[data-theme="light"] .ml-contact-line{color:#4a525e}' +
+      '.ml-contact-line{padding:28px 20px 32px;text-align:center;font:500 16px/1.4 Figtree,sans-serif;color:#d3d5cb}' +
+      'html[data-theme="light"] .ml-contact-line{color:#33372f}' +
       '@media (max-width:640px){.app-footer .ml-contact{margin-left:8px}}' +
       '@media print{.ml-contact,.ml-contact-line{display:none!important}}';
     style.setAttribute('data-ml-no-theme', '');

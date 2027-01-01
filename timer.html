@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Instrument+Serif&display=swap">
 <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&family=Figtree:wght@400;500;700&display=swap">
 <style>
 /* ════════════════════════════════════════════════════════════════════════
    Timer Talisman — the display.
@@ -36,8 +37,8 @@
    ════════════════════════════════════════════════════════════════════════ */
 :root {
   --panel-w: min(500px, 94vw);
-  --bg: #08090b; --fg: #f2f5f9; --accent: #ed5c86; --warn: #f5b041; --face: #111418;
-  --font: 'Cabinet Grotesk', system-ui, sans-serif; --dsize: 1; --tsize: 1; --dweight: 800;
+  --bg: #0b0c0b; --fg: #f2f5f9; --accent: #ed5c86; --warn: #f5b041; --face: #111418;
+  --font: Figtree, 'Segoe UI', system-ui, sans-serif; --dsize: 1; --tsize: 1; --dweight: 800;
 }
 html, body { margin: 0; height: 100%; }
 body {
@@ -114,11 +115,11 @@ body.hide-cursor { cursor: none; }
 .laps { font-size: calc(2.4vmin * var(--tsize)); font-variant-numeric: tabular-nums; opacity: 0.85; columns: 2; column-gap: 4vw; max-height: 18vh; overflow: hidden; }
 .laps:empty { display: none; }
 .home { position: fixed; top: 2.4vmin; left: 3vw; z-index: 14; display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 12px 5px 5px; border-radius: 999px; text-decoration: none; color: var(--fg);
-  font-family: 'Cabinet Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  padding: 5px 12px 5px 5px; border-radius: 0; text-decoration: none; color: var(--fg);
+  font-family: Figtree, 'Segoe UI', system-ui, sans-serif; font-size: 14px; font-weight: 700;
   background: color-mix(in srgb, var(--fg) 7%, var(--bg)); border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
   opacity: 0.8; transition: opacity 0.3s, translate 0.3s; }
-.home img { width: 22px; height: 22px; border-radius: 6px; display: block; }
+.home img { width: 22px; height: 22px; border-radius: 0; display: block; }
 .home:hover, .home:focus-visible { opacity: 1; }
 .home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bar.idle ~ .home { opacity: 0; pointer-events: none; translate: 0 calc(-100% - 3vmin); }
@@ -202,7 +203,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 .facts:empty { display: none !important; }
 .no-note .info { display: none; }
 .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.pgrid button { font: inherit; font-size: 14px; font-weight: 700; color: var(--fg); background: transparent; cursor: pointer; border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pgrid button { font: inherit; font-size: 14px; font-weight: 700; color: var(--fg); background: transparent; cursor: pointer; border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); border-radius: 0; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .pgrid button[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
 .pgrid svg { width: 64px; height: 40px; }
 .facts.row .fnote { margin: 0; padding: 0 0 0 3vw; border-top: 0; border-left: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); max-width: min(56vw, calc(26vw * var(--isize, 1))); }
@@ -248,10 +249,10 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 .bar {
   position: fixed; left: 50%; bottom: 2.4vmin; transform: translateX(-50%);
   display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; padding: 6px;
-  border-radius: 999px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
+  border-radius: 0; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
   background: color-mix(in srgb, var(--fg) 9%, var(--bg));
   border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  font-family: 'Cabinet Grotesk', system-ui, sans-serif;
+  font-family: Figtree, 'Segoe UI', system-ui, sans-serif;
   transition: opacity 0.3s, translate 0.3s;
   z-index: 16;   /* above the answer-sheet page */
 }
@@ -262,7 +263,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 /* compact: one slim row, so it covers as little of the timer as it can */
 .bar button {
   font: inherit; font-size: 15px; font-weight: 700; color: var(--fg); background: transparent; white-space: nowrap;
-  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 0;
   padding: 8px 14px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; min-height: 40px; box-sizing: border-box;
 }
 .bar button:hover { border-color: var(--fg); }
@@ -285,7 +286,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
   .bar {
     left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); transform: none;
     width: auto; max-width: none; justify-content: center; flex-wrap: wrap;
-    gap: 6px; padding: 6px; border-radius: 18px;
+    gap: 6px; padding: 6px; border-radius: 0;
   }
   .bar button { font-size: 16px; line-height: 1; min-height: 44px; min-width: 44px; padding: 10px 16px; gap: 8px; }
   .bar button svg { width: 20px; height: 20px; }
@@ -304,7 +305,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
   background: color-mix(in srgb, var(--fg) 7%, var(--bg)); color: var(--fg);
   border-left: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
   box-shadow: -12px 0 32px rgba(0, 0, 0, 0.28);
-  font-family: 'Cabinet Grotesk', system-ui, sans-serif; font-size: 17px;
+  font-family: Figtree, 'Segoe UI', system-ui, sans-serif; font-size: 17px;
 }
 .panel[hidden] { display: none; }
 /* the settings panel floats over the timer: the timer keeps its size and
@@ -319,7 +320,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 .prow select { flex: 1; min-width: 0; }
 .panel select, .panel input[type="color"] {
   font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%;
-  border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 8px; padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 0; padding: 10px;
 }
 .panel input[type="color"] { padding: 2px; height: 42px; cursor: pointer; }
 .pcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
@@ -328,7 +329,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 .pseg { display: flex; gap: 6px; }
 .pseg button, .pclose {
   font: inherit; font-size: 15px; font-weight: 700; color: var(--fg); background: transparent; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); border-radius: 999px; padding: 10px 10px;
+  border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); border-radius: 0; padding: 10px 10px;
 }
 .pseg button { flex: 1; }
 .pseg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -355,7 +356,7 @@ body:not(.is-multi) .facts dt { font-size: 0.78em; white-space: nowrap; }
 .panel .pp-sub input[data-f="mins"] { width: 84px; flex: 0 0 84px; }
 .panel .pp-sub .pclose { flex: 0 0 auto; }
 .panel .pp-row input[type="text"], .panel #pPaperFind, .panel #pInfo, .panel #pPaperPick { font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%;
-  border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 8px; padding: 9px 10px; }
+  border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 0; padding: 9px 10px; }
 .panel .pp-row input[data-f="subject"] { font-weight: 700; }
 .panel #pPaperPick { padding: 4px; font-size: 15px; }
 .panel #pInfo { resize: vertical; line-height: 1.4; }
@@ -385,15 +386,15 @@ body.sheet-side .facts, body.sheet-side .now { display: none !important; }
 body.sheet-side .sheet { inset: 0 0 0 auto; width: var(--sheetw); padding: 7vmin 2vw 4vmin; background: var(--bg);
   border-left: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); align-items: center; }
 body.sheet-side .sheet-in { width: 100%; }
-.sheet-x { position: absolute; top: 2vmin; left: 2vw; font: inherit; font-family: 'Cabinet Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 700; color: var(--fg);
-  background: transparent; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 999px; padding: 0.7em 1.4em; cursor: pointer; }
+.sheet-x { position: absolute; top: 2vmin; left: 2vw; font: inherit; font-family: Figtree, 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 700; color: var(--fg);
+  background: transparent; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 0; padding: 0.7em 1.4em; cursor: pointer; }
 .sheet-x:hover { border-color: var(--fg); }
 .recmenu { position: fixed; z-index: 26; transform: translateX(-50%); box-sizing: border-box; width: min(340px, calc(100vw - 24px));
-  padding: 8px; border-radius: 18px; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px; border-radius: 0; display: flex; flex-direction: column; gap: 2px;
   background: color-mix(in srgb, var(--fg) 9%, var(--bg)); border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); font-family: 'Cabinet Grotesk', system-ui, sans-serif; color: var(--fg); }
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); font-family: Figtree, 'Segoe UI', system-ui, sans-serif; color: var(--fg); }
 .recmenu-h { font-size: 14px; font-weight: 700; opacity: 0.75; padding: 6px 12px 4px; }
-.recmenu button { font: inherit; font-size: 18px; color: var(--fg); background: transparent; border: 0; border-radius: 12px; cursor: pointer;
+.recmenu button { font: inherit; font-size: 18px; color: var(--fg); background: transparent; border: 0; border-radius: 0; cursor: pointer;
   text-align: left; padding: 10px 12px 10px 38px; position: relative; display: flex; flex-direction: column; gap: 2px; }
 .recmenu button:hover, .recmenu button:focus-visible { background: color-mix(in srgb, var(--fg) 10%, transparent); outline: none; }
 .recmenu button[aria-checked="true"] { font-weight: 800; }
@@ -406,13 +407,13 @@ body.sheet-side .sheet-in { width: 100%; }
   border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; padding: 9px 10px; }
 .mu-row button { font: inherit; font-size: 14px; font-weight: 800; color: var(--bg); background: var(--fg); border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; }
 .mu-bad { font-size: 13px; line-height: 1.4; color: var(--warn); margin: 0; padding: 0 6px; }
-.mu-player iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #000; }
+.mu-player iframe { display: block; width: 100%; border: 0; border-radius: 0; background: #000; }
 .mu-player:empty { display: none; }
 .bar button.on { border-color: var(--accent); color: var(--accent); }
 .pinpop { width: min(380px, calc(100vw - 24px)); gap: 8px; padding: 12px; }
 .pin-p { font-size: 15px; line-height: 1.5; margin: 0; padding: 0 8px; }
 .pin-why { font-size: 13px; opacity: 0.7; }
-.pinpop kbd { font: inherit; font-size: 13px; font-weight: 700; padding: 1px 7px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); }
+.pinpop kbd { font: inherit; font-size: 13px; font-weight: 700; padding: 1px 7px; border-radius: 0; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); }
 .pinpop #pinInstall { font-weight: 800; padding-left: 12px; background: var(--fg); color: var(--bg); }
 .pinpop #pinInstall:hover { background: var(--fg); opacity: 0.9; }
 .statspop { width: min(360px, calc(100vw - 24px)); gap: 10px; padding: 12px; }
@@ -431,14 +432,14 @@ body.sheet-side .sheet-in { width: 100%; }
 .st-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 6px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
 .st-foot small { font-size: 12px; opacity: 0.65; }
 .st-foot button { font: inherit; font-size: 13px; font-weight: 700; color: var(--fg); background: transparent; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 999px; padding: 6px 12px; }
+  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 0; padding: 6px 12px; }
 .toast { position: fixed; top: 2.4vmin; left: 50%; transform: translateX(-50%); z-index: 30; max-width: calc(100vw - 32px); box-sizing: border-box;
-  padding: 12px 20px; border-radius: 999px; font-family: 'Cabinet Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 700;
+  padding: 12px 20px; border-radius: 0; font-family: Figtree, 'Segoe UI', system-ui, sans-serif; font-size: 18px; font-weight: 700;
   background: var(--fg); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .toast.on { opacity: 1; }
-.panel #pStartT { font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 8px; padding: 10px; font-variant-numeric: tabular-nums; }
+.panel #pStartT { font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 0; padding: 10px; font-variant-numeric: tabular-nums; }
 .panel #pStartT[aria-invalid="true"] { border-color: var(--warn); }
-.panel input[type="number"] { font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 8px; padding: 10px; }
+.panel input[type="number"] { font: inherit; color: var(--fg); background: var(--bg); box-sizing: border-box; width: 100%; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 0; padding: 10px; }
 .panel :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>

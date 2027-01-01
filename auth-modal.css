@@ -271,3 +271,37 @@
   border: 1px solid rgba(245,178,61,0.28);
   color: var(--warn, #f5b23d); margin-left: 2px;
 }
+
+/* ── The site's look: flat, square, one yellow ──────────────── */
+.ml-auth-btn, .ml-user-chip, .ml-user-menu, .ml-user-menu-item { font-family: Figtree, "Atkinson Hyperlegible Next", "Hanken Grotesk", sans-serif; }
+.ml-auth-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 0; font-size: 16px; }
+.ml-auth-btn svg { display: none; }
+.ml-user-chip { min-height: 44px; border: 0; border-radius: 0; background: #2a2d28; font-size: 16px; }
+.ml-user-avatar { border: 0; border-radius: 0; background: #ffd23f; color: #10130f; font-size: 13px; }
+.ml-user-menu { padding: 0; border: 0; border-radius: 0; background: #262924; box-shadow: none; }
+.ml-user-menu-item { min-height: 48px; padding: 8px 18px; border-radius: 0; color: #fbf6ea; font-size: 16px; }
+.ml-user-menu-item:hover { background: #3b3f38; color: #fbf6ea; }
+.ml-umi-icon { display: none; }
+.ml-user-menu-sep { margin: 0; background: #3b3f38; }
+.ml-modal-overlay { background: rgba(11, 12, 11, 0.88); }
+.ml-modal { max-width: 460px; padding: 30px 30px 32px; border: 0; border-radius: 0; background: #1a1c18; color: #fbf6ea; box-shadow: none; font-family: Figtree, "Atkinson Hyperlegible Next", "Hanken Grotesk", sans-serif; }
+.ml-modal :is(button, input, select) { font-family: inherit; }
+.ml-modal-close { width: 44px; height: 44px; top: 12px; right: 12px; border: 0; border-radius: 0; background: #2a2d28; color: #fbf6ea; }
+.ml-modal-close:hover { background: #3b3f38; color: #fbf6ea; }
+.ml-modal-logo { font: 700 16px/1.2 inherit; font-family: inherit; color: #d3d5cb; }
+.ml-modal-title { margin-right: 48px; font-family: "Big Shoulders", "Lilita One", "Chelsea Market", Figtree, sans-serif; font-weight: 900; font-size: 42px; line-height: 1; color: #fbf6ea; font-synthesis: none; }
+.ml-modal-sub { font-size: 16px; line-height: 1.45; color: #d3d5cb; }
+.ml-tabs { gap: 0; padding: 0; border-radius: 0; background: #2a2d28; }
+.ml-tab { min-height: 48px; border: 0; border-radius: 0; font-family: inherit; font-size: 16px; font-weight: 700; color: #fbf6ea; }
+.ml-tab.ml-active { border: 0; background: #fbf6ea; color: #10130f; }
+.ml-modal .ml-label { font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fbf6ea; }
+.ml-input { min-height: 48px; border: 0; border-radius: 0; background: #2a2d28; color: #fbf6ea; font-size: 17px; }
+.ml-input::placeholder { color: #b9bcb0; }
+.ml-input:focus { outline: 3px solid #ffd23f; outline-offset: 0; box-shadow: none; background: #2a2d28; }
+.ml-role-btn, .ml-grade-btn { min-height: 48px; border: 0; border-radius: 0; background: #2a2d28; color: #fbf6ea; font-size: 16px; font-weight: 700; }
+.ml-role-btn:hover, .ml-grade-btn:hover { background: #3b3f38; color: #fbf6ea; }
+.ml-role-btn.ml-selected, .ml-grade-btn.ml-selected { border: 0; background: #ffd23f; color: #10130f; }
+.ml-submit, .ml-submit:hover { min-height: 56px; border: 0; border-radius: 0; background: #ffd23f; color: #10130f; font-size: 19px; font-weight: 700; box-shadow: none; transform: none; }
+.ml-submit:hover { background: #ffe07a; }
+.ml-forgot-link { font-size: 16px; color: #fbf6ea; text-decoration: underline; text-underline-offset: 4px; }
+.ml-msg { border: 0; border-radius: 0; font-size: 16px; }

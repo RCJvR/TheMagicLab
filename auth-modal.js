@@ -78,8 +78,8 @@
 
       <label class="ml-label" style="margin-bottom:8px;">I am a …</label>
       <div class="ml-role-row" id="ml-role-row">
-        <button class="ml-role-btn ml-selected" data-role="student">🎓 Student</button>
-        <button class="ml-role-btn" data-role="teacher">👩‍🏫 Teacher</button>
+        <button class="ml-role-btn ml-selected" data-role="student">Student</button>
+        <button class="ml-role-btn" data-role="teacher">Teacher</button>
       </div>
 
       <!-- Grade selector — only shows for students -->

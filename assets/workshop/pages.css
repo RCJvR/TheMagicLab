@@ -1,0 +1,97 @@
+/* The Magic Lab — the look of every other page: the teacher's maths and science tools, the timers, mock examinations, the examination and marking pages,
+   account, payment and legal pages. <html class="ws-pg">, with workshop.js data-look="poster" in the head; loaded after workshop.css and study.css.
+   One flat colour at the top of the page (--c), square corners, no outlines, no shadows. Linked with data-ml-no-theme: light mode follows workshop.css. */
+html.ws-maths.ws{--c:#9ed43c}html.ws-science.ws{--c:#4acf6b}html.ws-timer.ws{--c:#ff86a5}html.ws-mock.ws{--c:#f7a64a}html.ws-marking.ws{--c:#17c4c0}html.ws-site.ws{--c:#ffd23f}html.ws-wro.ws{--c:#ee7544}html.ws-french.ws{--c:#8db4ff}html.ws-notes.ws{--c:#ffd23f}
+html.ws-pg.ws.ws{--font-mono:var(--fig);--mono:var(--fig);--font-serif:var(--big);--font:var(--fig);--radius-2xs:0;--radius-xs:0;--radius-sm:0;--radius-md:0;--radius-lg:0;--radius-xl:0;--radius-full:0;--radius:0;--elevation-sm:none;--elevation-md:none;--elevation-lg:none;--elevation-xl:none;--line:var(--btn);--line-soft:var(--btn);--line-hard:var(--btn-h);--border:var(--btn);--fam-computing:var(--c);--fam-sciences:var(--c);--t-math:var(--c);--t-science:var(--c);--blue-deep:var(--c)}
+html.ws-pg.ws body{font:400 17px/1.5 var(--fig);letter-spacing:0;background-image:none}
+.ws-pg.ws :is(button,input,select,textarea,a,div,section,article,nav,span,li,details,summary,dialog,figure,label,table,pre):not(.ml-theme-toggle *,[data-round],svg *){border-radius:0}
+.ws-pg.ws :is(button,a,div,section,article,input,select,textarea,details,dialog,figure){box-shadow:none}
+
+/* ── Type ── */
+.ws-pg.ws :is(h1,h2,h3,h4){font-family:var(--big)!important;font-weight:900!important;letter-spacing:0!important;line-height:1!important;color:var(--tx)}
+.ws-pg.ws :is(h1,h2,h3) em{font:inherit;font-style:normal;letter-spacing:0;color:inherit;display:inline}
+.ws-pg.ws h1{font-size:clamp(44px,5.4vw,84px)!important}.ws-pg.ws h2{font-size:clamp(30px,2.8vw,42px)!important}.ws-pg.ws h3{font-size:25px!important}.ws-pg.ws h4{font-size:21px!important}
+
+/* ── The top line, where a page has a plain one of its own ── */
+.ws-pg.ws :is(nav,.ml-nav,.gg-top,header.top):not([data-ml-bar]){background:var(--pg);border:0;backdrop-filter:none}
+.ws-pg.ws .ml-nav.is-stuck{background:var(--pg);border:0}
+.ws-pg.ws :is(.nav-logo,.ml-brand):not([data-ml-brand]){font:700 19px var(--fig)!important;letter-spacing:0;color:var(--tx)}
+.ws-pg.ws :is(.nav-back,.ml-pill,.nav-btn):not([data-ml-bar] *){min-height:44px;padding:0 16px;border:0;background:var(--btn);color:var(--tx);font:700 16px/1 var(--fig);display:inline-flex;align-items:center;gap:8px}
+.ws-pg.ws :is(.nav-back,.ml-pill,.nav-btn):not([data-ml-bar] *):hover{background:var(--btn-h);color:var(--tx)}
+.ws-pg.ws :is(.nav-back,.ml-pill,.nav-btn) :is(svg,i){display:none}
+.ws-pg.ws .ml-auth-btn:not([data-ml-bar] *){background:var(--tx);color:var(--pg)}
+
+/* ── The colour at the top of the page ── */
+.ws-pg.ws :is(.hero,.mx-hero,.pg-hero){max-width:none;margin:0;background:var(--c);color:var(--on);padding:clamp(26px,3.4vw,52px) 24px clamp(24px,3vw,44px)}
+.ws-pg.ws :is(.hero,.mx-hero,.pg-hero) :is(h1,h1 em,p,.hero-sub,.hero-tag,.hero-eyebrow){color:var(--on)!important}
+.ws-pg.ws :is(.hero,.mx-hero,.pg-hero) :is(p,.hero-sub){font-size:19px;line-height:1.45;max-width:58ch;font-weight:500}
+.ws-pg.ws :is(.hero-tag,.hero-eyebrow){font:700 17px/1.3 var(--fig);letter-spacing:0;text-transform:none;background:none;border:0;padding:0}.ws-pg.ws :is(.hero-tag-dot,.hero-tag .dot){display:none}
+
+/* ── Buttons and fields ── */
+.ws-pg.ws :is(.ml-btn--primary,.btn-primary){background:var(--c);color:var(--on)}
+.ws-pg.ws :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file])){background-color:var(--btn);color:var(--tx);border:0;font-family:var(--fig)}
+.ws-pg.ws footer{border:0}
+@media(max-width:700px){.ws-pg.ws :is(.hero,.mx-hero,.pg-hero){padding:22px 16px 24px}}
+
+/* ── The title panel on each kind of page ── */
+.ws-pg.ws .hero{position:static;width:auto;height:auto;clip-path:none;overflow:visible;text-align:left;display:block}
+.ws-pg.ws :is(.hero,.mx-head,.page-header,#wtHead) h1{max-width:20ch}
+.ws-maths.ws-pg .hero,.ws-science.ws-pg .hero{padding-block:24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 44px;align-items:end}
+.ws-maths.ws-pg .hero>:not(h1),.ws-science.ws-pg .hero>:not(h1){grid-column:2;margin:0}.ws-maths.ws-pg .hero>h1,.ws-science.ws-pg .hero>h1{grid-row:1/span 4;margin:0;font-size:clamp(44px,5vw,72px)!important}
+.ws-pg.ws .hero a{color:var(--on);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ws-pg.ws .hero-features{display:none}
+/* centred pages: the colour runs to both edges of the window */
+.ws-pg.ws :is(.mx-head,.page-header,#wtHead,.tp>:is(h1,.tp-lead),.tt-main>:is(h1,.tt-intro),#qbPage>:is(h1,.tt-sub),.gg-main>:is(h1,h1 + .gg-hint,h1 + .gg-meta),.ws-acc>:is(h1,.page-sub),.ws-pdf>:is(h1,.sub)){background:var(--c);color:var(--on)!important;box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);border:0;margin-block:0;max-width:none}
+.ws-pg.ws :is(.mx-head,.page-header,#wtHead) *{color:var(--on)!important;background:none;border-color:transparent}
+.ws-pg.ws :is(.mx-head,.page-header,#wtHead){padding:clamp(22px,3vw,42px) 0;margin-bottom:28px}
+.ws-pg.ws :is(.tp,.tt-main,#qbPage,.gg-main,.ws-acc,.ws-pdf)>h1{padding:clamp(22px,3vw,40px) 0 10px}
+.ws-pg.ws :is(.tp>.tp-lead,.tt-main>.tt-intro,#qbPage>.tt-sub,.gg-main>h1 + .gg-hint,.gg-main>h1 + .gg-meta,.ws-acc>.page-sub,.ws-pdf>.sub){font-size:19px;font-weight:500;line-height:1.45;padding:0 max(0px,calc(100% - 62ch)) clamp(22px,3vw,40px) 0;margin-bottom:28px}
+.ws-pg.ws :is(.tp,.tt-main,#qbPage,.mx-main,.page-wrap,.ws-acc,.ws-pdf,#ml-main){padding-top:0!important}
+.ws-pg.ws :is(.mx-kicker,.page-tag,.page-meta,.mx-meta,.mx-orig){font-family:var(--fig)!important;font-size:17px;letter-spacing:0;text-transform:none}
+/* one message and a button: the whole page is the colour */
+html.ws-full.ws body{background:var(--c);color:var(--on)}
+.ws-full.ws :is(.card,.denied,.a-gate,.c-gate){background:none;color:var(--on);border:0;max-width:640px;text-align:left;padding:24px}
+.ws-full.ws :is(.card,.denied,.a-gate,.c-gate) :is(h1,p,.a-hint){color:var(--on)!important;margin-left:0}.ws-full.ws :is(.card,.denied) p{font-size:20px;line-height:1.45}
+.ws-full.ws .card :is(.icon){display:none}.ws-full.ws .card .btn-row{justify-content:flex-start}
+.ws-full.ws :is(.card,.a-gate,.c-gate) :is(.ml-btn,.btn,.btn-primary,.btn-ghost,a[class*=btn],button){background:#10130f;color:#fbf6ea;min-height:54px;padding:0 24px}
+.ws-full.ws .spinner{border-color:#10130f33;border-top-color:#10130f;border-radius:50%!important;margin-left:0}
+
+/* ── Tabs, chips, cards ── */
+.ws-pg.ws :is(.mx-tab,.sub-tab,.tab,.chip,.fchip,.seg button,.lv,.level-btn,.tab-btn){border:0;background:var(--btn);color:var(--tx)}
+.ws-pg.ws :is(.mx-tab,.sub-tab,.tab,.chip,.fchip,.seg button,.lv,.level-btn,.tab-btn):is(.active,.on,.is-on,[aria-selected=true],[aria-pressed=true]){background:var(--key)!important;color:var(--key-tx)!important}
+.ws-pg.ws :is(.ml-pill--solid,.nav-btn--solid){background:var(--tx);color:var(--pg)}
+.ws-pg.ws .ml-nav .ml-lang-btn.ml-active{background:var(--c);color:var(--on)}
+
+/* ── The scientific calculator keeps its keys ── */
+.ws-pg.ws .k{border-radius:3px!important;background-image:none}
+.ws-maths.ws-pg .keys{--key:#2f332c;--key-hi:#3f443b;--key-num:#4b5046;--key-num-hi:#5b6155}
+.ws-pg.ws :is(.tp>.tp-lead,.tt-main>.tt-intro,#qbPage>.tt-sub,.gg-main>h1 + .gg-hint,.gg-main>h1 + .gg-meta,.ws-acc>.page-sub,.ws-pdf>.sub){margin-top:-2px;padding-top:2px;position:relative}
+.ws-pg.ws main .hero{box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);padding-inline:0;margin-bottom:24px}.ws-pg.ws .hero :is(h1,.hero-title,.hero-icon){color:var(--on)!important;background:none;-webkit-text-fill-color:currentColor}.ws-pg.ws main .hero .hero-icon{display:none}
+.ws-pg.ws :is(.mx-head,.page-header) h1{max-width:none}
+html.ws-timer.ws-pg.ws .tt-main{padding-inline:clamp(14px,2.4vw,34px)}
+.ws-wro.ws-pg :is(h1,.app-title){font-size:clamp(26px,2.8vw,40px)!important}.ws-wro.ws-pg .bar{padding-block:10px;height:auto}
+.ws-mock.ws-pg h1{max-width:none!important}
+.ws-pg.ws h1 + :is(p,.hero-sub,.sub,.page-sub,.meta){border-top:0}
+@media(max-width:800px){.ws-maths.ws-pg .hero,.ws-science.ws-pg .hero{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.ws-maths.ws-pg .hero>h1,.ws-science.ws-pg .hero>h1{order:-1;font-size:clamp(40px,12vw,60px)!important}}
+.ws-pg.ws .btn.primary,.ws-pg.ws .btn.primary:hover{background:var(--c)!important;color:var(--on)!important}.ws-pg.ws .btn.primary *{color:inherit!important}
+.ws-pg.ws .filter-pill.active{background:var(--c)!important;color:var(--on)!important}
+.ws-wro.ws-pg :is(.brand h1,.brand span,header .pill){color:var(--on)!important;border-color:currentColor}
+html[data-theme="light"].ws-maths.ws-pg .calc{--body:#171b21;--lcd:#c9d6bd;--lcd-ink:#1c2417;--text:#fbf6ea;--text-2:#d3d5cb;background:#1c2027!important;color:#fbf6ea}html[data-theme="light"].ws-maths.ws-pg .keys .k{color:#fbf6ea;background:#2f332c}html[data-theme="light"].ws-maths.ws-pg .keys .k.num{background:#4b5046}html[data-theme="light"].ws-maths.ws-pg .keys .k.clr{background:#c2570f}html[data-theme="light"].ws-maths.ws-pg .keys .k.eq{background:var(--c);color:var(--on)}html[data-theme="light"].ws-maths.ws-pg .calc .lcd{background:#c9d6bd!important;color:#1c2417!important}html[data-theme="light"].ws-maths.ws-pg .calc .lcd *{color:inherit!important}html[data-theme="light"].ws-maths.ws-pg .k .s{color:#f5b83d!important}html[data-theme="light"].ws-maths.ws-pg .k .a{color:#ff9db0!important}
+/* Cards on the maths and science index pages: flat tiles, no outlines or icon boxes. */
+.ws-pg.ws :is(.resource-card,.tool,.mx-card,.learn-card,.topic-card,.unit-card,.course-card){border:0!important;border-radius:0!important;background:var(--tile)!important;box-shadow:none!important}
+.ws-pg.ws :is(.resource-card,.tool,.learn-card,.topic-card):hover{background:var(--btn)!important;transform:none!important}
+.ws-pg.ws :is(.resource-icon,.tool-ic,.topic-icon,.card-icon){display:none!important}
+.ws-pg.ws :is(.resource-card,.tool) :is(h3,b,.resource-title){font:900 27px/1 var(--hd,"Big Shoulders"),"Big Shoulders",sans-serif}
+.ws-pg.ws .mx-go{border:0;background:var(--btn)}
+.ws-pg.ws :is(.grade-card,.gr-card,.strand-card,.res-card,.tools-banner,.path-trigger,.path-menu){border:0!important;border-radius:0!important;background:var(--tile)!important;box-shadow:none!important}
+.ws-pg.ws :is(.strand-icon,.res-icon){display:none!important}
+.ws-pg.ws :is(.strand-tag,.grade-badge){border:0!important;border-radius:0!important;background:none!important;color:var(--head)!important;padding:0!important;font-size:15px!important}
+.ws-pg.ws :is(.strand-topic,.topics-toggle,.cur-pill,.filter-pill,.res-btn,.formula-item,.org-item){border:0!important;border-radius:0!important}
+.ws-pg.ws :is(.strand-topic,.topics-toggle,.filter-pill:not(.active),.res-btn,.formula-item,.org-item){background:var(--btn)!important;color:var(--tx)!important}
+.ws-pg.ws .res-footer{border-color:var(--btn)!important}
+.ws-pg.ws .mx-card :is(h2,h3),.ws-pg.ws .mx-card b{text-wrap:balance}
+html[data-theme="light"].ws-maths.ws-pg .calc :is(.brand,.kb-note,.kb-note *,.brand *){color:#d3d5cb!important}
+html[data-theme="light"].ws-maths.ws-pg .calc kbd{background:#2f332c!important}
+@media(max-width:700px){.ws-mock.ws-pg main :is(pre,table,.mx-formula,.mx-q,.math){max-width:100%;overflow-x:auto}}
+@media(max-width:700px){.ws-mock.ws-pg table{display:block;width:max-content;max-width:100%;overflow-x:auto}}
+@media(max-width:700px){.ws-mock.ws-pg main{overflow-wrap:break-word;hyphens:auto}.ws-mock.ws-pg main :is(h1,h2,h3,p,li,td,th,span){overflow-wrap:anywhere}}

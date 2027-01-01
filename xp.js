@@ -414,24 +414,23 @@
     const levelInfo = stats.level;
     chip.innerHTML = `
       <a href="dashboard-student.html" style="display:flex;align-items:center;gap:7px;text-decoration:none;
-        padding:5px 12px;border-radius:99px;border:1px solid rgba(124,109,250,0.30);
-        background:rgba(124,109,250,0.10);transition:all 140ms;"
-        onmouseover="this.style.background='rgba(124,109,250,0.20)'"
-        onmouseout="this.style.background='rgba(124,109,250,0.10)'">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
-          color:rgba(196,186,255,0.65);text-transform:uppercase;letter-spacing:0.08em;">Lv ${levelInfo.level}</span>
-        <div style="width:52px;height:4px;background:rgba(255,255,255,0.10);border-radius:99px;overflow:hidden;">
+        padding:5px 12px;border:0;
+        background:#2a2d28;transition:all 140ms;"
+        onmouseover="this.style.background='#3b3f38'"
+        onmouseout="this.style.background='#2a2d28'">
+        <span style="font-family:Figtree,sans-serif;font-size:15px;font-weight:600;
+          color:#fbf6ea;">Lv ${levelInfo.level}</span>
+        <div style="width:52px;height:4px;background:rgba(255,255,255,0.10);overflow:hidden;">
           <div style="height:100%;width:${Math.round(levelInfo.progress*100)}%;
-            background:linear-gradient(90deg,#7c6dfa,#11d98f);border-radius:99px;"></div>
+            background:#ffd23f;"></div>
         </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#c4baff;">
+        <span style="font-family:Figtree,sans-serif;font-size:15px;font-weight:700;color:#fbf6ea;">
           ${stats.xp.toLocaleString()} XP</span>
       </a>
       ${stats.streak_current >= 2 ? `
-      <span style="display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;
-        border:1px solid rgba(245,166,35,0.28);background:rgba(245,166,35,0.10);
-        font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#f5a623;">
-        🔥 ${stats.streak_current}
+      <span style="display:flex;align-items:center;gap:4px;padding:4px 10px;background:#2a2d28;
+        font-family:Figtree,sans-serif;font-size:15px;font-weight:700;color:#ffd23f;">
+        ${stats.streak_current} days
       </span>` : ''}
     `;
 
@@ -455,21 +454,19 @@
     toast.style.cssText = `
       position:fixed;bottom:80px;right:24px;z-index:99999;
       display:flex;align-items:center;gap:12px;
-      padding:14px 18px;border-radius:16px;
-      background:#0d1226;border:1px solid rgba(255,255,255,0.12);
-      box-shadow:0 8px 32px rgba(0,0,0,0.50);
-      font-family:'Cabinet Grotesk',sans-serif;
+      padding:16px 20px;
+      background:#ffd23f;color:#10130f;
+      font-family:Figtree,'Segoe UI',sans-serif;
       transform:translateY(20px);opacity:0;
       transition:all 280ms cubic-bezier(0.34,1.2,0.64,1);
       max-width:300px;
     `;
     toast.innerHTML = `
-      <div style="width:38px;height:38px;border-radius:11px;flex-shrink:0;
-        background:${color}22;border:1px solid ${color}44;
+      <div style="width:38px;height:38px;flex-shrink:0;
         display:flex;align-items:center;justify-content:center;font-size:20px;">${icon}</div>
       <div>
-        <div style="font-size:14px;font-weight:700;color:#e4e8f8;line-height:1.2;">${title}</div>
-        <div style="font-size:12px;color:rgba(210,218,245,0.50);margin-top:2px;">${sub}</div>
+        <div style="font-size:18px;font-weight:700;color:#10130f;line-height:1.2;">${title}</div>
+        <div style="font-size:15px;color:#10130f;margin-top:2px;">${sub}</div>
       </div>
     `;
     document.body.appendChild(toast);

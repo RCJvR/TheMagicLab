@@ -23,27 +23,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800,900&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
 <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --ink:#08091a;
-  --ink2:#13152e;
-  --paper:#f0ede6;
-  --paper2:#e8e4db;
-  --cream:#faf8f3;
-  --text:#1a1c30;
-  --text2:#4a4c62;
-  --muted:#5f6178;   /* was #8a8ca8 — 3.09 : 1 on the cream ground */
-  --indigo:#4338ca;
-  --violet:#7c3aed;
+  --ink:#0b0c0b;
+  --ink2:#161815;
+  --paper:#fbf6ea;
+  --paper2:#eee7d6;
+  --cream:#fbf6ea;
+  --text:#10130f;
+  --text2:#33372f;
+  --muted:#4b4e46;   /* was #b9bcb0 — 3.09 : 1 on the cream ground */
+  --indigo:#10130f;
+  --violet:#ffd23f;
   --emerald:#059669;
   --amber:#d97706;
   --rose:#be123c;
   --cyan:#0891b2;
-  --accent:#5b21b6;
+  --accent:#10130f;
   --fs:"Cabinet Grotesk","Segoe UI",system-ui,sans-serif;
   --fd:"Cabinet Grotesk","Segoe UI",system-ui,sans-serif;
   --fserif:"Instrument Serif",Georgia,serif;
@@ -78,7 +78,7 @@ nav{
   padding:18px 56px;
   background:rgb(240,237,230);
   
-  border-bottom:1px solid rgba(26,28,48,0.08);
+  border-bottom:1px solid #ddd5c1;
   transition:all 200ms;
 }
 .nav-brand{
@@ -94,7 +94,7 @@ nav{
   color:var(--text2);text-decoration:none;transition:all 130ms;
   border:1px solid transparent;
 }
-.nav-link:hover{background:rgba(26,28,48,0.07);color:var(--text);}
+.nav-link:hover{background:#ddd5c1;color:var(--text);}
 .nav-cta{
   background:var(--ink);color:#fff;border-radius:99px;
   padding:8px 20px;font-size:13px;font-weight:700;text-decoration:none;
@@ -114,8 +114,8 @@ nav{
 .hero-grid{
   position:absolute;inset:0;
   background-image:
-    linear-gradient(rgba(67,56,202,0.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(67,56,202,0.06) 1px,transparent 1px);
+    linear-gradient(#3a3313 1px,transparent 1px),
+    linear-gradient(90deg,#3a3313 1px,transparent 1px);
   background-size:52px 52px;
   animation:gridShift 20s linear infinite;
   pointer-events:none;
@@ -128,7 +128,7 @@ nav{
 
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  background:rgba(67,56,202,0.08);border:1px solid rgba(67,56,202,0.20);
+  background:#3a3313;border:1px solid #3a3313;
   border-radius:99px;padding:6px 18px;
   font-family:inherit;font-size:12px;font-weight:700;text-transform:none;
   color:var(--indigo);margin-bottom:28px;position:relative;z-index:1;
@@ -167,10 +167,10 @@ nav{
 .btn-primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,33,182,0.30);}
 .btn-outline{
   background:transparent;color:var(--ink);padding:13px 28px;border-radius:14px;
-  font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid rgba(26,28,48,0.25);
+  font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid #ddd5c1;
   transition:all 150ms;display:flex;align-items:center;gap:8px;
 }
-.btn-outline:hover{background:rgba(26,28,48,0.06);border-color:rgba(26,28,48,0.40);}
+.btn-outline:hover{background:#ddd5c1;border-color:#ddd5c1;}
 
 .hero-proof{
   display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;
@@ -179,14 +179,14 @@ nav{
 .proof-stat{text-align:center;}
 .proof-num{font-family:var(--fd);font-weight:900;font-size:32px;letter-spacing:-0.03em;color:var(--ink);}
 .proof-label{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;}
-.proof-divider{width:1px;height:40px;background:rgba(26,28,48,0.12);}
+.proof-divider{width:1px;height:40px;background:#ddd5c1;}
 
 /* ═══════════════════════════════
    SECTION COMMON
 ═══════════════════════════════ */
 .section{padding:96px 56px;}
-.section-dark{background:var(--ink);color:#e8eaf8;}
-.section-ink2{background:var(--ink2);color:#e8eaf8;}
+.section-dark{background:var(--ink);color:#fbf6ea;}
+.section-ink2{background:var(--ink2);color:#fbf6ea;}
 .section-paper{background:var(--paper);}
 .section-paper2{background:var(--paper2);}
 
@@ -194,9 +194,9 @@ nav{
   font-family:inherit;font-size:12px;font-weight:700;text-transform:none;
   color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:16px;
 }
-.section-tag-line{flex:1;height:1px;background:rgba(26,28,48,0.12);}
-.section-dark .section-tag,.section-ink2 .section-tag{color:rgba(232,234,248,0.62);}
-.section-dark .section-tag-line,.section-ink2 .section-tag-line{background:rgba(232,234,248,0.10);}
+.section-tag-line{flex:1;height:1px;background:#ddd5c1;}
+.section-dark .section-tag,.section-ink2 .section-tag{color:#d3d5cb;}
+.section-dark .section-tag-line,.section-ink2 .section-tag-line{background:#33372f;}
 
 .section-h2{
   font-family:var(--fd);font-weight:900;font-size:clamp(32px,4vw,54px);
@@ -208,24 +208,24 @@ nav{
   font-size:clamp(15px,1.5vw,18px);color:var(--text2);max-width:600px;
   line-height:1.75;margin-top:14px;font-weight:400;
 }
-.section-dark .section-lead,.section-ink2 .section-lead{color:rgba(232,234,248,0.60);}
+.section-dark .section-lead,.section-ink2 .section-lead{color:#d3d5cb;}
 
 /* ═══════════════════════════════
    SEE IT IN ACTION
 ═══════════════════════════════ */
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:44px;}
 .shot{margin:0;}
-.shot a{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(232,234,248,0.12);background:#0d0f12;transition:border-color 160ms ease;}
-.shot a:hover{border-color:rgba(232,234,248,0.38);}
-.shot a:focus-visible{outline:2px solid #6ea8ff;outline-offset:3px;}
+.shot a{display:block;border-radius:14px;overflow:hidden;border:1px solid #33372f;background:#161815;transition:border-color 160ms ease;}
+.shot a:hover{border-color:#33372f;}
+.shot a:focus-visible{outline:2px solid #ffd23f;outline-offset:3px;}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;}
-.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:rgba(232,234,248,0.62);}
+.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#d3d5cb;}
 .shot figcaption b{display:block;font-size:15px;color:#fff;font-weight:800;}
 .shots-phone{display:flex;gap:18px;margin-top:22px;overflow-x:auto;padding-bottom:6px;}
 .shots-phone .shot{flex:0 0 180px;}
 .shots-phone img{aspect-ratio:auto;}
 .shots-note{margin-top:44px;font-size:15px;font-weight:700;color:#fff;}
-.shots-sub{margin-top:4px;font-size:14px;color:rgba(232,234,248,0.62);max-width:640px;line-height:1.6;}
+.shots-sub{margin-top:4px;font-size:14px;color:#d3d5cb;max-width:640px;line-height:1.6;}
 @media(max-width:600px){.shots{grid-template-columns:1fr;}}
 
 /* ═══════════════════════════════
@@ -237,7 +237,7 @@ nav{
 }
 .problem-stats{display:flex;flex-direction:column;gap:20px;}
 .problem-stat{
-  background:rgba(255,255,255,0.06);border:1px solid rgba(232,234,248,0.10);
+  background:#1f221d;border:1px solid #33372f;
   border-radius:16px;padding:24px 26px;
   display:flex;align-items:flex-start;gap:16px;
 }
@@ -245,22 +245,22 @@ nav{
   font-family:var(--fd);font-weight:900;font-size:42px;letter-spacing:-0.04em;
   line-height:1;flex-shrink:0;
 }
-.problem-stat-num.red{color:#f87171;}
+.problem-stat-num.red{color:#ff9d8f;}
 .problem-stat-num.amber{color:#fbbf24;}
-.problem-stat-num.violet{color:#c4baff;}
+.problem-stat-num.violet{color:#ffd23f;}
 .problem-stat-text{padding-top:4px;}
-.problem-stat-label{font-size:15px;font-weight:700;color:#e8eaf8;margin-bottom:4px;}
-.problem-stat-sub{font-size:13px;color:rgba(232,234,248,0.62);line-height:1.5;}
+.problem-stat-label{font-size:15px;font-weight:700;color:#fbf6ea;margin-bottom:4px;}
+.problem-stat-sub{font-size:13px;color:#d3d5cb;line-height:1.5;}
 
 .problem-callout{
-  background:rgba(99,58,237,0.12);border:1px solid rgba(99,58,237,0.25);
+  background:#3a3313;border:1px solid #3a3313;
   border-radius:20px;padding:32px;
 }
 .problem-callout-q{
   font-family:var(--fserif);font-weight:400;font-style:italic;
-  font-size:clamp(20px,2vw,26px);color:#c4baff;line-height:1.4;margin-bottom:16px;
+  font-size:clamp(20px,2vw,26px);color:#ffd23f;line-height:1.4;margin-bottom:16px;
 }
-.problem-callout-a{font-size:15px;color:rgba(232,234,248,0.65);line-height:1.7;}
+.problem-callout-a{font-size:15px;color:#d3d5cb;line-height:1.7;}
 
 /* ═══════════════════════════════
    SOLUTION / TOOLS SECTION
@@ -271,11 +271,11 @@ nav{
   gap:20px;max-width:1100px;margin:0 auto;
 }
 .tool-card{
-  background:var(--cream);border:1px solid rgba(26,28,48,0.10);
+  background:var(--cream);border:1px solid #ddd5c1;
   border-radius:20px;padding:28px;position:relative;overflow:hidden;
   transition:transform 250ms cubic-bezier(0.34,1.3,0.64,1),box-shadow 250ms,border-color 250ms;
 }
-.tool-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(26,28,48,0.12);border-color:rgba(26,28,48,0.18);}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px #ddd5c1;border-color:#ddd5c1;}
 .tool-card::before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity 250ms;pointer-events:none;}
 .tool-card:hover::before{opacity:1;}
 
@@ -287,7 +287,7 @@ nav{
 .tc-teal:hover{border-color:rgba(20,184,166,0.30);}
 .tc-cyan:hover{border-color:rgba(8,145,178,0.30);}
 .tc-blue:hover{border-color:rgba(37,99,235,0.30);}
-.tc-indigo:hover{border-color:rgba(67,56,202,0.30);}
+.tc-indigo:hover{border-color:#3a3313;}
 .tc-purple:hover{border-color:rgba(126,34,206,0.30);}
 .tc-copper:hover{border-color:rgba(154,52,18,0.30);}
 .tc-yellow:hover{border-color:rgba(202,138,4,0.30);}
@@ -303,12 +303,12 @@ nav{
 .tc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;position:relative;z-index:1;}
 .tc-tag{
   font-family:var(--fm);font-size:10px;padding:3px 9px;border-radius:6px;
-  background:rgba(26,28,48,0.06);border:1px solid rgba(26,28,48,0.09);
+  background:#ddd5c1;border:1px solid #ddd5c1;
   color:var(--text2);
 }
 .tc-link{
   display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
-  text-decoration:none;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(26,28,48,0.15);
+  text-decoration:none;padding:8px 16px;border-radius:10px;border:1.5px solid #ddd5c1;
   color:var(--ink);transition:all 140ms;position:relative;z-index:1;
 }
 .tc-link:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -323,7 +323,7 @@ nav{
   gap:16px;max-width:1100px;margin:60px auto 0;
 }
 .bento-cell{
-  background:rgba(255,255,255,0.06);border:1px solid rgba(232,234,248,0.10);
+  background:#1f221d;border:1px solid #33372f;
   border-radius:20px;padding:28px;overflow:hidden;position:relative;
 }
 .bento-cell:nth-child(1){grid-column:span 5;}
@@ -336,26 +336,26 @@ nav{
 .bento-cell:nth-child(8){grid-column:span 12;}
 .bento-cell:nth-child(9){grid-column:span 6;}
 .bento-cell:nth-child(10){grid-column:span 6;}
-.shot-try{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#c4baff;text-decoration:none;}
+.shot-try{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#ffd23f;text-decoration:none;}
 .shot-try:hover{text-decoration:underline;}
 .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;}
-.ct-card{background:var(--cream);border:1px solid rgba(26,28,48,0.10);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;}
-.ct-shot{display:block;background:#0d0f12;}
+.ct-card{background:var(--cream);border:1px solid #ddd5c1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;}
+.ct-shot{display:block;background:#161815;}
 .ct-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;}
 .ct-body{padding:22px 24px 24px;}
 .ct-name{font-family:var(--fd);font-weight:900;font-size:22px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px;}
 .ct-body p{font-size:14px;color:var(--text2);line-height:1.65;margin:0 0 18px;}
 .ct-body p a{color:var(--ink);}
-.ct-list{margin-top:24px;padding:20px 24px;border-radius:20px;border:1px solid rgba(26,28,48,0.10);background:var(--cream);}
+.ct-list{margin-top:24px;padding:20px 24px;border-radius:20px;border:1px solid #ddd5c1;background:var(--cream);}
 .ct-list-h{font-family:var(--fd);font-weight:800;font-size:16px;color:var(--ink);margin-bottom:10px;}
 .ct-list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
-.ct-list a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid rgba(26,28,48,0.14);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;}
+.ct-list a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid #ddd5c1;color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;}
 .ct-list a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
 .tt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;align-items:start;}
-.tt-col{background:var(--cream);border:1px solid rgba(26,28,48,0.10);border-radius:20px;padding:22px 22px 10px;}
+.tt-col{background:var(--cream);border:1px solid #ddd5c1;border-radius:20px;padding:22px 22px 10px;}
 .tt-col-h{font-family:var(--fd);font-weight:800;font-size:13px;color:var(--muted);margin-bottom:14px;}
 .tt-item{display:flex;gap:12px;margin-bottom:16px;}
-.tt-icon{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(26,28,48,0.06);color:var(--ink);}
+.tt-icon{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#ddd5c1;color:var(--ink);}
 .tt-icon svg{width:17px;height:17px;}
 .tt-name{font-family:var(--fd);font-weight:800;font-size:15px;color:var(--ink);margin-bottom:2px;}
 .tt-desc{font-size:13.5px;color:var(--text2);line-height:1.55;}
@@ -363,22 +363,22 @@ nav{
 
 .bento-icon{font-size:28px;margin-bottom:14px;display:block;}
 .bento-h3{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-0.02em;color:#fff;margin-bottom:8px;}
-.bento-p{font-size:13px;color:rgba(232,234,248,0.55);line-height:1.65;}
-.bento-highlight{color:rgba(196,186,255,0.90);font-weight:700;}
+.bento-p{font-size:13px;color:#d3d5cb;line-height:1.65;}
+.bento-highlight{color:#ffd23f;font-weight:700;}
 
 /* Mini XP bar in bento */
 .bento-xp-demo{margin-top:16px;}
 .bento-level-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
-.bento-level-name{font-family:var(--fm);font-size:11px;color:rgba(232,234,248,0.62);}
-.bento-level-val{font-family:var(--fm);font-size:11px;color:#c4baff;font-weight:700;}
-.bento-bar{height:5px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;}
+.bento-level-name{font-family:var(--fm);font-size:11px;color:#d3d5cb;}
+.bento-level-val{font-family:var(--fm);font-size:11px;color:#ffd23f;font-weight:700;}
+.bento-bar{height:5px;background:#1f221d;border-radius:99px;overflow:hidden;}
 .bento-bar-fill{height:100%;border-radius:99px;background:var(--violet);transition:width 1.2s cubic-bezier(0.34,1.1,0.64,1);}
 
 /* Streak dots in bento */
 .bento-streak-row{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap;}
-.bento-dot{width:20px;height:20px;border-radius:5px;background:rgba(255,255,255,0.06);}
-.bento-dot.active{background:rgba(124,109,250,0.70);}
-.bento-dot.today{background:#7c3aed;box-shadow:0 0 8px rgba(124,109,250,0.50);}
+.bento-dot{width:20px;height:20px;border-radius:5px;background:#1f221d;}
+.bento-dot.active{background:#ffd23f;}
+.bento-dot.today{background:#ffd23f;box-shadow:0 0 8px #ffd23f;}
 
 /* Badge shelf in bento */
 .bento-badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
@@ -390,24 +390,24 @@ nav{
 
 /* Interactive quiz demo in bento */
 .bento-quiz{margin-top:14px;}
-.bento-q{font-size:13px;font-weight:700;color:rgba(232,234,248,0.80);margin-bottom:10px;}
+.bento-q{font-size:13px;font-weight:700;color:#d3d5cb;margin-bottom:10px;}
 .bento-opts{display:flex;flex-direction:column;gap:6px;}
 .bento-opt{
   padding:8px 12px;border-radius:8px;font-size:12px;
-  border:1px solid rgba(232,234,248,0.10);background:rgba(255,255,255,0.04);
-  color:rgba(232,234,248,0.60);cursor:pointer;transition:all 130ms;text-align:left;
+  border:1px solid #33372f;background:#1f221d;
+  color:#d3d5cb;cursor:pointer;transition:all 130ms;text-align:left;
 }
-.bento-opt:hover{background:rgba(124,109,250,0.18);border-color:rgba(124,109,250,0.35);color:#c4baff;}
+.bento-opt:hover{background:#3a3313;border-color:#3a3313;color:#ffd23f;}
 .bento-opt.correct{background:rgba(5,150,105,0.15);border-color:rgba(5,150,105,0.40);color:#6ee7b7;}
 .bento-opt.wrong{background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.35);color:#fca5a5;}
 
 /* Code block in bento */
 .bento-code{
   background:rgba(0,0,0,0.40);border-radius:10px;padding:12px 14px;
-  font-family:var(--fm);font-size:11px;line-height:1.8;color:rgba(232,234,248,0.70);
+  font-family:var(--fm);font-size:11px;line-height:1.8;color:#d3d5cb;
   margin-top:12px;overflow:hidden;position:relative;
 }
-.bento-code .kw{color:#c4baff;font-weight:700;}
+.bento-code .kw{color:#ffd23f;font-weight:700;}
 .bento-code .str{color:#86efac;}
 .bento-code .num{color:#fbbf24;}
 .bento-code .cmt{color:#868f9c;font-style:italic;}
@@ -417,10 +417,10 @@ nav{
 .bento-msg{display:flex;gap:8px;align-items:flex-start;}
 .bento-msg-icon{width:24px;height:24px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;}
 .bento-msg.ai .bento-msg-icon{background:var(--indigo);}
-.bento-msg.user .bento-msg-icon{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.12);}
+.bento-msg.user .bento-msg-icon{background:#1f221d;border:1px solid #1f221d;}
 .bento-bubble{font-size:11px;line-height:1.5;padding:7px 10px;border-radius:9px;}
-.bento-msg.ai .bento-bubble{background:rgba(255,255,255,0.06);color:rgba(232,234,248,0.75);}
-.bento-msg.user .bento-bubble{background:rgba(99,58,237,0.20);color:rgba(196,186,255,0.90);}
+.bento-msg.ai .bento-bubble{background:#1f221d;color:#d3d5cb;}
+.bento-msg.user .bento-bubble{background:#3a3313;color:#ffd23f;}
 
 .bento-arena-demo{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;}
 .bento-arena-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -430,8 +430,8 @@ nav{
 .bento-arena-opt.o2{background:#e5a828;color:#08090b;}
 .bento-arena-opt.o3{background:#19853e;}
 .bento-arena-board{display:flex;flex-direction:column;gap:6px;}
-.bento-arena-row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:9px;padding:8px 12px;font-family:var(--fm);font-size:12px;color:rgba(232,234,248,0.75);}
-.bento-arena-row .rank{color:#c4baff;font-weight:700;width:16px;}
+.bento-arena-row{display:flex;align-items:center;gap:8px;background:#1f221d;border:1px solid #33372f;border-radius:9px;padding:8px 12px;font-family:var(--fm);font-size:12px;color:#d3d5cb;}
+.bento-arena-row .rank{color:#ffd23f;font-weight:700;width:16px;}
 .bento-arena-row .name{flex:1;}
 .bento-arena-row .pts{color:#6ee7b7;font-weight:700;}
 
@@ -445,14 +445,14 @@ nav{
 .curriculum-col{display:flex;flex-direction:column;gap:8px;}
 .curriculum-header{
   font-family:inherit;font-size:12px;font-weight:700;text-transform:none;
-  color:var(--muted);padding-bottom:8px;border-bottom:1px solid rgba(26,28,48,0.10);margin-bottom:4px;
+  color:var(--muted);padding-bottom:8px;border-bottom:1px solid #ddd5c1;margin-bottom:4px;
 }
 .curriculum-item{
-  background:var(--cream);border:1px solid rgba(26,28,48,0.08);border-radius:9px;
+  background:var(--cream);border:1px solid #ddd5c1;border-radius:9px;
   padding:9px 12px;font-size:12px;font-weight:500;color:var(--text2);
   transition:all 140ms;
 }
-.curriculum-item:hover{background:white;border-color:rgba(26,28,48,0.15);color:var(--text);}
+.curriculum-item:hover{background:white;border-color:#ddd5c1;color:var(--text);}
 .curriculum-item.done{border-color:rgba(5,150,105,0.30);background:rgba(5,150,105,0.05);color:#04704f;}
 .curriculum-item.done::before{content:"✓ ";opacity:0.8;}
 .curriculum-item.soon{opacity:0.88;font-style:italic;}
@@ -468,23 +468,23 @@ nav{
 .gamif-levels{display:flex;flex-direction:column;gap:8px;}
 .gamif-level{
   display:flex;align-items:center;gap:12px;
-  padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.04);
-  border:1px solid rgba(232,234,248,0.08);
+  padding:10px 14px;border-radius:12px;background:#1f221d;
+  border:1px solid #33372f;
   transition:all 200ms;
 }
 .gamif-level.current{
-  background:rgba(124,109,250,0.14);border-color:rgba(124,109,250,0.30);
-  box-shadow:0 0 0 4px rgba(124,109,250,0.08);
+  background:#3a3313;border-color:#3a3313;
+  box-shadow:0 0 0 4px #3a3313;
 }
 .gamif-level-num{
   font-family:var(--fm);font-size:10px;font-weight:700;
-  width:32px;text-align:center;color:rgba(232,234,248,0.62);
+  width:32px;text-align:center;color:#d3d5cb;
 }
-.gamif-level.current .gamif-level-num{color:#c4baff;}
-.gamif-level-name{font-size:13px;font-weight:700;color:rgba(232,234,248,0.60);flex:1;}
-.gamif-level.current .gamif-level-name{color:#e8eaf8;}
-.gamif-level-xp{font-family:var(--fm);font-size:10px;color:rgba(232,234,248,0.62);}
-.gamif-level.current .gamif-level-xp{color:rgba(196,186,255,0.65);}
+.gamif-level.current .gamif-level-num{color:#ffd23f;}
+.gamif-level-name{font-size:13px;font-weight:700;color:#d3d5cb;flex:1;}
+.gamif-level.current .gamif-level-name{color:#fbf6ea;}
+.gamif-level-xp{font-family:var(--fm);font-size:10px;color:#d3d5cb;}
+.gamif-level.current .gamif-level-xp{color:#ffd23f;}
 
 /* ═══════════════════════════════
    TESTIMONIAL / VISION
@@ -495,8 +495,8 @@ nav{
   font-size:clamp(22px,2.5vw,34px);line-height:1.5;
   color:#fff;letter-spacing:-0.01em;margin-bottom:28px;
 }
-.vision-quote strong{font-weight:700;font-style:normal;color:#c4baff;}
-.vision-author{font-family:inherit;font-size:12px;text-transform:none;color:rgba(232,234,248,0.62);}
+.vision-quote strong{font-weight:700;font-style:normal;color:#ffd23f;}
+.vision-author{font-family:inherit;font-size:12px;text-transform:none;color:#d3d5cb;}
 
 /* ═══════════════════════════════
    ROADMAP
@@ -504,7 +504,7 @@ nav{
 .roadmap{max-width:900px;margin:60px auto 0;display:flex;flex-direction:column;gap:0;}
 .roadmap-item{
   display:grid;grid-template-columns:120px 1fr;gap:32px;
-  padding:24px 0;border-bottom:1px solid rgba(26,28,48,0.08);
+  padding:24px 0;border-bottom:1px solid #ddd5c1;
   align-items:start;
 }
 .roadmap-item:last-child{border-bottom:none;}
@@ -522,10 +522,10 @@ nav{
 .roadmap-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .roadmap-tag{
   font-family:var(--fm);font-size:10px;padding:3px 9px;border-radius:6px;
-  background:rgba(26,28,48,0.06);color:var(--text2);
+  background:#ddd5c1;color:var(--text2);
 }
 .roadmap-tag.done-tag{background:rgba(5,150,105,0.10);color:#04704f;}
-.roadmap-tag.active-tag{background:rgba(67,56,202,0.10);color:var(--indigo);}
+.roadmap-tag.active-tag{background:#3a3313;color:var(--indigo);}
 
 /* ═══════════════════════════════
    PRICING / PLANS
@@ -535,18 +535,18 @@ nav{
   max-width:920px;margin:60px auto 0;
 }
 .plan-card{
-  background:var(--cream);border:1.5px solid rgba(26,28,48,0.10);
+  background:var(--cream);border:1.5px solid #ddd5c1;
   border-radius:22px;padding:32px;position:relative;overflow:hidden;
 }
 .plan-card.featured{
-  background:var(--ink);color:#e8eaf8;border-color:var(--indigo);
+  background:var(--ink);color:#fbf6ea;border-color:var(--indigo);
   box-shadow:0 20px 60px rgba(8,9,26,0.25);
 }
 .plan-badge{
   position:absolute;top:16px;right:16px;
   font-family:inherit;font-size:12px;font-weight:700;text-transform:none;
   padding:3px 10px;border-radius:99px;
-  background:rgba(67,56,202,0.15);border:1px solid rgba(67,56,202,0.30);color:#c4baff;
+  background:#3a3313;border:1px solid #3a3313;color:#ffd23f;
 }
 .plan-name{font-family:var(--fd);font-weight:900;font-size:22px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px;}
 .plan-card.featured .plan-name{color:#fff;}
@@ -556,12 +556,12 @@ nav{
 }
 .plan-card.featured .plan-price{color:#fff;}
 .plan-period{font-size:13px;color:var(--muted);font-weight:400;}
-.plan-card.featured .plan-period{color:rgba(232,234,248,0.62);}
+.plan-card.featured .plan-period{color:#d3d5cb;}
 .plan-desc{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.6;}
-.plan-card.featured .plan-desc{color:rgba(232,234,248,0.55);}
+.plan-card.featured .plan-desc{color:#d3d5cb;}
 .plan-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
 .plan-feature{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text2);}
-.plan-card.featured .plan-feature{color:rgba(232,234,248,0.70);}
+.plan-card.featured .plan-feature{color:#d3d5cb;}
 .plan-feature-check{
   width:18px;height:18px;border-radius:5px;flex-shrink:0;
   background:rgba(5,150,105,0.15);display:flex;align-items:center;justify-content:center;
@@ -571,10 +571,10 @@ nav{
   display:block;text-align:center;padding:12px 20px;border-radius:12px;
   font-size:14px;font-weight:700;text-decoration:none;transition:all 150ms;letter-spacing:-0.01em;
 }
-.plan-cta-outline{border:1.5px solid rgba(26,28,48,0.20);color:var(--ink);}
+.plan-cta-outline{border:1.5px solid #ddd5c1;color:var(--ink);}
 .plan-cta-outline:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
 .plan-cta-solid{background:var(--indigo);color:#fff;}
-.plan-cta-solid:hover{box-shadow:0 6px 26px rgba(67,56,202,0.45);transform:translateY(-1px);}
+.plan-cta-solid:hover{box-shadow:0 6px 26px #3a3313;transform:translateY(-1px);}
 .plan-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;}
 
 /* ═══════════════════════════════
@@ -582,12 +582,12 @@ nav{
 ═══════════════════════════════ */
 .cta-wrap{text-align:center;max-width:700px;margin:0 auto;}
 .cta-h2{font-family:var(--fd);font-weight:900;font-size:clamp(32px,4vw,54px);letter-spacing:-0.03em;line-height:1.1;color:#fff;}
-.cta-sub{font-size:17px;color:rgba(232,234,248,0.55);margin:16px 0 40px;line-height:1.7;}
+.cta-sub{font-size:17px;color:#d3d5cb;margin:16px 0 40px;line-height:1.7;}
 .cta-contact{
-  font-size:14px;color:rgba(232,234,248,0.62);margin-top:24px;
+  font-size:14px;color:#d3d5cb;margin-top:24px;
 }
-.cta-contact a{color:rgba(196,186,255,0.70);text-decoration:none;transition:color 130ms;}
-.cta-contact a:hover{color:#c4baff;}
+.cta-contact a{color:#ffd23f;text-decoration:none;transition:color 130ms;}
+.cta-contact a:hover{color:#ffd23f;}
 
 /* ═══════════════════════════════
    FOOTER
@@ -595,13 +595,13 @@ nav{
 footer{
   background:var(--ink2);padding:32px 56px;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-  border-top:1px solid rgba(232,234,248,0.06);
+  border-top:1px solid #33372f;
 }
-.footer-brand{font-family:var(--fd);font-weight:700;font-size:17px;color:rgba(232,234,248,0.60);}
+.footer-brand{font-family:var(--fd);font-weight:700;font-size:17px;color:#d3d5cb;}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap;}
-.footer-link{font-size:12px;color:rgba(232,234,248,0.62);text-decoration:none;transition:color 130ms;}
-.footer-link:hover{color:rgba(232,234,248,0.70);}
-.footer-copy{font-size:12px;color:rgba(232,234,248,0.62);}
+.footer-link{font-size:12px;color:#d3d5cb;text-decoration:none;transition:color 130ms;}
+.footer-link:hover{color:#d3d5cb;}
+.footer-copy{font-size:12px;color:#d3d5cb;}
 
 /* ═══════════════════════════════
    RESPONSIVE
@@ -635,6 +635,8 @@ footer{
 
     .ml-skip{position:absolute;left:12px;top:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:#f5f7fa;color:#08090b;font:600 14px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-250%);transition:transform .15s}.ml-skip:focus{transform:translateY(0)}
   </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/pitch-look.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -723,7 +725,7 @@ footer{
     <div class="problem-callout reveal-right">
       <div class="problem-callout-q">Installing Java on every computer can use up the first lesson.</div>
       <div class="problem-callout-a">The Magic Lab runs entirely in the browser. Zero installation. Zero IT tickets. Students open a link and they're coding in 10 seconds — on a school Chromebook, a phone, or a family laptop.</div>
-      <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(232,234,248,0.10);">
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid #33372f;">
         <div class="problem-callout-q" style="font-size:18px;">It is hard to tell who understands the code and who copied it.</div>
         <div class="problem-callout-a">Every lesson, quiz, code run, and interactive challenge is tracked per student. Teachers see exactly where understanding breaks down — in real time.</div>
       </div>
@@ -741,8 +743,8 @@ footer{
 
   <div class="tools-grid">
 
-    <div class="tool-card tc-rose reveal delay-1">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="wand-2" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#9b6bff" class="tool-card tc-rose reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/code-conjurer.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 10 – 12</div>
       <div class="tc-name">Java for IT</div>
       <div class="tc-desc">The full Grade 10–12 IT programming curriculum in Java — the IEB's examined language. Classes, arrays, algorithms, exception handling, and OOP, with a built-in interpreter and instant output. CAPS IT practical and problem-solving content fully covered.</div>
@@ -752,8 +754,8 @@ footer{
       <a href="code-conjurer.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-orange reveal delay-2">
-      <div class="tc-icon" style="background:rgba(234,88,12,0.12);border:1px solid rgba(234,88,12,0.20);"><i data-lucide="cpu" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#ee7544" class="tool-card tc-orange reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/robot-realm.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 12</div>
       <div class="tc-name">Robot Simulator</div>
       <div class="tc-desc">Visual block-based programming for the new DBE Coding &amp; Robotics curriculum. Students program a robot through interactive challenge maps using drag-and-drop blocks or typed commands. Covers sequencing, loops, conditions, and functions — the core computational-thinking outcomes of the Senior Phase C&amp;R CAPS.</div>
@@ -763,8 +765,8 @@ footer{
       <a href="robot-realm/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-amber reveal delay-3">
-      <div class="tc-icon" style="background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.20);"><i data-lucide="calculator" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#9ed43c" class="tool-card tc-amber reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/math-magician.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 12</div>
       <div class="tc-name">Mathematics</div>
       <div class="tc-desc">CAPS Mathematics for every grade from 4 to 12, from whole numbers and fractions to trigonometry and calculus. Interactive lessons with explorations, guided practice, worked examples and exam practice, plus a <strong>scientific calculator</strong> laid out like the ones learners use in exams, a graph plotter, and a toolbox of diagram makers for teachers.</div>
@@ -774,8 +776,8 @@ footer{
       <a href="math-magician/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-green reveal delay-1">
-      <div class="tc-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.20);"><i data-lucide="microscope" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#4acf6b" class="tool-card tc-green reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/science-sage.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 12</div>
       <div class="tc-name">Science</div>
       <div class="tc-desc">Interactive simulations across the full science pathway — Natural Sciences from Grade 4, then Life Sciences and Physical Sciences through to Matric. Students explore moon phases, molecular structures, ecosystems, photosynthesis, mechanics, and more through browser-based experiments, each with guided inquiry, interactive models, and quiz assessment mapped to the DBE CAPS.</div>
@@ -785,8 +787,8 @@ footer{
       <a href="science-sage/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-teal reveal delay-2">
-      <div class="tc-icon" style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.20);"><i data-lucide="box" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#17c4c0" class="tool-card tc-teal reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/model-mage-cad.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 9 – 12</div>
       <div class="tc-name">3D Design (CAD)</div>
       <div class="tc-desc">Browser-based 2D sketch-and-constrain CAD, extruded into full 3D solids. Students draw parametric 2D profiles — lines, polylines, and geometric constraints — then switch to 3D mode to extrude, rotate, and inspect their models, all without installing any software.</div>
@@ -796,8 +798,8 @@ footer{
       <a href="model-mage.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-teal reveal delay-3">
-      <div class="tc-icon" style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.20);"><i data-lucide="circuit-board" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#17c4c0" class="tool-card tc-teal reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/model-mage.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 12</div>
       <div class="tc-name">Circuit Simulator</div>
       <div class="tc-desc">Learners build circuits on a virtual breadboard, switch them on and measure them, then program a microcontroller with blocks or code. No components to buy, lose or burn out.</div>
@@ -807,8 +809,8 @@ footer{
       <a href="model-mage-circuits.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-cyan reveal delay-3">
-      <div class="tc-icon" style="background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.20);"><i data-lucide="globe" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#1fb8dc" class="tool-card tc-cyan reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/web-wizard.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 9</div>
       <div class="tc-name">Web Page Builder</div>
       <div class="tc-desc">Live HTML and CSS editor with instant preview. Students see their website update as they type, with a step-by-step tutorial built directly into the tool — tags, structure, CSS styling, classes, and Flexbox layout. Aligns with Coding &amp; Robotics (Grade 8–9) and lays the groundwork for Computer Applications Technology.</div>
@@ -818,8 +820,8 @@ footer{
       <a href="web-wizard.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-blue reveal delay-1">
-      <div class="tc-icon" style="background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.20);"><i data-lucide="book-open" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#35a6f0" class="tool-card tc-blue reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/computer-codex.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 7 – 12</div>
       <div class="tc-name">CAT, IT and Coding</div>
       <div class="tc-desc">Digital literacy from OS basics to AI ethics — Coding &amp; Robotics for Grades 7–9, including all four terms of the new Grade 7 CAPS, plus full Computer Applications Technology and Information Technology tracks for Grade 10–12, covering both CAPS and IEB syllabi. 229 structured lessons in total, including a full AI/ML unit covering LLMs and responsible AI use.</div>
@@ -829,8 +831,8 @@ footer{
       <a href="computer-codex.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-indigo reveal delay-2">
-      <div class="tc-icon" style="background:rgba(67,56,202,0.12);border:1px solid rgba(67,56,202,0.20);"><i data-lucide="code-2" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#5b93ff" class="tool-card tc-indigo reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/java-genie.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 9</div>
       <div class="tc-name">Java Drawing</div>
       <div class="tc-desc">Turtle graphics, loops, and methods — learners write real Java from lesson one and watch their programs draw on screen. Builds the algorithms, pattern-recognition, and computational-thinking outcomes of the DBE's Coding &amp; Robotics CAPS (Senior Phase), and gives Grade 8–9 learners a running start into FET Information Technology.</div>
@@ -840,8 +842,8 @@ footer{
       <a href="java-genie.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-purple reveal delay-3">
-      <div class="tc-icon" style="background:rgba(126,34,206,0.12);border:1px solid rgba(126,34,206,0.20);"><i data-lucide="sparkles" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#7a7dff" class="tool-card tc-purple reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/ai-oracle.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 12</div>
       <div class="tc-name">How AI Works</div>
       <div class="tc-desc">A structured AI-literacy course — nine lessons across three units: how AI, neural networks, and large language models actually work; how to write effective prompts; and how to use AI honestly and critically in a school setting, including academic integrity, bias, privacy, and verification.</div>
@@ -851,8 +853,8 @@ footer{
       <a href="ai-oracle.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-yellow reveal delay-1">
-      <div class="tc-icon" style="background:rgba(202,138,4,0.12);border:1px solid rgba(202,138,4,0.20);"><i data-lucide="puzzle" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#ffd23f" class="tool-card tc-yellow reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/coding-cauldron.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 6</div>
       <div class="tc-name">Block Coding</div>
       <div class="tc-desc">Block coding for the Intermediate Phase. Learners click blocks together to make characters move, talk and count on a stage, or to switch LEDs and a buzzer on a microcontroller board. With CAPS Coding &amp; Robotics lessons for Grades 4, 5 and 6 (all four terms).</div>
@@ -862,8 +864,8 @@ footer{
       <a href="coding-cauldron/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-copper reveal delay-1">
-      <div class="tc-icon" style="background:rgba(154,52,18,0.12);border:1px solid rgba(154,52,18,0.20);"><i data-lucide="wrench" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#eda13c" class="tool-card tc-copper reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/tech-tower.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 7 – 9</div>
       <div class="tc-name">Technology</div>
       <div class="tc-desc">CAPS Technology, hands-on. Frame structures, gears &amp; mechanical advantage, hydraulics, circuits, logic gates, and processing &amp; materials — with interactive simulations for every lesson.</div>
@@ -873,8 +875,8 @@ footer{
       <a href="tech-tower/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-yellow reveal delay-2">
-      <div class="tc-icon" style="background:rgba(202,138,4,0.12);border:1px solid rgba(202,138,4,0.20);"><i data-lucide="bot" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#e8c63a" class="tool-card tc-yellow reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/spike-spellcaster.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 9</div>
       <div class="tc-name">SPIKE Robot Coding</div>
       <div class="tc-desc">Code a LEGO® SPIKE Prime in Python or blocks. Practise in the built-in simulator, then connect your own hub over Bluetooth and run your code on the real robot. Built for WRO RoboMission.</div>
@@ -884,8 +886,8 @@ footer{
       <a href="spike-spellcaster/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-green reveal delay-2">
-      <div class="tc-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.20);"><i data-lucide="apple" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#12b5c9" class="tool-card tc-green reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/picture-robot.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 1 – 3 · Free</div>
       <div class="tc-name">Picture Robot</div>
       <div class="tc-desc">Coding before reading. Young learners snap picture blocks together to drive the robot to the apple, past the rocks and the trees. 60 puzzles, and a mat to build their own. No reading and no sign-in needed.</div>
@@ -895,8 +897,8 @@ footer{
       <a href="spike-spellcaster/pictures.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-sky reveal delay-3">
-      <div class="tc-icon" style="background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.20);"><i data-lucide="compass" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#1fc98e" class="tool-card tc-sky reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/drawing-druid.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 10 – 12</div>
       <div class="tc-name">Engineering Graphics and Design</div>
       <div class="tc-desc">Engineering Graphics &amp; Design, visualised: step-by-step constructions, orthographic and isometric drawing, perspective, loci and cams, solid geometry, and the civil, mechanical and electrical drawings in the CAPS curriculum.</div>
@@ -906,8 +908,8 @@ footer{
       <a href="drawing-druid/index.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-2">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="hourglass" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#ed5c86" class="tool-card tc-rose reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/time-turner.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Every grade</div>
       <div class="tc-name">Weekly Planner</div>
       <div class="tc-desc">A weekly time-management planner. Learners map out school, homework, activities, meals, chores and rest, then print a plan built around what the week is actually missing — the study-skills half of doing well that no subject tool covers. Free forever.</div>
@@ -917,8 +919,8 @@ footer{
       <a href="time-turner.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-3">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="timer" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#ed5c86" class="tool-card tc-rose reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/timer-talisman.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Every grade</div>
       <div class="tc-name">Exam and Study Timer</div>
       <div class="tc-desc">An exam and study timer for the board or projector. Pomodoro, countdown, clock and stopwatch, plus an exam timer with reading time, subject, date and instructions, analogue or digital, in your own colours. Free, no sign-in.</div>
@@ -928,8 +930,8 @@ footer{
       <a href="timer-talisman.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-1">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="calendar-check" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#ed5c86" class="tool-card tc-rose reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/exam-enchanter.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 8 – 12</div>
       <div class="tc-name">Exam Study Planner</div>
       <div class="tc-desc">An exam study planner. Add your subjects and exam dates, see them on the calendar, then click to add study sessions and drag them to fit. Save the plan as a wallpaper for your phone or computer.</div>
@@ -939,8 +941,8 @@ footer{
       <a href="exam-enchanter.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-2">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="layers" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#c9b6ff" class="tool-card tc-rose reveal delay-2">
+      <img class="tc-pic" src="/assets/subjects/memory-mirror.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 12</div>
       <div class="tc-name">Flashcards</div>
       <div class="tc-desc">Flashcards for exam revision, written from the lessons. Revise by paper or by term: cards you know come back later and cards you miss come back sooner, or print them as cut-out cards and a revision list.</div>
@@ -950,8 +952,8 @@ footer{
       <a href="memory-mirror.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-3">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="book-open-check" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#c9b6ff" class="tool-card tc-rose reveal delay-3">
+      <img class="tc-pic" src="/assets/subjects/test-tome.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Grade 4 – 12</div>
       <div class="tc-name">Practice Tests</div>
       <div class="tc-desc">Exam-style practice tests in several versions that mark themselves the moment learners submit, with an explanation for every answer, and Grade 12 mock exams. Teachers get the class's marks and the questions they missed most.</div>
@@ -961,8 +963,8 @@ footer{
       <a href="test-tome.html" class="tc-link">Try it →</a>
     </div>
 
-    <div class="tool-card tc-rose reveal delay-1">
-      <div class="tc-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="trophy" style="width:22px;height:22px;"></i></div>
+    <div style="--c:#c9b6ff" class="tool-card tc-rose reveal delay-1">
+      <img class="tc-pic" src="/assets/subjects/arena.svg" alt="" width="64" height="64" loading="lazy">
       <div class="tc-grade">Every grade</div>
       <div class="tc-name">Live Class Quiz</div>
       <div class="tc-desc">Live quiz battles on real lesson content. The teacher hosts a round from the dashboard, and learners join with a code on their own device.</div>
@@ -1097,7 +1099,7 @@ footer{
       <div class="bento-xp-demo">
         <div class="bento-level-row"><span class="bento-level-name">Level 4 — Builder</span><span class="bento-level-val">620 / 800 XP</span></div>
         <div class="bento-bar"><div class="bento-bar-fill" id="xpBarDemo" style="width:0%"></div></div>
-        <div style="margin-top:8px;font-family:var(--fm);font-size:10px;color:rgba(232,234,248,0.62);">180 XP to Level 5 — Wizard</div>
+        <div style="margin-top:8px;font-family:var(--fm);font-size:10px;color:#d3d5cb;">180 XP to Level 5 — Wizard</div>
       </div>
     </div>
 
@@ -1165,13 +1167,13 @@ footer{
       <div class="bento-h3">Student Progress Dashboard</div>
       <div class="bento-p">Every student has a <span class="bento-highlight">progress profile</span> showing XP totals, level progress, a 10-week activity heatmap, per-tool progress bars, earned badges, and a live activity feed.</div>
       <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:9px;padding:10px 12px;">
-          <div style="font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(232,234,248,0.62);margin-bottom:4px;">Total XP</div>
-          <div style="font-family:var(--fd);font-size:24px;font-weight:900;color:#c4baff;letter-spacing:-0.03em;">1,240</div>
+        <div style="background:#1f221d;border:1px solid #33372f;border-radius:9px;padding:10px 12px;">
+          <div style="font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:#d3d5cb;margin-bottom:4px;">Total XP</div>
+          <div style="font-family:var(--fd);font-size:24px;font-weight:900;color:#ffd23f;letter-spacing:-0.03em;">1,240</div>
         </div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:9px;padding:10px 12px;">
-          <div style="font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(232,234,248,0.62);margin-bottom:4px;">Streak</div>
-          <div style="font-family:var(--fd);font-size:24px;font-weight:900;color:#fb923c;letter-spacing:-0.03em;">14 🔥</div>
+        <div style="background:#1f221d;border:1px solid #33372f;border-radius:9px;padding:10px 12px;">
+          <div style="font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:#d3d5cb;margin-bottom:4px;">Streak</div>
+          <div style="font-family:var(--fd);font-size:24px;font-weight:900;color:#fb923c;letter-spacing:-0.03em;">14 days</div>
         </div>
       </div>
     </div>
@@ -1325,7 +1327,7 @@ footer{
       Live now
     </div>
     <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
-      <span style="width:12px;height:12px;border-radius:3px;background:rgba(26,28,48,0.06);display:inline-block;opacity:0.5;"></span>
+      <span style="width:12px;height:12px;border-radius:3px;background:#ddd5c1;display:inline-block;opacity:0.5;"></span>
       In development
     </div>
   </div>
@@ -1340,22 +1342,22 @@ footer{
   <div class="gamif-grid">
     <div class="gamif-text reveal-left">
       <div style="display:flex;flex-direction:column;gap:14px;margin-top:32px;">
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:13px;font-weight:700;color:rgba(232,234,248,0.80);margin-bottom:6px;">XP is earned, never lost</div>
-          <div style="font-size:13px;color:rgba(232,234,248,0.62);line-height:1.6;">Every lesson, correct quiz answer, code run, and perfect score adds permanent XP. Rebalancing only ever adjusts thresholds upward — students never lose earned progress.</div>
+        <div style="background:#1f221d;border:1px solid #33372f;border-radius:14px;padding:18px 20px;">
+          <div style="font-size:13px;font-weight:700;color:#d3d5cb;margin-bottom:6px;">XP is earned, never lost</div>
+          <div style="font-size:13px;color:#d3d5cb;line-height:1.6;">Every lesson, correct quiz answer, code run, and perfect score adds permanent XP. Rebalancing only ever adjusts thresholds upward — students never lose earned progress.</div>
         </div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:13px;font-weight:700;color:rgba(232,234,248,0.80);margin-bottom:6px;">Encouragement, not punishment</div>
-          <div style="font-size:13px;color:rgba(232,234,248,0.62);line-height:1.6;">A missed streak shows "Your streak paused — restart today!" rather than punishment. One automatic grace period per week prevents weekend discouragement.</div>
+        <div style="background:#1f221d;border:1px solid #33372f;border-radius:14px;padding:18px 20px;">
+          <div style="font-size:13px;font-weight:700;color:#d3d5cb;margin-bottom:6px;">Encouragement, not punishment</div>
+          <div style="font-size:13px;color:#d3d5cb;line-height:1.6;">A missed streak shows "Your streak paused — restart today!" rather than punishment. One automatic grace period per week prevents weekend discouragement.</div>
         </div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(232,234,248,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:13px;font-weight:700;color:rgba(232,234,248,0.80);margin-bottom:6px;">Pilot-friendly design</div>
-          <div style="font-size:13px;color:rgba(232,234,248,0.62);line-height:1.6;">Level thresholds and XP rates live in a single config object. After a pilot, rebalancing is a one-line change per threshold — no database migrations, no student data changes.</div>
+        <div style="background:#1f221d;border:1px solid #33372f;border-radius:14px;padding:18px 20px;">
+          <div style="font-size:13px;font-weight:700;color:#d3d5cb;margin-bottom:6px;">Pilot-friendly design</div>
+          <div style="font-size:13px;color:#d3d5cb;line-height:1.6;">Level thresholds and XP rates live in a single config object. After a pilot, rebalancing is a one-line change per threshold — no database migrations, no student data changes.</div>
         </div>
       </div>
     </div>
     <div class="gamif-levels reveal-right">
-      <div style="font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:0.10em;color:rgba(232,234,248,0.62);margin-bottom:12px;">15 Level progression</div>
+      <div style="font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:0.10em;color:#d3d5cb;margin-bottom:12px;">15 Level progression</div>
       <div class="gamif-level "><div class="gamif-level-num">Lv 1</div><div class="gamif-level-name">Apprentice</div><div class="gamif-level-xp">0 XP</div></div>
       <div class="gamif-level "><div class="gamif-level-num">Lv 2</div><div class="gamif-level-name">Coder</div><div class="gamif-level-xp">150 XP</div></div>
       <div class="gamif-level "><div class="gamif-level-num">Lv 3</div><div class="gamif-level-name">Maker</div><div class="gamif-level-xp">400 XP</div></div>
@@ -1513,13 +1515,13 @@ footer{
       <div class="plan-price">R45<span class="plan-period"> / learner / term</span></div>
       <div class="plan-desc">Curriculum-aligned coverage with teacher oversight — free for the first 30 days.</div>
       <div class="plan-features">
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>Every learning tool</div>
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>XP, levels &amp; badges</div>
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>AI literacy course</div>
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>Teacher dashboard &amp; class management</div>
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>Assignments, online marking &amp; markbook</div>
-<div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>Notebook</div>
-        <div class="plan-feature"><div class="plan-feature-check" style="background:rgba(196,186,255,0.15);color:#c4baff;">✓</div>Priority support</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>Every learning tool</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>XP, levels &amp; badges</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>AI literacy course</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>Teacher dashboard &amp; class management</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>Assignments, online marking &amp; markbook</div>
+<div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>Notebook</div>
+        <div class="plan-feature"><div class="plan-feature-check" style="background:#3a3313;color:#ffd23f;">✓</div>Priority support</div>
       </div>
       <a href="index.html" class="plan-cta plan-cta-solid">Start your free trial</a>
     </div>
@@ -1547,7 +1549,7 @@ footer{
     <p class="cta-sub">Whether you're a teacher curious about a trial, a principal considering a pilot, or an investor looking at EdTech — let's have a conversation.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
       <a href="index.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Open the Platform →</a>
-      <a href="mailto:ruhan@themagiclab.co.za" class="btn-outline" style="color:#e8eaf8;border-color:rgba(232,234,248,0.62);">✉️ Get in touch</a>
+      <a href="mailto:ruhan@themagiclab.co.za" class="btn-outline" style="color:#fbf6ea;border-color:#d3d5cb;">Get in touch</a>
     </div>
     <div class="cta-contact">
       <a href="mailto:ruhan@themagiclab.co.za">ruhan@themagiclab.co.za</a>
