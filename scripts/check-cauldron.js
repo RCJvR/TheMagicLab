@@ -15,7 +15,7 @@ function page(dir, lang) { // a page with only what the kit needs to start up
   const w = { console, setTimeout: () => 0, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, ResizeObserver: class { observe() {} }, IntersectionObserver: class { observe() {} }, addEventListener() {}, matchMedia: () => ({ matches: false }), location: { pathname: '/x.html' } };
   w.window = w; w.document = { documentElement: { lang }, head: el(), createElement: el, getElementById: any, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, hidden: false }; vm.createContext(w);
   for (const f of ['coding-cauldron/vm.js', 'coding-cauldron/blocks.js', 'assets/explore/coro-kit.js']) vm.runInContext(read(f), w, { filename: f });
-  Object.assign(w.CK, { lab: (id, o) => { labs[id] = o; }, editor() {}, slides() {}, film() {}, cad() {}, wires() {}, sheet() {}, sorter() {}, quiz() {}, steps() {}, cipher() {}, latin() {}, rig() {}, fig: own => { for (const [k, f] of Object.entries(own)) figs.push([k, f()]); } }); w.G7 = any(); w.TK = any();
+  Object.assign(w.CK, { lab: (id, o) => { labs[id] = o; }, editor() {}, slides() {}, film() {}, cad() {}, wires() {}, sheet() {}, sorter() {}, quiz() {}, steps() {}, cipher() {}, latin() {}, rig() {}, coder() {}, fig: own => { for (const [k, f] of Object.entries(own)) figs.push([k, f()]); } }); w.G7 = any(); w.TK = any();
   vm.runInContext(`(function(T){${read(dir + '/sims.js')}\n})(${read(dir + `/${lang}.t.js`)})`, w, { filename: dir + '/sims.js' });
   return { w, labs, figs };
 }

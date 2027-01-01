@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> Sing it, line by line</h2>
+    <p class="big-idea">To debug is to compare: what <strong>should</strong> happen, and what <strong>does</strong> happen?</p>
+    <p>If a song goes wrong, you hear it at once. With a program you do the same. Put the words of the song on the left, and what the program says on the right:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>The song</th><th>The program</th></tr>
+      <tr><td>Head, shoulders,</td><td>Head, shoulders, ✓</td></tr>
+      <tr><td>knees and toes,</td><td>knees and toes, ✓</td></tr>
+      <tr><td>knees and toes,</td><td>knees and toes, ✓</td></tr>
+      <tr><td>Head, shoulders,</td><td>knees and toes, ✗</td></tr>
+    </table></div>
+    <p>The <strong>first</strong> line that doesn’t match is the one you repair first. Then you run the program again, because there may be another mistake.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the song</button>
+
+    <h2><span class="num">2</span> The same walk, fewer blocks</h2>
+    <p class="big-idea">If you see the same blocks again and again, a <strong>loop</strong> can do the work.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="long"></div>
+    <p>Both programs do exactly the same. But the one on the right is easier to read, quicker to write, and you only have to change one number to make the walk longer.</p>
+    <p>Sometimes the pattern is hidden. A rectangle has a long side, a short side, a long side and a short side. So the repeated part is not one side, but <strong>two sides with their turns</strong>:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="rect"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Make it shorter</button>
+
+    <h2><span class="num">3</span> What makes a program good?</h2>
+    <p class="big-idea">A good program is <strong>correct</strong>, <strong>clear</strong> and <strong>no longer than it has to be</strong>.</p>
+    <p>Ask these questions about your own programs:</p>
+    <ul>
+      <li>Does it do what it must do, every time?</li>
+      <li>Is there something that I wrote more than twice?</li>
+      <li>Would a friend understand it without asking me?</li>
+      <li>What must I change if I want to make it bigger?</li>
+    </ul>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Dance a loop</h3>
+      <p>Make up a dance of four moves. Write it down as “repeat 4”. Now add something at the end of every round, such as a jump. Did you have to add it once, or four times?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Compare programs</button>

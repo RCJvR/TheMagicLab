@@ -15,15 +15,17 @@ for (const src of process.argv.slice(2)) {
   const raw = fs.readFileSync(src, 'utf8').replace(/\n\s*\|\|/g, ' ||'), part = { top: [] }; let at = 'top'; raw.split('\n').forEach(l => { const m = /^%%(\w+)/.exec(l); if (m) part[at = m[1]] = []; else part[at].push(l); });
   const two = (l, f = tidy) => { const s = l.split(/\s\|\|(?=\s|$)/); if (s.length !== 2) no(l, 'needs two languages'); return s.map(f); }, bits = (s, f = html) => s.split(/\s\|(?=\s|$)/).map(f);
   const both = l => { const s = two(l, x => x), r = s.map(x => bits(x)); return r; };
+  // Afrikaans titles start every main word with a capital letter, as in the other lessons
+  const SMALL = /^(die|’n|en|of|vir|van|in|met|op|aan|na|by|om|te|as|tot|uit|nie|sonder|se|ba)$/, caps = ([en, af]) => [en, af.split(' ').map((w, i, l) => i && i < l.length - 1 && SMALL.test(w) ? w : w.replace(/^([“(]?)([a-zêëéïôû])/, (_, a, c) => a + c.toUpperCase())).join(' ').replace(/(^|[:?!] )’n ([a-z])/g, (_, a, c) => a + '’n ' + c.toUpperCase())];
   let meta, head = {}, T = [[], []], sims = [], cur, mis, js = [];
   const put = (k, v) => [0, 1].forEach(i => T[i].push(`${k}: ${typeof v[i] === 'string' ? q(v[i]) : JSON.stringify(v[i])}`));
   for (const l of part.top) {
     if (!l.trim()) continue; const k = l.trim().split(/\s/)[0], v = l.trim().slice(k.length).trim();
     if (k === '@') { const a = v.split(/\s+/); meta = { dir: a[0], num: +a[1], term: +a[2], bodyClass: 'third-' + a[3], strand: { en: NAME[a[0]][0], af: NAME[a[0]][1] } }; }
     else if (/^@\d$/.test(k)) { const a = v.split(/\s+/); sims.push(cur = { n: +k[1], type: a[0], col: a[1], o: [{}, {}], m: [[], []], items: [] }); }
-    else if (k === 'I') put('intro', two(v, html)); else if (/^[TKS]$/.test(k)) head[k] = two(v);
+    else if (k === 'I') put('intro', two(v, html)); else if (/^[TKS]$/.test(k)) head[k] = k === 'T' ? caps(two(v)) : two(v);
     else if (!cur) no(l, 'what is this');
-    else if (k === 't') { const t = two(v); put(`s${cur.n}tag`, [`Explore ${cur.n} · ${t[0]}`, `Ontdek ${cur.n} · ${t[1]}`]); } else if (k === 'h') put(`s${cur.n}title`, two(v, html)); else if (k === 'w') put(`s${cur.n}how`, two(v, html));
+    else if (k === 't') { const t = two(v); put(`s${cur.n}tag`, [`Explore ${cur.n} · ${t[0]}`, `Verken ${cur.n} · ${t[1]}`]); } else if (k === 'h') put(`s${cur.n}title`, caps(two(v, html))); else if (k === 'w') put(`s${cur.n}how`, two(v, html));
     else if (k === 'p') put(`s${cur.n}predict`, two(v, html).map((s, i) => { const a = s.split('>>'); if (a.length !== 2) no(l, 'needs >>'); return `<strong>${i ? 'Dink eers' : 'Think first'}:</strong> ${a[0].trim()} <strong>${a[1].trim()}</strong>`; }));
     else if (k === 'k') { const i = v.indexOf(' '), t = two(v.slice(i), x => x); put(v.slice(0, i), t[0].includes(' | ') ? t.map(x => bits(x)) : t.map(html)); }
     else if (k === 'g') { mis = two(v, html).map((g, i) => { const m = { goal: g, tip: '', win: '', h: [] }; cur.m[i].push(m); return m; }); }
@@ -54,7 +56,7 @@ for (const src of process.argv.slice(2)) {
   const quiz = [[], []]; part.quiz.filter(l => l.trim()).forEach(l => { const [en, af] = both(l.replace(/^\+ /, '')), r = en.findIndex(x => x[0] === '*') - 1; if (en.length !== 6 || af.length !== 6 || r < 0) no(l, 'quiz'); [en, af].forEach((x, i) => quiz[i].push(`{ text: ${q(x[0])}, opts: ${JSON.stringify(x.slice(1, 5).map(o => o.replace(/^\*/, '')))}, ans: ${r}, exp: ${q(x[5])} }`)); });
   const wb = [[], []]; let n = 0; part.wb.filter(l => l.trim()).forEach(l => { const m = /^\? (\d+) (.+)/.exec(l); if (!m) no(l, 'workbook'); n++; two(m[2]).forEach((s, i) => wb[i].push(`? ${i ? 'Vraag' : 'Question'} ${n} · (${m[1]} ${i ? 'punte' : 'marks'})\n${s}`)); });
   const own = (part.js || []).join('\n').trim().replace(/\blab\((\d), \[/g, (_, k) => `CK.labs('b${k}', T.m${k}, [`), h = i => JSON.stringify({ title: head.T[i], kicker: head.K[i].replace(/<(.+?)>/, '<span class="pop">$1</span>'), sub: head.S[i] });
-  const uses = ['S', 'W', 'stage', 'board', 'trial', 'shown', 'prog', 'fig', 'where', 'route', 'word', 'put', '$'].filter(x => own.includes(x === '$' ? '$(' : x) && new RegExp(x === '$' ? '\\$\\(' : `(^|[^.\\w])${x}[.(]`, 'm').test(own));
+  const uses = ['S', 'W', 'stage', 'board', 'trial', 'shown', 'prog', 'fig', 'where', 'route', 'word', 'put', '$'].filter(x => own.includes(x === '$' ? '$(' : x) && new RegExp(x === '$' ? '\\$\\(' : `(^|[^.\\w])${x}${/^(word|put)$/.test(x) ? '\\(' : '[.(]'}`, 'm').test(own)); if (!uses.includes('W') && /\bW\(/.test(js.join('\n'))) uses.push('W');
   const mj = JSON.stringify(meta, null, 1).replace(/\n\s*/g, ' ').replace(/ \}$/, '\n}').replace(/^\{ /, '{ ');
   const out = `##### meta.json\n${mj}\n##### en.json\n${h(0)}\n##### af.json\n${h(1)}\n##### explore\n${ex.join('\n')}\n##### sims.js\n${uses.length ? `const { ${uses.join(', ')} } = CK;\n` : ''}${own ? own + '\n' : ''}${js.join('\n')}\n##### en.t\n${T[0].join(',\n')}\n##### af.t\n${T[1].join(',\n')}\n##### en.lesson\n${less[0].join('\n')}\n##### af.lesson\n${less[1].join('\n')}\n##### en.quiz\n${quiz[0].join(',\n')}\n##### af.quiz\n${quiz[1].join(',\n')}\n##### en.workbook\n${wb[0].join('\n')}\n##### af.workbook\n${wb[1].join('\n')}\n`;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-')), f = path.join(tmp, slug + '.txt'); fs.writeFileSync(f, out); process.stdout.write(execFileSync('node', [path.join(__dirname, 'compile.js'), f])); fs.rmSync(tmp, { recursive: true });

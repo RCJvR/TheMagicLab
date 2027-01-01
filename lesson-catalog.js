@@ -302,6 +302,51 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 5, Term 3",
+      "lessons": [
+        {
+          "value": "Clues in Order",
+          "label": "Clues in Order",
+          "ref": "cc:5:coding/clues-and-squares"
+        },
+        {
+          "value": "Two Sprites Talk",
+          "label": "Two Sprites Talk",
+          "ref": "cc:5:coding/two-sprites"
+        },
+        {
+          "value": "Shorter and Better",
+          "label": "Shorter and Better",
+          "ref": "cc:5:coding/shorter-code"
+        },
+        {
+          "value": "Hands and Muscles",
+          "label": "Hands and Muscles",
+          "ref": "cc:5:robotics/grippers-and-motors"
+        },
+        {
+          "value": "A Screen of 25 Lights",
+          "label": "A Screen of 25 Lights",
+          "ref": "cc:5:robotics/the-led-screen"
+        },
+        {
+          "value": "Play a Song",
+          "label": "Play a Song",
+          "ref": "cc:5:robotics/play-a-song"
+        },
+        {
+          "value": "Choose Your Path",
+          "label": "Choose Your Path",
+          "ref": "cc:5:digital/choose-your-path"
+        },
+        {
+          "value": "Secret Squares",
+          "label": "Secret Squares",
+          "ref": "cc:5:digital/secret-squares"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> A letter with an address</h2>
+    <p class="big-idea">In a <strong>grid cipher</strong> you write not the letter but its address: row first, then column.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grid"></div>
+    <p>Encrypt HELLO letter by letter:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>H</th><th>E</th><th>L</th><th>L</th><th>O</th></tr>
+      <tr><td>b3</td><td>a5</td><td>c2</td><td>c2</td><td>c5</td></tr>
+    </table></div>
+    <p>So HELLO becomes <strong>b3a5c2c2c5</strong>. The two L’s get the same code, because they live in the same block. The alphabet has 26 letters, and five rows of five hold only 25. That is why Z lives alone in row f.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Crack the code</button>
+
+    <h2><span class="num">2</span> Three words for secrets</h2>
+    <p class="big-idea"><strong>Encryption</strong> makes a message secret. <strong>Decryption</strong> makes it readable again. The method is called a <strong>cipher</strong>.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Word</th><th>What it does</th><th>Example</th></tr>
+      <tr><td>encryption</td><td>plain text becomes code</td><td>HELLO → b3a5c2c2c5</td></tr>
+      <tr><td>decryption</td><td>code becomes plain text</td><td>b3a5c2c2c5 → HELLO</td></tr>
+      <tr><td>cipher</td><td>the method that you use</td><td>the letter grid</td></tr>
+    </table></div>
+    <p>To decrypt, cut the code into pieces of two: b3, a5, c2, c2, c5. Then look up every address. Read the letters together. Do they make a real word? Then your answer is probably right.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Write a secret message</button>
+
+    <h2><span class="num">3</span> Why computers keep secrets</h2>
+    <p class="big-idea">Encryption protects your messages, passwords and bank details while they travel.</p>
+    <p>When you send a message with an app such as WhatsApp, it is encrypted on your phone and decrypted on your friend’s phone. Whoever catches it on the way sees only nonsense.</p>
+    <p>Computers use much harder ciphers than ours. But the idea is the same: only the one with the right <strong>key</strong> can read the message. In our cipher the grid is the key.</p>
+    <div class="fact-grid">
+      <div class="fact"><div class="ic"><i data-lucide="key"></i></div><div><b>Keep your key secret</b><span>Don’t write a password on the same paper as the message.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="shield-check"></i></div><div><b>A secret isn’t always good</b><span>If a secret makes you scared or sad, tell an adult whom you trust.</span></div></div>
+    </div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A grid of your own</h3>
+      <p>Work in pairs. Draw a grid like this one and write the alphabet in it in an order of your own. You could also use numbers for the rows, or letters for the columns. Encrypt a message, and swap grids and messages with another pair.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Is it really secret?</button>

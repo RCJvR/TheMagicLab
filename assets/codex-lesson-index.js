@@ -52,7 +52,15 @@ window.CC_LESSON_INDEX = {
     "robotics/robots-at-work": "Robots at Work",
     "robotics/build-a-fan": "Build a Fan",
     "digital/stop-cyberbullying": "Stop Cyberbullying",
-    "digital/networks-and-ict": "Connected"
+    "digital/networks-and-ict": "Connected",
+    "coding/clues-and-squares": "Clues in Order",
+    "coding/two-sprites": "Two Sprites Talk",
+    "coding/shorter-code": "Shorter and Better",
+    "robotics/grippers-and-motors": "Hands and Muscles",
+    "robotics/the-led-screen": "A Screen of 25 Lights",
+    "robotics/play-a-song": "Play a Song",
+    "digital/choose-your-path": "Choose Your Path",
+    "digital/secret-squares": "Secret Squares"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",
