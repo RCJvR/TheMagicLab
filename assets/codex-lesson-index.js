@@ -100,7 +100,15 @@ window.CC_LESSON_INDEX = {
     "robotics/clap-for-light": "Clap for Light",
     "digital/digital-footprint": "Your Digital Footprint",
     "digital/smart-plant": "The Smart Plant",
-    "digital/messages-in-patterns": "Messages in Patterns"
+    "digital/messages-in-patterns": "Messages in Patterns",
+    "coding/send-a-message": "Send a Message",
+    "coding/wait-until": "Wait Until …",
+    "coding/swap-and-shine": "Swap and Shine",
+    "robotics/ai-in-robots": "AI in Robots",
+    "robotics/servo-step-by-step": "Servo Step by Step",
+    "robotics/friendly-monster": "The Friendly Monster",
+    "digital/screen-time": "Screen Time",
+    "digital/ict-everywhere": "ICT Everywhere"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

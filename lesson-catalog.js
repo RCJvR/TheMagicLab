@@ -557,6 +557,51 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 6, Term 4",
+      "lessons": [
+        {
+          "value": "Send a Message",
+          "label": "Send a Message",
+          "ref": "cc:6:coding/send-a-message"
+        },
+        {
+          "value": "Wait Until …",
+          "label": "Wait Until …",
+          "ref": "cc:6:coding/wait-until"
+        },
+        {
+          "value": "Swap and Shine",
+          "label": "Swap and Shine",
+          "ref": "cc:6:coding/swap-and-shine"
+        },
+        {
+          "value": "AI in Robots",
+          "label": "AI in Robots",
+          "ref": "cc:6:robotics/ai-in-robots"
+        },
+        {
+          "value": "Servo Step by Step",
+          "label": "Servo Step by Step",
+          "ref": "cc:6:robotics/servo-step-by-step"
+        },
+        {
+          "value": "The Friendly Monster",
+          "label": "The Friendly Monster",
+          "ref": "cc:6:robotics/friendly-monster"
+        },
+        {
+          "value": "Screen Time",
+          "label": "Screen Time",
+          "ref": "cc:6:digital/screen-time"
+        },
+        {
+          "value": "ICT Everywhere",
+          "label": "ICT Everywhere",
+          "ref": "cc:6:digital/ict-everywhere"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

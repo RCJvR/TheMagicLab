@@ -1,0 +1,19 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: kyk agter die toonbank, volg ’n brood deur die stelsel, en sien waar IKT mense help.",
+s1tag: "Verken 1 · Benoem",
+s1title: "Die Stelsel in die Winkel",
+s1how: "Dit is ’n <b>verkooppuntstelsel</b>: alles wat saamwerk as jy betaal. Vyf dele het ’n nommer.",
+s1predict: "<strong>Dink eers:</strong> Watter van hierdie dele het jy al in ’n winkel gesien? <strong>Kyk na die prent, en antwoord dan.</strong>",
+s2tag: "Verken 2 · Volgorde",
+s2title: "Die Reis van ’n Brood",
+s2how: "Biep! Tussen die biep en die strokie is net ’n paar sekondes, maar daar gebeur baie.",
+s2predict: "<strong>Dink eers:</strong> Hoe weet die winkel saans dat dit nog brood nodig het? <strong>Tik dan op die stappe in volgorde.</strong>",
+s3tag: "Verken 3 · Sorteer",
+s3title: "Waar Help IKT?",
+s3how: "Van die kliniek tot die rusbank: IKT is deel van amper alles.",
+s3predict: "<strong>Dink eers:</strong> Wat sou môre nie in jou dorp werk as alle rekenaars stop nie? <strong>Sorteer dan.</strong>",
+o1: {"ask":"Watter deel is dit, en wat doen dit?","tip":"Volg die lyne. Waar kom data vandaan, en waarheen gaan dit?","c":[["Nommer 1",["die drukker: dit maak die strokie","die skandeerder: dit lees die strepieskode","die kaartmasjien: dit lees die bankkaart","die databasis: dit ken die pryse"],1,"Toevoer: die nommer onder die strepe."],["Nommer 2",["die skandeerder","die drukker","die kasregister se rekenaar: dit soek op, tel op en beheer alles","die klant"],2,"Verwerking: die stelsel se brein."],["Nommer 3",["die databasis: dit stoor al die produkte, pryse en getalle","die skerm","die geldlaai","die skandeerder"],0,"Daarsonder sou niemand weet wat strepieskode 600 … beteken nie."],["Nommer 4",["die drukker","die sleutelbord","die databasis","die kaartmasjien: dit vra die bank of die betaling reg is"],3,"Toevoer en afvoer: dit lees die kaart, en wys “goedgekeur”."],["Nommer 5",["die skandeerder","die drukker: dit druk die strokie","die bank","die kasregister se rekenaar"],1,"Afvoer op papier."]]},
+o2: {"ask":"Wat gebeur volgende?","s":[["Die kassier skuif die brood verby die skandeerder","’n Mens begin die stelsel."],["Die skandeerder maak van die strepe ’n nommer","Toevoer: data gaan in die stelsel in."],["Die rekenaar soek hierdie nommer in die databasis","Verwerking: soek."],["Die naam en die prys verskyn op die skerm","Afvoer: jy kan kyk of dit reg is."],["Die rekenaar tel al die pryse op","Verwerking: bereken."],["Die klant betaal, en die bank keur die kaart goed","Data reis oor ’n netwerk na die bank en terug."],["Die drukker druk die strokie, en die voorraad gaan met een brood af","Afvoer, en die databasis is op datum."],["Die aand bestel die stelsel nuwe brood, want min brode is oor","Goeie data spaar tyd en vermorsing."]]},
+o3: {"ask":"In watter gebied hoort dit?","tip":"Maak iemand geld, leer iemand iets, word iemand gesond of het iemand pret?","n":10,"b":[["w","Sake en werk","yellow"],["e","Onderwys","green"],["h","Gesondheid","pink"],["f","Vermaak","blue"]],"d":[["Drie mense in drie stede skryf aan dieselfde dokument","w","Saam werk oor die internet.",""],["’n Boer verkoop groente met ’n toep","w","Nuwe klante sonder ’n winkel.",""],["’n Taximaatskappy sien op ’n kaart waar elke taxi is","w","Beplan met data.",""],["’n Biblioteek met duisende boeke op een tablet","e","Lees waar jy wil.",""],["Jy oefen die maaltafels met ’n program wat jou nasien","e","Terugvoer dadelik.",""],["’n Verpleegster in ’n dorpie wys met video ’n wond vir ’n dokter in die stad","h","Dit heet telegeneeskunde.",""],["’n Horlosie waarsku dat die hart te vinnig klop","h","Meet, dag en nag.",""],["Die kliniek vind jou inentings in ’n sekonde","h","Elektroniese pasiëntrekords.",""],["Jy stroom ’n liedjie op die bus","f","Musiek van die internet.",""],["Met ’n spesiale bril stap jy tussen dinosourusse","f","Virtuele werklikheid.",""]]}
+}

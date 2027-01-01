@@ -360,6 +360,24 @@ window.ML_ALBUM_CODE = {
     [["A happy tomato plant needs water, light and 20 to 25 °C.", "’n Gelukkige tamatieplant het water, lig en 20 tot 25 °C nodig."], ["Input, processing, output: make the table first.", "Toevoer, verwerking, afvoer: maak eers die tabel."], ["Without “else” the pump never stops.", "Sonder “anders” stop die pomp nooit nie."]]],
   ["digital/messages-in-patterns", 28, "lighthouse", "Messages in Patterns", "Boodskappe in Patrone", ''.split(' '),
     [["A lighthouse speaks with light: every one has its own pattern.", "’n Vuurtoring praat met lig: elkeen het sy eie patroon."], ["SOS: three short, three long, three short.", "SOS: drie kort, drie lank, drie kort."], ["Few words and a clear picture make a good sign.", "Min woorde en ’n duidelike prent maak ’n goeie bord."]]]
+ ],
+ [
+  ["coding/send-a-message", 29, "vuvuzela", "Send a Message", "Stuur ’n Boodskap", ''.split(' '),
+    [["One vuvuzela, and the whole stadium hears it.", "Een vuvuzela, en die hele stadion hoor dit."], ["Broadcast sends, and “when I receive” listens.", "Stuur boodskap stuur, en “wanneer ek … ontvang” luister."], ["One message can wake up many sprites.", "Een boodskap kan baie karakters wakker maak."]]],
+  ["coding/wait-until", 30, "butterfly", "Wait Until …", "Wag Totdat …", ''.split(' '),
+    [["Whoever sits still catches the butterfly.", "Wie stilsit, vang die skoenlapper."], ["Wait … seconds looks at the clock. Wait until looks at the world.", "Wag … sekondes kyk na die horlosie. Wag totdat kyk na die wêreld."], ["The little word “not” turns everything round.", "Die woordjie “nie” draai alles om."]]],
+  ["coding/swap-and-shine", 31, "truck", "Swap and Shine", "Ruil en Skyn", ''.split(' '),
+    [["A truck waits for the container that the crane lifts.", "’n Vragmotor wag vir die houer wat die hyskraan oplig."], ["To swap two things you need an empty place.", "Om twee dinge om te ruil, het jy ’n leë plek nodig."], ["Red, green and blue light together give white.", "Rooi, groen en blou lig saam gee wit."]]],
+  ["robotics/ai-in-robots", 32, "octopus", "AI in Robots", "KI in Robotte", ''.split(' '),
+    [["An octopus is clever without a computer: it thinks with its arms too.", "’n Seekat is slim sonder ’n rekenaar: dit dink met sy arms ook."], ["Sense, think, act: every robot can do that.", "Voel, dink, doen: elke robot kan dit."], ["AI can be wrong, so people keep checking.", "KI kan verkeerd wees, so mense bly kyk."]]],
+  ["robotics/servo-step-by-step", 33, "snail", "Servo Step by Step", "Servo Stap vir Stap", ''.split(' '),
+    [["The snail gets there as well, step by step.", "Die slak kom ook daar, stap vir stap."], ["Change the angle a little in every round.", "Verander die hoek in elke rondte ’n bietjie."], ["Repeat until stops as soon as the condition is true.", "Herhaal totdat stop sodra die voorwaarde waar is."]]],
+  ["robotics/friendly-monster", 34, "crocodile", "The Friendly Monster", "Die Vriendelike Monster", ''.split(' '),
+    [["A crocodile also waits quietly, and then it opens its mouth.", "’n Krokodil wag ook stil, en maak dan sy bek oop."], ["Test every part on its own.", "Toets elke deel op sy eie."], ["Change only one thing at a time.", "Verander net een ding op ’n slag."]]],
+  ["digital/screen-time", 35, "sleeping-child", "Screen Time", "Skermtyd", ''.split(' '),
+    [["You need 9 to 12 hours of sleep. Your phone doesn’t need any.", "Jy het 9 tot 12 uur slaap nodig. Jou foon het niks nodig nie."], ["First the work, then the fun.", "Eers die werk, dan die pret."], ["You are the boss, not the app.", "Jy is die baas, nie die toep nie."]]],
+  ["digital/ict-everywhere", 36, "bread-loaf", "ICT Everywhere", "IKT Oral", ''.split(' '),
+    [["A loaf of bread has a number too: its bar code.", "’n Brood het ook ’n nommer: sy strepieskode."], ["Wrong price in, wrong slip out.", "Verkeerde prys in, verkeerde strokie uit."], ["People are part of every ICT system.", "Mense is deel van elke IKT-stelsel."]]]
  ]
 ]
 };

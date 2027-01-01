@@ -123,4 +123,12 @@
 ["cc:6:robotics/clap-for-light","Clap for Light","Klap vir Lig"],
 ["cc:6:digital/digital-footprint","Your Digital Footprint","Jou Digitale Voetspoor"],
 ["cc:6:digital/smart-plant","The Smart Plant","Die Slim Plant"],
-["cc:6:digital/messages-in-patterns","Messages in Patterns","Boodskappe in Patrone"]]]]]];
+["cc:6:digital/messages-in-patterns","Messages in Patterns","Boodskappe in Patrone"]]],
+["Inventors","Uitvinders",[["cc:6:coding/send-a-message","Send a Message","Stuur ’n Boodskap"],
+["cc:6:coding/wait-until","Wait Until …","Wag Totdat …"],
+["cc:6:coding/swap-and-shine","Swap and Shine","Ruil en Skyn"],
+["cc:6:robotics/ai-in-robots","AI in Robots","KI in Robotte"],
+["cc:6:robotics/servo-step-by-step","Servo Step by Step","Servo Stap vir Stap"],
+["cc:6:robotics/friendly-monster","The Friendly Monster","Die Vriendelike Monster"],
+["cc:6:digital/screen-time","Screen Time","Skermtyd"],
+["cc:6:digital/ict-everywhere","ICT Everywhere","IKT Oral"]]]]]];
