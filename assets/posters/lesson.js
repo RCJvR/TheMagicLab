@@ -222,6 +222,14 @@ function moveTo(v) {
 }
 
 /* ── Showing one part ── */
+/* With every part shown, the part being read: Back and Next count from there, not from the last one opened. */
+let mark = 0; // where the open part stood when it was opened
+const partTop = k => { const n = parts[k] && parts[k].nodes.find(x => x.getBoundingClientRect().height); return n ? n.getBoundingClientRect().top : 0; };
+function here() {
+  if (one || !parts[cur] || !parts[cur].nodes.length || Math.abs(partTop(cur) - mark) < 8) return cur;
+  let k = 0; parts.forEach((q, i) => { if (q.nodes.length && partTop(i) < innerHeight * .45) k = i; });
+  return k;
+}
 function show(i, focus) {
   if (!parts.length) return;
   cur = Math.max(0, Math.min(parts.length - 1, i));
@@ -233,7 +241,9 @@ function show(i, focus) {
   if (!one && p.nodes.length) { const n = p.nodes.find(heading) || p.nodes[0]; if (cur) n.scrollIntoView(); }
   moveTo(stage.start(cur, parts.length));
   if (!druid) try { history.replaceState(history.state, '', (swap || conj ? link(ref) : location.pathname + location.search) + (cur ? '#p' + (cur + 1) : '')); } catch (e) {}
-  if (focus) { const n = $('.mlp-now', foot); n.focus({ preventScroll: true }); }
+  mark = partTop(cur);
+  // The button keeps the focus, so that Enter can be pressed again; the page number is read out (role=status).
+  if (focus && (!foot.contains(document.activeElement) || document.activeElement.hidden || document.activeElement.disabled)) $('.mlp-now', foot).focus({ preventScroll: true });
   if (maths && /workbook|answerKey/.test(p.panel.el.id)) setTimeout(() => toTopic(p.panel.el), 90);
   // Simulations measure themselves, and most are drawn while they are hidden.
   setTimeout(() => dispatchEvent(new Event('resize')), 60);
@@ -255,7 +265,7 @@ function view() {
   root.classList.toggle('mlp-all', !one);
   const n = parts[cur + 1];
   root.classList.toggle('mlp-single', parts.length < 2 && root.classList.contains('ml-locked'));
-  $('.mlp-now', foot).textContent = L.of(cur + 1, parts.length);
+  const now = $('.mlp-now', foot), count = L.of(cur + 1, parts.length); if (now.textContent !== count) now.textContent = count;
   $('.mlp-pv', foot).disabled = !cur; $('.mlp-pv', foot).textContent = L.back;
   $('.mlp-nx', foot).hidden = !n; if (n) $('.mlp-nx span', foot).textContent = n.title;
   // After the last part: the next lesson on this topic, or back to the subject.
@@ -311,7 +321,7 @@ function frame() {
   po = add('aside', { className: 'mlp-po' }); po.setAttribute('data-ml-no-theme', '');
   po.innerHTML = '<div class="mlp-dr"></div><div class="mlp-ct"><input type="range" min="0" max="1" step=".005"><p class="mlp-cap" aria-live="polite"></p></div>';
   foot = add('div', { className: 'mlp-ft' }); foot.setAttribute('role', 'navigation'); foot.setAttribute('data-ml-no-theme', '');
-  foot.innerHTML = '<button type="button" class="mlp-pv"></button><span class="mlp-now" tabindex="-1"></span><button type="button" class="mlp-nx"><span></span></button><a class="mlp-go" hidden></a>';
+  foot.innerHTML = '<button type="button" class="mlp-pv"></button><span class="mlp-now" role="status" tabindex="-1"></span><button type="button" class="mlp-nx"><span></span></button><a class="mlp-go" hidden></a>';
   $('.mlp-go', foot).onclick = e => jump(e, e.target.dataset.r);
   top = add('div', { className: 'mlp-top' }); top.setAttribute('data-ml-no-theme', '');
   top.innerHTML = '<a class="mlp-bk"></a><span class="mlp-ti"></span><button type="button" class="mlp-one"></button><button type="button" class="mlp-co" aria-expanded="false" aria-controls="mlp-menu"></button>';
@@ -341,6 +351,7 @@ function frame() {
       shut(); jump(e, b.dataset.r);
     }
   };
+  document.addEventListener('scroll', () => { if (one || !ready || !parts.length || !stage) return; const k = here(); if (k !== cur) { cur = k; mark = partTop(k); view(); } }, { capture: true, passive: true });
   if (maths) {
     document.addEventListener('ml:step', () => { if (ready && parts.length && stage) paint(); });
     document.addEventListener('scroll', () => {

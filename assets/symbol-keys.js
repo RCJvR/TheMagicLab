@@ -55,8 +55,8 @@
   }
 
   const TXT = {
-    en: { group: 'Maths and science symbols', more: 'More', less: 'Fewer', up: 'What you type is now raised. Press space to go back to the line.', down: 'What you type is now lowered. Press space to go back to the line.' },
-    af: { group: 'Wiskunde- en wetenskapsimbole', more: 'Meer', less: 'Minder', up: 'Wat jy tik, staan nou bo. Druk spasie om terug te gaan na die lyn.', down: 'Wat jy tik, staan nou onder. Druk spasie om terug te gaan na die lyn.' }
+    en: { group: 'Maths and science symbols', tip: 'Tap a symbol to put it in your answer:', more: 'More', less: 'Fewer', up: 'What you type is now raised. Press space to go back to the line.', down: 'What you type is now lowered. Press space to go back to the line.' },
+    af: { group: 'Wiskunde- en wetenskapsimbole', tip: 'Tik op ’n simbool om dit in jou antwoord te sit:', more: 'Meer', less: 'Minder', up: 'Wat jy tik, staan nou bo. Druk spasie om terug te gaan na die lyn.', down: 'Wat jy tik, staan nou onder. Druk spasie om terug te gaan na die lyn.' }
   };
   const lang = () => /^af/i.test(document.documentElement.lang) ? 'af' : 'en';
 
@@ -76,7 +76,15 @@
 .mlk-frac{display:inline-flex;flex-direction:column;font-size:15px;line-height:1.05;text-align:center}
 .mlk-frac i:first-child{border-bottom:1.5px solid;padding:0 3px 1px}
 .mlk-more{font:600 15px/1 "Cabinet Grotesk",system-ui,sans-serif;padding:0 12px}
-.mlk-note{margin:8px 0 0;font-size:15px;line-height:1.4}
+.mlk-note,.mlk-tip{margin:8px 0 0;font-size:15px;line-height:1.4}
+.mlk-tip{margin:0 0 8px}
+@media(max-width:820px){.mlk-tip{display:none}}
+.mlk.mlk-dock{position:fixed;z-index:400;left:0;right:0;top:0;max-width:none;margin:0;padding:7px 8px;background:#1d201b;color:#fbf6ea;box-shadow:0 -1px 0 #3b3f38;display:flex;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mlk-dock::-webkit-scrollbar{display:none}
+.mlk-dock .mlk-row{flex-wrap:nowrap;margin:0!important}
+.mlk.mlk-dock .mlk-row[hidden]{display:flex!important}
+.mlk-dock .mlk-key{flex:none}
+.mlk-dock :is(.mlk-more,.mlk-tip,.mlk-note){display:none}
 :is(.input-row,.ex-row):has(input:disabled)+.mlk{display:none}
 @media print{.mlk{display:none!important}}`;
 
@@ -116,6 +124,8 @@
       });
       return r;
     };
+    bar.setAttribute('data-ml-no-theme', '');
+    const tip = document.createElement('p'); tip.className = 'mlk-tip'; tip.textContent = t.tip; bar.appendChild(tip);
     const first = row(main); bar.appendChild(first);
     if (extra.length) {
       const second = row(extra), more = document.createElement('button');
@@ -160,6 +170,7 @@
     bar.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
 
     anchor.mlKeys = {
+      bar,
       add(el) {
         if (el.mlKeysOn) return;
         el.mlKeysOn = true;
@@ -179,6 +190,44 @@
     };
     anchor.mlKeys.add(box);
     anchor.insertAdjacentElement('afterend', bar);
+    if (box.matches('.answer-input')) setTimeout(() => reveal(box, bar), 120);   // after the page has been laid out
+  }
+
+  // A phone's keyboard covers the lower half of the page without making the
+  // page any shorter. While it is open the keys stand in one row on top of
+  // it (swipe sideways for the rest), and go back under the box afterwards.
+  let docked = null;
+  function dock(e) {
+    const vv = window.visualViewport, box = document.activeElement, at = box && (box.closest(ROW) || box);
+    const open = vv && vv.scale < 1.05 && document.documentElement.clientHeight - vv.height > 120;
+    const bar = open && !box.disabled && box.mlKeysOn && at.mlKeys ? at.mlKeys.bar : null;
+    if (docked && docked.bar !== bar) {
+      docked.bar.classList.remove('mlk-dock'); docked.bar.style.top = '';
+      if (docked.at.isConnected) docked.at.insertAdjacentElement('afterend', docked.bar); else docked.bar.remove();
+      docked.gap.remove();
+      docked = null;
+    }
+    if (!bar) return;
+    // at the end of the page, so that no panel or button bar can cover it
+    if (!docked) {
+      // the gap keeps the page from jumping, and leaves room to scroll the box clear of the keys
+      const gap = document.createElement('div'); gap.style.height = bar.offsetHeight + 200 + 'px';
+      at.insertAdjacentElement('afterend', gap);
+      docked = { bar, at, gap }; document.body.appendChild(bar); bar.classList.add('mlk-dock'); bar.scrollLeft = 0;
+    }
+    const top = Math.round(vv.offsetTop + vv.height - bar.offsetHeight);
+    bar.style.top = top + 'px';
+    const under = at.getBoundingClientRect().bottom + 10 - top;
+    if (under > 0 && box.tagName === 'INPUT' && !(e && e.type === 'scroll')) (box.closest('.content-panel') || document.scrollingElement).scrollTop += under;
+  }
+
+  // On a small screen the keys may start below the fold, where nobody would
+  // look for them: move the page up, as long as the question stays in view.
+  function reveal(box, bar) {
+    const panel = box.closest('.content-panel'), q = panel && panel.querySelector('.question-text');
+    if (!q || !bar.offsetParent || (docked && docked.bar === bar)) return;
+    const p = panel.getBoundingClientRect(), by = bar.getBoundingClientRect().bottom + 8 - p.bottom;
+    if (by > 0 && q.getBoundingClientRect().top - by >= p.top) panel.scrollTop += by;
   }
 
   function scan(root) {
@@ -188,13 +237,10 @@
   }
   function start() {
     scan(document.body);
-    new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(scan))).observe(document.body, { childList: true, subtree: true });
-    // when a phone's keyboard opens, keep the keys above it
-    if (window.visualViewport) visualViewport.addEventListener('resize', () => {
-      const box = document.activeElement, at = box && (box.closest(ROW) || box);
-      if (at && at.mlKeys) at.nextElementSibling.scrollIntoView({ block: 'nearest' });
-    });
-    document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches(ON_FOCUS)) mount(e.target); });
+    new MutationObserver(l => { l.forEach(m => m.addedNodes.forEach(scan)); if (docked && !docked.at.isConnected) dock(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.visualViewport) ['resize', 'scroll'].forEach(n => visualViewport.addEventListener(n, dock));
+    document.addEventListener('focusout', () => setTimeout(dock, 60));
+    document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches(ON_FOCUS)) mount(e.target); dock(); });
   }
   window.MLSymbolKeys = { mount, KEYS, keysFor, UP, DOWN };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
