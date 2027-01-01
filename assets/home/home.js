@@ -48,7 +48,7 @@ const AF = {
   'ai-oracle': ['Hoe KI werk', 'Verstaan hoe KI werklik werk, leer om goeie opdragte te skryf, en gebruik KI eties vir studie, navorsing en take.', 'Gr 8–12'],
   'java-genie': ['Java-tekeninge', 'Leer Java deur te teken, met lusse en interaktiewe lesse. Skryf van dag een af regte programme en kyk hoe hulle op die skerm teken.', 'Gr 8–9'],
   'computer-codex': ['RTT, IT en Kodering', 'Die teorie vir Kodering en Robotika (Gr 7–9), en vir RTT en IT (Gr 10–12) in aparte KABV- en IEB-bane. 229 lesse, elk met ’n vasvra.', 'Gr 7–12, KABV en IEB'],
-  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4 (al vier kwartale) en Graad 5 (Kwartaal 1).', 'Gr 4–6, KABV'],
+  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4, 5 en 6 (al vier kwartale).', 'Gr 4–6, KABV'],
   'web-wizard': ['Webbladbouer', 'Ontwerp webwerwe in HTML en CSS. Elke verandering verskyn dadelik in ’n voorskou. Geen bediener en geen opstelling nodig nie.', 'Gr 8–9'],
   'model-mage-cad': ['3D-ontwerp (CAD)', 'Ontwerp 3D-onderdele in die blaaier. Skets ’n vorm, trek dit uit tot ’n soliede voorwerp, sny gate en rond kante af, en voer dit dan uit vir 3D-drukwerk.', 'Gr 9–12, werk die beste op ’n rekenaar'],
   'model-mage': ['Stroombaan&shy;simuleerder', 'Bou stroombane op ’n virtuele broodbord, skakel hulle aan en meet hulle, en programmeer dan ’n mikrobeheerder met blokke of kode.', 'Gr 8–12, werk die beste op ’n rekenaar'],
