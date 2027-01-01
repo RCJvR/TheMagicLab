@@ -146,7 +146,7 @@
         ['Exam sessions', 'Fill in from the exam timetable, then project it for the whole venue.'],
         ['Answer sheet layout', 'The Answer sheet button shows learners how to set out their answer sheet.'],
         ['Free, no sign-in', 'Share the link with colleagues; nothing to install.']] },
-    'exam-enchanter': { name: 'Exam Study Planner', grade: 'Grade 8–11', steps: [
+    'exam-enchanter': { name: 'Exam Study Planner', grade: 'Grade 8–12', steps: [
         ['Choose your grade, add your subjects', 'Your exams appear on the calendar.'],
         ['Plan study sessions', 'Click an empty slot to add a study session or a break, and drag it to fit.'],
         ['Save it as a wallpaper', 'Save my plan makes a phone or computer wallpaper, or a PDF.']],

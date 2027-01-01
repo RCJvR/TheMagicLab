@@ -16,6 +16,7 @@ const W = {
     forT: 'For teachers', th: 'For teachers', tp: 'Set work your learners can do on a phone or in the computer room, and see who did it.', tb: 'Create a teacher account', tq: 'Prices for schools', tn: 'Free for 30 days. We check every teacher account by hand before it opens, to keep learners safe.',
     t1: 'Make a class', t1t: 'Give it a name and a grade.', t2: 'Send the link', t2t: 'Learners tap it in WhatsApp, make an account and are in your class.', t3: 'Set work and see results', t3t: 'Lessons, homework and tests that mark themselves, with a mark book for the class.',
     k2: 'The toy room', k2t: '<b>Grades 1 to 3:</b> maths with wooden toys you can move. Free, no sign-in.', k1: 'Picture Robot', k1t: '<b>Grades 1 to 3:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
+    fh: 'Try a full lesson', fp: 'The simulation and the questions are all there. Free, no sign-in.', f1g: 'Grade 4 science', f1: 'Sound', f2g: 'Grade 8 science', f2: 'Atoms', f3g: 'Grade 10 physics', f3: 'Motion in a straight line',
     notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
     theme: { dark: 'Dark', light: 'Light', prism: 'Prism' }, colours: t => 'Colours: ' + t, terms: 'Terms', privacy: 'Privacy', contact: 'Contact', hw: n => `Homework (${n})`, lv: (l, x) => `Level ${l}, ${x} XP`, days: n => n + ' days in a row',
     low: (n, g) => `All ${n} Grade ${g} tools`, all: g => g ? `Every Grade ${g} tool` : 'Every tool', only: g => `Grade ${g} only`, count: (n, a) => n === a ? a + ' tools' : `${n} of ${a} tools`,
@@ -33,6 +34,7 @@ const W = {
     forT: 'Vir onderwysers', th: 'Vir onderwysers', tp: 'Gee werk wat jou leerders op ’n foon of in die rekenaarlokaal kan doen, en sien wie dit gedoen het.', tb: 'Skep ’n onderwyserrekening', tq: 'Pryse vir skole', tn: 'Gratis vir 30 dae. Ons kyk self na elke onderwyserrekening voordat dit oopmaak, om leerders veilig te hou.',
     t1: 'Maak ’n klas', t1t: 'Gee dit ’n naam en ’n graad.', t2: 'Stuur die skakel', t2t: 'Leerders tik daarop in WhatsApp, skep ’n rekening en is in jou klas.', t3: 'Gee werk en sien uitslae', t3t: 'Lesse, huiswerk en toetse wat hulself nasien, met ’n puntelys vir die klas.',
     k2: 'Die speelgoedkamer', k2t: '<b>Graad 1 tot 3:</b> wiskunde met houtspeelgoed wat jy kan skuif. Gratis, sonder om aan te meld.', k1: 'Picture Robot', k1t: '<b>Graad 1 tot 3:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
+    fh: 'Probeer ’n volledige les', fp: 'Die simulasie en die vrae is alles daar. Gratis, sonder om aan te meld.', f1g: 'Graad 4-wetenskap', f1: 'Klank', f2g: 'Graad 8-wetenskap', f2: 'Atome', f3g: 'Graad 10-fisika', f3: 'Beweging in ’n reguit lyn',
     notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',
     theme: { dark: 'Donker', light: 'Lig', prism: 'Prisma' }, colours: t => 'Kleure: ' + t, terms: 'Bepalings', privacy: 'Privaatheid', contact: 'Kontak', hw: n => `Huiswerk (${n})`, lv: (l, x) => `Vlak ${l}, ${x} XP`, days: n => n + ' dae na mekaar',
     low: (n, g) => `Al ${n} hulpmiddels vir Graad ${g}`, all: g => g ? `Elke hulpmiddel vir Graad ${g}` : 'Elke hulpmiddel', only: g => `Net Graad ${g}`, count: (n, a) => n === a ? a + ' hulpmiddels' : `${n} van ${a} hulpmiddels`,
@@ -48,7 +50,7 @@ const AF = {
   'ai-oracle': ['Hoe KI werk', 'Verstaan hoe KI werklik werk, leer om goeie opdragte te skryf, en gebruik KI eties vir studie, navorsing en take.', 'Gr 8–12'],
   'java-genie': ['Java-tekeninge', 'Leer Java deur te teken, met lusse en interaktiewe lesse. Skryf van dag een af regte programme en kyk hoe hulle op die skerm teken.', 'Gr 8–9'],
   'computer-codex': ['RTT, IT en Kodering', 'Die teorie vir Kodering en Robotika (Gr 7–9), en vir RTT en IT (Gr 10–12) in aparte KABV- en IEB-bane. 229 lesse, elk met ’n vasvra.', 'Gr 7–12, KABV en IEB'],
-  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4 (al vier kwartale) en Graad 5 (Kwartaal 1).', 'Gr 4–6, KABV'],
+  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4 (al vier kwartale) en Graad 5 (Kwartaal 1). Graad 6 kan projekte op die verhoog bou, maar het nog nie lesse nie.', 'Gr 4–6, KABV'],
   'web-wizard': ['Webbladbouer', 'Ontwerp webwerwe in HTML en CSS. Elke verandering verskyn dadelik in ’n voorskou. Geen bediener en geen opstelling nodig nie.', 'Gr 8–9'],
   'model-mage-cad': ['3D-ontwerp (CAD)', 'Ontwerp 3D-onderdele in die blaaier. Skets ’n vorm, trek dit uit tot ’n soliede voorwerp, sny gate en rond kante af, en voer dit dan uit vir 3D-drukwerk.', 'Gr 9–12, werk die beste op ’n rekenaar'],
   'model-mage': ['Stroombaan&shy;simuleerder', 'Bou stroombane op ’n virtuele broodbord, skakel hulle aan en meet hulle, en programmeer dan ’n mikrobeheerder met blokke of kode.', 'Gr 8–12, werk die beste op ’n rekenaar'],
@@ -61,7 +63,7 @@ const AF = {
   'robot-realm': ['Robotsimuleerder', 'Programmeer en simuleer robotte in ’n 2D-arena. Skryf kode om motors te beheer, sensors te lees, hindernisse te vermy en lyne te volg. Geen hardeware nodig nie.', 'Gr 8–12, werk die beste op ’n rekenaar'],
   'time-turner': ['Weekbeplanner', '’n Weeklikse tydbeplanner. Beplan skool, huiswerk, aktiwiteite, etes, takies en rus, en druk dan ’n plan wat gebou is rondom wat die week werklik kortkom.', 'Elke graad'],
   'timer-talisman': ['Eksamen- en studietydhouer', '’n Eksamen- en studietydhouer vir die bord of projektor. Pomodoro, aftelling, horlosie en stophorlosie, plus ’n eksamentydhouer met leestyd, vak, datum en instruksies, analoog of digitaal, in jou eie kleure.', 'Elke graad'],
-  'exam-enchanter': ['Eksamenbeplanner', '’n Studiebeplanner vir eksamens. Voeg jou vakke by, sien jou eksamens op die kalender, klik om studiesessies by te voeg en sleep hulle om te pas. Stoor die plan as ’n agtergrond vir jou foon of rekenaar.', 'Gr 8–11'],
+  'exam-enchanter': ['Eksamenbeplanner', '’n Studiebeplanner vir eksamens. Voeg jou vakke en eksamendatums by, sien hulle op die kalender, klik om studiesessies by te voeg en sleep hulle om te pas. Stoor die plan as ’n agtergrond vir jou foon of rekenaar.', 'Gr 8–12'],
   'arena': ['Klasvasvra', 'Vasvrae teen mekaar oor regte lesinhoud. Onderwysers begin ’n ronde vanaf hul paneel; leerders sluit met ’n kode op hul eie toestel aan.', 'Elke graad'],
   'memory-mirror': ['Flitskaarte', 'Flitskaarte wat uit die lesse geskryf is. Kaarte wat jy ken kom later terug en kaarte wat jy mis kom gouer terug, of druk hulle as kaarte om uit te knip.', 'Gr 4–12'],
   'test-tome': ['Oefentoetse', 'Oefentoetse wat soos die eksamen uiteengesit is, in verskeie weergawes, wat hulself nasien met ’n verduideliking vir elke antwoord. Onderwysers kry die klas se punte.', 'Gr 4–12']
@@ -140,7 +142,7 @@ let mine = [];
 function posters() {
   const X = window.MLTopics, S = X.SUBJECTS, a = af(), topics = window.ML_TOPICS[G];
   mine = get('ml-subjects', '').split(',').filter(k => S[k] && !S[k][3]); if (mine.length < 2) mine = ['maths', 'phys', 'life'];
-  const L = ['code-conjurer', 'computer-codex', 'drawing-druid', 'model-mage', 'model-mage-cad', 'robot-realm', 'ai-oracle', 'memory-mirror', 'test-tome', 'arena', 'time-turner', G < 12 ? 'exam-enchanter' : 'timer-talisman'];
+  const L = ['code-conjurer', 'computer-codex', 'drawing-druid', 'model-mage', 'model-mage-cad', 'robot-realm', 'ai-oracle', 'memory-mirror', 'test-tome', 'arena', 'time-turner', 'exam-enchanter'];
   return `<h1 class="vh">${w.subjects(G)}</h1><div id="ns"></div><div class="wall" style="--n:${mine.length}">${mine.map(k => { const t = topics[k][X.now(G, k)], r = X.art(t, t[2]); return `<a class="po" data-k="${k}" href="/subjects.html?g=${G}&s=${k}" style="--c:${S[k][2]}">${X.svg(r[0], t)}<span class="f"><h2>${S[k][a]}</h2><b>${X.name(t)}</b><span class="cap">${esc(r[1])}</span></span></a>`; }).join('')}</div>
   <div class="set">${L.map(k => `<a href="${k === 'ai-oracle' ? `/subjects.html?g=${G}&s=ai` : T[k].href}" style="--c:${T[k].color}"><h3>${name(T[k])}</h3>${O.two(k)}</a>`).join('')}</div>`;
 }
@@ -154,6 +156,7 @@ out.addEventListener('pointermove', e => { // move across a poster and its one v
 function chrome() {
   w = W[lang]; root.lang = af() ? 'af' : 'en-ZA'; const signed = !!role;
   $$('[data-w]').forEach(e => { const k = e.dataset.w; e.innerHTML = k === 'pitch' && signed ? w.choose : w[k]; });
+  $$('[data-lesson]').forEach(e => { e.href = e.getAttribute('href').replace(/(\.af)?\.html$/, af() ? '.af.html' : '.html'); });
   $('.pitch p').hidden = signed; $('#lg').lang = af() ? 'en' : 'af';
   const lo = G < 7 ? 4 : G < 10 ? 7 : 10, gr = $('.gr'); gr.setAttribute('aria-label', w.grade);
   gr.innerHTML = G ? `<span>${w.grade}</span>${[0, 1, 2].map(i => `<button type="button" data-g="${lo + i}" aria-pressed="${G === lo + i}" aria-label="${w.grade} ${lo + i}">${lo + i}</button>`).join('')}<button type="button" class="any" data-g="0">${w.any}</button>` : '';

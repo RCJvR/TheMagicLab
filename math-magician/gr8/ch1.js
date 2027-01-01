@@ -107,7 +107,7 @@ S — Subtraction }</div>
       { type: "mc", text: "Calculate: <span class='math'>5 + 3 × 4</span>", options: ["17", "20", "27", "32"], answer: 0, topic: "BODMAS" },
       { type: "mc", text: "What is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["7", "1", "3", "5"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Calculate: <span class='math'>3 × (4 + 6) − 5 × 2</span>", answer: "20", topic: "BODMAS" },
-      { type: "mc", text: "Which operation is performed first in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Subtraction", "Addition", "Division and multiplication (left to right)", "Multiplication"], answer: 2, topic: "BODMAS" },
+      { type: "mc", text: "Which operation is performed first in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Subtraction", "Addition", "Division", "Multiplication"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Calculate: <span class='math'>100 − 4² + (3 × 5)</span>", answer: "99", topic: "BODMAS" },
       { type: "mc", text: "Insert one pair of brackets into <span class='math'>3 + 4 × 2 − 1</span> so that the result equals 13. Which version is correct?", options: ["3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1", "(3 + 4) × 2 − 1"], answer: 3, topic: "BODMAS" },
     ]
