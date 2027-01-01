@@ -31,8 +31,21 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title">📖 Wortelvorme</div>
             <p>'n <strong>Wortelvorm</strong> is 'n irrasionale worteluitdrukking soos <span class="math">√5</span> of <span class="math">∛7</span>.<br>
             <span class="math">√9 = 3</span> is <em>nie</em> 'n wortelvorm nie — dit vereenvoudig tot 'n rasionale getal.<br>
-            <span class="math">√8 = 2√2</span> — vereenvoudig altyd deur volkome vierkantfaktore uit te trek.</p>
+            <span class="math">√8 = 2√2</span> — vereenvoudig altyd deur volkome vierkantfaktore uit die wortel te haal. Die volgende deel wys hoe.</p>
           </div>
+
+          <div class="def-box">
+            <div class="def-box-title">📖 Vereenvoudig wortelvorme: haal die vierkante uit</div>
+            <p>Die wortel van 'n produk kan in 'n produk van wortels opgedeel word: <span class="math">√(a × b) = √a × √b</span> (a, b ≥ 0).<br>
+            As een van die faktore 'n volkome vierkant is, is sy wortel 'n heelgetal, en dit kan dus buite die wortelteken kom: <span class="math">√(k² × m) = √k² × √m = k√m</span> (k ≥ 0).<br>
+            Soek vir hierdie vierkante: <span class="math">4; 9; 16; 25; 36; 49; 64; 81; 100</span>.<br>
+            Die vierkant self kom nie uit nie; sy <strong>wortel</strong> kom uit. In <span class="math">√(25 × 2)</span> kom die 25 uit as 5, dus is die antwoord <span class="math">5√2</span>, nie <span class="math">25√2</span> nie.</p>
+          </div>
+
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vereenvoudig √48</div><div class="example-step"><span class="step-num">1</span><span>Vind die grootste volkome vierkant wat in 48 indeel: 48 = 16 × 3.</span></div><div class="example-step"><span class="step-num">2</span><span>Deel die wortel op: √48 = √(16 × 3) = √16 × √3.</span></div><div class="example-step"><span class="step-num">3</span><span>Neem die wortel van die vierkant en skryf dit voor: √16 = 4, dus √48 = 4√3.</span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer deur te kwadreer: (4√3)² = 16 × 3 = 48 ✓</span></div><div class="example-step"><span class="step-num">5</span><span>As jy 'n kleiner vierkant gebruik het, hou aan: √48 = √(4 × 12) = 2√12 = 2 × √(4 × 3) = 2 × 2√3 = 4√3.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vereenvoudig √180 met priemfaktore</div><div class="example-step"><span class="step-num">1</span><span>Dit werk goed wanneer jy nie die grootste vierkant kan raaksien nie. Skryf 180 as priemfaktore: 180 = 2 × 2 × 3 × 3 × 5.</span></div><div class="example-step"><span class="step-num">2</span><span>Groepeer gelyke faktore in pare: √180 = √(2² × 3² × 5).</span></div><div class="example-step"><span class="step-num">3</span><span>Elke paar kom uit as een getal: 2² gee 2 en 3² gee 3. Die 5 het nie 'n maat nie, dus bly dit binne.</span></div><div class="example-step"><span class="step-num">4</span><span>Vermenigvuldig die getalle buite: √180 = 2 × 3 × √5 = 6√5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vereenvoudig 5√12</div><div class="example-step"><span class="step-num">1</span><span>Vereenvoudig eers die wortelvorm: √12 = √(4 × 3) = 2√3.</span></div><div class="example-step"><span class="step-num">2</span><span>Die getal wat uitkom, word vermenigvuldig met die getal wat reeds voor staan: 5√12 = 5 × 2√3 = 10√3.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> net produkte kan opgedeel word, nie somme nie. √(9 + 16) = √25 = 5, maar √9 + √16 = 3 + 4 = 7.</span></div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Klassifiseer en vereenvoudig</div>
