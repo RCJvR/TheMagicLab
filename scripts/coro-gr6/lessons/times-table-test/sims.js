@@ -1,0 +1,16 @@
+const { S, W, stage, trial, prog, fig } = CK;
+const m = W('maths', 'wiskunde'), s = W('science', 'wetenskap'), nr = W('number', 'getal'), ga = W('answerGiven', 'gegeweAntwoord'), q = [W('What is your Maths mark?', 'Wat is jou punt vir Wiskunde?'), W('What is your Natural Sciences mark?', 'Wat is jou punt vir Natuurwetenskappe?')], M = W('You are a mathematician', 'Jy is ’n wiskundige'), N = W('You are a scientist', 'Jy is ’n wetenskaplike'), B = W('You are good at both', 'Jy is goed in albei'), R = W('Correct!', 'Reg!'), F = W('Try again!', 'Probeer weer!');
+const get = [S.ask(q[0]), S.set(m, S.ans), S.ask(q[1]), S.set(s, S.ans)], owl = (v, ...c) => stage({ back: 'class', vars: v, sprites: [['o', 'owl', W('Owl', 'Uil'), -60, -40, 140, [[S.flag, ...c]]]] }), run = (r, a, b) => trial(r.project, { secs: 20, type: [String(a), String(b)] }).said.join('|'), dec = S.ie(S.gt(S.v(m), S.v(s)), [S.say(M)], [S.say(N)]), bad = S.ie(S.gt(S.v(s), S.v(m)), [S.say(M)], [S.say(N)]), tie = S.ie(S.eq(S.v(m), S.v(s)), [S.say(B)], [dec]);
+const pick = S.set(nr, S.rnd('0', '12')), ask6 = [S.ask(S.join(S.v(nr), ' x 6 = ?')), S.set(ga, S.ans)], right = S.eq(S.v(ga), ['op_mul', { A: S.v(nr), B: '6' }]), both = S.ie(right, [S.say(R, 1)], [S.say(F, 1)]), T2 = ['co_ifelse', 'op_eq', 'op_mul', 'va_get', 'lo_sayfor'];
+/* Every question with what was said after it. All answers are 36, so only 6 x 6 is right. */
+const quiz = (r, seed) => { const out = []; trial(r.project, { secs: 60, seed, type: Array(14).fill('36') }).log.forEach(x => { if (x.k === 'ask') out.push([parseInt(x.v), []]); else if (x.k === 'say' && out.length) out[out.length - 1][1].push(x.v); }); return out; }, fair = l => l.every(([n, a]) => a.join() === (n === 6 ? R : F)), many = r => [...Array(40).keys()].map(k => quiz(r, k));
+fig({ cmp: () => prog([S.flag, ...get, dec]), mary: () => prog([S.flag, pick, ...ask6, S.iff(right, S.say(R))]), better: () => prog([S.flag, S.rep(12, pick, ...ask6, both)]) });
+CK.labs('b1', T.m1, [
+  { start: owl([m, s], ...get, bad), vars: [m, s], tools: ['va_get', 'op_gt', 'op_lt', 'co_ifelse'], replies: ['80', '60'], check: r => r.ended && run(r, 80, 60) === M && run(r, 50, 70) === N, hint: r => run(r, 80, 60) !== M ? 0 : 1, sol: [[S.flag, ...get, dec]] },
+  { start: owl([m, s], ...get, dec), vars: [m, s], tools: ['va_get', 'op_eq', 'op_gt', 'co_ifelse', 'lo_sayfor'], replies: ['70', '70'], check: r => r.ended && run(r, 80, 60) === M && run(r, 50, 70) === N && run(r, 70, 70) === B, hint: r => run(r, 70, 70) !== B ? 0 : 1, sol: [[S.flag, ...get, tie]] }
+]);
+CK.labs('b2', T.m2, [
+  { start: owl([nr, ga], pick, ...ask6, S.iff(right, S.say(R, 1))), vars: [nr, ga], tools: T2, check: r => { const l = many(r); return r.ended && l.every(x => x.length === 1 && fair(x)) && l.some(x => x[0][0] === 6); }, hint: r => !r.uses('co_ifelse') ? 0 : 1, sol: [[S.flag, pick, ...ask6, both]] },
+  { start: owl([nr, ga], pick, ...ask6, both), vars: [nr, ga], tools: ['co_repeat', ...T2], check: r => { const l = [1, 2, 3].map(k => quiz(r, k)); return r.ended && l.every(x => x.length === 12 && fair(x) && new Set(x.map(y => y[0])).size > 3); }, hint: r => { const x = quiz(r, 1); return x.length !== 12 ? 0 : new Set(x.map(y => y[0])).size < 3 ? 1 : 2; }, sol: [[S.flag, S.rep(12, pick, ...ask6, both)]] }
+]);
+CK.quiz('b3', T.o3, T);

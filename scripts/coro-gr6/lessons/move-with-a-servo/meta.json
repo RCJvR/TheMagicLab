@@ -1,0 +1,4 @@
+{ "slug": "move-with-a-servo", "dir": "robotics", "num": 17, "term": 2, "bodyClass": "third-yellow", "strand": { "en": "Robotics", "af": "Robotika" }
+,
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}

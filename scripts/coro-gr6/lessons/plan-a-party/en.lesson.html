@@ -1,0 +1,44 @@
+    <h2><span class="num">1</span> A party in pieces</h2>
+    <p class="big-idea">Large problems become easy when you <strong>break them up</strong> and ask: what comes <strong>first</strong>, and what can wait?</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Thinking tool</th><th>In your party plan</th></tr>
+      <tr><td>decomposition</td><td>place, guests, food, games, cleaning up</td></tr>
+      <tr><td>abstraction</td><td>the number of guests matters, and not the colour of their shoes</td></tr>
+      <tr><td>patterns</td><td>every party begins with a date, a budget and a list</td></tr>
+      <tr><td>algorithm</td><td>the programme of the day, with times</td></tr>
+    </table></div>
+    <p>A programme for the day could look like this:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Time</th><th>What</th></tr>
+      <tr><td>14:00</td><td>guests arrive</td></tr>
+      <tr><td>14:30</td><td>games outside</td></tr>
+      <tr><td>15:30</td><td>cake and singing</td></tr>
+      <tr><td>16:30</td><td>parents fetch their children</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Plan the party</button>
+
+    <h2><span class="num">2</span> The secret of the house</h2>
+    <p class="big-idea">Count how many lines meet in each corner. The <strong>odd</strong> corners are the beginning and the end.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Corner</th><th>Lines</th></tr>
+      <tr><td>bottom left (-5, -6)</td><td>3: odd</td></tr>
+      <tr><td>bottom right (5, -6)</td><td>3: odd</td></tr>
+      <tr><td>top left (-5, -1)</td><td>4: even</td></tr>
+      <tr><td>top right (5, -1)</td><td>4: even</td></tr>
+      <tr><td>tip of the roof (0, 3)</td><td>2: even</td></tr>
+    </table></div>
+    <p>Every time you pass through a corner, you use two lines: one in, one out. With three lines one is left over. So you have to start or end there. Two odd corners: one start, one end.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Draw the house</button>
+
+    <h2><span class="num">3</span> Drawing with points</h2>
+    <p class="big-idea">A point has two numbers: <strong>(x, y)</strong>. First sideways, then up or down.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="house"></div>
+    <p>With the pen down, each “go to” becomes a line. The same algorithm that you follow with your finger is now a program.</p>
+    <p>And this is how you make a pattern that never ends. Trace the first three rounds on paper before you run it:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="star"></div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Plan for real</h3>
+      <p>Your class wants to have a party at the end of the term with R300. Work in groups. One group plans the food, one the games, one the cleaning up. Which group needs information from another group first? Draw arrows between them.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Draw with code</button>

@@ -1,0 +1,31 @@
+    <h2><span class="num">1</span> Chance in a box</h2>
+    <p class="big-idea">“Pick random” throws the die. The <strong>variable</strong> keeps the throw, so that you can use it more than once.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="die"></div>
+    <p>In Maths a letter often stands for a number that you have to find. In coding a variable is a <strong>box</strong>: you put something in, look inside, and put something else in.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Instruction</th><th>What is in dice?</th></tr>
+      <tr><td>at the beginning</td><td>0</td></tr>
+      <tr><td>set dice to pick random 1 to 6</td><td>for example 4</td></tr>
+      <tr><td>show number dice</td><td>still 4: showing changes nothing</td></tr>
+      <tr><td>press A again</td><td>a new number replaces the 4</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the die</button>
+
+    <h2><span class="num">2</span> Throw once, ask three times</h2>
+    <p>This program is wrong. Every “if” throws again:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="bad"></div>
+    <p>Suppose the first throw is 2: no rock. The second is 3: no paper. The third is 1: no scissors. So nothing appears!</p>
+    <p class="big-idea">If you need the same number <strong>more than once</strong>, put it in a variable first.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="good"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the game</button>
+
+    <h2><span class="num">3</span> Numbers that sound</h2>
+    <p class="big-idea">A pattern can carry a message through a <strong>sound</strong> too: each number has its own note.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="song"></div>
+    <p>A higher number gives a higher note. That is easier to learn than six notes in any order. Good designers choose patterns that people can guess.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Is your die fair?</h3>
+      <p>Throw the electronic die 60 times and make tally marks for each number. About how many times should each number appear? Compare with a real die. Would you still trust a die that gives a 6 thirty times?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Make the die sing</button>

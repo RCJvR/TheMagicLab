@@ -320,6 +320,26 @@ window.ML_ALBUM_CODE = {
     [["Look closely before you believe it.", "Kyk mooi voordat jy dit glo."], ["How do you know that? This question stops false news.", "Hoe weet jy dit? Hierdie vraag stop vals nuus."], ["Misinformation is a mistake, disinformation is a lie.", "Waninligting is ’n fout, disinligting is ’n leuen."]]],
   ["digital/paths-and-secrets", 10, "owl", "Paths and Secret Messages", "Paaie en Geheime Boodskappe", ''.split(' '),
     [["An owl finds its way in the dark. You find your files with a path.", "’n Uil kry sy pad in die donker. Jy kry jou lêers met ’n lêerpad."], ["The part after the dot says what kind of file it is.", "Die deel na die punt sê watter soort lêer dit is."], ["With key 3, A becomes D.", "Met sleutel 3 word A ’n D."]]]
+ ],
+ [
+  ["coding/plan-a-party", 11, "helium-balloon", "Plan a Party", "Beplan ’n Partytjie", ''.split(' '),
+    [["Blow up balloons one day before, not one month before!", "Blaas ballonne een dag voor die tyd op, nie een maand nie!"], ["Odd corners are where a one-line drawing begins and ends.", "By onewe hoeke begin en eindig ’n tekening in een lyn."], ["Break a big plan into small tasks with a date.", "Breek ’n groot plan op in klein take met ’n datum."]]],
+  ["coding/a-variable-remembers", 12, "elephant", "A Variable Remembers", "’n Veranderlike Onthou", ''.split(' '),
+    [["They say an elephant never forgets. A variable forgets its old value straight away.", "Hulle sê ’n olifant vergeet nooit. ’n Veranderlike vergeet sy ou waarde dadelik."], ["Set replaces. Change adds.", "Stel op vervang. Verander tel by."], ["No spaces in the name of a variable.", "Geen spasies in ’n veranderlike se naam nie."]]],
+  ["coding/two-variables", 13, "scales", "Two Variables", "Twee Veranderlikes", ''.split(' '),
+    [["A scale compares two things, just like the less-than block.", "’n Skaal vergelyk twee dinge, net soos die kleiner-as-blok."], ["Put each answer away before you ask again.", "Bêre elke antwoord voordat jy weer vra."], ["A trace table shows every value, line by line.", "’n Volgtabel wys elke waarde, lyn vir lyn."]]],
+  ["coding/times-table-test", 14, "stopwatch", "The Times Table Test", "Die Tafeltoets", ''.split(' '),
+    [["Twelve questions, one loop.", "Twaalf vrae, een lus."], ["If the answer is always the opposite, look at the condition.", "As die antwoord altyd die teenoorgestelde is, kyk na die voorwaarde."], ["Good feedback helps you to learn.", "Goeie terugvoer help jou leer."]]],
+  ["robotics/how-robots-decide", 15, "sheep", "How Robots Decide", "Hoe Robotte Besluit", ''.split(' '),
+    [["A sheep is a lawnmower too, but without a program.", "’n Skaap is ook ’n grassnyer, maar sonder ’n program."], ["Sense, perceive, think, act, and look again.", "Waarneem, herken, dink, doen, en kyk weer."], ["Feedback tells the robot whether it worked.", "Terugvoer sê vir die robot of dit gewerk het."]]],
+  ["robotics/dice-and-games", 16, "solid-shapes", "Dice and Games", "Dobbelstene en Speletjies", ''.split(' '),
+    [["A die is a cube with six equal faces.", "’n Dobbelsteen is ’n kubus met ses gelyke vlakke."], ["Throw once, and keep the throw in a variable.", "Gooi een keer, en hou die gooi in ’n veranderlike."], ["A die that sings can be played by everybody.", "’n Dobbelsteen wat sing, kan deur almal gespeel word."]]],
+  ["robotics/move-with-a-servo", 17, "hippo", "Move with a Servo", "Beweeg met ’n Servo", ''.split(' '),
+    [["A hippo opens its mouth even wider than our monster.", "’n Seekoei maak sy bek nog wyer oop as ons monster."], ["A servo turns to the angle that you ask for.", "’n Servo draai na die hoek wat jy vra."], ["The end effector is the hand of the robot.", "Die eindeffektor is die robot se hand."]]],
+  ["digital/dangers-online", 18, "shark", "Dangers Online", "Gevare Aanlyn", ''.split(' '),
+    [["Most of the sea is wonderful too, and you still look out for sharks.", "Die see is ook meestal wonderlik, en jy kyk tog uit vir haaie."], ["Stop, don’t answer, keep proof, tell somebody.", "Stop, moenie antwoord nie, hou bewyse, vertel vir iemand."], ["Childline is free: 116.", "Childline is gratis: 116."]]],
+  ["digital/connect-the-board", 19, "plug-socket", "Connect the Board", "Verbind die Bord", ''.split(' '),
+    [["The USB cable carries power and data.", "Die USB-kabel dra krag en data."], ["Hardware, software, data and people: one missing, and nothing works.", "Hardeware, sagteware, data en mense: as een kort, werk niks nie."], ["The recycle bin is a safety net, until you empty it.", "Die asblik is ’n veiligheidsnet, totdat jy dit leegmaak."]]]
  ]
 ]
 };

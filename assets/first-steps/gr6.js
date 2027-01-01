@@ -105,4 +105,13 @@
 ["cc:6:robotics/pedestrian-crossing","The Pedestrian Crossing","Die Voetoorgang"],
 ["cc:6:digital/computers-big-and-small","Computers Big and Small","Rekenaars Groot en Klein"],
 ["cc:6:digital/fake-news","Is It Really True?","Is Dit Regtig Waar?"],
-["cc:6:digital/paths-and-secrets","Paths and Secret Messages","Paaie en Geheime Boodskappe"]]]]]];
+["cc:6:digital/paths-and-secrets","Paths and Secret Messages","Paaie en Geheime Boodskappe"]]],
+["Remember and play","Onthou en speel",[["cc:6:coding/plan-a-party","Plan a Party","Beplan ’n Partytjie"],
+["cc:6:coding/a-variable-remembers","A Variable Remembers","’n Veranderlike Onthou"],
+["cc:6:coding/two-variables","Two Variables","Twee Veranderlikes"],
+["cc:6:coding/times-table-test","The Times Table Test","Die Tafeltoets"],
+["cc:6:robotics/how-robots-decide","How Robots Decide","Hoe Robotte Besluit"],
+["cc:6:robotics/dice-and-games","Dice and Games","Dobbelstene en Speletjies"],
+["cc:6:robotics/move-with-a-servo","Move with a Servo","Beweeg met ’n Servo"],
+["cc:6:digital/dangers-online","Dangers Online","Gevare Aanlyn"],
+["cc:6:digital/connect-the-board","Connect the Board","Verbind die Bord"]]]]]];

@@ -82,7 +82,16 @@ window.CC_LESSON_INDEX = {
     "robotics/pedestrian-crossing": "The Pedestrian Crossing",
     "digital/computers-big-and-small": "Computers Big and Small",
     "digital/fake-news": "Is It Really True?",
-    "digital/paths-and-secrets": "Paths and Secret Messages"
+    "digital/paths-and-secrets": "Paths and Secret Messages",
+    "coding/plan-a-party": "Plan a Party",
+    "coding/a-variable-remembers": "A Variable Remembers",
+    "coding/two-variables": "Two Variables",
+    "coding/times-table-test": "The Times Table Test",
+    "robotics/how-robots-decide": "How Robots Decide",
+    "robotics/dice-and-games": "Dice and Games",
+    "robotics/move-with-a-servo": "Move with a Servo",
+    "digital/dangers-online": "Dangers Online",
+    "digital/connect-the-board": "Connect the Board"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

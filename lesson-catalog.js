@@ -457,6 +457,56 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 6, Term 2",
+      "lessons": [
+        {
+          "value": "Plan a Party",
+          "label": "Plan a Party",
+          "ref": "cc:6:coding/plan-a-party"
+        },
+        {
+          "value": "A Variable Remembers",
+          "label": "A Variable Remembers",
+          "ref": "cc:6:coding/a-variable-remembers"
+        },
+        {
+          "value": "Two Variables",
+          "label": "Two Variables",
+          "ref": "cc:6:coding/two-variables"
+        },
+        {
+          "value": "The Times Table Test",
+          "label": "The Times Table Test",
+          "ref": "cc:6:coding/times-table-test"
+        },
+        {
+          "value": "How Robots Decide",
+          "label": "How Robots Decide",
+          "ref": "cc:6:robotics/how-robots-decide"
+        },
+        {
+          "value": "Dice and Games",
+          "label": "Dice and Games",
+          "ref": "cc:6:robotics/dice-and-games"
+        },
+        {
+          "value": "Move with a Servo",
+          "label": "Move with a Servo",
+          "ref": "cc:6:robotics/move-with-a-servo"
+        },
+        {
+          "value": "Dangers Online",
+          "label": "Dangers Online",
+          "ref": "cc:6:digital/dangers-online"
+        },
+        {
+          "value": "Connect the Board",
+          "label": "Connect the Board",
+          "ref": "cc:6:digital/connect-the-board"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {
