@@ -35,11 +35,11 @@
 /* Moving between parts */
 .mlp-ft{position:fixed!important;z-index:30!important;left:var(--w);right:0;bottom:0;height:var(--ft);padding:0 clamp(16px,3.4vw,54px);display:flex;align-items:center;gap:16px;background:var(--pg);color:var(--tx);font:500 17px/1.2 var(--fig)}
 .mlp-ft button{font:700 17px/1.2 var(--fig);border:0;border-radius:0;min-height:50px;padding:0 22px;cursor:pointer;color:var(--tx);background:var(--btn);flex:none}
-.mlp-ft button:hover:not(:disabled){background:var(--btn-h)}.mlp-ft button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){.mlp-ft button:not(.mlp-nx):hover:not(:disabled){background:var(--btn-h)}.mlp-ft :is(.mlp-nx,.mlp-go):hover{filter:brightness(1.1)}}.mlp-ft button:disabled{opacity:.4;cursor:default}
 .mlp-ft :is(button,.mlp-go){touch-action:manipulation}
 /* One width on every page, so that the button never moves away from a finger or a pointer that stays put. */
-.mlp-ft .mlp-nx{margin-left:auto;width:400px;background:var(--c);color:#10130f;max-width:62%;flex:0 1 auto;min-width:0}.mlp-ft .mlp-nx:hover{background:var(--c);filter:brightness(1.1)}.mlp-nx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mlp-ft .mlp-go{margin-left:auto;background:var(--c);color:#10130f;font-weight:700;min-height:50px;display:flex;align-items:center;padding:4px 22px;text-decoration:none}.mlp-ft .mlp-go:hover{filter:brightness(1.1)}.mlp-ft [hidden]{display:none}
+.mlp-ft .mlp-nx{margin-left:auto;width:400px;background:var(--c);color:#10130f;max-width:62%;flex:0 1 auto;min-width:0}.mlp-nx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlp-ft .mlp-go{margin-left:auto;background:var(--c);color:#10130f;font-weight:700;min-height:50px;display:flex;align-items:center;padding:4px 22px;text-decoration:none}.mlp-ft [hidden]{display:none}
 .mlp-mn{position:fixed!important;z-index:260!important;right:14px;top:calc(var(--h) + 2px);width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - var(--h) - 20px);overflow:auto;background:#fbf6ea;color:#10130f;padding:18px 20px 14px;font:500 17px/1.25 var(--fig)}
 .mlp-mn h2{font:900 25px/1 var(--big);margin:14px 0 6px;color:#10130f}.mlp-mn h2:first-child{margin-top:0}
 .mlp-mn :is(a,button){display:flex;align-items:center;width:100%;min-height:42px;padding:6px 0;font:inherit;color:inherit;text-align:left;text-decoration:none;background:none;border:0;cursor:pointer}.mlp-mn :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}

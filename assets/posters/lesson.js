@@ -311,6 +311,28 @@ function deck() {
     .then(d => { if (d && d.decks.some(x => x.lesson === slug)) { cards = '/memory-mirror.html?lesson=' + encodeURIComponent(key); if (parts.length) contents(); } }).catch(() => {});
 }
 
+/* ── Taps ── */
+/* An iPhone first turns a tap into a mouse hover, and sometimes leaves it at that: the button changes colour
+   and the click never comes. So a tap on a lesson's button is acted on when the finger lifts. A swipe, a long
+   press, two fingers, or a page that is still gliding stays with the browser. */
+function taps() {
+  const BUTTON = 'button,a[href],.mc-option,.mc-opt', NOT = '.ml-nb-panel,.sim-outer,[contenteditable],[draggable=true]';
+  let t = null;
+  document.addEventListener('touchstart', e => {
+    const b = e.touches.length === 1 && root.classList.contains('mlp') && e.target.closest && e.target.closest(BUTTON), p = e.touches[0];
+    t = b && !b.closest(NOT) ? { b, x: p.clientX, y: p.clientY, at: e.timeStamp } : null;
+  }, { capture: true, passive: true });
+  document.addEventListener('touchcancel', () => { t = null; }, true);
+  document.addEventListener('touchmove', e => { const p = e.touches[0]; if (t && Math.hypot(p.clientX - t.x, p.clientY - t.y) > 12) t = null; }, { capture: true, passive: true });
+  document.addEventListener('touchend', e => {
+    const was = t; t = null;
+    if (!was || e.defaultPrevented || !e.cancelable || e.timeStamp - was.at > 700 || !was.b.isConnected) return;
+    e.preventDefault(); // no hover and no second click
+    const a = document.activeElement; if (a && a.matches('input,textarea') && !was.b.closest('.mlk')) a.blur(); // closes the keyboard, as a click would
+    was.b.click();
+  }, { passive: false });
+}
+
 /* ── The frame ── */
 function frame() {
   const jump = (e, r) => {
@@ -435,7 +457,7 @@ async function start() {
   if (senior) await Promise.all(POSTERS.map(load));
   if (!$('[data-ml-bar]')) return;
   if (swap || conj) await new Promise(ok => document.readyState === 'complete' ? ok() : addEventListener('load', () => setTimeout(ok), { once: true })); // after the page has opened the linked lesson
-  frame(); deck(); sync(true);
+  frame(); taps(); deck(); sync(true);
   eye.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   if (app) eye.observe(document.getElementById({ maths: 'lessonPanel', codex: 'lessonContent', oracle: 'lessonContent', conj: 'lessonContentInner' }[kind]), { childList: true });
   else { const b = $('.lesson-body') || $('#tab-lesson'); if (b) eye.observe(b, { childList: true }); }
