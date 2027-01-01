@@ -1,0 +1,37 @@
+    <h2><span class="num">1</span> Dividing with a remainder</h2>
+    <p class="big-idea"><strong>mod</strong> is short for modulo. It gives the <strong>remainder</strong> after whole-number division.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Calculation</th><th>How often does it fit?</th><th>mod</th></tr>
+      <tr><td>5 mod 3</td><td>1 time (3)</td><td>2</td></tr>
+      <tr><td>17 mod 5</td><td>3 times (15)</td><td>2</td></tr>
+      <tr><td>20 mod 4</td><td>5 times (20)</td><td>0</td></tr>
+      <tr><td>3 mod 7</td><td>0 times</td><td>3</td></tr>
+    </table></div>
+    <p>Vusi wrote this program so that his little brother can practise. What does the robot say if the number is 23?</p>
+    <div class="stage wide" data-ml-no-theme data-fig="vusi"></div>
+    <p>7 goes into 23 three times, which is 21, and 2 are left over. So it says 23, and then 2.</p>
+
+    <h2><span class="num">2</span> Even, odd and multiples</h2>
+    <p class="big-idea">If <strong>number mod 2 = 0</strong>, the number is <strong>even</strong>. Otherwise it is odd.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="eo"></div>
+    <p>The same trick works for every multiple: if number mod 7 = 0, the number is in the 7 times table.</p>
+    <p><strong>round</strong> gives the nearest whole number: round 2.2 is 2, and round 2.7 is 3.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Build the machine</button>
+
+    <h2><span class="num">3</span> Which comes first?</h2>
+    <p class="big-idea">The order is the same as in Mathematics: <strong>brackets</strong>, then <strong>times and divide</strong>, then <strong>plus and minus</strong>.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>In your Maths book</th><th>In code</th></tr>
+      <tr><td>6 × 7</td><td>6 * 7</td></tr>
+      <tr><td>20 ÷ 4</td><td>20 / 4</td></tr>
+    </table></div>
+    <p>In blocks there are no brackets. The <strong>inner</strong> block is always calculated first:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="inner"></div>
+    <p>The first one says 14, and the second one 20. The same numbers and the same signs, but a different order!</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Calculate like the computer</button>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Remainder race</h3>
+      <p>In pairs: throw two dice and make a number of two digits, such as 46. Both of you calculate the number mod 7. Whoever gets it right first scores as many points as the remainder. The first one with 20 points wins. Which numbers give no points?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Share the sweets</button>

@@ -1,5 +1,5 @@
 [
-{ text: "Noem die vier dele van ’n IKT-stelsel.", opts: ["sleutels, skerm, muis, kabel","hardeware, sagteware, data, mense","invoer, uitvoer, krag, lig","foon, tablet, skootrekenaar, bord"], ans: 1, exp: "Haal een weg, en die stelsel werk nie." },
+{ text: "Noem die vier dele van ’n IKT-stelsel.", opts: ["sleutels, skerm, muis, kabel","hardeware, sagteware, data, mense","toevoer, afvoer, krag, lig","foon, tablet, skootrekenaar, bord"], ans: 1, exp: "Haal een weg, en die stelsel werk nie." },
 { text: "Wat dra die USB-kabel na die bord?", opts: ["net elektrisiteit","net data","elektrisiteit en data","water"], ans: 2, exp: "Twee take in een kabel." },
 { text: "Wat is ’n IDE?", opts: ["’n soort kabel","sagteware waarin jy programme skryf, toets en stuur","’n sensor","die naam van ’n robot"], ans: 1, exp: "Alles is in een venster." },
 { text: "Jy het ’n lêer uitgevee, maar die asblik is nog nie leeggemaak nie. Is dit weg?", opts: ["ja, vir altyd","nee, jy kan dit herstel","ja, na een sekonde","net op Maandae"], ans: 1, exp: "Die asblik is ’n veiligheidsnet." },

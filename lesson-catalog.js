@@ -507,6 +507,56 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 6, Term 3",
+      "lessons": [
+        {
+          "value": "Dance and Patterns",
+          "label": "Dance and Patterns",
+          "ref": "cc:6:coding/dance-and-patterns"
+        },
+        {
+          "value": "Odd or Even?",
+          "label": "Odd or Even?",
+          "ref": "cc:6:coding/odd-or-even"
+        },
+        {
+          "value": "Count with a Variable",
+          "label": "Count with a Variable",
+          "ref": "cc:6:coding/count-with-a-variable"
+        },
+        {
+          "value": "Robots: Good and Bad",
+          "label": "Robots: Good and Bad",
+          "ref": "cc:6:robotics/good-and-bad-of-robots"
+        },
+        {
+          "value": "Heat and Alarm",
+          "label": "Heat and Alarm",
+          "ref": "cc:6:robotics/heat-and-alarm"
+        },
+        {
+          "value": "Clap for Light",
+          "label": "Clap for Light",
+          "ref": "cc:6:robotics/clap-for-light"
+        },
+        {
+          "value": "Your Digital Footprint",
+          "label": "Your Digital Footprint",
+          "ref": "cc:6:digital/digital-footprint"
+        },
+        {
+          "value": "The Smart Plant",
+          "label": "The Smart Plant",
+          "ref": "cc:6:digital/smart-plant"
+        },
+        {
+          "value": "Messages in Patterns",
+          "label": "Messages in Patterns",
+          "ref": "cc:6:digital/messages-in-patterns"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

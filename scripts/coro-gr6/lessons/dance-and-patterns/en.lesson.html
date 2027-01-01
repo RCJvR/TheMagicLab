@@ -1,0 +1,30 @@
+    <h2><span class="num">1</span> A dance is an algorithm</h2>
+    <p class="big-idea">An <strong>algorithm</strong> is a list of steps in the right order that solves a problem. A dance that you write down is one.</p>
+    <p>At two beats per second, one minute has 120 beats. Nobody invents 120 different moves! Dancers repeat:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Part</th><th>Beats</th><th>Moves</th></tr>
+      <tr><td>verse</td><td>32</td><td>repeat 4 times: step right, clap, step left, clap</td></tr>
+      <tr><td>chorus</td><td>16</td><td>repeat 2 times: turn, jump, stamp, stamp</td></tr>
+    </table></div>
+    <p>Say the direction, the side and the number of beats. “Move your arm a bit” can be understood in ten ways. “Right arm straight up, 2 beats” can be understood in one.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Plan the dance</button>
+
+    <h2><span class="num">2</span> Find the piece that repeats</h2>
+    <p class="big-idea">To recognise a <strong>pattern</strong>, look for the <strong>shortest piece</strong> that comes again and again. That piece goes into the loop.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="wall"></div>
+    <p>Put your finger on the red dot and walk along: right, up, right, right, down, right. From then on everything is the same. So: 6 steps in the loop, 3 times. That makes 18 tiles.</p>
+    <p class="formula">number of tiles = steps in the loop × number of repeats</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Match the patterns</button>
+
+    <h2><span class="num">3</span> From card to code</h2>
+    <p class="big-idea">If the card is clear, every line becomes <strong>one block</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="loop"></div>
+    <p>The wall works only if the line comes <strong>back to its starting height</strong> after each piece. Otherwise every piece begins higher than the last one.</p>
+    <p>The same goes for the dance: after each round the dancer stands in the starting place again.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="dance"></div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>One minute on stage</h3>
+      <p>Write your dance in groups of two or three. Swap, and let the other group dance it while you film or watch. Underline every instruction that went wrong, and rewrite it. Dance it for the whole class.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the wall and the dance</button>

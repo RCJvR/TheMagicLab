@@ -69,8 +69,11 @@
   /* a picture on the LED screen of 5 × 5: 25 times 0 or 1, or the name of a picture */
   const leds = (g, w = 130, label) => { const q = (V.ICON[g] || g).replace(/\s/g, ''); return `<svg viewBox="0 0 110 110" width="${w}" height="${w}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><rect width="110" height="110" rx="10" fill="#161b2c"/>${[...q].map((c, i) => `<rect x="${10 + i % 5 * 19}" y="${8 + (i / 5 | 0) * 19.5}" width="14" height="16" rx="4" fill="${c === '1' ? '#ff5a4d' : '#3d3040'}"/>`).join('')}</svg>`; };
   const wrap = h => h.replace(/(^|>)([^<>]+)(?=<|$)/g, (m, a, t) => t.trim() ? `${a}<span>${t.trim()}</span>` : a);
-  const pin = p => ({ 0: W('red (pin 0)', 'rooi (pen 0)'), 1: W('yellow (pin 1)', 'geel (pen 1)'), 2: W('green (pin 2)', 'groen (pen 2)'), 3: W('red (pin 3)', 'rooi (pen 3)'), 4: W('yellow (pin 4)', 'geel (pen 4)'), 5: W('green (pin 5)', 'groen (pen 5)') })[p];
+  const PCOL = { red: W('red', 'rooi'), yellow: W('yellow', 'geel'), green: W('green', 'groen'), blue: W('blue', 'blou') }, PINS = [['0', 'red'], ['1', 'yellow'], ['2', 'green'], ['3', 'red'], ['4', 'yellow'], ['5', 'green']];
+  let wired = PINS;
+  const pin = p => { const l = wired.find(q => q[0] === String(p)); return `${PCOL[l ? l[1] : 'red']} (${W('pin', 'pen')} ${p})`; };
   const prog = (...s) => `<div class="ck-prog">${s.map(x => `<div class="ck-s">${x.map(one).join('')}</div>`).join('')}</div>`;
+  const progAs = (leds, ...s) => { wired = leds; try { return prog(...s); } finally { wired = PINS; } }; // the same, for a board with its own LED colours: [['0', 'blue'], …]
   const fig = own => document.querySelectorAll('[data-fig]').forEach(e => { if (own[e.dataset.fig]) e.innerHTML = own[e.dataset.fig](); });
 
   /* ── the coding stage ── */
@@ -398,5 +401,5 @@
     const root = $(id); root.className = 'ck-box'; root.innerHTML = `<div data-ml-no-theme>${cipherPic(o)}</div><label class="ck-lab"><span>${W('Your message', 'Jou boodskap')}</span><input class="ck-in" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label><div class="s-fb info" aria-live="polite" style="font-size:20px;line-height:1.6;overflow-wrap:anywhere"></div>`;
     const i = root.querySelector('input'), f = root.querySelector('.s-fb'), go = () => { const t = i.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ]/g, '').trim().split(/ +/).filter(Boolean); f.className = 's-fb ' + (t.length ? 'good' : 'info'); f.innerHTML = t.length ? `<b>${W('In code', 'In kode')}:</b> ` + t.map(w => `<span style="display:inline-block;margin-right:1.1em;letter-spacing:.06em">${codeOf(o, w)}</span>`).join(' ') : W('Type a message in the block above.', 'Tik ’n boodskap in die blokkie hierbo.'); }; i.addEventListener('input', go); go();
   }
-  window.CK = { coder, rig, word, put, strip, sums, cards, labs, sorter, quiz, steps, S, shown, cipher, cipherPic, codeOf, latin, flow, lab, stage, board, leds, trial, route, where, squareAt, grid, mid, sq, arrowIn, top, prog, fig, editor, slides, slide, layPic, film, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
+  window.CK = { progAs, coder, rig, word, put, strip, sums, cards, labs, sorter, quiz, steps, S, shown, cipher, cipherPic, codeOf, latin, flow, lab, stage, board, leds, trial, route, where, squareAt, grid, mid, sq, arrowIn, top, prog, fig, editor, slides, slide, layPic, film, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
 })();

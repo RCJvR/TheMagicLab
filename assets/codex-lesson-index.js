@@ -91,7 +91,16 @@ window.CC_LESSON_INDEX = {
     "robotics/dice-and-games": "Dice and Games",
     "robotics/move-with-a-servo": "Move with a Servo",
     "digital/dangers-online": "Dangers Online",
-    "digital/connect-the-board": "Connect the Board"
+    "digital/connect-the-board": "Connect the Board",
+    "coding/dance-and-patterns": "Dance and Patterns",
+    "coding/odd-or-even": "Odd or Even?",
+    "coding/count-with-a-variable": "Count with a Variable",
+    "robotics/good-and-bad-of-robots": "Robots: Good and Bad",
+    "robotics/heat-and-alarm": "Heat and Alarm",
+    "robotics/clap-for-light": "Clap for Light",
+    "digital/digital-footprint": "Your Digital Footprint",
+    "digital/smart-plant": "The Smart Plant",
+    "digital/messages-in-patterns": "Messages in Patterns"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

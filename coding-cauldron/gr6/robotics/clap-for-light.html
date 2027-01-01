@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/assets/theme.js"></script>
+<script src="/assets/album/data.js"></script>
+<script src="/assets/album/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
+<script src="/assets/stickers.js"></script>
+<script defer src="/assets/lesson-toc.js"></script>
+<link rel="stylesheet" href="/assets/lesson-progress.css">
+<script defer src="/assets/lesson-progress.js"></script>
+<link rel="stylesheet" href="/assets/focus-reading.css">
+<script defer src="/assets/focus-reading.js"></script>
+<script src="/assets/sim-fit.js"></script>
+<script src="/assets/explore/gr7-kit.js"></script>
+<script src="/assets/explore/tech7-kit.js"></script>
+<script src="/coding-cauldron/vm.js"></script>
+<script src="/coding-cauldron/blocks.js"></script>
+<script src="/assets/explore/coro-kit.js"></script>
+<script>document.documentElement.style.visibility='hidden';</script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/subjects/coding-cauldron.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clap for Light — Grade 6 Coding & Robotics | Block Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
+<script src="../../../lang-toggle.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    /* Grade 4: the Science Sage lesson shell with bigger type and one colour per mini-lesson (green, blue, yellow, pink). */
+    :root{--bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--text:#e3e8ef;--muted:rgba(226,232,240,0.62);--green:#22c55e;--fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace}
+    html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--fd);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    body{display:flex;flex-direction:column;background-image:none}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.35}
+    body>*{position:relative;z-index:1}
+    nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--border)}
+    .nav-logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:18px;letter-spacing:-0.03em;text-decoration:none;color:#f2f5f9}
+    .nav-back{font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 150ms}
+    .nav-back:hover{background:rgba(255,255,255,.09);color:var(--text)}
+    .nav-strand{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .lesson-header{padding:36px 40px 24px}
+    .lesson-tag{font-size:14px;font-weight:700;color:#86efac;margin-bottom:10px}
+    .lesson-title{font-weight:900;font-size:clamp(36px,6vw,60px);letter-spacing:-0.04em;color:#fff;line-height:1.02;margin-bottom:12px}
+    .lesson-kicker{font-weight:900;font-size:clamp(26px,4vw,38px);letter-spacing:-0.03em;color:#86efac;line-height:1.1;margin-bottom:12px}
+    .lesson-kicker .pop{color:#fde047}
+    .lesson-sub{font-size:19px;color:rgba(226,232,240,.72);max-width:600px;line-height:1.55}
+    .tabs{display:flex;gap:4px;padding:0 40px;border-bottom:1px solid var(--border)}
+    .tab-btn{font-family:var(--fd);font-size:16px;font-weight:800;padding:14px 20px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all 150ms;display:flex;align-items:center;gap:8px}
+    .tab-btn:hover{color:var(--text)}
+    .tab-btn.active{color:#22c55e;border-bottom-color:#22c55e}
+    .tab-panel{display:none;padding:32px 40px 56px}
+    .tab-panel.active{display:block}
+
+    /* Lesson */
+    .lesson-body{max-width:820px}
+    .lesson-body h2{font-weight:900;font-size:clamp(26px,3.6vw,34px);letter-spacing:-0.03em;color:#fff;margin:48px 0 14px;line-height:1.1;display:flex;align-items:center;gap:12px}
+    .lesson-body h2:first-child{margin-top:0}
+    .lesson-body h2 .num{font-family:var(--fm);font-size:15px;font-weight:600;color:var(--c);border:1px solid var(--c-line);background:var(--c-bg);border-radius:8px;padding:2px 9px;letter-spacing:0}
+    .lesson-body p{font-size:19px;line-height:1.65;color:rgba(220,228,245,.82);margin-bottom:14px}
+    .lesson-body ul,.lesson-body ol{margin:0 0 14px 24px;color:rgba(220,228,245,.80);font-size:19px;line-height:1.65}
+    .c-green{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .c-blue{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .c-yellow{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .c-pink{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    /* lesson sections stay flat (h2 as direct children, which the preview wall, TOC and focus reading rely on); colour follows the h2 */
+    .lesson-body>*{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .lesson-body>h2:nth-of-type(2),.lesson-body>h2:nth-of-type(2)~*{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .lesson-body.third-yellow>h2:nth-of-type(3),.lesson-body.third-yellow>h2:nth-of-type(3)~*{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .lesson-body.third-pink>h2:nth-of-type(3),.lesson-body.third-pink>h2:nth-of-type(3)~*{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    .big-idea{font-size:clamp(21px,2.6vw,25px);font-weight:700;line-height:1.4;color:#f2f5f9;background:var(--c-bg);border:1px solid var(--c-line);border-radius:16px;padding:18px 22px;margin:4px 0 18px}
+    .big-idea strong{color:var(--c-soft)}
+    .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+    .fact{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+    .fact .ic{flex:0 0 42px;height:42px;border-radius:12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c);display:flex;align-items:center;justify-content:center}
+    .fact b{display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.25}
+    .fact span{font-size:16px;color:rgba(220,228,245,.72);line-height:1.45}
+    .try-box{background:var(--surface);border:1px dashed var(--c-line);border-radius:16px;padding:18px 22px;margin:6px 0 10px}
+    .try-tag{display:inline-block;font-size:13px;font-weight:800;color:var(--c-soft);background:var(--c-bg);border:1px solid var(--c-line);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+    .try-box h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
+    .try-box p,.try-box li{font-size:18px}
+    .to-sim{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--fd);font-size:16px;font-weight:800;color:var(--c-soft);background:none;border:none;cursor:pointer;padding:6px 0}
+    .to-sim:hover{text-decoration:underline}
+    .compare-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
+    .compare-table th{font-size:14px;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+    .compare-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(220,228,245,.82)}
+    .compare-table td:first-child{color:#fff;font-weight:700}
+    .table-wrap{overflow-x:auto}
+
+    /* Explore */
+    .explore-intro{font-size:18px;line-height:1.6;color:rgba(226,232,240,.75);margin-bottom:22px;max-width:68ch}
+    .sim{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:18px;padding:22px;margin-bottom:28px;display:flex;flex-direction:column;gap:16px}
+    .sim-head{display:flex;flex-direction:column;gap:4px}
+    .sim-head h2:has(.sim-stk){display:flex;align-items:center;gap:12px}.sim-head h2 .sim-stk{width:52px;height:52px;flex:none;margin:-6px 0}@media(max-width:600px){.sim-head h2 .sim-stk{width:42px;height:42px}}
+    .sim-tag{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--c-soft)}
+    .sim h2{font-weight:900;font-size:clamp(24px,3.2vw,30px);letter-spacing:-0.03em;color:#fff;line-height:1.1}
+    .sim .how{font-size:18px;color:rgba(226,232,240,.72);line-height:1.5}
+    .ml-predict{padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid var(--c);font-size:17px;line-height:1.55;color:#e3e8ef}
+    .ml-predict strong{color:#f2f5f9}
+    .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+    .stage{background:#0d1016;border:1px solid var(--border);border-radius:14px;padding:10px}
+    .stage svg{width:100%;max-width:380px;display:block;margin:0 auto}
+    .stage.wide svg{max-width:520px}
+    .controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .ctl-l{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+    .seg,.chips{display:flex;flex-wrap:wrap;gap:8px}
+    .seg button,.chips button,.pick button,.opt-btn{font-family:var(--fd);font-weight:800;font-size:16px;color:rgba(226,232,240,.85);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 14px;cursor:pointer;transition:all 140ms}
+    .seg button:hover,.chips button:hover,.pick button:hover{background:rgba(255,255,255,.08)}
+    .seg button[aria-pressed="true"],.chips button[aria-pressed="true"],.pick button[aria-pressed="true"]{background:var(--c-bg);border-color:var(--c);color:var(--c-soft)}
+    .btn{font-family:var(--fd);font-weight:800;font-size:17px;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--c-bg);border:1px solid var(--c);color:var(--c-soft);transition:all 140ms;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{filter:brightness(1.25)}
+    .btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:rgba(226,232,240,.85)}
+    .btn:disabled{opacity:.45;cursor:default;filter:none}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .bubble{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-height:56px;font-size:18px;line-height:1.55;color:rgba(226,232,240,.88)}
+    .bubble b{color:#fff}
+    .verdict{font-weight:900;font-size:clamp(20px,2.6vw,24px);border-radius:14px;padding:12px 18px;text-align:center;line-height:1.35}
+    .verdict.alive{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac}
+    .verdict.not{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fda4af}
+    .score{font-family:var(--fm);font-weight:600;font-size:16px;color:var(--c-soft);font-variant-numeric:tabular-nums}
+    .day{font-family:var(--fm);font-weight:600;font-size:36px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+    .diary{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:17px;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;color:rgba(226,232,240,.82)}
+    .diary b{color:#fff}
+    .slider{width:100%;accent-color:var(--c);height:28px}
+    .pop-in{animation:popin .35s ease-out}
+    @keyframes popin{0%{transform:scale(.88)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+    @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+    .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+    .pick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center;line-height:1.2}
+    .pick .e{font-size:38px;line-height:1.15;min-height:46px;display:flex;align-items:center}
+    .pick .e .ml-stk{width:46px;height:46px}
+    .progress{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+    .progress i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+    .sortcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+    .sortcard .e{font-size:84px;line-height:1}
+    .sortcard .e .ml-stk{width:110px;height:110px}
+    .sortcard .n{font-weight:900;font-size:28px;color:#fff;letter-spacing:-0.02em;text-align:center}
+    .bins{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .bins.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bin{font-family:var(--fd);font-weight:900;font-size:20px;line-height:1.1;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);color:#e3e8ef}
+    .bin small{font-size:13px;font-weight:600;opacity:.95}
+    .bin.k-green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.45);color:#86efac}
+    .bin.k-blue{background:rgba(59,130,246,.10);border-color:rgba(59,130,246,.45);color:#93c5fd}
+    .bin.k-yellow{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.45);color:#fde047}
+    .bin.k-pink{background:rgba(236,72,153,.10);border-color:rgba(236,72,153,.45);color:#f9a8d4}
+    .bin:disabled{opacity:.45;cursor:default}
+    .bin.right{outline:3px solid #4ade80;opacity:1}
+    .bin.wrong{outline:3px solid #fb7185;opacity:1}
+    @media(max-width:900px){.bin{font-size:16px;overflow-wrap:anywhere;hyphens:auto}}
+    .s-fb{border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.5}
+    .s-fb.good{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.3);color:#bbf7d0}
+    .s-fb.bad{background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.3);color:#fecdd3}
+    .s-fb.info{background:rgba(255,255,255,.04);border:1px solid var(--border);color:rgba(226,232,240,.9)}
+    .end-card{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:26px}
+    .readouts{gap:22px}
+    .tagline{display:inline-block;font-family:var(--fm);font-size:14px;font-weight:600;border-radius:99px;padding:3px 12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-soft)}
+    .graph svg{width:100%;max-width:520px;display:block;margin:0 auto}
+
+    /* Practice */
+    .practice-wrap{max-width:720px}
+    .q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+    .q-num{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:8px}
+    .q-text{font-size:21px;font-weight:700;line-height:1.45;color:#f2f5f9;margin-bottom:16px}
+    .mc-options{display:flex;flex-direction:column;gap:8px}
+    .mc-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:700;color:rgba(210,218,245,.85);transition:all 140ms;text-align:left;width:100%}
+    .mc-opt:hover:not(:disabled){background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.28);color:var(--text)}
+    .mc-opt.correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#86efac}
+    .mc-opt.wrong{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.30);color:#fca5a5}
+    .mc-opt:disabled{cursor:default}
+    .opt-letter{font-family:var(--fm);font-size:12px;font-weight:700;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
+    .feedback{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:17px;line-height:1.6;display:none}
+    .feedback.show{display:block}
+    .feedback.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .feedback.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);color:#fca5a5}
+    .score-banner{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:none}
+    .score-banner.show{display:flex;align-items:center;gap:16px}
+    .score-big{font-weight:900;font-size:44px;letter-spacing:-0.04em;color:#22c55e}
+    .stars{color:#fde047;display:flex;gap:4px}
+
+    /* Workbook */
+    .wb-wrap{max-width:760px}
+    .wb-intro{font-size:17px;color:rgba(226,232,240,.72);margin-bottom:24px;padding:12px 16px;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+    .wb-q{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+    .wb-qnum{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:6px}
+    .wb-qtext{font-size:18px;color:rgba(210,218,245,.86);line-height:1.7}
+    .wb-qtext ul,.wb-qtext ol{margin:6px 0 0 22px}
+    .print-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.25);color:#86efac;font-family:var(--fd);font-weight:800;font-size:15px;cursor:pointer;transition:all 150ms;margin-bottom:20px}
+    .print-btn:hover{background:rgba(34,197,94,.18)}
+    @media print{nav,.tabs,.print-btn,.sim{display:none!important}.tab-panel{display:block!important}}
+
+    @media(min-width:1100px){
+      .lesson-body{margin:0 auto}
+      .practice-wrap{max-width:780px;margin:0 auto}
+      .wb-wrap{max-width:820px;margin:0 auto}
+      .explore-wrap{max-width:1180px;margin-inline:auto}
+    }
+    @media(max-width:760px){.lab{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      nav{padding:12px 16px}
+      .lesson-header{padding:20px 16px 16px}
+      .tabs{padding:0 8px;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab-btn{padding:12px 12px;font-size:15px;white-space:nowrap;flex-shrink:0}
+      .tab-panel{padding:20px 16px 40px}
+      .lesson-body,.practice-wrap,.wb-wrap{max-width:100%}
+      .sim{padding:16px}
+    }
+    .ml-skip{position:absolute;left:12px;top:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:#f5f7fa;color:#08090b;font:600 14px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-250%);transition:transform .15s}.ml-skip:focus{transform:translateY(0)}
+    /* Grade 5 additions */
+
+  </style>
+<script defer src="../../../auth.js"></script>
+<script>window.MLLessonPreview = true;</script>
+<script defer src="../../../require-auth.js"></script>
+<script defer src="../../../progress.js"></script>
+<script defer src="../../../lesson-progress-observer.js"></script>
+<style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-explore select{min-height:44px}#tab-explore input[type=range]{min-height:32px}}</style>
+</head>
+<body>
+  <a class="ml-skip" href="#ml-main">Skip to content</a>
+<nav data-ml-bar="coding-cauldron" data-ml-home="/coding-cauldron/index.html">
+  <a href="../../index.html" class="nav-logo" data-ml-brand><i data-lucide="blocks" style="width:18px;height:18px;flex-shrink:0"></i> Block Coding</a>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="nav-strand">Robotics</span>
+    <span id="mlLangToggle"></span>
+    <a href="../../index.html" class="nav-back"><i data-lucide="arrow-left" style="width:13px;height:13px"></i> Back</a>
+  </div>
+</nav>
+  <div id="ml-main" tabindex="-1"></div>
+
+<div class="lesson-header">
+  <div class="lesson-tag">Grade 6 · Robotics · Term 3 · Lesson 25</div>
+  <h1 class="lesson-title">Clap for Light</h1>
+  <p class="lesson-kicker">Hands in the air, <span class="pop">lights on</span></p>
+  <p class="lesson-sub">Build a light pole that listens, find out how your pet feels, and get a traffic light back into its right order.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('lesson',this)"><i data-lucide="book-open" style="width:16px;height:16px"></i> Lesson</button>
+  <button class="tab-btn" onclick="switchTab('explore',this)"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Explore</button>
+  <button class="tab-btn" onclick="switchTab('practice',this)"><i data-lucide="check-circle" style="width:16px;height:16px"></i> Practice</button>
+  <button class="tab-btn" onclick="switchTab('workbook',this)"><i data-lucide="pencil" style="width:16px;height:16px"></i> Workbook</button>
+</div>
+
+<!-- LESSON -->
+<div class="tab-panel active" id="tab-lesson">
+  <div class="lesson-body third-yellow">
+    <h2><span class="num">1</span> Choose the limit</h2>
+    <p class="big-idea">The <strong>limit</strong> decides when something happens. Test it: too low, and a whisper switches on the light. Too high, and nobody can clap loudly enough.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Sound</th><th>Level (about)</th><th>Above 150?</th></tr>
+      <tr><td>silence</td><td>20</td><td>no</td></tr>
+      <tr><td>talking</td><td>90</td><td>no</td></tr>
+      <tr><td>clap nearby</td><td>230</td><td>yes</td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="clap"></div>
+    <p>You need: an LED, two wires with clips, a board, a battery pack and two ice-cream sticks for the pole. The long leg of the LED goes to pin 1, and the short one to GND.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the light pole</button>
+
+    <h2><span class="num">2</span> One number, many meanings</h2>
+    <p class="big-idea">A <strong>number</strong> can stand for anything, as long as you decide beforehand what it means.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Number</th><th>Mood</th><th>Picture</th></tr>
+      <tr><td>0</td><td>hungry</td><td>sad</td></tr>
+      <tr><td>1</td><td>happy</td><td>happy</td></tr>
+      <tr><td>2</td><td>tired</td><td>asleep</td></tr>
+      <tr><td>3</td><td>wants to play</td><td>music</td></tr>
+      <tr><td>4</td><td>scared</td><td>surprised</td></tr>
+      <tr><td>5</td><td>loves you</td><td>heart</td></tr>
+    </table></div>
+    <p>Here is the beginning of the program:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="mood"></div>
+    <p>How do you see how a real pet feels? Look at its ears, its tail and its appetite. No random number knows that.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Complete the detector</button>
+
+    <h2><span class="num">3</span> Order can save lives</h2>
+    <p class="big-idea">In a <strong>sequence</strong> every block may be right, and the program still wrong, because the <strong>order</strong> is wrong.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="tl"></div>
+    <p>Count the seconds: 3 + 1 + 3 = 7. So a round takes 7 seconds.</p>
+    <p>Each light is a piece of three blocks: on, wait, off. If you forget the “off”, two lights burn at the same time.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Build it!</h3>
+      <p>Choose one of the three projects and build it with a real board and cardboard. Divide the roles: one plans, one wires, one codes and one tests. Write in your project book what went wrong first, and how you repaired it.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the traffic light</button>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="tab-panel" id="tab-explore">
+  <div class="explore-wrap">
+    <p class="explore-intro" data-t="intro"></p>
+    <div class="sim c-green" id="sim-1">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="b1"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-2">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div id="b2"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-3">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div id="b3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE -->
+<div class="tab-panel" id="tab-practice">
+  <div class="practice-wrap">
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-big" id="scoreNum">0/6</div>
+      <div><div class="stars" id="scoreStars"></div><div style="font-weight:800;font-size:19px;color:#fff" id="scoreMsg"></div><div style="font-size:15px;color:var(--muted);margin-top:4px">Go back to the Explore tab to play the sims again.</div></div>
+    </div>
+    <div id="questions"></div>
+  </div>
+</div>
+
+<!-- WORKBOOK -->
+<div class="tab-panel" id="tab-workbook">
+  <div class="wb-wrap">
+    <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
+    <div class="wb-intro">Answer in your exercise book. Draw pictures where it asks you to.</div>
+    <div class="wb-q"><div class="wb-qnum">Question 1 · (5 marks)</div><div class="wb-qtext">Write a program for a lamp that goes on if it is dark (light level below 60) and somebody claps. Use “and”. (4) Name both inputs. (1)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 2 · (5 marks)</div><div class="wb-qtext">Make a table for your own detector with the numbers 0 to 4, such as “What shall we eat?” (3) Write the “pick random” block and one of the ifs. (2)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 3 · (5 marks)</div><div class="wb-qtext">Write the program for a traffic light with green 5 seconds, amber 2 and red 5. (4) How long does one round take? (1)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 4 · (5 marks)</div><div class="wb-qtext">Draw your light pole with the board, the LED and the wires. (3) Write two tests that you will do before you show it to others. (2)</div></div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(!btn) btn=document.querySelector(`.tab-btn[onclick*="'${id}'"]`);
+  if(btn) btn.classList.add('active');
+}
+function goSim(id){ switchTab('explore'); const el=document.getElementById(id); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+
+/* ─── Sims ─── */
+const T = {
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three projects for your board: a lamp, a mood detector and a traffic light.",
+s1tag: "Explore 1 · Code",
+s1title: "The Light Pole that Listens",
+s1how: "The board has a microphone. Silence is about 20, and a clap goes far above 150.",
+s1predict: "<strong>Think first:</strong> Which number do you choose as the limit, and why not 25? <strong>Then code the lamp.</strong>",
+s2tag: "Explore 2 · Complete",
+s2title: "The Pet Mood Detector",
+s2how: "Hold the board near your pet and shake it. It chooses a mood by chance. It’s a game: a real sensor for moods doesn’t exist!",
+s2predict: "<strong>Think first:</strong> There are six moods, with the numbers 0 to 5. Which ones are missing? <strong>Then complete the program.</strong>",
+s3tag: "Explore 3 · Debug",
+s3title: "Traffic Chaos",
+s3how: "Green is at pin 0, red at pin 1 and amber at pin 2. But this traffic light jumps from green straight to red!",
+s3predict: "<strong>Think first:</strong> In which order do our traffic lights change? <strong>Then put the blocks in the right order.</strong>",
+m1: [{"goal":"<b>Forever</b>: <b>if</b> the <b>sound level</b> is <b>greater than 150</b>, show <b>yes</b>, switch on the LED at <b>pin 1</b>, and play the note <b>G</b>.","tip":"When the board switches on: forever, if sound level > 150, then the picture, the LED and the note.","win":"Clap! And there was light.","h":["After a clap the LED at pin 1 must go on and stay on.","After a clap there must also be the picture yes and the note G.","If it is quiet, or only a whisper, nothing may happen."]},{"goal":"Now it needs a way out. <b>Button B</b>: show <b>no</b> and switch the LED <b>off</b>.","tip":"A second program beside the first one: when button B is pressed, picture no, LED pin 1 off.","win":"On with a clap, and off with a button.","h":["Button B must switch the LED off and show no.","The clap must still work."]}],
+m2: [{"goal":"Add: at <b>4</b> the pet is scared (<b>surprised</b>), and at <b>5</b> it loves you (<b>heart</b>). Choose from <b>0 to 5</b>.","tip":"Change “pick random 0 to 3” to “0 to 5”, and add two ifs at the bottom.","win":"Six moods, one variable. What does your cat say?","h":["The moods 4 and 5 must also be chosen sometimes. Look at “pick random”.","At 4 show surprised, and at 5 heart.","Every shake must give exactly one picture, and 0 to 3 must stay as they were."]}],
+m3: [{"goal":"The order must be <b>green for 3 seconds</b>, <b>amber for 1</b>, <b>red for 3</b>, and then green again. Only one light at a time.","tip":"Drag the amber piece (pin 2 on, wait 1, pin 2 off) up between green and red.","win":"Green, amber, red, green. Everybody gets home safely.","h":["After green comes amber (pin 2), and only then red (pin 1).","Only one light may be on at a time. Is every one switched off after its wait?","Green and red stay on for 3 seconds, and amber for 1."]}]
+};
+document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
+document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+document.querySelectorAll('#tab-explore .sim[data-stk]').forEach(el => { const h = el.querySelector('.sim-head h2'); if (h) h.insertAdjacentHTML('afterbegin', MLSticker.img(el.dataset.stk).replace('class="ml-stk"', 'class="ml-stk sim-stk"')); });
+const STK = e => MLSticker.img(e);
+const SVGE = (x, y, e, s) => MLSticker.svg(x, y, e, s) || `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+const segOn = (el, cb) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v);
+}));
+{ // (own scope: names here must not clash with the site scripts)
+const { S, W, board, trial, shown, prog, fig } = CK;
+const M = W('mood', 'bui'), MO = ['sad', 'happy', 'asleep', 'music', 'surprised', 'heart'], G = '0', R = '1', A = '2', bd = (...code) => board({ matrix: true, leds: [['1', 'yellow']], sense: { sound: 20 }, code }), on = [S.icon('yes'), S.led('1', 1), S.note('G')], clap = [S.on, S.fe(S.iff(S.gt(S.sound, '150'), ...on))], offB = [S.btn('B'), S.icon('no'), S.led('1', 0)];
+const hear = (r, n, ev = []) => { const t = trial(r.project, { secs: 5, events: [[1, 'sense', 'sound', n], [1.3, 'sense', 'sound', 20], ...ev] }); return { on: !!t.vm.pins['1'], pics: shown(t), g: t.log.some(x => x.k === 'tone' && x.v === 'G') }; }, good = q => q.on && q.g && q.pics.pop() === 'yes', still = q => !q.on && !q.g && !q.pics.length;
+const pet = (k, n) => [S.shake, S.set(M, S.rnd('0', String(n))), ...MO.slice(0, k).map((m, i) => S.iff(S.eq(S.v(M), String(i)), S.icon(m)))], shakes = r => Array.from({ length: 60 }, (_, i) => { const t = trial(r.project, { secs: 3, seed: i + 1, events: [[.2, 'button', 'shake']] }), v = t.log.filter(x => x.k === 'var').pop(); return [v ? +v.v : -1, shown(t)]; });
+const L = (p, n) => [S.led(p, 1), S.wait(n), S.led(p, 0)], tl = (...l) => [S.on, S.fe(...l.flat())], ok3 = tl(L(G, 3), L(A, 1), L(R, 3)), lights = r => { const t = trial(r.project, { secs: 15 }), o = new Set(), out = []; let two = false; t.log.filter(x => x.k === 'led').forEach(x => { if (x.on) { o.add(x.p); out.push([x.p, x.t, 0]); } else { o.delete(x.p); const q = out.filter(y => y[0] === x.p).pop(); if (q && !q[2]) q[2] = x.t - q[1]; } if (o.size > 1) two = true; }); return { two, order: out.map(x => x[0]).join(''), time: out.slice(0, 4).every(x => Math.abs(x[2] - (x[0] === A ? 1 : 3)) < .15) }; };
+fig({ clap: () => prog(clap, offB), mood: () => prog(pet(3, 5)), tl: () => CK.progAs([[G, 'green'], [R, 'red'], [A, 'yellow']], ok3) });
+CK.labs('b1', T.m1, [
+  { start: bd([S.on]), tools: ['co_forever', 'co_if', 'op_gt', 'bd_sound', 'bd_icon', 'bd_led', 'bd_note'], check: r => r.vm.t > .5 && r.uses('bd_sound') > 0 && good(hear(r, 230)) && still(hear(r, 140)), hint: r => !hear(r, 230).on ? 0 : !good(hear(r, 230)) ? 1 : 2, sol: [clap] },
+  { start: bd(clap), tools: ['bd_button', 'bd_icon', 'bd_led'], buttons: ['B'], check: r => { const q = hear(r, 230, [[3, 'button', 'B']]); return r.log.some(x => x.k === 'button') && good(hear(r, 230)) && !q.on && q.pics.pop() === 'no'; }, hint: r => { const q = hear(r, 230, [[3, 'button', 'B']]); return q.on || q.pics.pop() !== 'no' ? 0 : 1; }, sol: [clap, offB] }
+]);
+CK.labs('b2', T.m2, [{ start: board({ matrix: true, vars: [M], code: [pet(4, 3)] }), vars: [M], tools: ['co_if', 'op_eq', 'va_get', 'op_rnd', 'bd_icon'], buttons: ['shake'], check: r => { const l = shakes(r); return r.log.some(x => x.k === 'button') && l.every(([v, p]) => p.length === 1 && p[0] === MO[v]) && new Set(l.map(x => x[0])).size === 6; }, hint: r => { const l = shakes(r), has = n => l.some(x => x[0] === n); return !has(4) || !has(5) ? 0 : l.some(([v, p]) => v > 3 && p.join() !== MO[v]) ? 1 : 2; }, sol: [pet(6, 5)] }]);
+CK.labs('b3', T.m3, [{ start: board({ matrix: false, leds: [[G, 'green'], [R, 'red'], [A, 'yellow']], code: [tl(L(G, 3), L(R, 3), L(A, 1))] }), tools: ['bd_led', 'co_wait', 'co_forever'], check: r => { const q = lights(r); return r.vm.t > 1 && !r.ended && !q.two && q.order.startsWith(G + A + R + G) && q.time; }, hint: r => { const q = lights(r); return !q.order.startsWith(G + A + R) ? 0 : q.two ? 1 : 2; }, sol: [ok3] }]);
+}
+
+/* ─── Practice ─── */
+const QUESTIONS=[
+{ text: "You choose 25 as the limit for the clap lamp. What goes wrong?", opts: ["the lamp never goes on","the lamp goes on with every small sound","the board gets hot","nothing"], ans: 1, exp: "Even talking is louder than 25." },
+{ text: "Which part is the input of the clap lamp?", opts: ["the LED","the battery","the microphone","the pole"], ans: 2, exp: "It listens for the clap." },
+{ text: "How many different numbers does “pick random 0 to 5” give?", opts: ["5","6","4","7"], ans: 1, exp: "0, 1, 2, 3, 4 and 5." },
+{ text: "What is the order of a South African traffic light?", opts: ["green, red, amber","red, amber, green","green, amber, red, green","amber, green, red"], ans: 2, exp: "Amber warns you that red is coming." },
+{ text: "Green and amber burn at the same time. What was probably forgotten?", opts: ["the board","the block that switches green off","the loop","the colour red"], ans: 1, exp: "On, wait, off." },
+{ text: "Does the mood detector really measure the mood of your cat?", opts: ["yes, with a sensor","no, it chooses by chance","only if the cat purrs","yes, at night"], ans: 1, exp: "It’s a game with a random number." }
+];
+let score=0, answered=new Array(QUESTIONS.length).fill(false);
+function buildPractice(){
+  document.getElementById('questions').innerHTML=QUESTIONS.map((q,qi)=>`
+    <div class="q-card" id="qcard${qi}">
+      <div class="q-num">Question ${qi+1} of ${QUESTIONS.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="mc-options">
+        ${q.opts.map((o,oi)=>`<button class="mc-opt" id="opt${qi}_${oi}" onclick="answer(${qi},${oi})"><span class="opt-letter">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb${qi}"></div>
+    </div>`).join('');
+}
+function answer(qi, oi){
+  if(answered[qi]) return; answered[qi]=true;
+  const q=QUESTIONS[qi];
+  document.querySelectorAll(`#qcard${qi} .mc-opt`).forEach(o=>o.disabled=true);
+  document.querySelector(`#opt${qi}_${q.ans}`).classList.add('correct');
+  const fb=document.getElementById('fb'+qi);
+  if(oi===q.ans){ score++; fb.className='feedback ok show'; fb.innerHTML='✓ Correct! '+q.exp; }
+  else { document.querySelector(`#opt${qi}_${oi}`).classList.add('wrong'); fb.className='feedback bad show'; fb.innerHTML='✗ Not quite. '+q.exp; }
+  if(answered.every(Boolean)){
+    const banner=document.getElementById('scoreBanner'); banner.classList.add('show');
+    document.getElementById('scoreNum').textContent=`${score}/${QUESTIONS.length}`;
+    const stars=score===QUESTIONS.length?3:score>=4?2:1;
+    document.getElementById('scoreStars').innerHTML=Array.from({length:stars},()=>'<i data-lucide="star" style="width:22px;height:22px;fill:currentColor"></i>').join('');
+    lucide.createIcons();
+    document.getElementById('scoreMsg').textContent=score===QUESTIONS.length?'Perfect score! Super coder!':score>=4?'Well done!':'Good try! Read the lesson again and have another go.';
+    banner.scrollIntoView({behavior:'smooth'});
+  }
+}
+buildPractice();
+</script>
+<script>lucide.createIcons()</script>
+  <script>
+(function(){
+  if (!window.MLLang) return;
+  var isAf = /\.af\.html$/.test(location.pathname);
+  MLLang.setLang(isAf ? 'af' : 'en');
+  MLLang.mount('mlLangToggle', {
+    onChange: function(next){
+      var target = next === 'af'
+        ? location.pathname.replace(/\.html$/, '.af.html')
+        : location.pathname.replace(/\.af\.html$/, '.html');
+      location.href = target;
+    }
+  });
+})();
+</script>
+  <script src="/contact-button.js" defer></script>
+<script src="/assets/ml-bar.js" defer></script>
+<script>
+(function () {
+  function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+})();
+</script>
+<script defer src="/assets/section-checks.js"></script>
+<link rel="stylesheet" href="/assets/section-checks.css">
+</body>
+</html>

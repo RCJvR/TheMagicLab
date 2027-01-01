@@ -1,0 +1,19 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: a thermometer that warns, an alarm with a motion sensor, and a wiring inspection.",
+s1tag: "Explore 1 · Code",
+s1title: "The Classroom Thermometer",
+s1how: "There is a temperature sensor inside the board. Drag the slider to make it warmer or colder.",
+s1predict: "<strong>Think first:</strong> How often must a thermometer measure? <strong>Then code it.</strong>",
+s2tag: "Explore 2 · Code",
+s2title: "Who’s at the Biscuits?",
+s2how: "A motion sensor at the biscuit tin notices when a warm body moves. Press “Somebody moves” to test it.",
+s2predict: "<strong>Think first:</strong> Should the alarm stop as soon as the thief stands still? <strong>Then code the alarm.</strong>",
+s3tag: "Explore 3 · Inspect",
+s3title: "Check the Wires First",
+s3how: "A wrong wire can damage a sensor. Engineers check every connection before the power comes on.",
+s3predict: "<strong>Think first:</strong> What do the letters GND and VCC mean? <strong>Then inspect four boards.</strong>",
+m1: [{"goal":"<b>Forever</b>: <b>show</b> the <b>temperature</b>, and <b>wait 1 second</b>.","tip":"In a “forever” loop: show number temperature, then wait 1.","win":"Real measurements, every second.","h":["The number on the screen must be the temperature from the sensor.","If the temperature changes, the screen must change too. Use a forever loop."]},{"goal":"Now a warning: <b>if</b> the temperature is <b>greater than 25</b>, the red LED at <b>pin 0</b> goes <b>on</b> and a <b>sad</b> face appears. <b>Otherwise</b> the LED is <b>off</b> and the face is <b>happy</b>.","tip":"Use “if … then … else” in the loop, instead of the number. Each part has an LED block and a picture block.","win":"Too hot? Open the window!","h":["At 30 degrees the LED must be on, with a sad face.","At 20 degrees the LED must be off, with a happy face.","Exactly 25 isn’t too hot yet: use “greater than”."]}],
+m2: [{"goal":"<b>If somebody moves</b>: show <b>angry</b> and play the note <b>C</b>. <b>Otherwise</b> show <b>happy</b>. Check this <b>forever</b>.","tip":"In forever: if (somebody moves) then picture angry and note C, else picture happy.","win":"Caught with a hand in the tin!","h":["If somebody moves, the angry face and the note C must come.","If nobody moves, the face is happy and it is quiet."]},{"goal":"A real alarm <b>goes on</b>, even if the thief stands still. When somebody moves, set <b>alarm</b> to <b>1</b>. While <b>alarm = 1</b> there is the angry face and the note. <b>Button B</b> sets alarm to <b>0</b>.","tip":"In forever: first “if somebody moves, set alarm to 1”. Then use alarm = 1 as the condition of the if-else. Separately: when B is pressed, set alarm to 0.","win":"The variable remembers that somebody was there.","h":["After the movement the alarm must go on sounding. Let the variable alarm remember it.","Button B must switch the alarm off.","As long as nobody has moved, the face is happy and it is quiet."]}],
+o3: {"ask":"Is it connected correctly?","tip":"GND goes to GND, VCC goes to 3V, and OUT goes to a numbered pin.","c":[["Board 1",["correct: switch it on","GND and VCC are swapped","the signal wire is in the wrong place","a wire is missing"],0,"GND to GND, VCC to 3V, OUT to pin 1."],["Board 2",["correct: switch it on","GND and VCC are swapped","the signal wire is in the wrong place","a wire is missing"],1,"The electricity would flow the wrong way through the sensor. Don’t switch it on!"],["Board 3",["correct: switch it on","GND and VCC are swapped","the signal wire is in the wrong place","a wire is missing"],3,"Without GND there is no complete circuit."],["Board 4. The program reads pin 1.",["correct: switch it on","GND and VCC are swapped","the signal wire is in the wrong place","a wire is missing"],2,"The signal arrives at pin 2, but the program is listening to pin 1."]]}
+}

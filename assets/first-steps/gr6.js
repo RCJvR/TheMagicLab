@@ -114,4 +114,13 @@
 ["cc:6:robotics/dice-and-games","Dice and Games","Dobbelstene en Speletjies"],
 ["cc:6:robotics/move-with-a-servo","Move with a Servo","Beweeg met ’n Servo"],
 ["cc:6:digital/dangers-online","Dangers Online","Gevare Aanlyn"],
-["cc:6:digital/connect-the-board","Connect the Board","Verbind die Bord"]]]]]];
+["cc:6:digital/connect-the-board","Connect the Board","Verbind die Bord"]]],
+["Count and sense","Tel en voel",[["cc:6:coding/dance-and-patterns","Dance and Patterns","Dans en Patrone"],
+["cc:6:coding/odd-or-even","Odd or Even?","Ewe of Onewe?"],
+["cc:6:coding/count-with-a-variable","Count with a Variable","Tel met ’n Veranderlike"],
+["cc:6:robotics/good-and-bad-of-robots","Robots: Good and Bad","Robotte: Goed en Sleg"],
+["cc:6:robotics/heat-and-alarm","Heat and Alarm","Hitte en Alarm"],
+["cc:6:robotics/clap-for-light","Clap for Light","Klap vir Lig"],
+["cc:6:digital/digital-footprint","Your Digital Footprint","Jou Digitale Voetspoor"],
+["cc:6:digital/smart-plant","The Smart Plant","Die Slim Plant"],
+["cc:6:digital/messages-in-patterns","Messages in Patterns","Boodskappe in Patrone"]]]]]];

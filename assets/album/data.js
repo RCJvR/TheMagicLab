@@ -340,6 +340,26 @@ window.ML_ALBUM_CODE = {
     [["Most of the sea is wonderful too, and you still look out for sharks.", "Die see is ook meestal wonderlik, en jy kyk tog uit vir haaie."], ["Stop, don’t answer, keep proof, tell somebody.", "Stop, moenie antwoord nie, hou bewyse, vertel vir iemand."], ["Childline is free: 116.", "Childline is gratis: 116."]]],
   ["digital/connect-the-board", 19, "plug-socket", "Connect the Board", "Verbind die Bord", ''.split(' '),
     [["The USB cable carries power and data.", "Die USB-kabel dra krag en data."], ["Hardware, software, data and people: one missing, and nothing works.", "Hardeware, sagteware, data en mense: as een kort, werk niks nie."], ["The recycle bin is a safety net, until you empty it.", "Die asblik is ’n veiligheidsnet, totdat jy dit leegmaak."]]]
+ ],
+ [
+  ["coding/dance-and-patterns", 20, "leg-rattles", "Dance and Patterns", "Dans en Patrone", ''.split(' '),
+    [["Leg rattles let you hear every step of the dance.", "Met beenratels hoor jy elke tree van die dans."], ["Put the shortest piece that repeats into the loop.", "Sit die kortste stuk wat herhaal in die lus."], ["If the dancers go wrong, improve the words.", "As die dansers verkeerd gaan, verbeter die woorde."]]],
+  ["coding/odd-or-even", 21, "sweets", "Odd or Even?", "Ewe of Onewe?", ''.split(' '),
+    [["Share fairly, and mod tells you what is left over.", "Deel regverdig, en mod sê vir jou wat oorbly."], ["Number mod 2 = 0? Then it’s even.", "Getal mod 2 = 0? Dan is dit ewe."], ["Times and divide come before plus and minus.", "Maal en deel kom voor plus en minus."]]],
+  ["coding/count-with-a-variable", 22, "abacus", "Count with a Variable", "Tel met ’n Veranderlike", ''.split(' '),
+    [["An abacus counts with beads, and a loop counts with a variable.", "’n Telraam tel met krale, en ’n lus tel met ’n veranderlike."], ["Set before the loop, and change inside it.", "Stel voor die lus, en verander daarin."], ["Long code with the same line over and over? Make a loop.", "Lang kode met dieselfde lyn oor en oor? Maak ’n lus."]]],
+  ["robotics/good-and-bad-of-robots", 23, "moon-rover", "Robots: Good and Bad", "Robotte: Goed en Sleg", ''.split(' '),
+    [["A rover goes where people can’t.", "’n Verkenner gaan waar mense nie kan nie."], ["Every benefit has another side.", "Elke voordeel het ’n ander kant."], ["People are responsible, never the machine.", "Mense is verantwoordelik, nooit die masjien nie."]]],
+  ["robotics/heat-and-alarm", 24, "biscuit", "Heat and Alarm", "Hitte en Alarm", ''.split(' '),
+    [["The biscuits are safe as long as the alarm is on.", "Die koekies is veilig solank die alarm aan is."], ["A variable remembers that somebody was there.", "’n Veranderlike onthou dat iemand daar was."], ["Check the wires before the power comes on.", "Kyk na die drade voordat die krag aankom."]]],
+  ["robotics/clap-for-light", 25, "street-light", "Clap for Light", "Klap vir Lig", ''.split(' '),
+    [["Clap once, and the street is light.", "Klap een keer, en die straat is lig."], ["Test the limit: not too low, and not too high.", "Toets die grens: nie te laag nie, en nie te hoog nie."], ["Every light is a piece of three: on, wait, off.", "Elke lig is ’n stuk van drie: aan, wag, af."]]],
+  ["digital/digital-footprint", 26, "paw-prints", "Your Digital Footprint", "Jou Digitale Voetspoor", ''.split(' '),
+    [["Even a leopard leaves tracks.", "Selfs ’n luiperd laat spore."], ["What you share can stay for ever.", "Wat jy deel, kan vir altyd bly."], ["Look yourself up once a term.", "Soek jouself een keer per kwartaal op."]]],
+  ["digital/smart-plant", 27, "tomato", "The Smart Plant", "Die Slim Plant", ''.split(' '),
+    [["A happy tomato plant needs water, light and 20 to 25 °C.", "’n Gelukkige tamatieplant het water, lig en 20 tot 25 °C nodig."], ["Input, processing, output: make the table first.", "Toevoer, verwerking, afvoer: maak eers die tabel."], ["Without “else” the pump never stops.", "Sonder “anders” stop die pomp nooit nie."]]],
+  ["digital/messages-in-patterns", 28, "lighthouse", "Messages in Patterns", "Boodskappe in Patrone", ''.split(' '),
+    [["A lighthouse speaks with light: every one has its own pattern.", "’n Vuurtoring praat met lig: elkeen het sy eie patroon."], ["SOS: three short, three long, three short.", "SOS: drie kort, drie lank, drie kort."], ["Few words and a clear picture make a good sign.", "Min woorde en ’n duidelike prent maak ’n goeie bord."]]]
  ]
 ]
 };
