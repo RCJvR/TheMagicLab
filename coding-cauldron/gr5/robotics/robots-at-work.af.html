@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="af">
+<head>
+<script src="/assets/theme.js"></script>
+<script src="/assets/album/data.js"></script>
+<script src="/assets/album/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
+<script src="/assets/stickers.js"></script>
+<script defer src="/assets/lesson-toc.js"></script>
+<link rel="stylesheet" href="/assets/lesson-progress.css">
+<script defer src="/assets/lesson-progress.js"></script>
+<link rel="stylesheet" href="/assets/focus-reading.css">
+<script defer src="/assets/focus-reading.js"></script>
+<script src="/assets/sim-fit.js"></script>
+<script src="/assets/explore/gr7-kit.js"></script>
+<script src="/assets/explore/tech7-kit.js"></script>
+<script src="/coding-cauldron/vm.js"></script>
+<script src="/coding-cauldron/blocks.js"></script>
+<script src="/assets/explore/coro-kit.js"></script>
+<script>document.documentElement.style.visibility='hidden';</script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/subjects/coding-cauldron.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotte aan die werk — Graad 5 Kodering en Robotika | Block Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
+<script src="../../../lang-toggle.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    /* Grade 4: the Science Sage lesson shell with bigger type and one colour per mini-lesson (green, blue, yellow, pink). */
+    :root{--bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--text:#e3e8ef;--muted:rgba(226,232,240,0.62);--green:#22c55e;--fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace}
+    html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--fd);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    body{display:flex;flex-direction:column;background-image:none}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.35}
+    body>*{position:relative;z-index:1}
+    nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--border)}
+    .nav-logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:18px;letter-spacing:-0.03em;text-decoration:none;color:#f2f5f9}
+    .nav-back{font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 150ms}
+    .nav-back:hover{background:rgba(255,255,255,.09);color:var(--text)}
+    .nav-strand{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .lesson-header{padding:36px 40px 24px}
+    .lesson-tag{font-size:14px;font-weight:700;color:#86efac;margin-bottom:10px}
+    .lesson-title{font-weight:900;font-size:clamp(36px,6vw,60px);letter-spacing:-0.04em;color:#fff;line-height:1.02;margin-bottom:12px}
+    .lesson-kicker{font-weight:900;font-size:clamp(26px,4vw,38px);letter-spacing:-0.03em;color:#86efac;line-height:1.1;margin-bottom:12px}
+    .lesson-kicker .pop{color:#fde047}
+    .lesson-sub{font-size:19px;color:rgba(226,232,240,.72);max-width:600px;line-height:1.55}
+    .tabs{display:flex;gap:4px;padding:0 40px;border-bottom:1px solid var(--border)}
+    .tab-btn{font-family:var(--fd);font-size:16px;font-weight:800;padding:14px 20px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all 150ms;display:flex;align-items:center;gap:8px}
+    .tab-btn:hover{color:var(--text)}
+    .tab-btn.active{color:#22c55e;border-bottom-color:#22c55e}
+    .tab-panel{display:none;padding:32px 40px 56px}
+    .tab-panel.active{display:block}
+
+    /* Lesson */
+    .lesson-body{max-width:820px}
+    .lesson-body h2{font-weight:900;font-size:clamp(26px,3.6vw,34px);letter-spacing:-0.03em;color:#fff;margin:48px 0 14px;line-height:1.1;display:flex;align-items:center;gap:12px}
+    .lesson-body h2:first-child{margin-top:0}
+    .lesson-body h2 .num{font-family:var(--fm);font-size:15px;font-weight:600;color:var(--c);border:1px solid var(--c-line);background:var(--c-bg);border-radius:8px;padding:2px 9px;letter-spacing:0}
+    .lesson-body p{font-size:19px;line-height:1.65;color:rgba(220,228,245,.82);margin-bottom:14px}
+    .lesson-body ul,.lesson-body ol{margin:0 0 14px 24px;color:rgba(220,228,245,.80);font-size:19px;line-height:1.65}
+    .c-green{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .c-blue{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .c-yellow{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .c-pink{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    /* lesson sections stay flat (h2 as direct children, which the preview wall, TOC and focus reading rely on); colour follows the h2 */
+    .lesson-body>*{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .lesson-body>h2:nth-of-type(2),.lesson-body>h2:nth-of-type(2)~*{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .lesson-body.third-yellow>h2:nth-of-type(3),.lesson-body.third-yellow>h2:nth-of-type(3)~*{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .lesson-body.third-pink>h2:nth-of-type(3),.lesson-body.third-pink>h2:nth-of-type(3)~*{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    .big-idea{font-size:clamp(21px,2.6vw,25px);font-weight:700;line-height:1.4;color:#f2f5f9;background:var(--c-bg);border:1px solid var(--c-line);border-radius:16px;padding:18px 22px;margin:4px 0 18px}
+    .big-idea strong{color:var(--c-soft)}
+    .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+    .fact{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+    .fact .ic{flex:0 0 42px;height:42px;border-radius:12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c);display:flex;align-items:center;justify-content:center}
+    .fact b{display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.25}
+    .fact span{font-size:16px;color:rgba(220,228,245,.72);line-height:1.45}
+    .try-box{background:var(--surface);border:1px dashed var(--c-line);border-radius:16px;padding:18px 22px;margin:6px 0 10px}
+    .try-tag{display:inline-block;font-size:13px;font-weight:800;color:var(--c-soft);background:var(--c-bg);border:1px solid var(--c-line);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+    .try-box h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
+    .try-box p,.try-box li{font-size:18px}
+    .to-sim{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--fd);font-size:16px;font-weight:800;color:var(--c-soft);background:none;border:none;cursor:pointer;padding:6px 0}
+    .to-sim:hover{text-decoration:underline}
+    .compare-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
+    .compare-table th{font-size:14px;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+    .compare-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(220,228,245,.82)}
+    .compare-table td:first-child{color:#fff;font-weight:700}
+    .table-wrap{overflow-x:auto}
+
+    /* Explore */
+    .explore-intro{font-size:18px;line-height:1.6;color:rgba(226,232,240,.75);margin-bottom:22px;max-width:68ch}
+    .sim{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:18px;padding:22px;margin-bottom:28px;display:flex;flex-direction:column;gap:16px}
+    .sim-head{display:flex;flex-direction:column;gap:4px}
+    .sim-head h2:has(.sim-stk){display:flex;align-items:center;gap:12px}.sim-head h2 .sim-stk{width:52px;height:52px;flex:none;margin:-6px 0}@media(max-width:600px){.sim-head h2 .sim-stk{width:42px;height:42px}}
+    .sim-tag{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--c-soft)}
+    .sim h2{font-weight:900;font-size:clamp(24px,3.2vw,30px);letter-spacing:-0.03em;color:#fff;line-height:1.1}
+    .sim .how{font-size:18px;color:rgba(226,232,240,.72);line-height:1.5}
+    .ml-predict{padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid var(--c);font-size:17px;line-height:1.55;color:#e3e8ef}
+    .ml-predict strong{color:#f2f5f9}
+    .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+    .stage{background:#0d1016;border:1px solid var(--border);border-radius:14px;padding:10px}
+    .stage svg{width:100%;max-width:380px;display:block;margin:0 auto}
+    .stage.wide svg{max-width:520px}
+    .controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .ctl-l{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+    .seg,.chips{display:flex;flex-wrap:wrap;gap:8px}
+    .seg button,.chips button,.pick button,.opt-btn{font-family:var(--fd);font-weight:800;font-size:16px;color:rgba(226,232,240,.85);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 14px;cursor:pointer;transition:all 140ms}
+    .seg button:hover,.chips button:hover,.pick button:hover{background:rgba(255,255,255,.08)}
+    .seg button[aria-pressed="true"],.chips button[aria-pressed="true"],.pick button[aria-pressed="true"]{background:var(--c-bg);border-color:var(--c);color:var(--c-soft)}
+    .btn{font-family:var(--fd);font-weight:800;font-size:17px;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--c-bg);border:1px solid var(--c);color:var(--c-soft);transition:all 140ms;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{filter:brightness(1.25)}
+    .btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:rgba(226,232,240,.85)}
+    .btn:disabled{opacity:.45;cursor:default;filter:none}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .bubble{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-height:56px;font-size:18px;line-height:1.55;color:rgba(226,232,240,.88)}
+    .bubble b{color:#fff}
+    .verdict{font-weight:900;font-size:clamp(20px,2.6vw,24px);border-radius:14px;padding:12px 18px;text-align:center;line-height:1.35}
+    .verdict.alive{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac}
+    .verdict.not{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fda4af}
+    .score{font-family:var(--fm);font-weight:600;font-size:16px;color:var(--c-soft);font-variant-numeric:tabular-nums}
+    .day{font-family:var(--fm);font-weight:600;font-size:36px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+    .diary{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:17px;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;color:rgba(226,232,240,.82)}
+    .diary b{color:#fff}
+    .slider{width:100%;accent-color:var(--c);height:28px}
+    .pop-in{animation:popin .35s ease-out}
+    @keyframes popin{0%{transform:scale(.88)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+    @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+    .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+    .pick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center;line-height:1.2}
+    .pick .e{font-size:38px;line-height:1.15;min-height:46px;display:flex;align-items:center}
+    .pick .e .ml-stk{width:46px;height:46px}
+    .progress{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+    .progress i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+    .sortcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+    .sortcard .e{font-size:84px;line-height:1}
+    .sortcard .e .ml-stk{width:110px;height:110px}
+    .sortcard .n{font-weight:900;font-size:28px;color:#fff;letter-spacing:-0.02em;text-align:center}
+    .bins{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .bins.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bin{font-family:var(--fd);font-weight:900;font-size:20px;line-height:1.1;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);color:#e3e8ef}
+    .bin small{font-size:13px;font-weight:600;opacity:.95}
+    .bin.k-green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.45);color:#86efac}
+    .bin.k-blue{background:rgba(59,130,246,.10);border-color:rgba(59,130,246,.45);color:#93c5fd}
+    .bin.k-yellow{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.45);color:#fde047}
+    .bin.k-pink{background:rgba(236,72,153,.10);border-color:rgba(236,72,153,.45);color:#f9a8d4}
+    .bin:disabled{opacity:.45;cursor:default}
+    .bin.right{outline:3px solid #4ade80;opacity:1}
+    .bin.wrong{outline:3px solid #fb7185;opacity:1}
+    @media(max-width:900px){.bin{font-size:16px;overflow-wrap:anywhere;hyphens:auto}}
+    .s-fb{border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.5}
+    .s-fb.good{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.3);color:#bbf7d0}
+    .s-fb.bad{background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.3);color:#fecdd3}
+    .s-fb.info{background:rgba(255,255,255,.04);border:1px solid var(--border);color:rgba(226,232,240,.9)}
+    .end-card{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:26px}
+    .readouts{gap:22px}
+    .tagline{display:inline-block;font-family:var(--fm);font-size:14px;font-weight:600;border-radius:99px;padding:3px 12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-soft)}
+    .graph svg{width:100%;max-width:520px;display:block;margin:0 auto}
+
+    /* Practice */
+    .practice-wrap{max-width:720px}
+    .q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+    .q-num{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:8px}
+    .q-text{font-size:21px;font-weight:700;line-height:1.45;color:#f2f5f9;margin-bottom:16px}
+    .mc-options{display:flex;flex-direction:column;gap:8px}
+    .mc-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:700;color:rgba(210,218,245,.85);transition:all 140ms;text-align:left;width:100%}
+    .mc-opt:hover:not(:disabled){background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.28);color:var(--text)}
+    .mc-opt.correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#86efac}
+    .mc-opt.wrong{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.30);color:#fca5a5}
+    .mc-opt:disabled{cursor:default}
+    .opt-letter{font-family:var(--fm);font-size:12px;font-weight:700;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
+    .feedback{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:17px;line-height:1.6;display:none}
+    .feedback.show{display:block}
+    .feedback.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .feedback.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);color:#fca5a5}
+    .score-banner{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:none}
+    .score-banner.show{display:flex;align-items:center;gap:16px}
+    .score-big{font-weight:900;font-size:44px;letter-spacing:-0.04em;color:#22c55e}
+    .stars{color:#fde047;display:flex;gap:4px}
+
+    /* Workbook */
+    .wb-wrap{max-width:760px}
+    .wb-intro{font-size:17px;color:rgba(226,232,240,.72);margin-bottom:24px;padding:12px 16px;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+    .wb-q{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+    .wb-qnum{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:6px}
+    .wb-qtext{font-size:18px;color:rgba(210,218,245,.86);line-height:1.7}
+    .wb-qtext ul,.wb-qtext ol{margin:6px 0 0 22px}
+    .print-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.25);color:#86efac;font-family:var(--fd);font-weight:800;font-size:15px;cursor:pointer;transition:all 150ms;margin-bottom:20px}
+    .print-btn:hover{background:rgba(34,197,94,.18)}
+    @media print{nav,.tabs,.print-btn,.sim{display:none!important}.tab-panel{display:block!important}}
+
+    @media(min-width:1100px){
+      .lesson-body{margin:0 auto}
+      .practice-wrap{max-width:780px;margin:0 auto}
+      .wb-wrap{max-width:820px;margin:0 auto}
+      .explore-wrap{max-width:1180px;margin-inline:auto}
+    }
+    @media(max-width:760px){.lab{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      nav{padding:12px 16px}
+      .lesson-header{padding:20px 16px 16px}
+      .tabs{padding:0 8px;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab-btn{padding:12px 12px;font-size:15px;white-space:nowrap;flex-shrink:0}
+      .tab-panel{padding:20px 16px 40px}
+      .lesson-body,.practice-wrap,.wb-wrap{max-width:100%}
+      .sim{padding:16px}
+    }
+    .ml-skip{position:absolute;left:12px;top:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:#f5f7fa;color:#08090b;font:600 14px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-250%);transition:transform .15s}.ml-skip:focus{transform:translateY(0)}
+    /* Grade 5 additions */
+
+  </style>
+<script defer src="../../../auth.js"></script>
+<script>window.MLLessonPreview = true;</script>
+<script defer src="../../../require-auth.js"></script>
+<script defer src="../../../progress.js"></script>
+<script defer src="../../../lesson-progress-observer.js"></script>
+<style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-explore select{min-height:44px}#tab-explore input[type=range]{min-height:32px}}</style>
+</head>
+<body>
+  <a class="ml-skip" href="#ml-main">Gaan na inhoud</a>
+<nav data-ml-bar="coding-cauldron" data-ml-home="/coding-cauldron/index.html">
+  <a href="../../index.html" class="nav-logo" data-ml-brand><i data-lucide="blocks" style="width:18px;height:18px;flex-shrink:0"></i> Block Coding</a>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="nav-strand">Robotika</span>
+    <span id="mlLangToggle"></span>
+    <a href="../../index.html" class="nav-back"><i data-lucide="arrow-left" style="width:13px;height:13px"></i> Terug</a>
+  </div>
+</nav>
+  <div id="ml-main" tabindex="-1"></div>
+
+<div class="lesson-header">
+  <div class="lesson-tag">Graad 5 · Robotika · Kwartaal 2 · Les 16</div>
+  <h1 class="lesson-title">Robotte aan die werk</h1>
+  <p class="lesson-kicker">Helpers wat <span class="pop">nooit moeg word nie</span></p>
+  <p class="lesson-sub">Robotte bou motors, help dokters, verken Mars en speel sokker. Vind uit hoe hulle ons wêreld verander, en wat net mense kan doen.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('lesson',this)"><i data-lucide="book-open" style="width:16px;height:16px"></i> Les</button>
+  <button class="tab-btn" onclick="switchTab('explore',this)"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Verken</button>
+  <button class="tab-btn" onclick="switchTab('practice',this)"><i data-lucide="check-circle" style="width:16px;height:16px"></i> Oefening</button>
+  <button class="tab-btn" onclick="switchTab('workbook',this)"><i data-lucide="pencil" style="width:16px;height:16px"></i> Werkboek</button>
+</div>
+
+<!-- LESSON -->
+<div class="tab-panel active" id="tab-lesson">
+  <div class="lesson-body third-green">
+    <h2><span class="num">1</span> Vyf maniere waarop robotte help</h2>
+    <p class="big-idea">Robotte doen werk wat <strong>vervelig, vuil, gevaarlik of moeilik</strong> is, en hulle gee mense tyd vir ander dinge.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="f1"></div>
+    <ul>
+      <li><strong>Werk</strong>: robotarms lig, sweis en pak, duisende kere per dag.</li>
+      <li><strong>Tyd</strong>: ’n robotstofsuier maak skoon terwyl jy ’n boek lees.</li>
+      <li><strong>Mense</strong>: ’n robothand of -been gee iemand hul vryheid terug.</li>
+      <li><strong>Verken</strong>: robotte gaan na plekke wat te diep, te ver of te warm vir ons is.</li>
+      <li><strong>Pret</strong>: speelgoed, rolprente en robotkompetisies.</li>
+    </ul>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Waarvoor is dit goed?</button>
+
+    <h2><span class="num">2</span> Twee kante van die munt</h2>
+    <p class="big-idea">Elke nuwe masjien bring iets goeds en vra ook iets van ons.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Wat is goed</th><th>Waaraan ons moet dink</th></tr>
+      <tr><td>Gevaarlike werk word veiliger.</td><td>Party mense verloor hul werk en moet nuwe vaardighede leer.</td></tr>
+      <tr><td>Werk word vinniger en presieser gedoen.</td><td>Robotte is duur en het elektrisiteit nodig.</td></tr>
+      <tr><td>Mense het meer tyd.</td><td>’n Robot met ’n fout in sy program kan skade aanrig.</td></tr>
+    </table></div>
+    <p>’n Robot is sterk, vinnig en presies. ’n Mens kan omgee, uitvind en besluit wat reg is. Daarom bestaan die beste spanne dikwels uit albei.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Robot of mens?</button>
+
+    <h2><span class="num">3</span> Vra, kyk, leer</h2>
+    <p class="big-idea">’n <strong>WWGN-tabel</strong> hou by wat jy weet en wat jy nog wil uitvind.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Wat ek weet</th><th>Wat ek wil weet</th><th>Wat ek geleer het</th><th>Wat ek nog wil weet</th></tr>
+      <tr><td>Robotte bou motors.</td><td>Kan ’n robot ’n dokter help?</td><td>’n Dokter beheer ’n robotarm tydens ’n operasie.</td><td>Hoe weet die arm hoe hard dit mag druk?</td></tr>
+    </table></div>
+    <p>Vul die eerste twee kolomme in voor jy iets oor robotte lees of kyk. Vul die laaste twee daarna in. Die laaste kolom is die beste een, want daar begin jou volgende ontdekking.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>’n Robot vir jou straat</h3>
+      <p>Watter probleem in jou straat kan ’n robot oplos? Teken die robot. Skryf neer wat dit kan voel, wat dit doen, en wie besluit wanneer dit mag werk.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Lees die ware verhale</button>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="tab-panel" id="tab-explore">
+  <div class="explore-wrap">
+    <p class="explore-intro" data-t="intro"></p>
+    <div class="sim c-green" id="sim-1">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="b1"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-2">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div id="b2"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-3">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div id="b3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE -->
+<div class="tab-panel" id="tab-practice">
+  <div class="practice-wrap">
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-big" id="scoreNum">0/6</div>
+      <div><div class="stars" id="scoreStars"></div><div style="font-weight:800;font-size:19px;color:#fff" id="scoreMsg"></div><div style="font-size:15px;color:var(--muted);margin-top:4px">Gaan terug na die Verken-oortjie en speel die simulasies weer.</div></div>
+    </div>
+    <div id="questions"></div>
+  </div>
+</div>
+
+<!-- WORKBOOK -->
+<div class="tab-panel" id="tab-workbook">
+  <div class="wb-wrap">
+    <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Druk Werkboek</button>
+    <div class="wb-intro">Beantwoord die vrae in jou oefeningboek. Teken prente waar dit gevra word.</div>
+    <div class="wb-q"><div class="wb-qnum">Vraag 1 · (5 punte)</div><div class="wb-qtext">Skryf vyf plekke neer waar robotte werk, en een ding wat die robot op elke plek doen. (5)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Vraag 2 · (6 punte)</div><div class="wb-qtext">Kies een robot. Voltooi ’n tabel met twee goeie dinge (2), twee dinge om aan te dink (2), en twee dinge wat ’n mens beter kan doen. (2)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Vraag 3 · (4 punte)</div><div class="wb-qtext">Teken ’n WWGN-tabel oor robotte op plase. Skryf minstens een sin in elke kolom. (4)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Vraag 4 · (5 punte)</div><div class="wb-qtext">“Robotte moet al die werk doen.” Stem jy saam? Skryf ’n paragraaf van vyf sinne, en gee twee redes. (5)</div></div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(!btn) btn=document.querySelector(`.tab-btn[onclick*="'${id}'"]`);
+  if(btn) btn.classList.add('active');
+}
+function goSim(id){ switchTab('explore'); const el=document.getElementById(id); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+
+/* ─── Sims ─── */
+const T = {
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: sorteer wat robotte vir ons doen, besluit wie die werk moet doen, en toets met ware verhale wat jy geleer het.",
+s1tag: "Ontdek 1 · Sorteer",
+s1title: "Waarvoor is dit goed?",
+s1how: "Elke kaart wys ’n robot aan die werk. Kies die beste rede hoekom mense dit gebruik.",
+s1predict: "<strong>Dink eers:</strong> Noem ’n robot wat jy graag by die huis wil hê. Wat moet dit doen? <strong>Sorteer dan.</strong>",
+s2tag: "Ontdek 2 · Besluit",
+s2title: "Robot of mens?",
+s2how: "Party take pas by ’n robot. Ander het ’n mens nodig, en party werk die beste as die twee saamwerk.",
+s2predict: "<strong>Dink eers:</strong> Wat kan jy doen wat geen robot kan doen nie? <strong>Besluit dan.</strong>",
+s3tag: "Ontdek 3 · Dink",
+s3title: "Ware verhale",
+s3how: "Hierdie robotte bestaan regtig. Wat leer die stories ons?",
+s3predict: "<strong>Dink eers:</strong> Wie sê vir ’n robot wat om te doen? <strong>Antwoord dan.</strong>",
+o1: {"ask":"Hoekom gebruik mense hierdie robot?","tip":"Baie robotte pas op meer as een plek. Vra waarvoor die robot in die eerste plek gebou is.","n":10,"b":[["w","Maak werk makliker","blue"],["h","Help mense","pink"],["e","Verken","yellow"],["f","Pret","green"]],"d":[["’n Robotarm sweis motordeure","w","Dit doen swaar, warm werk elke keer presies dieselfde.","in ’n motorfabriek","car"],["’n Robot dra bokse in ’n pakhuis","w","Dit skuif swaar vragte vinnig, heeldag lank.","van die rak na die paktafel"],["’n Robot pluk tamaties","w","Dit doen werk wat duisende kere herhaal moet word.","op ’n groot plaas","tomato"],["’n Robothand vir iemand wat ’n hand verloor het","h","Die persoon kan weer ’n koppie vashou.","dit luister na die spiere in die arm","hand"],["’n Robot haal dinge vir iemand in ’n rolstoel","h","Dit help ’n mens om selfstandig te leef.","“bring my bril”"],["’n Robotarm help ’n dokter met ’n operasie","h","Die dokter beheer dit, en dit beweeg baie presies.","in ’n hospitaal"],["’n Rover ry op Mars","e","Mense kan nog nie daar woon nie, so ’n robot gaan eerste.","dit stuur foto’s Aarde toe","mars-rover"],["’n Duikrobot verfilm die diepsee","e","Die waterdruk daar is te gevaarlik vir ’n duiker.","aan ’n lang kabel van ’n skip af","octopus"],["Twee robotte speel sokker","f","Hulle is vir ’n kompetisie gebou, en mense kyk graag daarna.","doel!"],["’n Speelgoedrobot wat dans","f","Dit is daar om mee te speel.","dit volg die ritme","wind-up-robot"]]},
+o2: {"ask":"Wie moet hierdie werk doen?","tip":"Jou antwoord mag van ons s’n verskil. Dit gaan oor die rede wat jy gee.","b":[["r","Liewer ’n robot","blue"],["p","Liewer ’n mens","pink"],["t","Saam","green"]],"d":[["Soek ’n bom in ’n leë gebou","r","As dit ontplof, kry niemand seer nie.","baie gevaarlik"],["Sit dieselfde deksel op 10 000 flesse","r","’n Robot raak nie verveeld of moeg nie.","altyd dieselfde"],["Suig elke aand die vloer","r","Dit spaar tyd, en die werk is eenvoudig.","terwyl jy slaap"],["Troos ’n maat wat hartseer is","p","’n Robot het nie gevoelens nie en kan joune nie verstaan nie.","’n drukkie"],["Besluit watter klasreëls regverdig is","p","Mense moet met die reëls saamleef, so mense besluit.","wat is reg?"],["Dink ’n splinternuwe storie uit","p","Dit kom uit jou eie lewe en idees.","eendag was daar …"],["Opereer ’n knie","t","Die dokter besluit, en die robotarm beweeg presies.","in die operasiesaal"],["Vlieg ’n hommeltuig oor ’n plaas om siek plante te soek","t","Die hommeltuig neem foto’s, en die boer besluit wat om te doen.","500 hektaar"]]},
+o3: {"ask":"Kies die beste antwoord.","tip":"Robotte is gereedskap. Mense bou, programmeer en herstel hulle.","c":[["Die rover Perseverance het in 2021 op Mars geland. ’n Sein van die Aarde af neem baie minute om daar te kom. Wat moet die rover dus kan doen?",["wag vir ’n afstandbeheerder","self terugkom Aarde toe","self klippe ontwyk met sy sensors en sy program","met mense praat"],2,"Teen die tyd dat ’n sein aankom, kan dit al vassit."],["’n Fabriek koop robotarms. Party werkers is bekommerd. Wat is ’n billike manier om dit te hanteer?",["verkoop al die robotte","lei die werkers op om die robotte te programmeer en te herstel","koop nooit weer ’n masjien nie","sê niks nie"],1,"Nuwe masjiene vat party werk weg en skep nuwe werk. Mense het die kans nodig om te leer."],["’n Robotstofsuier val elke dag by die trappe af. Wat is die oorsaak?",["Dit is stout","Dit is moeg","Die trappe is te skoon","Dit het geen sensor of program vir trappe nie"],3,"’n Robot doen net wat sy sensors en program moontlik maak."],["Watter sin oor robotte is waar?",["Robotte werk saam met ons en maak moeilike werk veiliger","Robotte sal gou geen mense nodig hê nie","Robotte maak nooit foute nie","Robotte is trots op hul werk"],0,"Hulle is gereedskap wat mense maak, en hulle kan faal."]]},
+f1: {"aria":"Robotte op vyf plekke: die fabriek, die pakhuis, die hospitaal, die ruimte en die verhoog","list":[["car","In ’n fabriek","maak werk makliker"],["stopwatch","In ’n pakhuis","spaar tyd"],["hand","In ’n hospitaal","help mense"],["mars-rover","Op Mars","verken"],["wind-up-robot","Op ’n verhoog","vermaak ons"]]}
+};
+document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
+document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+document.querySelectorAll('#tab-explore .sim[data-stk]').forEach(el => { const h = el.querySelector('.sim-head h2'); if (h) h.insertAdjacentHTML('afterbegin', MLSticker.img(el.dataset.stk).replace('class="ml-stk"', 'class="ml-stk sim-stk"')); });
+const STK = e => MLSticker.img(e);
+const SVGE = (x, y, e, s) => MLSticker.svg(x, y, e, s) || `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+const segOn = (el, cb) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v);
+}));
+{ // (own scope: names here must not clash with the site scripts)
+CK.sorter('b1', T.o1, T);
+CK.sorter('b2', T.o2, T);
+CK.quiz('b3', T.o3, T, ["mars-rover",0,0,0]);
+CK.fig({ f1: () => CK.cards(T.f1.list, T.f1.aria) });
+}
+
+/* ─── Practice ─── */
+const QUESTIONS=[
+{ text: "Hoekom gaan ’n robot Mars toe voor mense gaan?", opts: ["Robotte hou van sand","Dit is goedkoper om daar ’n huis te bou","Dit is ver en gevaarlik, en ’n robot het nie lug of kos nodig nie","Mars behoort aan robotte"], ans: 2, exp: "Dit kan rondkyk en data terugstuur." },
+{ text: "Watter werk pas die beste by ’n robot?", opts: ["dieselfde swaar werk heeldag doen","’n hartseer kind troos","klasreëls maak","’n grap uitdink"], ans: 0, exp: "Robotte is goed met werk wat herhaal word." },
+{ text: "Wat is ’n robotledemaat?", opts: ["’n speelgoedarm","’n arm in ’n fabriek","die been van ’n stoel","’n arm of been wat een vervang wat iemand verloor het"], ans: 3, exp: "Dit gee mense hul beweging en vryheid terug." },
+{ text: "Wat is ’n nadeel van robotte?", opts: ["Hulle raak verveeld","Party mense moet ander werk soek","Hulle slaap te veel","Hulle werk net in die nag"], ans: 1, exp: "Daarom is dit belangrik om aan te hou om nuwe vaardighede te leer." },
+{ text: "Wie is verantwoordelik as ’n robot ’n fout maak?", opts: ["die robot","niemand nie","die mense wat dit gebou, geprogrammeer en gebruik het","die battery"], ans: 2, exp: "’n Robot kan nie besluit wat reg is nie." },
+{ text: "Wat skryf jy in die laaste kolom van ’n WWGN-tabel?", opts: ["wat jy reeds geweet het","wat jy nog wil uitvind","jou naam","die datum"], ans: 1, exp: "Nuwe vrae hou jou aan die leer." }
+];
+let score=0, answered=new Array(QUESTIONS.length).fill(false);
+function buildPractice(){
+  document.getElementById('questions').innerHTML=QUESTIONS.map((q,qi)=>`
+    <div class="q-card" id="qcard${qi}">
+      <div class="q-num">Vraag ${qi+1} van ${QUESTIONS.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="mc-options">
+        ${q.opts.map((o,oi)=>`<button class="mc-opt" id="opt${qi}_${oi}" onclick="answer(${qi},${oi})"><span class="opt-letter">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb${qi}"></div>
+    </div>`).join('');
+}
+function answer(qi, oi){
+  if(answered[qi]) return; answered[qi]=true;
+  const q=QUESTIONS[qi];
+  document.querySelectorAll(`#qcard${qi} .mc-opt`).forEach(o=>o.disabled=true);
+  document.querySelector(`#opt${qi}_${q.ans}`).classList.add('correct');
+  const fb=document.getElementById('fb'+qi);
+  if(oi===q.ans){ score++; fb.className='feedback ok show'; fb.innerHTML='✓ Reg! '+q.exp; }
+  else { document.querySelector(`#opt${qi}_${oi}`).classList.add('wrong'); fb.className='feedback bad show'; fb.innerHTML='✗ Nie heeltemal reg nie. '+q.exp; }
+  if(answered.every(Boolean)){
+    const banner=document.getElementById('scoreBanner'); banner.classList.add('show');
+    document.getElementById('scoreNum').textContent=`${score}/${QUESTIONS.length}`;
+    const stars=score===QUESTIONS.length?3:score>=4?2:1;
+    document.getElementById('scoreStars').innerHTML=Array.from({length:stars},()=>'<i data-lucide="star" style="width:22px;height:22px;fill:currentColor"></i>').join('');
+    lucide.createIcons();
+    document.getElementById('scoreMsg').textContent=score===QUESTIONS.length?'Volpunte! Jy is ’n superkodeerder!':score>=4?'Goed gedaan!':'Goeie poging! Lees die les weer en probeer nog ’n keer.';
+    banner.scrollIntoView({behavior:'smooth'});
+  }
+}
+buildPractice();
+</script>
+<script>lucide.createIcons()</script>
+  <script>
+(function(){
+  if (!window.MLLang) return;
+  var isAf = /\.af\.html$/.test(location.pathname);
+  MLLang.setLang(isAf ? 'af' : 'en');
+  MLLang.mount('mlLangToggle', {
+    onChange: function(next){
+      var target = next === 'af'
+        ? location.pathname.replace(/\.html$/, '.af.html')
+        : location.pathname.replace(/\.af\.html$/, '.html');
+      location.href = target;
+    }
+  });
+})();
+</script>
+  <script src="/contact-button.js" defer></script>
+<script src="/assets/ml-bar.js" defer></script>
+<script>
+(function () {
+  function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+})();
+</script>
+<script defer src="/assets/section-checks.js"></script>
+<link rel="stylesheet" href="/assets/section-checks.css">
+</body>
+</html>

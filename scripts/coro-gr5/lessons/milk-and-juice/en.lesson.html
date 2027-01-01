@@ -1,0 +1,42 @@
+    <h2><span class="num">1</span> One step at a time</h2>
+    <p class="big-idea">An <strong>algorithm</strong> is a list of clear steps, in the right order, that solves a problem.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="f1"></div>
+    <p>The goal is to drink milk and to keep the juice. Before you write any steps, think about the <strong>rules</strong>:</p>
+    <ul>
+      <li>You may use only these things.</li>
+      <li>Milk and juice may never mix, not even a few drops.</li>
+      <li>Nothing may be wasted.</li>
+    </ul>
+    <p>The glass is in the way, because it is full. So the first big step is to <strong>make the glass empty</strong>. A programmer does the same: break the big problem into small ones, and solve them one by one.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Save the juice</button>
+
+    <h2><span class="num">2</span> Test the plan</h2>
+    <p class="big-idea">A plan is only good if somebody else can follow it and get the right result.</p>
+    <p>Here is a short plan: pour the juice away, pour the milk, drink. It is short, but it breaks a rule: the juice is wasted. The best plan is the <strong>shortest plan that still keeps all the rules</strong>.</p>
+    <p>To find a mistake, play the computer. Do exactly what the plan says, and nothing more. Write down what is in every container after each step:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Step</th><th>Glass</th><th>Empty container</th></tr>
+      <tr><td>Start</td><td>juice</td><td>nothing</td></tr>
+      <tr><td>Pour the juice over</td><td>empty, but sticky</td><td>juice</td></tr>
+      <tr><td>Rinse the glass</td><td>empty and clean</td><td>juice</td></tr>
+      <tr><td>Pour the milk</td><td>milk</td><td>juice</td></tr>
+    </table></div>
+    <p>Can you leave out the rinsing? Look at the table: the glass is still sticky with juice, so the milk would mix with it. The step must stay.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Find the mistakes</button>
+
+    <h2><span class="num">3</span> Find the numbers</h2>
+    <p class="big-idea">In a pattern, one thing that you know for sure opens the door to the next.</p>
+    <p>In this puzzle every picture has a secret number. The same picture always has the same number. The sums are at the end of every row and below every column.</p>
+    <p>Order matters here too:</p>
+    <ol>
+      <li>Look for a row with only <strong>one kind</strong> of picture.</li>
+      <li>Work out that number.</li>
+      <li>Go to a row where only one picture is still unknown.</li>
+      <li>Carry on until you know them all.</li>
+    </ol>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Your own sum puzzle</h3>
+      <p>Choose three pictures and give each a secret number below 10. Draw three rows of three pictures, and write the sums. Make sure one row has the same picture three times. Can a friend crack it?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Crack the puzzle</button>

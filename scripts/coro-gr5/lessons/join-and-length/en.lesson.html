@@ -1,0 +1,34 @@
+    <h2><span class="num">1</span> Join two pieces</h2>
+    <p class="big-idea">The <strong>join</strong> block sticks two pieces of text together into one.</p>
+    <p>When you ask a question, the computer keeps what was typed in the <strong>answer</strong> block. Nobody knows beforehand what it will be. With “join” you can put this unknown piece into a sentence of your own.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>First piece</th><th>Second piece</th><th>Result</th></tr>
+      <tr><td>“Hello ”</td><td>“Zola”</td><td>Hello Zola</td></tr>
+      <tr><td>“Hello”</td><td>“Zola”</td><td>HelloZola</td></tr>
+      <tr><td>“5”</td><td>“3”</td><td>53</td></tr>
+    </table></div>
+    <p>See the difference between the first two rows? It is one small <strong>space</strong>. The computer doesn’t know that words need spaces. You have to type them.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Teach the owl to greet</button>
+
+    <h2><span class="num">2</span> A stack of joins</h2>
+    <p class="big-idea">One join has two places. For three pieces you put a join <strong>inside</strong> a join.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="joins"></div>
+    <p>Read it from the inside to the outside, like brackets in a sum:</p>
+    <ol>
+      <li>The inner join makes: Zola, how are you?</li>
+      <li>The outer join puts “Hello ” before it.</li>
+    </ol>
+    <p>How many joins do you need for four pieces? Three: always one fewer than the number of pieces.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> What will it say?</button>
+
+    <h2><span class="num">3</span> Count and choose</h2>
+    <p class="big-idea"><strong>Length of</strong> counts the characters in a text. A <strong>condition</strong> uses that number to choose a road.</p>
+    <p>Letters, digits, spaces and commas are all characters, so they all count. Where is this useful? A website checks that your password has enough characters. A message app warns you when a message gets too long.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="choose"></div>
+    <p>A condition is a question with only two answers: true or false. If it is true, the program does the blocks below “then”. If it is false, it does the blocks below “else”. Never both. This split in the road is called <strong>branching</strong>.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Joins on paper</h3>
+      <p>Write four words on four strips of paper: a greeting, a name, an animal and a place. Write a join on a bigger strip with two open places. Lay the strips inside each other to make a silly sentence.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the owl count</button>

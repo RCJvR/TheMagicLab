@@ -1,5 +1,5 @@
 /* The Magic Lab — what is in the Grade 4–6 science albums. One page per term, one sticker per lesson.
-   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4 and gr5), in the same form.
+   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4 to gr6), in the same form.
    Lesson: [file, number, sticker, name, name in Afrikaans, stickers for the lesson's fact blocks ('-' keeps the icon), what the page says at each section [en, af]] */
 window.ML_ALBUM = {
 4: [
@@ -142,7 +142,7 @@ window.ML_ALBUM = {
 ],
 };
 
-/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4 and coro-gr5. A term without lessons has no page yet. */
+/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4 to coro-gr6. A term without lessons has no page yet. */
 window.ML_ALBUM_CODE = {
 4: [
  [
@@ -236,6 +236,26 @@ window.ML_ALBUM_CODE = {
     [["Inside this torch are cells, a bulb and a switch.", "Binne-in hierdie flits is selle, ’n gloeilamp en ’n skakelaar."], ["If there is a gap anywhere, the light goes out.", "As daar enige plek ’n opening is, gaan die lig dood."], ["Never experiment with a wall socket. A cell is enough.", "Moet nooit met ’n muurprop eksperimenteer nie. ’n Sel is genoeg."]]],
   ["robotics/robot-on-a-grid", 10, "dung-beetle", "A Robot on a Grid", "’n Robot op ’n Rooster", ''.split(' '),
     [["If a dung beetle meets a stone, it goes around it. Your robot can learn that too.", "As ’n miskruier ’n klip kry, loop dit daar om. Jou robot kan dit ook leer."], ["A dung beetle can find its way with the light of the Milky Way.", "’n Miskruier kan met die lig van die Melkweg sy pad vind."], ["A robot can use colours on the floor as signs.", "’n Robot kan kleure op die vloer as tekens gebruik."]]]
+ ],
+ [
+  ["coding/milk-and-juice", 11, "milk", "Milk and Juice", "Melk en sap", ''.split(' '),
+    [["You rinse the glass so that the two drinks never meet.", "Jy spoel die glas uit sodat die twee drankies mekaar nooit ontmoet nie."], ["A plan is only good if somebody else can follow it.", "’n Plan is net goed as iemand anders dit kan volg."], ["One sum that you know for sure opens the next one.", "Een som wat jy seker weet, maak die volgende een oop."]]],
+  ["coding/join-and-length", 12, "owl", "Join and Count", "Voeg saam en tel", ''.split(' '),
+    [["An owl can turn its head three quarters of the way round.", "’n Uil kan sy kop driekwart van die pad omdraai."], ["For three pieces you need two joins.", "Vir drie stukke het jy twee voeg-saam-blokke nodig."], ["A password is checked with “length of” too.", "’n Wagwoord word ook met “lengte van” nagegaan."]]],
+  ["coding/follow-the-mouse", 13, "mouse", "Follow the Mouse", "Volg die muis", ''.split(' '),
+    [["This mouse has whiskers. Yours has a button.", "Hierdie muis het snorbaarde. Joune het ’n knoppie."], ["A line stays on the stage until you erase it.", "’n Lyn bly op die verhoog totdat jy dit uitvee."], ["Up is 0 and right is 90.", "Op is 0 en regs is 90."]]],
+  ["coding/twinkle-copies", 14, "butterfly", "Copies That Stay", "Afdrukke wat bly", ''.split(' '),
+    [["The two wings of a butterfly are nearly copies of each other.", "Die twee vlerke van ’n skoenlapper is amper kopieë van mekaar."], ["In a pattern you can predict what comes next.", "In ’n patroon kan jy voorspel wat volgende kom."], ["In 1947 a real moth was found inside a computer.", "In 1947 is ’n regte mot binne-in ’n rekenaar gevind."]]],
+  ["robotics/inside-a-robot", 15, "robot", "Inside a Robot", "Binne-in ’n robot", ''.split(' '),
+    [["Sense, think, do. That is how every robot works.", "Voel, dink, doen. So werk elke robot."], ["A touch sensor tells the robot that something is in its way.", "’n Aanraaksensor sê vir die robot dat iets in sy pad is."], ["If one part breaks, the whole robot stops.", "As een deel breek, staan die hele robot stil."]]],
+  ["robotics/robots-at-work", 16, "tractor", "Robots at Work", "Robotte aan die werk", ''.split(' '),
+    [["Some tractors can plough a field by themselves.", "Party trekkers kan ’n land self ploeg."], ["A robot can lift. Only a person can care.", "’n Robot kan optel. Net ’n mens kan omgee."], ["A good question is the beginning of a discovery.", "’n Goeie vraag is die begin van ’n ontdekking."]]],
+  ["robotics/build-a-fan", 17, "fan", "Build a Fan", "Bou ’n waaier", ''.split(' '),
+    [["Draw it first, and build it afterwards.", "Teken dit eers, en bou dit daarna."], ["Swap the two wires, and the motor turns the other way.", "Ruil die twee drade om, en die motor draai anderkant toe."], ["A test that fails shows you what to improve.", "’n Toets wat misluk, wys jou wat om te verbeter."]]],
+  ["digital/stop-cyberbullying", 18, "hand", "Stop Cyberbullying", "Stop kuberboelies", ''.split(' '),
+    [["A hand can say stop, and it can help somebody up.", "’n Hand kan stop sê, en dit kan iemand ophelp."], ["Stop, save, tell, block.", "Stop, bêre, vertel, blok."], ["The one who sees it can change the story.", "Die een wat dit sien, kan die storie verander."]]],
+  ["digital/networks-and-ict", 19, "radio-dish", "Connected", "Verbind", ''.split(' '),
+    [["This dish catches signals from space.", "Hierdie skottel vang seine uit die ruimte op."], ["Without people there is no ICT system.", "Sonder mense is daar nie ’n IKT-stelsel nie."], ["First ask what goes in and what must come out.", "Vra eers wat ingaan en wat moet uitkom."]]]
  ]
 ]
 };
@@ -266,7 +286,8 @@ window.MLAlbum = (function () {
     { id: 'c3', name: ['Make it move', 'Laat dit beweeg'], term: ['Term 3', 'Kwartaal 3'] },
     { id: 'c4', name: ['Games and robots', 'Speletjies en robotte'], term: ['Term 4', 'Kwartaal 4'] }
   ];
-  const CODE5 = [['Computers and robots', 'Rekenaars en robotte']], codeOf = g => +g === 5 ? CODE.map((p, i) => CODE5[i] ? { ...p, name: CODE5[i] } : p) : CODE;
+  const CODE56 = { 5: [['Computers and robots', 'Rekenaars en robotte'], ['Join and build', 'Voeg saam en bou'], ['Sprites and screens', 'Karakters en skerms'], ['Think like a coder', 'Dink soos ’n kodeerder']],
+    6: [['Real robots', 'Regte robotte'], ['Remember and play', 'Onthou en speel'], ['Count and sense', 'Tel en voel'], ['Inventors', 'Uitvinders']] }, codeOf = g => CODE56[g] ? CODE.map((p, i) => ({ ...p, name: CODE56[g][i] })) : CODE;
   const ALBUM = t => (t === 'cc' ? window.ML_ALBUM_CODE : window.ML_ALBUM) || {};
   const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
   const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;

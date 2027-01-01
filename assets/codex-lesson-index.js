@@ -43,7 +43,16 @@ window.CC_LESSON_INDEX = {
     "digital/good-digital-citizen": "A Good Digital Citizen",
     "robotics/kinds-of-robots": "Kinds of Robots",
     "robotics/light-a-bulb": "Light a Bulb",
-    "robotics/robot-on-a-grid": "A Robot on a Grid"
+    "robotics/robot-on-a-grid": "A Robot on a Grid",
+    "coding/milk-and-juice": "Milk and Juice",
+    "coding/join-and-length": "Join and Count",
+    "coding/follow-the-mouse": "Follow the Mouse",
+    "coding/twinkle-copies": "Copies That Stay",
+    "robotics/inside-a-robot": "Inside a Robot",
+    "robotics/robots-at-work": "Robots at Work",
+    "robotics/build-a-fan": "Build a Fan",
+    "digital/stop-cyberbullying": "Stop Cyberbullying",
+    "digital/networks-and-ict": "Connected"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

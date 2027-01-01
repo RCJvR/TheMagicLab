@@ -25,7 +25,7 @@ const known = new Set(Object.values(cat.ML_LESSON_CATALOG).flat().flatMap(g => g
 function check(ref) {
   const [t, g, ...k] = ref.split(':'), key = k.join(':'), file = { ss: 'science-sage', tt: 'tech-tower' }[t];
   const ok = file ? fs.existsSync(path.join(root, file, 'gr' + g, key + '.html')) && fs.existsSync(path.join(root, file, 'gr' + g, key + '.af.html'))
-    : t === 'cc' && +g < 6 ? fs.existsSync(path.join(root, 'coding-cauldron/gr' + g, key + '.html'))
+    : t === 'cc' && +g < 7 ? fs.existsSync(path.join(root, 'coding-cauldron/gr' + g, key + '.html'))
     : t === 'mm' || t === 'cc' ? known.has(ref) : t === 'dd' ? fs.existsSync(path.join(root, 'drawing-druid/chapters', g + '.html')) : t === 'cj' ? new RegExp('title: *[\'"]' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\'"]').test(java) : false;
   if (!ok) bad.push(ref);
 }

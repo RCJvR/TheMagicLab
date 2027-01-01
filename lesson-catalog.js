@@ -252,6 +252,56 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 5, Term 2",
+      "lessons": [
+        {
+          "value": "Milk and Juice",
+          "label": "Milk and Juice",
+          "ref": "cc:5:coding/milk-and-juice"
+        },
+        {
+          "value": "Join and Count",
+          "label": "Join and Count",
+          "ref": "cc:5:coding/join-and-length"
+        },
+        {
+          "value": "Follow the Mouse",
+          "label": "Follow the Mouse",
+          "ref": "cc:5:coding/follow-the-mouse"
+        },
+        {
+          "value": "Copies That Stay",
+          "label": "Copies That Stay",
+          "ref": "cc:5:coding/twinkle-copies"
+        },
+        {
+          "value": "Inside a Robot",
+          "label": "Inside a Robot",
+          "ref": "cc:5:robotics/inside-a-robot"
+        },
+        {
+          "value": "Robots at Work",
+          "label": "Robots at Work",
+          "ref": "cc:5:robotics/robots-at-work"
+        },
+        {
+          "value": "Build a Fan",
+          "label": "Build a Fan",
+          "ref": "cc:5:robotics/build-a-fan"
+        },
+        {
+          "value": "Stop Cyberbullying",
+          "label": "Stop Cyberbullying",
+          "ref": "cc:5:digital/stop-cyberbullying"
+        },
+        {
+          "value": "Connected",
+          "label": "Connected",
+          "ref": "cc:5:digital/networks-and-ict"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

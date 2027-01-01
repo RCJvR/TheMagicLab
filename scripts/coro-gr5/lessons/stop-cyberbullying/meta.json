@@ -1,0 +1,4 @@
+{ "slug": "stop-cyberbullying", "dir": "digital", "num": 18, "term": 2, "bodyClass": "third-pink", "strand": { "en": "Digital Concepts", "af": "Digitale Konsepte" }
+,
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}

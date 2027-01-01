@@ -1,0 +1,21 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: maak ’n towerspreuk reg, stempel ’n patroon wat groei, en soek die fout in ’n haas se kode.",
+s1tag: "Ontdek 1 · Ontfout",
+s1title: "Vonkel se stukkende spreuk",
+s1how: "Vonkel wil vyf afdrukke van haarself los, elkeen op ’n ander plek. “Stempel” druk ’n kopie wat op die verhoog bly.",
+s1predict: "<strong>Dink eers:</strong> Laat loop die spreuk. Hoeveel afdrukke sien jy? <strong>Soek dan die fout.</strong>",
+s2tag: "Ontdek 2 · Patrone",
+s2title: "’n Ry wat groei",
+s2how: "’n Patroon is iets wat oor en oor op dieselfde manier gebeur.",
+s2predict: "<strong>Dink eers:</strong> In ’n ry blomme is elkeen ’n bietjie groter. Wat moet in elke rondte verander? <strong>Bou dit dan.</strong>",
+s3tag: "Ontdek 3 · Ontfout",
+s3title: "Die haas se kode",
+s3how: "F = een blokkie vorentoe, P = pluk op, J = spring oor een blokkie. Die getal sê hoeveel keer. So F2 P1 beteken: vorentoe, vorentoe, pluk op.",
+s3predict: "<strong>Dink eers:</strong> Die haas begin op blokkie 1. Op watter blokkie is dit na J1? <strong>Soek dan die foute.</strong>",
+trA: "’n Ry van vyf blokkies: haas, wortel, klip, wortel, X",
+trB: "’n Ry van agt blokkies: haas, leeg, wortel, klip, wortel, leeg, klip, X",
+m1: [{"goal":"Maak die spreuk reg sodat daar <b>5 stempels is, elkeen op ’n ander plek</b>.","tip":"Albei dinge moet vyf keer gebeur: gaan na ’n lukrake plek, en stempel.","win":"Die spreuk werk: skuif, stempel, skuif, stempel …","h":["Al die afdrukke lê bo-op mekaar. Sit “gaan na lukrake plek” ook binne die lus.","Jy het presies vyf stempels nodig, so een “stempel” in ’n lus van 5."]},{"goal":"Jimmy sien nog ’n fout: as hy weer Begin druk, is daar 10 skoenlappers, dan 15! Laat die spreuk elke keer <b>op ’n skoon verhoog begin</b>.","tip":"Stempels bly totdat jy hulle uitvee. Watter pienk blok doen dit? Dit moet voor die lus kom.","win":"Altyd vyf, hoeveel keer jy ook al Begin druk.","h":["Gebruik die “vee alles uit”-blok.","Sit “vee alles uit” voor die lus. Binne die lus vee dit die stempels uit wat jy so pas gemaak het."]}],
+m2: [{"goal":"Stempel <b>6 blomme in ’n ry</b>, met <b>dieselfde afstand</b> tussen hulle.","tip":"In die lus: stempel, en dan “verander x met 70”.","win":"Ses blomme, een lus.","h":["Gebruik “stempel” binne ’n lus van 6.","Die blomme moet langs mekaar staan. Verander x in elke rondte met dieselfde getal."]},{"goal":"Laat elke blom nou <b>groter wees as die een voor dit</b>, en laat dit <b>van kleur verander</b>.","tip":"Sit twee pers blokke by in die lus: “verander grootte met 10” en “verander kleur-effek met 25”.","win":"Drie dinge verander in elke rondte, altyd ewe veel. Dit is ’n patroon!","h":["Die blomme is nog ewe groot. Gebruik “verander grootte met” in die lus.","Nou die kleur: gebruik “verander kleur-effek met” in die lus.","Hou die ses stempels en dieselfde afstand."]}],
+o3: {"ask":"Sit jou vinger op die haas en volg die kode.","tip":"Volg die kode met jou vinger, een letter op ’n slag. Waar die prent en die kode nie saamstem nie, daar is die fout.","c":[["Die haas moet albei wortels optel en op X eindig. Dit mag nie op ’n klip land nie. Watter kode werk?",["F1 P1 F2 P1 F1","F1 P1 J1 P1 F1","J1 P1 F1 P1 J1","F2 P1 J1 P1 F1"],1,"F1 na die wortel op 2, J1 oor die klip na 4, en F1 na X op 5."],["Hierdie kode het een fout: F2 P1 J1 F1 P1 J1. Waar is dit?",["F2 is te ver","Die tweede P1 is op ’n leë blokkie","Die haas tref ’n klip","Daar is te min spronge"],1,"F2 vat dit na 3, J1 na 5, en F1 na 6. Maar die wortel is op 5, so “P1” moet voor “F1” kom."],["Watter kode is dieselfde as F1 F1 F1 P1?",["F1 P3","P1 F3","F3 P1","F4"],2,"Dieselfde stap drie keer kan korter geskryf word, met ’n getal."],["Die haas doen J3 van blokkie 1 af. Waar land dit?",["4","3","6","7"],3,"Elke sprong is twee blokkies: 1, 3, 5, 7."]]}
+}

@@ -91,4 +91,13 @@
 ["cc:5:digital/good-digital-citizen","A Good Digital Citizen","’n Goeie Digitale Burger"],
 ["cc:5:robotics/kinds-of-robots","Kinds of Robots","Soorte Robotte"],
 ["cc:5:robotics/light-a-bulb","Light a Bulb","Laat ’n Gloeilamp Brand"],
-["cc:5:robotics/robot-on-a-grid","A Robot on a Grid","’n Robot op ’n Rooster"]]]]]];
+["cc:5:robotics/robot-on-a-grid","A Robot on a Grid","’n Robot op ’n Rooster"]]],
+["Join and build","Voeg saam en bou",[["cc:5:coding/milk-and-juice","Milk and Juice","Melk en sap"],
+["cc:5:coding/join-and-length","Join and Count","Voeg saam en tel"],
+["cc:5:coding/follow-the-mouse","Follow the Mouse","Volg die muis"],
+["cc:5:coding/twinkle-copies","Copies That Stay","Afdrukke wat bly"],
+["cc:5:robotics/inside-a-robot","Inside a Robot","Binne-in ’n robot"],
+["cc:5:robotics/robots-at-work","Robots at Work","Robotte aan die werk"],
+["cc:5:robotics/build-a-fan","Build a Fan","Bou ’n waaier"],
+["cc:5:digital/stop-cyberbullying","Stop Cyberbullying","Stop kuberboelies"],
+["cc:5:digital/networks-and-ict","Connected","Verbind"]]]]]];
