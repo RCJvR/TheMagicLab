@@ -68,6 +68,15 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
 .ee-plan .ee-seg { margin: 0; }
 .ee-plan-l { font-size: 12.5px; font-weight: 700; color: var(--text-2); }
 .ee-plan .inp { padding: 8px 12px; font-size: 14px; width: 210px; max-width: 100%; }
+.ee-own { margin: 0 0 18px; }
+.ee-own summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 10px 0; }
+.ee-own summary:focus-visible { outline: 2px solid var(--tool); outline-offset: 2px; }
+.ee-own form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
+.ee-own .inp { width: 100%; box-sizing: border-box; min-width: 0; }
+.ee-own .wide { grid-column: 1 / -1; }
+.ee-own ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.ee-own li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px; }
+.ee-own li button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; min-height: 40px; padding: 0 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .ee-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 42px; align-items: center; margin-bottom: 18px; }
 .ee-empty { font-size: 14px; color: var(--text-3); }
 .chip { --c: #ccc; display: inline-flex; align-items: center; gap: 4px; background: var(--c); color: #0b0d12; border-radius: 999px; border: 2px solid transparent; font-weight: 700; font-size: 14px; }
@@ -157,7 +166,7 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .ee-msg { transition: none; } }
 @media print {
-  .ml-nav, .ml-skip, .ee-setup, .ee-plan, .ee-bar, .ee-sel, .ee-msg, .ee-note, #contactBtn { display: none !important; }
+  .ml-nav, .ml-skip, .ee-setup, .ee-own, .ee-plan, .ee-bar, .ee-sel, .ee-msg, .ee-note, #contactBtn { display: none !important; }
   body { background: #fff; color: #000; }
   .ee-main { padding: 0; max-width: none; }
   .ee-title { color: #000; }
@@ -225,6 +234,18 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
       <label class="ee-field"><span data-t="addSubject">Add a subject</span><select class="inp" id="addSubject"></select></label>
     </div>
     <div class="ee-chips" id="chips" data-ml-no-theme></div>
+    <details class="ee-own" id="own">
+      <summary data-t="ownTitle">Add your own exam date</summary>
+      <form id="ownForm">
+        <label class="ee-field wide"><span data-t="subject">Subject</span><select class="inp" id="ownSubject" required></select></label>
+        <label class="ee-field"><span data-t="ownDate">Date</span><input class="inp" type="date" id="ownDate" required></label>
+        <label class="ee-field"><span data-t="ownPaper">Paper (if any)</span><input class="inp" type="text" id="ownPaper" maxlength="12" autocomplete="off" placeholder="P1"></label>
+        <label class="ee-field"><span data-t="ownStart">Starts at</span><input class="inp" type="time" id="ownStart" value="09:00" min="06:00" max="21:30" required></label>
+        <label class="ee-field"><span data-t="ownLen">Length in minutes</span><input class="inp" type="number" id="ownLen" value="180" min="30" max="360" step="5" required></label>
+        <button class="ml-btn ml-btn--ghost wide" type="submit"><i data-lucide="plus"></i><span data-t="ownAdd">Add exam</span></button>
+      </form>
+      <ul id="ownList"></ul>
+    </details>
     <div class="ee-plan">
       <span class="ee-plan-l" data-t="kPlan">Add to the calendar</span>
       <div class="ee-seg" id="kindSeg" role="group" aria-label="Add to the calendar">
@@ -258,7 +279,7 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
 
     <div class="cal" id="cal" data-ml-no-theme></div>
     <p class="ee-note" data-t="hint">Choose what to add above, then click an empty slot. Drag a block to move it, or drag its bottom edge to change its length. With the keyboard: arrow keys move a selected block, Shift and the arrows change its length, Delete removes it.</p>
-    <p class="ee-note" data-t="source">Exam dates come from the Curro Durbanville November 2026 timetable. Check them against your own, and note that venues can change. Your plan is saved on this device only.</p>
+    <p class="ee-note" data-t="source">Exam dates for Grades 8 to 11 come from the Curro Durbanville November 2026 timetable. For Grade 12, or any other exam, add your own dates. Check every date against your school’s timetable, and note that venues can change. Your plan is saved on this device only.</p>
     </div></div>
   </main>
 
@@ -280,12 +301,14 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
       helpPc: 'Save the picture, then right-click it and choose Set as desktop background (Windows), or open Settings, Personalisation, Background. Desktop icons sit on the left, so the plan keeps clear of them.',
       pdfHelp: 'In the print window, choose Save as PDF as the printer.', myPlan: 'My exam plan', nothing: 'Nothing is planned for this week yet.', weekOf: 'Week of {a} to {b}', examTag: 'EXAM', brand: 'Exam Study Planner · themagiclab.co.za', subject: 'Subject', del: 'Delete session',
       hint: 'Choose what to add above, then click an empty slot. Drag a block to move it, or drag its bottom edge to change its length. With the keyboard: arrow keys move a selected block, Shift and the arrows change its length, Delete removes it.',
-      source: 'Exam dates come from the Curro Durbanville November 2026 timetable. Check them against your own, and note that venues can change. Your plan is saved on this device only.',
+      source: 'Exam dates for Grades 8 to 11 come from the Curro Durbanville November 2026 timetable. For Grade 12, or any other exam, add your own dates. Check every date against your school’s timetable, and note that venues can change. Your plan is saved on this device only.',
       exam: 'Exam', study: 'Study', planned: 'planned', h: 'h', min: 'min', remove: 'Remove {s}', confirmRemove: 'Remove {s} and its {n} study sessions?',
       confirmGrade: 'Changing grade removes the subjects that grade does not write, and their study sessions. Carry on?',
       msgNoSubject: 'Add a subject first, then add a session.', msgNoGrade: 'Choose your grade first.', msgExam: 'That time is taken by an exam.', msgTaken: 'That time is already planned.', msgFull: 'There is no free time left to add a session.',
       msgAdded: 'Session added. Drag it to move it, or drag its bottom edge to change its length.', loadFail: 'The exam timetable could not be loaded. Check your connection and refresh the page.',
       sessionOf: '{s}, {d}, {a} to {b}', selected: 'Selected',
+      ownTitle: 'Add your own exam date', ownDate: 'Date', ownPaper: 'Paper (if any)', ownStart: 'Starts at', ownLen: 'Length in minutes', ownAdd: 'Add exam', ownRemove: 'Remove', ownRemoveL: 'Remove the {s} exam on {d}',
+      msgOwnSubject: 'Add your subject first, then its exam date.', msgOwnTime: 'The exam must start and end between 06:00 and 22:00.', msgOwnPast: 'Choose today or a later date.', msgOwnAdded: 'Exam added to the calendar.',
       kPlan: 'Add to the calendar', kStudy: 'Study', kWindow: 'Study window', kBreak: 'Break', kOther: 'Other activity', activity: 'Activity', otherPh: 'e.g. Meal, Sport, Rest', anySubject: 'Any subject',
       sugg: ['Meal', 'Exercise', 'Rest', 'Travel', 'Chores', 'Free time']
     },
@@ -297,12 +320,14 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
       helpPc: 'Stoor die prent, regsklik dit en kies Set as desktop background (Windows), of maak Settings, Personalisation, Background oop. Werkskermikone is aan die linkerkant, so die plan bly daarvan weg.',
       pdfHelp: 'Kies Save as PDF as die drukker in die drukvenster.', myPlan: 'My eksamenplan', nothing: 'Daar is nog niks vir hierdie week beplan nie.', weekOf: 'Week van {a} tot {b}', examTag: 'EKSAMEN', brand: 'Eksamenbeplanner · themagiclab.co.za', subject: 'Vak', del: 'Skrap sessie',
       hint: 'Kies hierbo wat jy wil byvoeg, en klik dan op ’n leë gleuf. Sleep ’n blok om dit te skuif, of sleep sy onderkant om sy lengte te verander. Met die sleutelbord: pyltjies skuif ’n gekose blok, Shift en die pyltjies verander sy lengte, Delete verwyder dit.',
-      source: 'Eksamendatums kom uit die Curro Durbanville Novembers 2026-rooster. Kontroleer dit teen jou eie, en let daarop dat lokale kan verander. Jou plan word net op hierdie toestel gestoor.',
+      source: 'Eksamendatums vir Graad 8 tot 11 kom uit die Curro Durbanville November 2026-rooster. Vir Graad 12, of enige ander eksamen, voeg jou eie datums by. Kontroleer elke datum teen jou skool se rooster, en let daarop dat lokale kan verander. Jou plan word net op hierdie toestel gestoor.',
       exam: 'Eksamen', study: 'Studeer', planned: 'beplan', h: 'uur', min: 'min', remove: 'Verwyder {s}', confirmRemove: 'Verwyder {s} en sy {n} studiesessies?',
       confirmGrade: 'As jy die graad verander, word die vakke wat daardie graad nie skryf nie, en hul studiesessies, verwyder. Gaan voort?',
       msgNoSubject: 'Voeg eers ’n vak by, en voeg dan ’n sessie by.', msgNoGrade: 'Kies eers jou graad.', msgExam: 'Daardie tyd word deur ’n eksamen ingeneem.', msgTaken: 'Daardie tyd is reeds beplan.', msgFull: 'Daar is geen vrye tyd oor om ’n sessie by te voeg nie.',
       msgAdded: 'Sessie bygevoeg. Sleep dit om dit te skuif, of sleep sy onderkant om sy lengte te verander.', loadFail: 'Die eksamenrooster kon nie gelaai word nie. Kontroleer jou verbinding en herlaai die bladsy.',
       sessionOf: '{s}, {d}, {a} tot {b}', selected: 'Gekies',
+      ownTitle: 'Voeg jou eie eksamendatum by', ownDate: 'Datum', ownPaper: 'Vraestel (indien enige)', ownStart: 'Begin om', ownLen: 'Lengte in minute', ownAdd: 'Voeg eksamen by', ownRemove: 'Verwyder', ownRemoveL: 'Verwyder die {s}-eksamen op {d}',
+      msgOwnSubject: 'Voeg eers jou vak by, en dan sy eksamendatum.', msgOwnTime: 'Die eksamen moet tussen 06:00 en 22:00 begin en eindig.', msgOwnPast: 'Kies vandag of ’n later datum.', msgOwnAdded: 'Eksamen op die kalender bygevoeg.',
       kPlan: 'Voeg by op die kalender', kStudy: 'Studeer', kWindow: 'Studievenster', kBreak: 'Pouse', kOther: 'Ander aktiwiteit', activity: 'Aktiwiteit', otherPh: 'bv. Ete, Sport, Rus', anySubject: 'Enige vak',
       sugg: ['Ete', 'Oefening', 'Rus', 'Reis', 'Huistake', 'Vrye tyd']
     }
@@ -319,17 +344,17 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
 
   // ── What is saved: grade, the subjects and their colours, and the sessions ──
   function load() {
-    var d = { grade: 0, subjects: [], colour: {}, current: '', kind: 'study', label: '', sessions: [] };
+    var d = { grade: 0, subjects: [], colour: {}, current: '', kind: 'study', label: '', sessions: [], exams: [] };
     try {
       var s = JSON.parse(localStorage.getItem(STORE) || 'null');
       if (s && typeof s === 'object') {
         d.grade = +s.grade || 0; d.subjects = Array.isArray(s.subjects) ? s.subjects : []; d.colour = s.colour || {};
-        d.current = s.current || ''; d.sessions = Array.isArray(s.sessions) ? s.sessions : [];
+        d.current = s.current || ''; d.sessions = Array.isArray(s.sessions) ? s.sessions : []; d.exams = Array.isArray(s.exams) ? s.exams : [];
         d.kind = ['study', 'window', 'break', 'other'].indexOf(s.kind) >= 0 ? s.kind : 'study'; d.label = s.label || '';
       }
     } catch (e) {}
     var mine = window.MLGrade ? MLGrade.get() : 0;   // chosen on the homepage
-    if (!d.grade && mine >= 8 && mine <= 11) d.grade = mine;
+    if (!d.grade && mine >= 8 && mine <= 12) d.grade = mine;
     return d;
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
@@ -362,6 +387,8 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
   function entryNames(e) { return e.code.split('/').map(function (c) { return (TT.names[c] || [c, c])[0]; }); }
   function gradeSubjects(g) {
     var set = {};
+    // Grade 12 is not in the school's timetable: offer every subject, and learners add their own dates
+    if (g === 12) Object.keys(TT.names).forEach(function (c) { if (c !== 'CORO') set[TT.names[c][0]] = 1; });
     TT.entries.forEach(function (e) { if (e.grade === g) entryNames(e).forEach(function (n) { set[n] = 1; }); });
     return Object.keys(set).sort(function (a, b) { return a.localeCompare(b); });
   }
@@ -383,7 +410,12 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
       if (!mine.length) return;
       out.push({ st: minutes(e.start), len: e.mins, names: mine, paper: e.paper === 'PRAC' ? 'Prac' : e.paper || '' });
     });
+    myExams().forEach(function (x) { if (x.d === date) out.push({ st: x.st, len: x.len, names: [x.n], paper: x.p }); });
     return out;
+  }
+  // the exams a learner added, for the subjects they have now
+  function myExams() {
+    return state.exams.filter(function (x) { return state.subjects.indexOf(x.n) >= 0; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.st - b.st; });
   }
   function find(id) { return state.sessions.filter(function (s) { return s.id === id; })[0]; }
   // A block is a study session (a subject), a study window (time set aside, a subject if you like),
@@ -422,7 +454,8 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
     return { first: all[0], last: all[all.length - 1] };
   }
   function rangeMin() { var r = dates(); return monday(todayStr() < r.first ? todayStr() : r.first); }
-  function rangeMax() { return dates().last; }
+  // the calendar runs to the last exam, and always at least half a year ahead
+  function rangeMax() { return state.exams.reduce(function (m, x) { return x.d > m ? x.d : m; }, [dates().last, addDays(todayStr(), 182)].sort()[1]); }
   function defaultStart() {
     var b = clamp2(todayStr(), rangeMin(), rangeMax());
     return view.days === 7 ? monday(b) : b;
@@ -438,10 +471,17 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
   function px(m) { return (m - DAY0) / 60 * HP; }
   function renderSetup() {
     var g = $('grade');
-    g.innerHTML = '<option value="0">' + esc(t('chooseGrade')) + '</option>' + [8, 9, 10, 11].map(function (n) { return '<option value="' + n + '"' + (state.grade === n ? ' selected' : '') + '>' + esc(t('gradeN', { g: n })) + '</option>'; }).join('');
+    g.innerHTML = '<option value="0">' + esc(t('chooseGrade')) + '</option>' + [8, 9, 10, 11, 12].map(function (n) { return '<option value="' + n + '"' + (state.grade === n ? ' selected' : '') + '>' + esc(t('gradeN', { g: n })) + '</option>'; }).join('');
     var a = $('addSubject'), have = state.grade ? gradeSubjects(state.grade).filter(function (n) { return state.subjects.indexOf(n) < 0; }) : [];
     a.innerHTML = '<option value="">' + esc(t('pickSubject')) + '</option>' + have.map(function (n) { return '<option value="' + esc(n) + '">' + esc(dn(n)) + '</option>'; }).join('');
     a.disabled = !state.grade || !have.length;
+    var os = $('ownSubject'), was = os.value;
+    os.innerHTML = state.subjects.map(function (n) { return '<option value="' + esc(n) + '">' + esc(dn(n)) + '</option>'; }).join('');
+    if (state.subjects.indexOf(was) >= 0) os.value = was;
+    os.disabled = !state.subjects.length; $('ownDate').min = todayStr();
+    $('ownList').innerHTML = myExams().map(function (x) {
+      return '<li><span><b>' + esc(dn(x.n)) + (x.p ? ' ' + esc(x.p) : '') + '</b><br>' + esc(dayName(x.d, 'mid')) + ', ' + hm(x.st) + '–' + hm(x.st + x.len) + '</span><button type="button" data-own="' + esc(x.id) + '" aria-label="' + esc(t('ownRemoveL', { s: dn(x.n), d: dayName(x.d, true) })) + '">' + esc(t('ownRemove')) + '</button></li>';
+    }).join('');
     var c = $('chips');
     c.innerHTML = state.subjects.length ? state.subjects.map(function (n) {
       var on = state.kind === 'study' && state.current === n;
@@ -734,11 +774,28 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
   $('savePng').addEventListener('click', savePicture);
   $('savePdf').addEventListener('click', function () { $('saveDlg').close(); setTimeout(function () { window.print(); }, 80); });
 
+  // ── Exam dates the learner adds ──
+  $('ownForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('ownSubject').value, d = $('ownDate').value, st = minutes($('ownStart').value), len = +$('ownLen').value;
+    if (!n) { say(state.grade ? 'msgOwnSubject' : 'msgNoGrade'); return; }
+    if (d < todayStr()) { say('msgOwnPast'); return; }
+    if (!(len >= MINLEN) || st < DAY0 || st + len > DAY1) { say('msgOwnTime'); return; }
+    var why = blocker(d, st, len); if (why) { say(why === 'exam' ? 'msgExam' : 'msgTaken'); return; }
+    state.exams.push({ id: uid(), n: n, d: d, st: st, len: len, p: $('ownPaper').value.trim() });
+    view.start = view.days === 7 ? monday(d) : d; $('ownPaper').value = ''; sel = null; save(); say('msgOwnAdded'); render();
+  });
+  $('ownList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-own]'); if (!b) return;
+    state.exams = state.exams.filter(function (x) { return x.id !== b.dataset.own; }); save(); say(''); render();
+  });
+
   // ── Controls ──
   $('grade').addEventListener('change', function () {
     var g = +this.value, keep = g ? gradeSubjects(g) : [];
     var drop = state.subjects.filter(function (n) { return keep.indexOf(n) < 0; });
     if (drop.length && state.sessions.some(function (s) { return kindOf(s) === 'study' && drop.indexOf(s.s) >= 0; }) && !confirm(t('confirmGrade'))) { this.value = state.grade; return; }
+    if (g === 12) $('own').open = true;
     state.grade = g; state.subjects = state.subjects.filter(function (n) { return keep.indexOf(n) >= 0; });
     keepSessions();
     if (state.current && state.subjects.indexOf(state.current) < 0) state.current = state.subjects[0] || '';

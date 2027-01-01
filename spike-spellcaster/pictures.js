@@ -379,7 +379,7 @@ addEventListener('resize', () => colours(false));
 function words() {
   document.documentElement.lang = af ? 'af' : 'en';
   const set = (q, html, name) => { const b = $(q); b.innerHTML = html; b.setAttribute('aria-label', name); b.title = name; };
-  set('#bBack', ICON.back, L('Back to SPIKE', 'Terug na SPIKE')); set('#bMap', ICON.map + (own ? '' : `<span>${n + 1}</span>`), L('All the puzzles', 'Al die raaisels'));
+  set('#bBack', ICON.back, L('Back to The Magic Lab', 'Terug na The Magic Lab')); set('#bMap', ICON.map + (own ? '' : `<span>${n + 1}</span>`), L('All the puzzles', 'Al die raaisels'));
   set('#bHint', ICON.hand, L('Show me what to do', 'Wys my wat om te doen')); set('#bSay', ICON.say, L('Say the task', 'Sê die taak'));
   set('#bFast', pic(fast ? 'rabbit' : 'tortoise'), fast ? L('Fast. Tap for slow', 'Vinnig. Tik vir stadig') : L('Slow. Tap for fast', 'Stadig. Tik vir vinnig'));
   set('#bBot', robot('happy'), L('Choose the colour of the robot', 'Kies die robot se kleur'));

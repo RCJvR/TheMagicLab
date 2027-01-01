@@ -107,7 +107,7 @@ S — Aftrekking }</div>
       { type: "mc", text: "Bereken: <span class='math'>5 + 3 × 4</span>", options: ["17", "20", "27", "32"], answer: 0, topic: "BODMAS" },
       { type: "mc", text: "Wat is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["7", "1", "3", "5"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Bereken: <span class='math'>3 × (4 + 6) − 5 × 2</span>", answer: "20", topic: "BODMAS" },
-      { type: "mc", text: "Watter bewerking word eerste uitgevoer in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Aftrekking", "Optelling", "Deling en vermenigvuldiging (van links na regs)", "Vermenigvuldiging"], answer: 2, topic: "BODMAS" },
+      { type: "mc", text: "Watter bewerking word eerste uitgevoer in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Aftrekking", "Optelling", "Deling", "Vermenigvuldiging"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Bereken: <span class='math'>100 − 4² + (3 × 5)</span>", answer: "99", topic: "BODMAS" },
       { type: "mc", text: "Voeg een paar hakies by <span class='math'>3 + 4 × 2 − 1</span> in sodat die antwoord gelyk is aan 13. Watter weergawe is korrek?", options: ["3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1", "(3 + 4) × 2 − 1"], answer: 3, topic: "BODMAS" },
     ]
