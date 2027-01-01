@@ -66,19 +66,19 @@
 (function () {
 'use strict';
 const KEY = 'magiclab-coding-cauldron', $ = q => document.querySelector(q);
-const W = { en: { skip: 'Skip to content', ex: 'New or example…', stage: 'New: stage', board: 'New: microcontroller', open: 'Open', save: 'Save', lessons: 'Lessons', sure: 'Start something new? Save first if you want to keep your blocks.', bad: 'This file is not a block coding project.' },
-  af: { skip: 'Gaan na inhoud', ex: 'Nuwe of voorbeeld…', stage: 'Nuut: verhoog', board: 'Nuut: mikrobeheerder', open: 'Maak oop', save: 'Stoor', lessons: 'Lesse', sure: 'Begin iets nuuts? Stoor eers as jy jou blokke wil hou.', bad: 'Hierdie lêer is nie ’n blokkoderingprojek nie.' } };
+const W = { en: { skip: 'Skip to content', ex: 'New or example…', stage: 'New: stage', board: 'New: microcontroller', screen: 'New: microcontroller with a screen', open: 'Open', save: 'Save', lessons: 'Lessons', sure: 'Start something new? Save first if you want to keep your blocks.', bad: 'This file is not a block coding project.' },
+  af: { skip: 'Gaan na inhoud', ex: 'Nuwe of voorbeeld…', stage: 'Nuut: verhoog', board: 'Nuut: mikrobeheerder', screen: 'Nuut: mikrobeheerder met ’n skerm', open: 'Maak oop', save: 'Stoor', lessons: 'Lesse', sure: 'Begin iets nuuts? Stoor eers as jy jou blokke wil hou.', bad: 'Hierdie lêer is nie ’n blokkoderingprojek nie.' } };
 let lang = (window.MLLang && MLLang.getLang && MLLang.getLang()) === 'af' ? 'af' : 'en', timer = 0, ran = 0;
 const good = p => p && p.v === 1 && Array.isArray(p.sprites) && p.sprites.length && p.sprites.every(s => s && typeof s === 'object') ? p : null;
-try { if (localStorage.getItem('ml-grade') === '5') $('#les').href = '/album.html?g=5&s=code'; } catch (e) {} // the lessons of the learner’s own grade
+try { const g = localStorage.getItem('ml-grade'); if (g === '5' || g === '6') $('#les').href = `/album.html?g=${g}&s=code`; } catch (e) {} // the lessons of the learner’s own grade
 let first = null; try { first = good(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
 const lab = Cauldron.mount($('#lab'), { app: true, lang, project: first || CauldronExamples.list(lang)[0].make(), onchange: p => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }, 500); } });
 function words() {
   const w = W[lang]; document.documentElement.lang = lang; document.querySelectorAll('[data-w]').forEach(e => { e.textContent = w[e.dataset.w]; });
-  $('#ex').setAttribute('aria-label', w.ex); $('#ex').innerHTML = `<option value="">${w.ex}</option><option value="stage">${w.stage}</option><option value="board">${w.board}</option>` + CauldronExamples.list(lang).map((x, i) => `<option value="${i}">${x.name}</option>`).join('');
+  $('#ex').setAttribute('aria-label', w.ex); $('#ex').innerHTML = `<option value="">${w.ex}</option><option value="stage">${w.stage}</option><option value="board">${w.board}</option><option value="screen">${w.screen}</option>` + CauldronExamples.list(lang).map((x, i) => `<option value="${i}">${x.name}</option>`).join('');
 }
 const load = p => { lab.open(p); };
-$('#ex').onchange = e => { const v = e.target.value; e.target.value = ''; if (v === '') return; Cauldron.ask(Cauldron.LANG[lang], W[lang].sure, null, y => { if (y) load(v === 'stage' || v === 'board' ? Cauldron.blank(v, lang === 'af') : CauldronExamples.list(lang)[+v].make()); }); };
+$('#ex').onchange = e => { const v = e.target.value; e.target.value = ''; if (v === '') return; Cauldron.ask(Cauldron.LANG[lang], W[lang].sure, null, y => { if (y) load(v === 'stage' || v === 'board' || v === 'screen' ? Cauldron.blank(v, lang === 'af') : CauldronExamples.list(lang)[+v].make()); }); };
 $('#bSave').onclick = () => { lab.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(lab.project)], { type: 'application/json' })); a.download = 'coding-cauldron.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 $('#bOpen').onclick = () => $('#file').click();
 $('#file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let p = null; try { p = good(JSON.parse(await f.text())); } catch (x) {} if (p) load(p); else Cauldron.ask(Cauldron.LANG[lang], W[lang].bad, null, () => {}); };

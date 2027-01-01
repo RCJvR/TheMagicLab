@@ -5,7 +5,8 @@
 'use strict';
 const CATS = {
   ev: ['#8a6100', 'Events', 'Gebeure'], mo: ['#2a63cf', 'Motion', 'Beweging'], lo: ['#7443d6', 'Looks', 'Voorkoms'], so: ['#a8328f', 'Sound', 'Klank'], bd: ['#0b7566', 'Board', 'Bord'],
-  co: ['#b04a00', 'Control', 'Beheer'], se: ['#1c7192', 'Sensing', 'Waarneming'], op: ['#2a7a33', 'Operators', 'Bewerkings'], va: ['#b3262e', 'Variables', 'Veranderlikes']
+  co: ['#b04a00', 'Control', 'Beheer'], se: ['#1c7192', 'Sensing', 'Waarneming'], op: ['#2a7a33', 'Operators', 'Bewerkings'], va: ['#b3262e', 'Variables', 'Veranderlikes'],
+  pe: ['#0f6f62', 'Pen', 'Pen'], ls: ['#1b5f9e', 'LED screen', 'LED-skerm'], sn: ['#8f3d6b', 'Sensors', 'Sensors']
 };
 const LIST = [
   ['ev_flag', 'ev', 'h', 'when %1 clicked', 'wanneer %1 geklik word', 'FLAG!'],
@@ -19,6 +20,16 @@ const LIST = [
   ['bd_rgb', 'bd', 's', 'colour LED %1', 'kleur-LED %1', 'COL=col'],
   ['bd_buzz', 'bd', 's', 'switch buzzer %1', 'skakel gonser %1', 'ON=on'],
   ['bd_off', 'bd', 's', 'switch everything off', 'skakel alles af'],
+  ['bd_note', 'bd', 's', 'play note %1 for %2 beat', 'speel noot %1 vir %2 maat', 'NOTE=note', 'BEAT=beat'],
+  ['bd_servo', 'bd', 's', 'turn servo to %1 degrees', 'draai servo na %1 grade', 'N#90'],
+  ['bd_icon', 'ls', 's', 'show picture %1', 'wys prent %1', 'ICON=icon'],
+  ['bd_leds', 'ls', 's', 'show LEDs', 'wys LED’s'],
+  ['bd_num', 'ls', 's', 'show number %1', 'wys getal %1', 'N#0'],
+  ['bd_str', 'ls', 's', 'show text %1', 'wys teks %1', 'T"Hello|Hallo'],
+  ['bd_clear', 'ls', 's', 'clear screen', 'maak skerm skoon'],
+  ['bd_shake', 'sn', 'h', 'when shaken', 'wanneer geskud'],
+  ['bd_pressed', 'sn', 'b', 'button %1 pressed?', 'knoppie %1 gedruk?', 'BTN=btn'],
+  ['bd_light', 'sn', 'v', 'light level', 'ligvlak'], ['bd_temp', 'sn', 'v', 'temperature (°C)', 'temperatuur (°C)'], ['bd_sound', 'sn', 'v', 'sound level', 'klankvlak'], ['bd_moist', 'sn', 'v', 'soil moisture (%)', 'grondvog (%)'], ['bd_motion', 'sn', 'b', 'movement seen?', 'beweging gesien?'],
   ['mo_move', 'mo', 's', 'move %1 steps', 'beweeg %1 treë', 'N#10'],
   ['mo_right', 'mo', 's', 'turn ↻ %1 degrees', 'draai ↻ %1 grade', 'N#15'],
   ['mo_left', 'mo', 's', 'turn ↺ %1 degrees', 'draai ↺ %1 grade', 'N#15'],
@@ -42,6 +53,11 @@ const LIST = [
   ['lo_size', 'lo', 's', 'set size to %1 %', 'stel grootte op %1 %', 'N#100'],
   ['lo_back', 'lo', 's', 'switch backdrop to %1', 'verander agtergrond na %1', 'BACK=back'],
   ['lo_sizev', 'lo', 'v', 'size', 'grootte'],
+  ['lo_fx', 'lo', 's', 'change %1 effect by %2', 'verander %1-effek met %2', 'FX=fx', 'N#25'],
+  ['lo_fxset', 'lo', 's', 'set %1 effect to %2', 'stel %1-effek op %2', 'FX=fx', 'N#0'],
+  ['lo_fxclear', 'lo', 's', 'clear graphic effects', 'verwyder grafiese effekte'],
+  ['pe_clear', 'pe', 's', 'erase all', 'vee alles uit'], ['pe_stamp', 'pe', 's', 'stamp', 'stempel'], ['pe_down', 'pe', 's', 'pen down', 'pen neer'], ['pe_up', 'pe', 's', 'pen up', 'pen op'],
+  ['pe_col', 'pe', 's', 'set pen colour to %1', 'stel penkleur op %1', 'COL=paint'], ['pe_dcol', 'pe', 's', 'change pen colour by %1', 'verander penkleur met %1', 'N#10'], ['pe_size', 'pe', 's', 'set pen size to %1', 'stel pengrootte op %1', 'N#3'],
   ['so_play', 'so', 's', 'play sound %1 until done', 'speel klank %1 tot klaar', 'SND=snd'],
   ['co_wait', 'co', 's', 'wait %1 seconds', 'wag %1 sekondes', 'S#1'],
   ['co_repeat', 'co', 's', 'repeat %1 %2', 'herhaal %1 keer %2', 'N#10', 'DO{'],
@@ -71,7 +87,10 @@ const LIST = [
 const M = {
   key: [['space', 'space', 'spasie'], ['up', '↑ up', '↑ op'], ['down', '↓ down', '↓ af'], ['right', '→ right', '→ regs'], ['left', '← left', '← links'], ['any', 'any', 'enige'], ...'abcdefghijklmnopqrstuvwxyz0123456789'.split('').map(c => [c, c, c])],
   msg: [['m1', 'message 1', 'boodskap 1'], ['m2', 'message 2', 'boodskap 2'], ['m3', 'message 3', 'boodskap 3'], ['go', 'go', 'begin'], ['win', 'you win', 'jy wen'], ['over', 'game over', 'spel verby']],
-  btn: [['A', 'A', 'A'], ['B', 'B', 'B']], on: [['on', 'on', 'aan'], ['off', 'off', 'af']],
+  btn: [['A', 'A', 'A'], ['B', 'B', 'B'], ['AB', 'A+B', 'A+B']],
+  icon: [['heart', 'heart', 'hart'], ['small', 'small heart', 'klein hart'], ['happy', 'happy', 'bly'], ['sad', 'sad', 'hartseer'], ['angry', 'angry', 'kwaad'], ['asleep', 'asleep', 'slaap'], ['surprised', 'surprised', 'verbaas'], ['yes', 'yes', 'ja'], ['no', 'no', 'nee'], ['up', 'arrow up', 'pyl op'], ['down', 'arrow down', 'pyl af'], ['left', 'arrow left', 'pyl links'], ['right', 'arrow right', 'pyl regs'], ['rock', 'rock', 'klip'], ['paper', 'paper', 'papier'], ['scissors', 'scissors', 'skêr'], ['sun', 'sun', 'son'], ['moon', 'moon', 'maan'], ['drop', 'drop', 'druppel'], ['music', 'music', 'musiek'], ['cat', 'cat', 'kat'], ['house', 'house', 'huis'], ['full', 'all on', 'alles aan'], ['dot', 'dot', 'kolletjie']],
+  note: [['C', 'C (do)', 'C (do)'], ['D', 'D (re)', 'D (re)'], ['E', 'E (mi)', 'E (mi)'], ['F', 'F (fa)', 'F (fa)'], ['G', 'G (so)', 'G (so)'], ['A', 'A (la)', 'A (la)'], ['B', 'B (ti)', 'B (ti)'], ['C2', 'high C (do)', 'hoë C (do)']], beat: [['1', '1', '1'], ['0.5', '½', '½'], ['2', '2', '2']],
+  fx: [['colour', 'colour', 'kleur'], ['bright', 'brightness', 'helderheid'], ['ghost', 'ghost', 'spook']], on: [['on', 'on', 'aan'], ['off', 'off', 'af']],
   col: [['red', 'red', 'rooi'], ['orange', 'orange', 'oranje'], ['yellow', 'yellow', 'geel'], ['green', 'green', 'groen'], ['blue', 'blue', 'blou'], ['purple', 'purple', 'pers'], ['white', 'white', 'wit'], ['off', 'off', 'af']],
   paint: [['red', 'red', 'rooi'], ['orange', 'orange', 'oranje'], ['yellow', 'yellow', 'geel'], ['green', 'green', 'groen'], ['blue', 'blue', 'blou'], ['purple', 'purple', 'pers']],
   rot: [['lr', 'left-right', 'links-regs'], ['all', 'all around', 'heeltemal om'], ['no', 'don’t rotate', 'moenie draai nie']], stop: [['all', 'all', 'alles'], ['this', 'this script', 'hierdie blokke']],
@@ -107,6 +126,7 @@ function define(lang) {
     if (shape === 'v') def.output = 'Val'; else if (shape === 'b') def.output = 'Boolean'; else { if (shape !== 'h') def.previousStatement = null; if (shape !== 'e') def.nextStatement = null; }
     Blockly.Blocks[type] = { init() { this.jsonInit(def); if (shape === 'h') this.hat = 'cap'; } };
   });
+  Blockly.Blocks.bd_leds = { init() { const r = n => [0, 1, 2, 3, 4].map(i => ({ type: 'field_checkbox', name: 'L' + (n * 5 + i), checked: false })), d = { type: 'bd_leds', message0: af ? 'wys LED’s' : 'show LEDs', colour: CATS.ls[0], previousStatement: null, nextStatement: null }; for (let n = 0; n < 5; n++) { d['message' + (n + 1)] = '%1 %2 %3 %4 %5'; d['args' + (n + 1)] = r(n); } this.jsonInit(d); } }; // a picture of 5 × 5 tick boxes
   Blockly.Blocks.sh_num = { init() { this.jsonInit({ type: 'sh_num', message0: '%1', args0: [{ type: 'field_number', name: 'NUM', value: 0 }], output: 'Val', colour: '#ffffff' }); } };
   Blockly.Blocks.sh_txt = { init() { this.jsonInit({ type: 'sh_txt', message0: '%1', args0: [{ type: 'field_input', name: 'TEXT', text: '' }], output: 'Val', colour: '#ffffff' }); } };
   const en = define.en = define.en || Object.assign({}, Blockly.Msg);
