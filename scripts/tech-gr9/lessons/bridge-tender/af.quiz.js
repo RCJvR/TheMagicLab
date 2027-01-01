@@ -1,0 +1,8 @@
+[
+{ text: "Wat beteken dit as ’n brug geskik is vir sy doel?", opts: ["Dit is die goedkoopste brug","Dit lyk modern","Dit doen die werk waarvoor die gemeenskap dit nodig het","Dit is net van staal gemaak"], ans: 2, exp: "As ’n ambulans moet oorry, is ’n voetbrug nie geskik vir die doel nie, al is dit hoe goedkoop." },
+{ text: "Die regte brug is 24 m lank. Hoe lank is die model volgens ’n skaal van 1:50?", opts: ["50 mm","240 mm","480 mm","1 200 mm"], ans: 2, exp: "24 m = 24 000 mm, en 24 000 ÷ 50 = 480." },
+{ text: "Waarom handig al die maatskappye hul aanbiedinge verseël voor dieselfde datum in?", opts: ["Sodat die raad minder hoef te lees","Sodat niemand ’n ander prys kan sien en sy eie verander nie","Sodat die goedkoopste maatskappy altyd wen","Sodat die aanbiedinge skoon bly"], ans: 1, exp: "Dit hou die proses regverdig." },
+{ text: "Wat is prysvasstelling?", opts: ["Jy maak ’n verkeerde prys reg","Jy skryf die prys op die plan","Jy vra die laagste prys","Maatskappye kom in die geheim ooreen oor die pryse wat hulle sal vra"], ans: 3, exp: "Dit is teen die wet, want daar is nie meer ware mededinging nie." },
+{ text: "Waar kry jy die boaansig in eerstehoek-ortografiese projeksie?", opts: ["Onder die vooraansig","Bokant die vooraansig","Links van die vooraansig","Op ’n ander bladsy"], ans: 0, exp: "In eerstehoek-projeksie is die boaansig onder die vooraansig, en die linkeraansig is regs daarvan." },
+{ text: "Watter bewys hoort op ’n evalueringsblad?", opts: ["“Ons hou van hierdie brug.”","“Dit het 2 kg gedra en 3 mm deurgesak.”","“Hierdie span is vriendelik.”","“Dit lyk sterk.”"], ans: 1, exp: "’n Meting wys waarom die punt regverdig is." }
+]

@@ -130,32 +130,48 @@ window.ML_TECH = {
  ]
 ],
 8: [
- [["structures/frame-structures-and-forces", "Frame Structures & Forces", "Raamstrukture & Kragte", "tt"]],
- [["processing/impact-of-technology", "The Impact of Technology", "Die Impak van Tegnologie", "tt"]],
+ [
+  ["structures/frame-structures-and-forces", "Frame Structures & Forces", "Raamstrukture & Kragte", "tt"],
+  ["structures/drawbridge", "Project: Drawbridge", "Projek: Ophaalbrug", "tt"]
+ ],
+ [
+  ["processing/impact-of-technology", "The Impact of Technology", "Die Impak van Tegnologie", "tt"],
+  ["processing/less-harm", "Project: Less Harm", "Projek: Minder Skade", "tt"]
+ ],
  [
   ["mechanical/simple-machines-and-gears", "Simple Machines & Gears", "Eenvoudige Masjiene & Ratte", "tt"],
-  ["mechanical/mechanical-advantage-calculations", "Mechanical Advantage", "Meganiese Voordeel", "tt"]
+  ["mechanical/mechanical-advantage-calculations", "Mechanical Advantage", "Meganiese Voordeel", "tt"],
+  ["mechanical/mine-headgear", "Project: Mine Headgear", "Projek: Myn\u00adhystoring", "tt"]
  ],
  [
   ["electrical/circuits-and-cells", "Circuits & Electrochemical Cells", "Stroombane & Elektrochemiese Selle", "tt"],
-  ["electrical/generating-electricity-and-logic-gates", "Generating Electricity & Logic Gates", "Kragopwekking & Logika-hekke", "tt"]
+  ["electrical/generating-electricity-and-logic-gates", "Generating Electricity & Logic Gates", "Kragopwekking & Logika-hekke", "tt"],
+  ["electrical/panic-button", "Project: Panic Button", "Projek: Paniek\u00adknoppie", "tt"]
  ]
 ],
 9: [
  [
   ["structures/orthographic-projection", "Orthographic Projection", "Ortografiese Projeksie", "tt"],
-  ["structures/forces-and-materials", "Forces & Material Properties", "Kragte & Materiaal­eienskappe", "tt"]
+  ["structures/forces-and-materials", "Forces & Material Properties", "Kragte & Materiaal­eienskappe", "tt"],
+  ["structures/bridge-tender", "Project: Bridge Tender", "Projek: Brugtender", "tt"]
  ],
  [
   ["mechanical/hydraulics-and-pneumatics", "Hydraulics & Pneumatics", "Hidroulika & Pneumatika", "tt"],
   ["mechanical/pulleys-and-control-systems", "Pulleys & Control Systems", "Katrolle & Beheer­stelsels", "tt"],
-  ["mechanical/advanced-gear-systems", "Advanced Gear Systems", "Gevorderde Ratstelsels", "tt"]
+  ["mechanical/advanced-gear-systems", "Advanced Gear Systems", "Gevorderde Ratstelsels", "tt"],
+  ["mechanical/everyday-products", "Judging Everyday Products", "Beoordeel Alledaagse Produkte", "tt"],
+  ["design/perspective-drawing", "Single Vanishing Point", "Enkel\u00adverdwynpunt", "tt"],
+  ["mechanical/integrated-machine", "Project: Two Systems, One Machine", "Projek: Twee Stelsels, Een Masjien", "tt"]
  ],
  [
   ["electrical/ohms-law-and-resistors", "Ohm’s Law & Resistor Codes", "Ohm se Wet & Weerstand­kodes", "tt"],
-  ["electrical/electronic-components-and-sensors", "Electronic Components & Sensors", "Elektroniese Komponente & Sensors", "tt"]
+  ["electrical/electronic-components-and-sensors", "Electronic Components & Sensors", "Elektroniese Komponente & Sensors", "tt"],
+  ["electrical/electronic-device", "Project: Electronic Device", "Projek: Elektroniese Toestel", "tt"]
  ],
- [["processing/preserving-materials-and-plastics", "Preserving Materials & Plastics", "Bewaring van Materiale & Plastiek", "tt"]]
+ [
+  ["processing/preserving-materials-and-plastics", "Preserving Materials & Plastics", "Bewaring van Materiale & Plastiek", "tt"],
+  ["processing/plastic-product", "Project: New Life for Plastic", "Projek: Nuwe Lewe vir Plastiek", "tt"]
+ ]
 ]
 };
 

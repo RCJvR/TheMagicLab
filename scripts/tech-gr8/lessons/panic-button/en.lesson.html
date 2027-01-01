@@ -1,0 +1,45 @@
+    <h2><span class="num">1</span> Two kinds of logic</h2>
+    <p class="big-idea"><strong>AND:</strong> the alarm sounds only if switch A <strong>and</strong> switch B are closed. <strong>OR:</strong> it sounds if switch A <strong>or</strong> switch B is closed, or both.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="gates"></div>
+    <p>Left you see AND logic with the switches in <strong>series</strong>. Right you see OR logic with the switches in <strong>parallel</strong>.</p>
+    <p>A <strong>truth table</strong> shows every possibility. 1 means pressed or on, and 0 means not pressed or off:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Switch A</th><th>Switch B</th><th>AND</th><th>OR</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Complete the tables yourself</button>
+    <p>Revise too what <strong>resistors</strong> do. Two resistors in series let less current through than one. Two in parallel let more current through. And according to Ohm’s law, more cells in series give a greater voltage and therefore a greater current, if the resistance stays the same.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Predict the brightness</button>
+
+    <h2><span class="num">2</span> The problem and your design</h2>
+    <p class="big-idea">Design and make a <strong>panic button</strong>: an alarm with at least two switches that calls for help in an emergency.</p>
+    <p>Older people, children and people who live alone are in danger when somebody breaks in. An alarm can warn the neighbours or a security company. Nobody must have to look for a phone first.</p>
+    <p>Which logic is right? It depends on the <strong>need</strong>:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Need</th><th>Logic</th><th>Why</th></tr>
+      <tr><td>a button in the bedroom and one in the kitchen</td><td>OR</td><td>one press anywhere is enough</td></tr>
+      <tr><td>a shop wants no false alarms</td><td>AND</td><td>two buttons must be pressed at the same time</td></tr>
+      <tr><td>a machine may start only if the guard is closed and the button is pressed</td><td>AND</td><td>both conditions must be true</td></tr>
+    </table></div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A design brief with specifications</h3>
+      <p>“Design and make a panic button for an older couple, so that they can call for help from two rooms.”</p>
+      <p><strong>Specifications:</strong> two switches, a buzzer that you can hear 10 m away, a battery so that it works without mains electricity, and buttons of at least 30 mm that are easy to find in the dark.</p>
+    </div>
+    <p>Draw the circuit diagram with the accepted symbols, and make the truth table of <strong>your</strong> device before you connect anything.</p>
+
+    <h2><span class="num">3</span> Make, test and advertise</h2>
+    <p class="big-idea">Connect the circuit from your diagram, and test it against every row of your truth table.</p>
+    <ol>
+      <li>Connect the battery holder, the switches and the buzzer. Connect the red wire of the buzzer to the positive side.</li>
+      <li>Test all the possibilities: no switch, only A, only B, and both.</li>
+      <li>If nothing happens, check for a loose wire, a flat cell or a buzzer that is the wrong way round.</li>
+      <li>Build a neat housing, so that only the buttons stick out.</li>
+    </ol>
+    <p><strong>Work safely.</strong> Use only cells of 1,5 V. Never use a wall socket. Disconnect the battery when you change something, and never connect the two ends of a battery with a bare wire.</p>
+    <p>Your <strong>poster</strong> advertises the product. Use a big heading, one strong picture, few words and honest facts.</p>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Choose what goes on the poster</button>

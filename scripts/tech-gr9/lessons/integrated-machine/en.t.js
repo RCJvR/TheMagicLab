@@ -1,0 +1,19 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: build a car lift, recognise the systems in a machine, and find out why a model doesn’t work.",
+s1tag: "Explore 1 · Combine",
+s1title: "The Model Car Lift",
+s1how: "The load weighs 120 N and must rise by 20 mm. You press a lever, and the lever pushes the small piston. Friction is left out.",
+s1predict: "<strong>Think first:</strong> The lever makes your force 3 times as great, and the pistons make it 4 times as great. Together: 7 times or 12 times? <strong>Then build a lift that one finger can work.</strong>",
+s2tag: "Explore 2 · Recognise",
+s2title: "Which System Is It?",
+s2how: "Every part of an integrated machine belongs to a system or controls it. Sort the parts.",
+s2predict: "<strong>Think first:</strong> A rubbish truck uses liquid under pressure, levers and electric lamps. How many systems is that? <strong>Then sort the cards.</strong>",
+s3tag: "Explore 3 · Repair",
+s3title: "Why Doesn’t It Work?",
+s3how: "These things happen in almost every class. Find the cause before you take the whole machine apart.",
+s3predict: "<strong>Think first:</strong> You press the small syringe, and the big one waits before it moves. What is in the tube? <strong>Then find each fault.</strong>",
+o2: {"ask":"Where does this part belong?","tip":"Ask what carries the force or the energy: solid parts, a liquid or gas, or an electric current.","n":8,"b":[["mec","Mechanical","yellow"],["flu","Hydraulic or pneumatic","blue"],["ele","Electrical","pink"],["con","Control device","green"]],"d":[["A lever that pushes a plunger","mec","A solid part turns around a fulcrum.",""],["Two gears that mesh with each other","mec","The teeth pass the force on.",""],["Two syringes of different sizes with water in the tube","flu","The water carries the pressure from one piston to the other.",""],["A pump that blows air into a rubber bag to lift something","flu","Compressed air does the work, so it is pneumatic.",""],["A motor with a battery","ele","It changes electrical energy into movement.",""],["An electromagnet that picks up steel","ele","The current makes the magnetism.",""],["A ratchet and pawl that holds the load up","con","It lets the movement go one way only.",""],["A switch that starts the motor","con","It decides when the system works.",""]]},
+o3: {"ask":"What is the most likely cause?","tip":"Test one system at a time. Change only one thing, and test again.","c":[["The lift with water syringes feels soft and springy.",["The water is too cold","The load is too light","There are air bubbles in the tube","The lever is too long"],2,"Air can be compressed, so your push squeezes the bubbles first. Fill the tube under water."],["The load sinks as soon as you let go.",["There is no control device that holds it","The mechanical advantage is too great","The big piston is too wide","The machine is painted wrongly"],0,"Add a clamp on the tube, a cleat or a ratchet and pawl."],["You press easily, but the load rises only 2 mm.",["The load is too heavy","The mechanical advantage is great, so the output moves only a little","There is too much water","The fulcrum is missing"],1,"What you gain in force, you lose in distance. Use a longer stroke or pump several times."],["The motor of a winch hums, but the drum doesn’t turn.",["The switch is open","The battery is the wrong colour","The cable is too short","The motor turns fast but too weakly; it needs a gear train"],3,"A small gear on the motor and a large gear on the drum give more turning force."]]},
+f1: {"aria":"Systems diagram of the lift","list":[["Input","your hand presses the lever","#dbeafe"],["Process","lever and pistons multiply the force","#ffffff"],["Control","a clamp on the tube","#ffe9a8"],["Output","the car rises","#dcfce7"]]}
+}

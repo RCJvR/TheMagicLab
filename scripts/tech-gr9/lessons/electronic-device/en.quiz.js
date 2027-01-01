@@ -1,0 +1,8 @@
+[
+{ text: "You want an alarm that sounds when somebody opens a dark drawer. Which sensor do you need?", opts: ["A thermistor","An LDR","A capacitor","A touch switch on the battery"], ans: 1, exp: "Light falls into the drawer, and the resistance of the LDR drops." },
+{ text: "Which of these is a need, and not a circuit?", opts: ["An LED with 470 Ω","A transistor with a buzzer","A family forgets to close the fridge door","A battery of 6 V"], ans: 2, exp: "A project begins with a problem that people have. The circuit is a part of the solution." },
+{ text: "What does an exploded view show?", opts: ["The device after it has burnt out","The path of the current","The inside of the battery","The parts separately, in the order in which they fit together"], ans: 3, exp: "Somebody can use it to put the device together." },
+{ text: "Why do you write a value next to each resistor?", opts: ["To fill the page","So that the builder uses the right component","So that the resistor works faster","To show its price"], ans: 1, exp: "All resistors have the same symbol, so the symbol alone isn’t enough." },
+{ text: "Why do you build the circuit on a breadboard first?", opts: ["You can find and repair faults easily","The circuit then uses less electricity","It looks better in the box","A breadboard is waterproof"], ans: 0, exp: "You can move components without soldering or damaging them." },
+{ text: "What belongs in your individual record?", opts: ["Only the marks of the team","Only a photo of the device","What you yourself drew, made, tested and learnt","The names of the other teams"], ans: 2, exp: "It shows your own part in the work of the team." }
+]

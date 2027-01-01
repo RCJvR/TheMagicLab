@@ -263,4 +263,69 @@ E['processing/preserving-materials-and-plastics'] = { bg: '#33403a', on: 'rusty-
     st('cloud', 26, 0, 66) + st('cloud', 236, 0, 66) + t(170, 46, m, 36, CREAM) + p('M46 244L62 262L78 244M154 244L170 262L186 244', 'none', '#e08a4a', 6) + p('M262 252L274 264L298 240', 'none', '#8fd28a', 7),
     m ? `After ${m} ${m > 1 ? 'months' : 'month'} outside: the bare steel rusts, and the painted one rusts where the paint is scratched. The zinc on the third corrodes in place of the steel.` : 'Three steel plates go outside: bare, painted and galvanised with zinc. The last two are scratched.',
     m ? `Ná ${m} ${m > 1 ? 'maande' : 'maand'} buite: die kaal staal roes, en die geverfde een roes waar die verf gekrap is. Die sink op die derde een korrodeer in die plek van die staal.` : 'Drie staalplate gaan buite toe: kaal, geverf en met sink gegalvaniseer. Die laaste twee is gekrap.']; } };
+
+/* ── Grades 8 and 9: the projects, perspective drawing and everyday products ── */
+E['structures/drawbridge'] = { bg: '#26405c', on: 'tape-measure paper copper-wire river paint', at(v) {
+  // The deck turns around its hinge; the cable from the tower pays in as it rises.
+  const g = Math.round(v * 14) * 5, a = g * Math.PI / 180, X = 96, Y = 214, D = 170, T = [X - 6, 70], e = [X + D * Math.cos(a), Y - D * Math.sin(a)], q = (u, n) => [X + u * Math.cos(a) - n * Math.sin(a), Y - u * Math.sin(a) - n * Math.cos(a)];
+  const truss = Array.from({ length: 9 }, (_, i) => q(i * D / 8, i % 2 ? 24 : 0)), cable = Math.hypot(e[0] - T[0], e[1] - T[1]);
+  return [r(0, 246, 340, 54, '#2f86c4') + r(0, 222, X + 2, 78, '#5d7a46') + r(X + D, 222, 100, 78, '#5d7a46') + l(X - 6, 222, T[0], T[1], 11, WOOD) + l(36, 222, T[0], T[1] + 12, 7, WOOD) + l(...T, 44, 204, 3, CREAM) + l(...T, ...e, 3, CREAM) + l(X, Y, ...e, 9, WOOD) + p('M' + truss.map(k => F(k[0]) + ' ' + F(k[1])).join('L'), 'none', WOOD, 5) + c(...T, 9, CREAM, INK) + c(X, Y, 7, CREAM) + c(44, 204, 11, CREAM, INK) + l(44, 204, 44 + 30 * Math.cos(v * 20), 204 + 30 * Math.sin(v * 20), 6, RED) + (g >= 60 ? p('M170 256h56l-12 20h-34Z', CREAM) + l(198, 256, 198, 176, 4, WOOD) + p('M202 180L232 246H202Z', CREAM) : '') + t(286, 54, g + '°', 32, SUN),
+    g >= 60 ? `The deck stands at ${g}°. A boat with a tall mast can pass.` : g ? `The winch pulls in the cable and the deck rises to ${g}°. The triangles keep it stiff.` : 'The deck is down, and people can walk across. Turn the winch.',
+    g >= 60 ? `Die brugdek staan teen ${g}°. ’n Boot met ’n hoë mas kan verbykom.` : g ? `Die wenas trek die kabel in en die brugdek styg tot ${g}°. Die driehoeke hou dit styf.` : 'Die brugdek is onder, en mense kan oorstap. Draai die wenas.']; } };
+
+E['processing/less-harm'] = { bg: '#2b5a45', on: 'plastic-bottle rubbish-bin paper tree glass-jar', at(v) {
+  const n = Math.round(v * 10), bad = 200 - n * 20; let s = ''; // ten stacks of 20 boxes a day; each stack changes to cardboard
+  for (let i = 0; i < 10; i++) { const x = 24 + i % 5 * 60, y = 84 + Math.floor(i / 5) * 88, ok = i < n; s += [0, 1, 2].map(k => p(`M${x + 2} ${y + 50 - k * 18}h44l-5 14h-34Z`, ok ? '#c8985a' : '#f4f6f9', ok ? '#7a5426' : '#9aa3b0', 2)).join('') + (ok ? p(`M${x + 24} ${y + 8}q-14 -4 -12 -18q14 0 12 18q2 -16 15 -16q1 14 -15 16`, '#8fe08a') : ''); }
+  return [s + t(170, 46, `${bad}`, 36, bad ? CREAM : '#8fe08a'),
+    bad ? `The stall still throws away ${bad} polystyrene boxes a day. Each group stands for 20 boxes. Replace them with cardboard.` : 'No polystyrene at all. The cardboard boxes do the same job and can become compost.',
+    bad ? `Die stalletjie gooi nog ${bad} polistireenhouers per dag weg. Elke groep staan vir 20 houers. Vervang hulle met karton.` : 'Geen polistireen nie. Die kartonhouers doen dieselfde werk en kan kompos word.']; } };
+
+E['mechanical/mine-headgear'] = { bg: '#3b3a52', on: 'rock truck copper-wire adults gold-ring', at(v) {
+  const d = Math.round(500 - v * 500), y = 262 - v * 130, y2 = 150 + v * 112;
+  return [r(0, 128, 340, 172, '#6e5236') + r(80, 128, 84, 172, '#1f1a16') + l(86, 128, 108, 46, 8, STEEL) + l(158, 128, 136, 46, 8, STEEL) + l(136, 48, 226, 128, 9, STEEL) + l(93, 102, 151, 102, 4, STEEL) + l(100, 76, 144, 76, 4, STEEL) + r(246, 92, 70, 36, '#b7714f') + c(122, 42, 17, CREAM, INK) + l(122, 42, 122 + 13 * Math.cos(v * 30), 42 + 13 * Math.sin(v * 30), 4, INK) + l(107, 46, 107, y, 3, CREAM) + l(137, 46, 137, y2, 3, CREAM) + l(134, 32, 268, 102, 3, CREAM) + c(276, 110, 12, CREAM, INK) + r(90, y, 32, 34, SUN) + p(`M93 ${F(y + 31)}v-14q13 -12 26 0v14Z`, INK) + r(130, y2, 15, 36, '#8d99a8') + t(250, 214, d + ' m', 34, SUN),
+    d ? `The ore is ${d} m below the surface. As the cage comes up, the counterweight goes down.` : 'The ore has reached the surface. The winder had to lift only the difference between the two masses.',
+    d ? `Die erts is ${d} m onder die oppervlak. Terwyl die hyshok opkom, gaan die teengewig af.` : 'Die erts is by die oppervlak. Die wenas moes net die verskil tussen die twee massas lig.']; } };
+
+E['electrical/panic-button'] = { bg: '#4a2638', on: 'alarm battery light-switch copper-wire torch', at(v) {
+  const i = step(v, 4), A = i === 1 || i === 3, B = i > 1, on = i > 0, w = on ? SUN : CREAM, up = (x, k, n) => l(x, 196, x + (k ? 0 : 24), k ? 148 : 154, 6, k ? SUN : CREAM) + c(x, 196, 6, CREAM) + c(x, 148, 6, CREAM) + t(x - 24, 180, n, 26, k ? SUN : CREAM);
+  return [p('M150 60H90V100M190 60H280V150M280 200V250H90V230M50 148V100H130V148M50 196V230H130V196', 'none', w, 5) + l(150, 38, 150, 82, 4, CREAM) + l(164, 48, 164, 72, 9, CREAM) + l(164, 60, 176, 60, 5, w) + l(176, 38, 176, 82, 4, CREAM) + l(190, 48, 190, 72, 9, CREAM) + up(50, A, 'A') + up(130, B, 'B') + p('M262 150H298V200H262Z', on ? RED : '#6b4a58', CREAM, 4) + (on ? p('M308 158q10 17 0 34M320 146q16 29 0 58M252 158q-10 17 0 34M240 146q-16 29 0 58', 'none', RED, 5) : '') + t(280, 184, '♪', 30, CREAM),
+    ['Nobody presses a button, so the alarm is silent.', 'Button A is pressed. Current flows through the left branch, and the alarm sounds.', 'Button B is pressed. Current flows through the right branch, and the alarm sounds.', 'Both buttons are pressed. The alarm sounds. This is OR logic.'][i],
+    ['Niemand druk ’n knoppie nie, so die alarm is stil.', 'Knoppie A word gedruk. Stroom vloei deur die linkertak, en die alarm lui.', 'Knoppie B word gedruk. Stroom vloei deur die regtertak, en die alarm lui.', 'Albei knoppies word gedruk. Die alarm lui. Dit is OR-logika.'][i]]; } };
+
+E['structures/bridge-tender'] = { bg: '#27464f', on: 'river car cement-bag tape-measure adults', at(v) {
+  const n = Math.round(v * 8), X = i => 50 + i * 30, y = 170; let s = r(0, 236, 340, 64, '#2f86c4') + p('M0 176H52L66 300H0ZM340 176H288L274 300H340Z', '#5d7a46');
+  for (let i = 0; i < n; i++) s += l(X(i), y, X(i + 1), y, 8, STEEL) + l(X(i), i % 2 ? y - 46 : y, X(i + 1), i % 2 ? y : y - 46, 6, '#7fd0c8') + (i && i < 7 ? l(X(i), y - 46, X(i + 1), y - 46, 7, STEEL) : '');
+  return [s + (n === 8 ? st('car', 138, 112, 64) : p(`M${X(n)} ${y - 60}V40H${X(n) + 30}`, 'none', SUN, 5)) + t(284, 44, n * 3 + ' m', 34, SUN),
+    n === 8 ? 'The bridge spans 24 m, and people can reach the other side.' : `${n * 3} m of the 24 m are finished. Every new piece makes another triangle.`,
+    n === 8 ? 'Die brug span oor 24 m, en mense kan die oorkant bereik.' : `${n * 3} m van die 24 m is klaar. Elke nuwe stuk maak nog ’n driehoek.`]; } };
+
+E['mechanical/everyday-products'] = { bg: '#4b3a22', on: 'cutlery wooden-spoon aluminium-can bicycle tape-measure', at(v) {
+  const mm = 100 + Math.round(v * 20) * 10, f = 12000 / mm, x = 56, y = 196, e = x + mm * .82, h = f * .95;
+  return [`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="${STEEL}" stroke-width="15"/>` + poly([0, 1, 2, 3, 4, 5].map(i => [x + 22 * Math.cos(i * Math.PI / 3), y + 22 * Math.sin(i * Math.PI / 3)]), SUN, INK, 3) + r(x + 34, y - 10, e - x - 30, 20, STEEL, 'rx="8"') + arrow(e - 6, y - 24 - h, e - 6, y - 16, 12, RED) + t(Math.min(290, e - 6), y - 34 - h, Math.round(f) + ' N', 28, RED) + l(x, 246, e - 6, 246, 3, CREAM) + t((x + e) / 2, 276, mm + ' mm', 25, CREAM),
+    `A spanner of ${mm} mm needs ${Math.round(f)} N for a turning effect of 12 N·m. ${mm < 160 ? 'Short, but hard work.' : mm > 240 ? 'Light work, if there is enough space.' : 'A good balance between force and space.'}`,
+    `’n Sleutel van ${mm} mm het ${Math.round(f)} N nodig vir ’n draai-effek van 12 N·m. ${mm < 160 ? 'Kort, maar harde werk.' : mm > 240 ? 'Ligte werk, as daar genoeg ruimte is.' : '’n Goeie balans tussen krag en ruimte.'}`]; } };
+
+E['design/perspective-drawing'] = { bg: '#39304f', on: 'paper paint wooden-chair solid-shapes protractor', at(v) {
+  const i = step(v, 5), V = [292, 62], Q = [[50, 142], [166, 142], [166, 256], [50, 256]], B = Q.map(q => [q[0] + (V[0] - q[0]) * .42, q[1] + (V[1] - q[1]) * .42]), m = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], g = (a, b, d, e) => [.25, .5, .75].map(k => l(...m(a, e, k), ...m(b, d, k), 2.5, 'rgba(60,30,5,.5)')).join('');
+  return [l(14, 62, 326, 62, 3, '#9db7d6') + c(...V, 8, SUN) + t(292, 42, 'VP', 22, SUN) + (i > 1 ? Q.map(q => l(...q, ...V, 2, '#b9a9dd', '7 6')).join('') : '') + (i > 2 ? poly([Q[0], Q[1], B[1], B[0]], i > 3 ? '#f0c684' : '#564a72', CREAM, 4) + poly([Q[1], Q[2], B[2], B[1]], i > 3 ? '#9a5f22' : '#564a72', CREAM, 4) : '') + (i ? poly(Q, i > 3 ? '#d99a45' : '#463b60', CREAM, 4) : '') + (i > 3 ? g(Q[0], Q[1], Q[2], Q[3]) + g(Q[0], Q[1], B[1], B[0]) + g(Q[1], B[1], B[2], Q[2]) : ''),
+    ['Start with the horizon and the vanishing point.', 'Draw the front as a true rectangle.', 'Draw light lines from the corners to the VP.', 'Add the back edges, parallel to the front.', 'Finish with wood grain and shading. The grain follows the perspective.'][i],
+    ['Begin met die horison en die verdwynpunt.', 'Teken die voorkant as ’n ware reghoek.', 'Trek ligte lyne van die hoeke na die VP.', 'Voeg die agterste rande by, parallel met die voorkant.', 'Voltooi dit met houtnerf en verskaduwing. Die nerf volg die perspektief.'][i]]; } };
+
+E['mechanical/integrated-machine'] = { bg: '#234238', on: 'toy-car water-tap truck balance-scale light-switch', at(v) {
+  const k = Math.round(v * 20), a = (.3 - v * .6), fx = 176, fy = 128, X = [fx - 138, fx - 46], Yl = X.map(x => fy - Math.sin(a) * (fx - x)), up = k * 1.6, pist = Yl[1] + 46;
+  return [p(`M${X[1]} 236V262H268V232`, 'none', BLUE, 14) + r(X[1] - 11, pist, 22, Math.max(4, 240 - pist), BLUE) + p(`M${X[1] - 12} 176V242H${X[1] + 12}V176`, 'none', CREAM, 4) + l(X[1], Yl[1], X[1], pist, 7, STEEL) + r(246, 222 - up, 44, 24 + up, BLUE) + p('M245 170V246H291V170', 'none', CREAM, 4) + l(268, 222 - up, 268, 152 - up, 9, STEEL) + r(212, 142 - up, 112, 11, STEEL, 'rx="4"') + st('toy-car', 232, 74 - up, 74) + l(fx, fy, X[0], Yl[0], 12, WOOD) + p(`M${fx} ${fy + 4}L${fx - 15} ${fy + 34}H${fx + 15}Z`, SUN) + arrow(X[0] + 4, Yl[0] - 62, X[0] + 4, Yl[0] - 10, 11, RED) + t(170, 296, '3 × 4 = 12', 26, SUN),
+    `Your hand has moved ${k * 12} mm and the car has risen ${k} mm. The lever gives 3 and the pistons give 4, so 10 N lifts 120 N.`, `Jou hand het ${k * 12} mm beweeg en die motor het ${k} mm gestyg. Die hefboom gee 3 en die suiers gee 4, so 10 N lig 120 N.`]; } };
+
+E['electrical/electronic-device'] = { bg: '#3a2a4d', on: 'fridge battery copper-wire torch loudspeaker', at(v) {
+  const on = v > .35, w = v * 120; // the fridge door opens, light falls on the LDR
+  return [r(40, 40, 150, 226, '#e8edf2', 'rx="8"') + r(54, 54, 122, 198, mix('#26313d', '#fff3c0', v)) + [110, 168].map(y => l(56, y, 174, y, 4, '#9aa3b0')).join('') + st('juice-box', 64, 62, 46) + st('cheese', 116, 120, 48) + r(128, 200, 40, 40, on ? RED : '#6b7787', 'rx="6"') + c(148, 214, 7, mix('#3b3b3b', '#ffe27a', v)) + poly([[190, 40], [190 - 150 + w * 1.5, 40 - v * 14 + 0], [190 - 150 + w * 1.5, 266 + v * 20], [190, 266]], v > .97 ? '#c5d0db' : 'rgba(197,208,219,.92)', INK, 3) + (on ? p('M236 200q14 20 0 40M254 188q24 32 0 64M272 176q34 44 0 88'.replace(/M(\d+)/g, (_, x) => 'M' + (+x + 30)), 'none', RED, 6) : ''),
+    on ? 'Light falls on the LDR. Its resistance drops, and the buzzer warns you: close the door!' : 'The door is closed. It is dark inside, so the LDR lets almost no current through.',
+    on ? 'Lig val op die LDR. Sy weerstand daal, en die zoemer waarsku jou: maak die deur toe!' : 'Die deur is toe. Dit is donker binne, so die LDR laat amper geen stroom deur nie.']; } };
+
+E['processing/plastic-product'] = { bg: '#1f4f4b', on: 'plastic-bottle rubbish-bin tape-measure cool-drink sun', at(v) {
+  // One strip of 190 mm: base 70, back 100, lip 20. The back folds up to 60°, and the lip stays square to it.
+  const k = 1.45, Y = 232, A = (180 - 120 * v) * Math.PI / 180, o = [170, Y], done = v > .97, at = (u, b) => [o[0] + u * k * Math.cos(b), Y - u * k * Math.sin(b)];
+  return [r(0, Y + 6, 340, 62, '#8a6a42') + l(...o, o[0] + 70 * k, Y, 11, '#8fe0d4') + l(...o, ...at(100, A), 11, '#8fe0d4') + c(...o, 7, SUN) + (done ? l(...o, ...at(20, A + Math.PI / 2), 11, '#8fe0d4') + `<g transform="translate(${o[0]} ${o[1]}) rotate(-60)">${r(4, -24, 150 * k * .82, 15, INK, 'rx="5"')}</g>` : '') + t(170, 44, Math.round(v * 120) + '°', 30, SUN),
+    v < .03 ? 'A flat strip from an old container. Warm the fold line, and bend.' : done ? 'The stand is finished. It leans at 60°, holds a phone, and no new plastic was needed.' : 'Only the warm line becomes soft. The rest of the strip stays flat.',
+    v < .03 ? '’n Plat strook uit ’n ou houer. Verhit die voulyn, en buig.' : done ? 'Die staander is klaar. Dit leun teen 60°, hou ’n foon, en geen nuwe plastiek was nodig nie.' : 'Net die warm lyn word sag. Die res van die strook bly plat.']; } };
 })();

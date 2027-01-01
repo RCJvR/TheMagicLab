@@ -1,0 +1,8 @@
+[
+{ text: "Which of these is a specification for the bridge?", opts: ["It may be made only of cardboard and string","The deck must carry 500 g and sag 5 mm or less","It must be finished within two weeks","It may cost no more than R50"], ans: 1, exp: "A specification says what the product must do, and you can test it. The others are constraints." },
+{ text: "What is a disadvantage of a bridge that swings up?", opts: ["Boats can’t pass through it","It blocks the whole channel for good","Its heavy deck needs a strong winch or a counterweight","It can’t have a hinge"], ans: 2, exp: "The whole deck must be lifted at one end, so the force is great." },
+{ text: "Where do you tie the cable for the smallest pull?", opts: ["As close to the hinge as possible","At the far end of the deck","In the middle of the deck","On the hinge itself"], ans: 1, exp: "The far end gives the effort the longest arm." },
+{ text: "How do you show an edge that you can’t see on a working drawing?", opts: ["with a thick, dark line","with a chain line","with a dashed line","you leave it out"], ans: 2, exp: "A dashed line shows hidden detail." },
+{ text: "The deck sags 12 mm. What is the best improvement?", opts: ["Paint the deck in a darker colour","Use a longer cable on the winch","Make the crank twice as long","Add triangles along the sides of the deck"], ans: 3, exp: "Triangles make a structure stiffer. A longer crank only makes the winch turn more easily." },
+{ text: "How do you test fairly whether the bridge meets its specifications?", opts: ["Ask a friend if it looks strong","Measure the same thing in the same way every time","Test only the parts that work well","Press on it with your hand"], ans: 1, exp: "A fair test uses measurements, not opinions." }
+]

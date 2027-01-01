@@ -1,0 +1,8 @@
+[
+{ text: "What is an integrated system?", opts: ["A system with one very strong lever","A machine in which two or more systems work together","A machine without moving parts","A hydraulic system with a lot of water"], ans: 1, exp: "For example a hydraulic piston that moves a mechanical lever." },
+{ text: "A lever with an advantage of 2 pushes a hydraulic system with an advantage of 5. What is the total advantage?", opts: ["3","7","10","25"], ans: 2, exp: "The second system multiplies the force from the first: 2 × 5 = 10." },
+{ text: "Which part is a control device?", opts: ["The load","The water in the tube","The fulcrum","A ratchet and pawl"], ans: 3, exp: "It lets the load rise and stops it from falling back." },
+{ text: "What does the process part of a systems diagram show?", opts: ["Who uses the machine","How the machine changes the input into the output","What the machine costs","Which colour the machine has"], ans: 1, exp: "For the lift, the lever and the pistons multiply the force." },
+{ text: "Why do you test each system on its own first?", opts: ["It uses more material","The teacher can then mark faster","Then you know in which system a fault is","The model becomes lighter"], ans: 2, exp: "If everything is joined at once, it is hard to find the cause of a problem." },
+{ text: "You used free parts from an old printer. What do you write in the costing?", opts: ["What the parts would cost if somebody had to buy them","R0, because you paid nothing","Nothing: you leave the parts out","The price of a new printer"], ans: 0, exp: "A client can’t count on free parts, so a real costing uses real prices." }
+]

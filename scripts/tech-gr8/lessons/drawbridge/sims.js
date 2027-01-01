@@ -1,0 +1,20 @@
+const { W, word, pic, INK } = CK;
+const pullOf = v => { const d = +v.at, arm = d * 300 / Math.hypot(d, 300); return 600 / arm; }, handOf = v => pullOf(v) * (v.turn === 'crank' ? 5 / 40 : 1);
+const bridge = (v, label) => { const X = 150, Y = 214, k = .55, d = +v.at * k, dx = X + d, top = Y - 300 * k, K = TK, wood = '#b9803f', bend = v.deck === 'flat' ? 17 : 0, far = X + 220; let s = `<rect x="0" y="246" width="480" height="54" fill="#a9d3ec"/><path d="M0 222H154V300H0ZM372 222H480V300H372Z" fill="#9db17c"/>`;
+  s += K.line(X - 8, Y + 8, X - 8, top, 10, wood) + K.line(X - 62, Y + 8, X - 8, top + 20, 7, wood) + K.line(X - 62, Y + 8, X - 8, Y - 62, 5, wood);
+  s += v.deck === 'flat' ? K.path(`M${X} ${Y}Q${X + 110} ${Y + bend * 2} ${far} ${Y}`, wood, 9) : K.line(X, Y, far, Y, 8, wood) + K.line(X + 22, Y - 30, far - 22, Y - 30, 5, wood) + K.path(Array.from({ length: 11 }, (_, i) => `${i ? 'L' : 'M'}${X + i * 22} ${i % 2 ? Y - 30 : Y}`).join(''), wood, 4);
+  s += K.line(X - 8, top - 2, dx, Y - 4, 3, '#b3261e') + K.line(X - 8, top - 2, X - 70, Y - 22, 3, '#b3261e') + K.dot(X - 8, top - 2, 9, '#fff', INK) + K.dot(X, Y, 6, INK) + K.dot(dx, Y - 4, 5, '#b3261e');
+  s += K.dot(X - 70, Y - 22, 9, '#fff', INK) + (v.turn === 'crank' ? K.path(`M${X - 70} ${Y - 22}L${X - 104} ${Y - 50}H${X - 120}`, INK, 6) : '') + K.line(X - 70, Y - 12, X - 70, Y + 8, 5, INK);
+  return pic(480, 300, label, s + word(262, 285, W('deck 400 mm', 'brugdek 400 mm'), 18) + word(300, 60, W('Pull in the cable', 'Trekkrag in die kabel'), 18, INK, 'start') + word(300, 86, TK.num(pullOf(v)) + ' N', 24, '#b3261e', 'start') + word(300, 120, W('Force of your hand', 'Krag van jou hand'), 18, INK, 'start') + word(300, 146, TK.num(handOf(v)) + ' N', 24, '#1d4ed8', 'start'), 620); };
+CK.rig('b1', { v: { deck: 'flat', at: '50', turn: 'axle' }, rows: [
+  ['deck', W('The deck', 'Die brugdek'), [['flat', W('a flat strip of cardboard', '’n plat strook karton')], ['truss', W('a strip with triangles at the sides', '’n strook met driehoeke aan die kante')]]],
+  ['at', W('The cable', 'Die kabel'), [['50', W('50 mm from the hinge', '50 mm van die skarnier')], ['200', W('in the middle', 'in die middel')], ['400', W('at the far end', 'aan die verste punt')]]],
+  ['turn', W('The winch', 'Die wenas'), [['axle', W('turn the axle of 10 mm by hand', 'draai die as van 10 mm met die hand')], ['crank', W('add a crank of 40 mm', 'sit ’n slinger van 40 mm by')]]]],
+  pic: v => bridge(v, W('A model drawbridge with a tower, a deck, a cable and a winch', '’n Model van ’n ophaalbrug met ’n toring, ’n brugdek, ’n kabel en ’n wenas')),
+  todo: [W('A deck that does not sag', 'Nie ’n brugdek wat deursak nie'), W('A pull of less than 3 N in the cable', '’n Trekkrag van minder as 3 N in die kabel'), W('A force of less than 0,5 N at your hand', '’n Krag van minder as 0,5 N by jou hand')],
+  done: W('The bridge is stiff, and one finger can open it.', 'Die brug is styf, en een vinger kan dit oopmaak.'),
+  say: v => v.deck === 'flat' ? ['bad', W('The flat strip bends under its own weight. A frame with triangles is stiffer.', 'Die plat strook buig onder sy eie gewig. ’n Raam met driehoeke is stywer.')] : pullOf(v) > 3 ? ['bad', W('The cable pulls too close to the hinge, so the load has the longer arm. Move the cable.', 'Die kabel trek te naby aan die skarnier, so die las het die langer arm. Skuif die kabel.')] : v.turn === 'axle' ? ['bad', W('The pull is small now, but the thin axle is hard to turn. Use a wheel-and-axle or a crank.', 'Die trekkrag is nou klein, maar die dun as draai swaar. Gebruik ’n wiel-en-as of ’n slinger.')] : ['good', W('The crank is 8 times as long as the radius of the axle, so your hand needs 8 times less force.', 'Die slinger is 8 keer so lank as die radius van die as, so jou hand het 8 keer minder krag nodig.')],
+  ok: v => [v.deck === 'truss', pullOf(v) < 3, handOf(v) < .5] });
+CK.fig({ parts: () => bridge({ deck: 'truss', at: '400', turn: 'crank' }, W('The parts of a drawbridge', 'Die dele van ’n ophaalbrug')) });
+CK.sorter('b2', T.o2, T);
+CK.steps('b3', T.o3, T);

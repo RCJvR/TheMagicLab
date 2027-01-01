@@ -7641,6 +7641,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Frame structures & forces",
           "label": "Frame structures & forces",
           "ref": "tt:8:structures/frame-structures-and-forces"
+        },
+        {
+          "value": "Project: drawbridge",
+          "label": "Project: drawbridge",
+          "ref": "tt:8:structures/drawbridge"
         }
       ]
     },
@@ -7651,6 +7656,11 @@ window.ML_LESSON_CATALOG = {
           "value": "The impact of technology",
           "label": "The impact of technology",
           "ref": "tt:8:processing/impact-of-technology"
+        },
+        {
+          "value": "Project: less harm",
+          "label": "Project: less harm",
+          "ref": "tt:8:processing/less-harm"
         }
       ]
     },
@@ -7666,6 +7676,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Mechanical advantage calculations",
           "label": "Mechanical advantage calculations",
           "ref": "tt:8:mechanical/mechanical-advantage-calculations"
+        },
+        {
+          "value": "Project: mine headgear",
+          "label": "Project: mine headgear",
+          "ref": "tt:8:mechanical/mine-headgear"
         }
       ]
     },
@@ -7681,6 +7696,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Generating electricity & logic gates",
           "label": "Generating electricity & logic gates",
           "ref": "tt:8:electrical/generating-electricity-and-logic-gates"
+        },
+        {
+          "value": "Project: panic button",
+          "label": "Project: panic button",
+          "ref": "tt:8:electrical/panic-button"
         }
       ]
     },
@@ -7696,6 +7716,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Forces & material properties",
           "label": "Forces & material properties",
           "ref": "tt:9:structures/forces-and-materials"
+        },
+        {
+          "value": "Project: bridge tender",
+          "label": "Project: bridge tender",
+          "ref": "tt:9:structures/bridge-tender"
         }
       ]
     },
@@ -7716,6 +7741,26 @@ window.ML_LESSON_CATALOG = {
           "value": "Advanced gear systems",
           "label": "Advanced gear systems",
           "ref": "tt:9:mechanical/advanced-gear-systems"
+        },
+        {
+          "value": "Judging everyday products",
+          "label": "Judging everyday products",
+          "ref": "tt:9:mechanical/everyday-products"
+        },
+        {
+          "value": "Project: two systems, one machine",
+          "label": "Project: two systems, one machine",
+          "ref": "tt:9:mechanical/integrated-machine"
+        }
+      ]
+    },
+    {
+      "group": "Grade 9 — Design Skills",
+      "lessons": [
+        {
+          "value": "Single vanishing point perspective",
+          "label": "Single vanishing point perspective",
+          "ref": "tt:9:design/perspective-drawing"
         }
       ]
     },
@@ -7731,6 +7776,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Electronic components & sensors",
           "label": "Electronic components & sensors",
           "ref": "tt:9:electrical/electronic-components-and-sensors"
+        },
+        {
+          "value": "Project: electronic device",
+          "label": "Project: electronic device",
+          "ref": "tt:9:electrical/electronic-device"
         }
       ]
     },
@@ -7741,6 +7791,11 @@ window.ML_LESSON_CATALOG = {
           "value": "Preserving materials & plastics",
           "label": "Preserving materials & plastics",
           "ref": "tt:9:processing/preserving-materials-and-plastics"
+        },
+        {
+          "value": "Project: new life for plastic",
+          "label": "Project: new life for plastic",
+          "ref": "tt:9:processing/plastic-product"
         }
       ]
     }

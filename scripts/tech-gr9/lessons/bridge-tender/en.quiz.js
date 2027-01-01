@@ -1,0 +1,8 @@
+[
+{ text: "What does it mean if a bridge is fit for its purpose?", opts: ["It is the cheapest bridge","It looks modern","It does the job that the community needs it for","It is made only of steel"], ans: 2, exp: "If an ambulance has to cross, a footbridge isn’t fit for the purpose, however cheap it is." },
+{ text: "The real bridge is 24 m long. How long is the model at a scale of 1:50?", opts: ["50 mm","240 mm","480 mm","1 200 mm"], ans: 2, exp: "24 m = 24 000 mm, and 24 000 ÷ 50 = 480." },
+{ text: "Why do all the companies hand in their offers sealed before the same date?", opts: ["So that the board has less to read","So that nobody can see another price and change their own","So that the cheapest company always wins","So that the offers stay clean"], ans: 1, exp: "It keeps the process fair." },
+{ text: "What is price fixing?", opts: ["You repair a wrong price","You write the price on the plan","You ask the lowest price","Companies agree in secret on the prices that they will ask"], ans: 3, exp: "It is against the law, because there is no real competition any more." },
+{ text: "Where do you find the top view in first-angle orthographic projection?", opts: ["Below the front view","Above the front view","To the left of the front view","On another page"], ans: 0, exp: "In first-angle projection the top view is below the front view, and the left view is to the right of it." },
+{ text: "Which proof belongs on an evaluation sheet?", opts: ["“We like this bridge.”","“It carried 2 kg and sagged 3 mm.”","“This team is friendly.”","“It looks strong.”"], ans: 1, exp: "A measurement shows why the mark is fair." }
+]
