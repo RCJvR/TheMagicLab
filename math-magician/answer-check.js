@@ -19,14 +19,16 @@
 //   · algebra by value: 4 + 3n = 3n + 4, 3(2 + x) = 3(x + 2), as long as
 //     the answer has the same number of terms and the same bracketing
 //     (so an expanded answer is not taken for a factorised one);
+//   · surds by value, in the same simplified form: (3 + √3)/4 =
+//     (√3 + 3)/4, but not √32 for 4√2;
 //   · a product of factors in any order and with powers:
 //     2² × 3 × 5 = 2 × 2 × 3 × 5 (but not 60, and not 4 × 15).
 // ═══════════════════════════════════════════════════════════════
 (function () {
   'use strict';
 
-  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', 'ˣ': 'x', 'ⁿ': 'n' };
-  const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n' };
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', 'ˣ': 'x', 'ⁿ': 'n', '⁺': '+', '⁽': '(', '⁾': ')', 'ᐟ': '/', 'ᵏ': 'k', 'ᵃ': 'a', 'ᵇ': 'b', 'ᵐ': 'm', 'ᵖ': 'p', 'ᵗ': 't', 'ʸ': 'y' };
+  const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', '₊': '+', '₋': '-', '₍': '(', '₎': ')', 'ₓ': 'x', 'ₖ': 'k', 'ₐ': 'a', 'ₘ': 'm', 'ₚ': 'p', 'ₜ': 't', 'ᵢ': 'i' };
   const VULGAR = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅖': '2/5', '⅗': '3/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
   const UNIT = /(?:%|°|degrees?|grade|rand|units?|cm²|cm³|mm²|mm³|m²|m³|km²|cm\^2|cm\^3|m\^2|m\^3|mm|cm|km|m|ml|kl|l|kg|g|s|h|min|km\/h|m\/s)$/;
   const LEAD = /^(?:[a-z]|t_?n|t\(n\)|[a-z]\([a-z]\))=/;            // x= · tn= · t(n)= · f(x)=
@@ -37,8 +39,11 @@
     s = s.replace(/[−–—‒]/g, '-').replace(/[‘’′]/g, "'").replace(/ℓ/g, 'l');   // 20 mℓ = 20 ml
     s = s.replace(/^(?:between|tussen)\s+/, '');                      // between 6 and 7
     // superscripts → ^n (a run of them is one exponent), subscripts → digits
-    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣⁿ]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
-    s = s.replace(/[₀₁₂₃₄₅₆₇₈₉ₙ]/g, c => SUB[c]).replace(/log_/g, 'log');
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣⁿ⁺⁽⁾ᐟᵏᵃᵇᵐᵖᵗʸ]+/g, m => {
+      const e = [...m].map(c => SUP[c]).join('');
+      return '^' + (/^.+[+\-/]/.test(e) && !/^\([^()]*\)$/.test(e) ? '(' + e + ')' : e);   // 2ˣ⁺¹ = 2^(x+1)
+    });
+    s = s.replace(/[₀₁₂₃₄₅₆₇₈₉ₙ₊₋₍₎ₓₖₐₘₚₜᵢ]/g, c => SUB[c]).replace(/log_/g, 'log');
     s = s.replace(/\bpi\b/g, 'π').replace(/sqrt/g, '√');
     s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => ' ' + VULGAR[c]).trim();  // 9⅓ → 9 1/3
     s = s.replace(/(\d)\s+(\d+)\s*\/\s*(\d+)/g, '$1&$2/$3');          // mixed number 1 7/12
@@ -46,7 +51,7 @@
     s = s.replace(/\s+(?:or|and|of|en)\s+/g, '|');                    // 0 or 2 → 0|2
     s = s.replace(/\s+/g, '');
     s = s.replace(/(\d)[×*·](?=\d)/g, '$1x').replace(/[×*·]/g, '');   // 1,5×10 → 1,5x10 ; 2*x → 2x
-    s = s.replace(/√\(([a-z0-9]+)\)/g, '√$1').replace(/\^\(([a-z0-9-]+)\)/g, '^$1');
+    s = s.replace(/√\(([a-z0-9]+)\)/g, '√$1').replace(/\^\((-?[a-z0-9]+)\)/g, '^$1');
     s = s.replace(/^\(([^()]*)\)$/, (m, inner) => /[;,]/.test(inner) ? m : inner); // (5) → 5, keep (a;b)
     return s;
   }
@@ -132,14 +137,14 @@
       const ch = s[i];
       if (/[0-9.]/.test(ch)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; t.push({ k: 'n', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
       if (/[a-z]/.test(ch)) { t.push({ k: 'v', v: ch }); i++; continue; }
-      if ('+-/^()'.includes(ch)) { t.push({ k: ch }); i++; continue; }
+      if ('+-*/^()√'.includes(ch)) { t.push({ k: ch }); i++; continue; }
       return null;
     }
     // insert implicit multiplication
     const out = [];
     t.forEach((x, j) => {
       const p = out[out.length - 1];
-      if (p && (p.k === 'n' || p.k === 'v' || p.k === ')') && (x.k === 'n' || x.k === 'v' || x.k === '(')) out.push({ k: '*' });
+      if (p && (p.k === 'n' || p.k === 'v' || p.k === ')') && (x.k === 'n' || x.k === 'v' || x.k === '(' || x.k === '√')) out.push({ k: '*' });
       out.push(x);
     });
     return out;
@@ -158,6 +163,7 @@
       if (!x) throw 0;
       if (x.k === 'n') return () => x.v;
       if (x.k === 'v') return e => e[x.v];
+      if (x.k === '√') { const a = atom(); return e => Math.sqrt(a(e)); }
       if (x.k === '(') { const a = expr(); if (peek() !== ')') throw 0; p++; return a; }
       throw 0;
     }
@@ -198,6 +204,34 @@
     return true;
   }
 
+  // ── Surds: the same value, built from the same roots ─────────────
+  // The same roots, number of terms and count of numbers must appear, so
+  // that √32 or 2 × 2√2 is not taken for the simplified 4√2.
+  function sameSurd(u, c) {
+    if (!c.includes('√') || !u.includes('√')) return false;
+    const bare = s => s.replace(/(^|[^a-z0-9√)^])\((\d*√?[a-z0-9]+)\)(?![\^(a-z0-9√])/g, '$1$2');   // (√3)/6 → √3/6
+    const times = s => s.replace(/(\d)x(?=\d)/g, '$1*');               // √2 × 4
+    u = bare(times(u)); c = bare(times(c));
+    const ok = /^[a-z0-9.+\-*/^()√]+$/;
+    if (!ok.test(u) || !ok.test(c)) return false;
+    const roots = s => (s.match(/√(?:\d+|[a-z]|\()/g) || []).sort().join();
+    const count = s => (s.match(/[\d.]+/g) || []).length;
+    if (roots(u) !== roots(c) || count(u) !== count(c) || vars(u) !== vars(c) || termCount(u) !== termCount(c)) return false;
+    if (u.includes('(') !== c.includes('(')) return false;
+    const fu = compile(u), fc = compile(c);
+    if (!fu || !fc) return false;
+    let seen = 0;
+    for (const x of [5.37, 7.11, 11.9, 0.73]) {
+      const env = {};
+      vars(c).split('').forEach((v, i) => { env[v] = x + i * 1.311; });
+      const a = fu(env), b = fc(env);
+      if (!isFinite(a) && !isFinite(b)) continue;
+      if (!(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)))) return false;
+      seen++;
+    }
+    return seen > 1;
+  }
+
   // The ways a written answer can be read: as a list split on ; , or/and.
   function readings(s) {
     const p = plain(s);
@@ -226,7 +260,7 @@
       const tol = b !== 0 && Math.abs(b) < 1e-3 ? Math.abs(b) * 1e-3 : 0.5 * Math.pow(10, -dp) + 1e-9;
       return Math.abs(a - b) <= tol;
     }
-    return sameFactors(u, c) || sameAlgebra(u, c);
+    return sameFactors(u, c) || sameAlgebra(u, c) || sameSurd(u, c);
   }
 
   function sameReading(u, c, prec, rule) {
