@@ -60,7 +60,17 @@ window.CC_LESSON_INDEX = {
     "robotics/the-led-screen": "A Screen of 25 Lights",
     "robotics/play-a-song": "Play a Song",
     "digital/choose-your-path": "Choose Your Path",
-    "digital/secret-squares": "Secret Squares"
+    "digital/secret-squares": "Secret Squares",
+    "coding/four-thinking-tools": "Four Thinking Tools",
+    "coding/one-if-is-enough": "One If Is Enough",
+    "coding/letters-are-numbers": "Letters Are Numbers",
+    "coding/maze-pattern": "The Maze Pattern",
+    "robotics/robots-and-ai": "Robots and AI",
+    "robotics/flip-a-coin": "Flip a Coin",
+    "robotics/my-animal-robot": "My Animal Robot",
+    "digital/techville": "The Town That Changed",
+    "digital/think-before-you-share": "Think Before You Share",
+    "digital/undo-the-code": "Undo the Code"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

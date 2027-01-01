@@ -1,0 +1,14 @@
+const { S, W, stage, trial, prog, fig } = CK;
+const wd = W('Well done!', 'Mooi so!'), kid = W('Child!', 'Kind!'), teen = W('Teenager or older!', 'Tiener of ouer!'), nxt = W('4, 8, 12, … What comes next?', '4, 8, 12, … Wat kom volgende?'), age = W('How old are you?', 'Hoe oud is jy?');
+const owl = (...c) => stage({ back: 'night', sprites: [['o', 'owl', W('Owl', 'Uil'), -60, -40, 150, [[S.flag, S.ask(nxt), ...c]]]] }), meer = (...c) => stage({ back: 'veld', sprites: [['m', 'meerkat', 'Meerkat', -60, -40, 150, [[S.flag, S.ask(age), ...c]]]] });
+const says = (r, a) => trial(r.project, { secs: 15, type: [String(a)] }).said.join(), q = c => S.iff(c, S.say(wd)), two = [S.iff(S.lt(S.ans, '13'), S.say(kid)), S.iff(S.gt(S.ans, '12'), S.say(teen))], one = S.ie(S.lt(S.ans, '13'), [S.say(kid)], [S.say(teen)]);
+const cmps = r => r.uses('op_lt') + r.uses('op_gt') + r.uses('op_eq'), ini = [S.clear, S.go(0, 0), S.thick(3), S.down], sky = (...c) => stage({ back: 'night', sprites: [['p', 'firework', W('Pen', 'Pen'), 0, 0, 40, [[S.flag, ...ini, ...c]]]] });
+const glides = p => trial(p, { secs: 8 }).vm, spikes = r => { const v = glides(r.project), l = v.ink.filter(i => i.k === 'line'), far = l.filter(i => Math.hypot(i.X, i.Y) < 3 || Math.hypot(i.x, i.y) < 3); return far.length; }, cols = r => new Set(glides(r.project).ink.filter(i => i.k === 'line').map(i => Math.round(i.h))).size;
+const spike = [S.go(0, 0), S.glto(.4, 'random')];
+fig({ twoOne: () => `<div class="ck-two">${prog([S.flag, S.ask(age), ...two])}${prog([S.flag, S.ask(age), one])}</div>`, spike: () => prog([S.flag, ...ini, S.fe(...spike, S.dpen(10))]) });
+CK.labs('b1', T.m1, [{ start: owl(q(S.gt(S.ans, '16'))), tools: ['op_eq', 'op_gt', 'op_lt', 'se_answer', 'co_if', 'lo_sayfor'], check: r => r.ended && says(r, 16) === wd && !says(r, 100) && !says(r, 15) && !says(r, 17) && !says(r, 12), hint: r => says(r, 16) !== wd ? 0 : 1, sol: [[S.flag, S.ask(nxt), q(S.eq(S.ans, '16'))]] }]);
+CK.labs('b2', T.m2, [{ start: meer(...two), tools: ['co_ifelse', 'co_if', 'op_lt', 'op_gt', 'se_answer', 'lo_sayfor'], check: r => r.ended && cmps(r) === 1 && r.uses('co_ifelse') === 1 && !r.uses('co_if') && [[9, kid], [12, kid], [13, teen], [40, teen]].every(([a, b]) => says(r, a) === b), hint: r => cmps(r) !== 1 ? 0 : !r.uses('co_ifelse') ? 1 : 2, sol: [[S.flag, S.ask(age), one]] }]);
+CK.labs('b3', T.m3, [
+  { start: sky(S.glto(.4, 'random')), tools: ['co_forever', 'mo_goto', 'mo_glideto', 'pe_dcol', 'pe_size'], check: r => r.vm.t > 3 && !r.ended && r.uses('co_forever') === 1 && spikes(r) >= 8, hint: r => !r.uses('co_forever') ? 0 : 1, sol: [[S.flag, ...ini, S.fe(...spike)]] },
+  { start: sky(S.fe(...spike)), tools: ['co_forever', 'mo_goto', 'mo_glideto', 'pe_dcol', 'pe_size'], check: r => r.vm.t > 3 && !r.ended && spikes(r) >= 8 && cols(r) > 5, hint: r => !r.uses('pe_dcol') ? 0 : 1, sol: [[S.flag, ...ini, S.fe(...spike, S.dpen(10))]] }
+]);

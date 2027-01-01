@@ -347,6 +347,61 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 5, Term 4",
+      "lessons": [
+        {
+          "value": "Four Thinking Tools",
+          "label": "Four Thinking Tools",
+          "ref": "cc:5:coding/four-thinking-tools"
+        },
+        {
+          "value": "One If Is Enough",
+          "label": "One If Is Enough",
+          "ref": "cc:5:coding/one-if-is-enough"
+        },
+        {
+          "value": "Letters Are Numbers",
+          "label": "Letters Are Numbers",
+          "ref": "cc:5:coding/letters-are-numbers"
+        },
+        {
+          "value": "The Maze Pattern",
+          "label": "The Maze Pattern",
+          "ref": "cc:5:coding/maze-pattern"
+        },
+        {
+          "value": "Robots and AI",
+          "label": "Robots and AI",
+          "ref": "cc:5:robotics/robots-and-ai"
+        },
+        {
+          "value": "Flip a Coin",
+          "label": "Flip a Coin",
+          "ref": "cc:5:robotics/flip-a-coin"
+        },
+        {
+          "value": "My Animal Robot",
+          "label": "My Animal Robot",
+          "ref": "cc:5:robotics/my-animal-robot"
+        },
+        {
+          "value": "The Town That Changed",
+          "label": "The Town That Changed",
+          "ref": "cc:5:digital/techville"
+        },
+        {
+          "value": "Think Before You Share",
+          "label": "Think Before You Share",
+          "ref": "cc:5:digital/think-before-you-share"
+        },
+        {
+          "value": "Undo the Code",
+          "label": "Undo the Code",
+          "ref": "cc:5:digital/undo-the-code"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

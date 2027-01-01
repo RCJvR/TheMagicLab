@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> A number for every sign</h2>
+    <p class="big-idea"><strong>ASCII</strong> is an agreement: every letter, digit and sign has its own number, the same on every computer.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="table"></div>
+    <p>If you press A on the keyboard, the computer stores 65. If you send it to a friend, 65 travels along the cable, and the other computer makes an A of it again.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Sign</th><th>Number</th></tr>
+      <tr><td>space</td><td>32</td></tr>
+      <tr><td>apostrophe ’</td><td>39</td></tr>
+      <tr><td>hyphen -</td><td>45</td></tr>
+    </table></div>
+    <p>“Ann-Lee” therefore has 7 numbers: also one for the hyphen.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Crack the numbers</button>
+
+    <h2><span class="num">2</span> Why Zulu comes before de Lange</h2>
+    <p class="big-idea">A computer sorts words by comparing the <strong>numbers</strong> of their letters, from left to right.</p>
+    <ol>
+      <li>Compare the first letters. The smaller number comes first.</li>
+      <li>Are they equal? Then compare the second letters, and so on.</li>
+      <li>Does one word end first? Then it comes first.</li>
+    </ol>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Word</th><th>First numbers</th></tr>
+      <tr><td>De Lange</td><td>68, 101, <strong>32</strong></td></tr>
+      <tr><td>Delport</td><td>68, 101, <strong>108</strong></td></tr>
+      <tr><td>de Lange</td><td><strong>100</strong></td></tr>
+    </table></div>
+    <p>In a phone book “de Lange” would be at the D. In ASCII order it comes after Zulu, because 100 is more than 90. Break up the work: first the capitals, then the small letters, and then the special signs.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Sort the surnames</button>
+
+    <h2><span class="num">3</span> Use the numbers in code</h2>
+    <p class="big-idea">If you know where a group of numbers begins, <strong>one comparison</strong> is enough to recognise it.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pick"></div>
+    <p>There is also a beautiful pattern between the two tables: a = 97 and A = 65, b = 98 and B = 66. The difference is always <strong>32</strong>.</p>
+    <p>Some programs do this by themselves: they treat A and a as equal when they compare words. Block Coding does that too. But if a password must be exactly right, a capital and a small letter are two different signs.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Your name in numbers</h3>
+      <p>Write your name in ASCII on a card, without your real name on it. Mix up all the cards in the class, and hand them out. Who finds the owner of their card first?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Build the letter detective</button>

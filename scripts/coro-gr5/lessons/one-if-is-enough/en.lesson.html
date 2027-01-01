@@ -1,0 +1,29 @@
+    <h2><span class="num">1</span> Greater, smaller or equal?</h2>
+    <p class="big-idea">A condition is either <strong>true</strong> or <strong>false</strong>. One wrong sign, and the program chooses the wrong road.</p>
+    <p>The owl wanted only one right answer: 16. But the program asked: is the answer <strong>greater than</strong> 16?</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>You type</th><th>answer > 16</th><th>answer = 16</th></tr>
+      <tr><td>15</td><td>false</td><td>false</td></tr>
+      <tr><td>16</td><td>false ✗</td><td>true ✓</td></tr>
+      <tr><td>17</td><td>true ✗</td><td>false ✓</td></tr>
+    </table></div>
+    <p>Always test three numbers: the one just below, the one that is exactly right, and the one just above. That is where most mistakes hide.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Repair the quiz</button>
+
+    <h2><span class="num">2</span> Everything that is left</h2>
+    <p class="big-idea">If there are only two possibilities, one question is enough. <strong>Else</strong> means: in every other case.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="twoOne"></div>
+    <p>On the left the computer asks two questions, even when it already knows the answer. On the right it asks one. Both programs say exactly the same.</p>
+    <p>The program with “else” is also safer. Suppose you change 13 to 18 on the left, but forget the other number. Then somebody of 15 hears two answers!</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Make one of two</button>
+
+    <h2><span class="num">3</span> A pattern without an end</h2>
+    <p class="big-idea"><strong>Forever</strong> repeats until you press Stop. Everything inside the block happens again and again.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="spike"></div>
+    <p>Look at what is <strong>above</strong> the loop: erase, go to the middle, set the pen size, pen down. That needs to happen only once. Inside the loop you put only what must happen for every spike.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Explain it to a friend</h3>
+      <p>Choose one of the programs in this lesson. Put your finger on the first block, and explain to a friend what it does. Then move on to the next block. Did you get stuck somewhere? Then that is the block that you must run again.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Draw the firework</button>

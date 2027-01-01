@@ -274,6 +274,28 @@ window.ML_ALBUM_CODE = {
     [["A traffic light is a choice too: if it is red, then you stop.", "’n Verkeerslig is ook ’n keuse: as dit rooi is, dan stop jy."], ["All ICT is IT, but not all technology is IT.", "Alle IKT is IT, maar nie alle tegnologie is IT nie."], ["Look down both roads before you walk.", "Kyk in albei paaie af voordat jy loop."]]],
   ["digital/secret-squares", 27, "paper", "Secret Squares", "Geheime Blokke", ''.split(' '),
     [["Secret messages are thousands of years older than computers.", "Geheime boodskappe is duisende jare ouer as rekenaars."], ["The key is what you must keep secret.", "Die sleutel is wat jy geheim moet hou."], ["HELLO is b3 a5 c2 c2 c5.", "HELLO is b3 a5 c2 c2 c5."]]]
+ ],
+ [
+  ["coding/four-thinking-tools", 28, "rabbit", "Four Thinking Tools", "Vier Dinkgereedskap", ''.split(' '),
+    [["Three carrots, one “say” block. That is repetition.", "Drie wortels, een “sê”-blok. Dit is herhaling."], ["You already think like a computer scientist when you pack your school bag.", "Jy dink reeds soos ’n rekenaarwetenskaplike as jy jou skooltas pak."], ["Sequence, selection, repetition: with these three you can build every program.", "Opeenvolging, keuse, herhaling: met hierdie drie kan jy elke program bou."]]],
+  ["coding/one-if-is-enough", 29, "meerkat", "One If Is Enough", "Een As Is Genoeg", ''.split(' '),
+    [["While the others eat, one meerkat keeps watch. That is a forever loop.", "Terwyl die ander eet, hou een meerkat wag. Dit is ’n vir-altyd-lus."], ["Test just below, exactly on, and just above the boundary.", "Toets net onder, presies op, en net bo die grens."], ["Else means: in every other case.", "Anders beteken: in elke ander geval."]]],
+  ["coding/letters-are-numbers", 30, "abacus", "Letters Are Numbers", "Letters Is Getalle", ''.split(' '),
+    [["An abacus knows only numbers, and so does a computer.", "’n Telraam ken net getalle, en ’n rekenaar ook."], ["A is 65 and a is 97. The difference is always 32.", "A is 65 en a is 97. Die verskil is altyd 32."], ["For a computer Zulu comes before apple.", "Vir ’n rekenaar kom Zulu voor appel."]]],
+  ["coding/maze-pattern", 31, "ant", "The Maze Pattern", "Die Doolhofpatroon", ''.split(' '),
+    [["An ant finds its way back by following a trail of smell.", "’n Mier vind sy pad terug deur ’n reukspoor te volg."], ["Two turns to the left and two to the right: you look ahead again.", "Twee draaie na links en twee na regs: jy kyk weer vorentoe."], ["In a Parsons puzzle you have all the blocks, but not the order.", "In ’n Parsons-raaisel het jy al die blokke, maar nie die volgorde nie."]]],
+  ["robotics/robots-and-ai", 32, "wind-up-robot", "Robots and AI", "Robotte en KI", ''.split(' '),
+    [["This robot has a spring, and no AI at all.", "Hierdie robot het ’n veer, en geen KI nie."], ["AI learns from examples. If something is missing there, it guesses.", "KI leer uit voorbeelde. As iets daar kort, raai dit."], ["A machine can sound sure and still be wrong.", "’n Masjien kan seker klink en steeds verkeerd wees."]]],
+  ["robotics/flip-a-coin", 33, "coins", "Flip a Coin", "Gooi ’n Muntstuk", ''.split(' '),
+    [["A coin has no memory. Every throw begins from scratch.", "’n Muntstuk het nie ’n geheue nie. Elke gooi begin van voor af."], ["Random from 0 to 1 is a coin for computers.", "Lukraak van 0 tot 1 is ’n muntstuk vir rekenaars."], ["Picture by picture, and your eye sees movement.", "Prent vir prent, en jou oog sien beweging."]]],
+  ["robotics/my-animal-robot", 34, "crocodile", "My Animal Robot", "My Dierrobot", ''.split(' '),
+    [["The mouth of a crocodile opens and closes. A servo can do that too.", "’n Krokodil se bek gaan oop en toe. ’n Servo kan dit ook doen."], ["A face and a sound together make a character.", "’n Gesig en ’n klank saam maak ’n karakter."], ["If it breaks, you have found out what to improve.", "As dit breek, het jy uitgevind wat om te verbeter."]]],
+  ["digital/techville", 35, "cow", "The Town That Changed", "Die Dorp Wat Verander Het", ''.split(' '),
+    [["Some cows wear a collar that tells the farmer when they are ill.", "Party koeie dra ’n halsband wat vir die boer sê wanneer hulle siek is."], ["No device is the best at everything.", "Geen toestel is die beste met alles nie."], ["Without power a card machine is only a box.", "Sonder krag is ’n kaartmasjien net ’n boks."]]],
+  ["digital/think-before-you-share", 36, "speech-bubbles", "Think Before You Share", "Dink Voor Jy Deel", ''.split(' '),
+    [["Is it mine? Is it kind? Is it allowed?", "Is dit myne? Is dit gaaf? Mag dit?"], ["Silence is not a yes.", "Stilte is nie ’n ja nie."], ["A real apology has no “if” and no “but”.", "’n Regte verskoning het geen “as” en geen “maar” nie."]]],
+  ["digital/undo-the-code", 37, "leather-shoe", "Undo the Code", "Ontrafel die Kode", ''.split(' '),
+    [["Shoes come off before socks. That is how you undo a cipher.", "Skoene kom voor sokkies af. So ontrafel jy ’n syfer."], ["The opposite steps, in the opposite order.", "Die teenoorgestelde stappe, in die omgekeerde volgorde."], ["A code replaces words, a cipher changes letters.", "’n Kode vervang woorde, ’n syfer verander letters."]]]
  ]
 ]
 };

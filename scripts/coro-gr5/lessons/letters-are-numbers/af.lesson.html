@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> ’n Getal vir elke teken</h2>
+    <p class="big-idea"><strong>ASCII</strong> is ’n ooreenkoms: elke letter, syfer en teken het sy eie getal, dieselfde op elke rekenaar.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="table"></div>
+    <p>As jy A op die sleutelbord druk, stoor die rekenaar 65. As jy dit vir ’n maat stuur, reis 65 deur die kabel, en die ander rekenaar maak weer ’n A daarvan.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Teken</th><th>Getal</th></tr>
+      <tr><td>spasie</td><td>32</td></tr>
+      <tr><td>afkappingsteken ’</td><td>39</td></tr>
+      <tr><td>koppelteken -</td><td>45</td></tr>
+    </table></div>
+    <p>“Ann-Lee” het dus 7 getalle: ook een vir die koppelteken.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Kraak die getalle</button>
+
+    <h2><span class="num">2</span> Hoekom Zulu voor de Lange kom</h2>
+    <p class="big-idea">’n Rekenaar sorteer woorde deur die <strong>getalle</strong> van hul letters te vergelyk, van links na regs.</p>
+    <ol>
+      <li>Vergelyk die eerste letters. Die kleiner getal kom eerste.</li>
+      <li>Is hulle gelyk? Vergelyk dan die tweede letters, ensovoorts.</li>
+      <li>Eindig een woord eerste? Dan kom dit eerste.</li>
+    </ol>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Woord</th><th>Eerste getalle</th></tr>
+      <tr><td>De Lange</td><td>68, 101, <strong>32</strong></td></tr>
+      <tr><td>Delport</td><td>68, 101, <strong>108</strong></td></tr>
+      <tr><td>de Lange</td><td><strong>100</strong></td></tr>
+    </table></div>
+    <p>In ’n telefoonboek sou “de Lange” by die D wees. In ASCII-volgorde kom dit na Zulu, want 100 is meer as 90. Breek die werk op: eers die hoofletters, dan die klein letters, en dan die spesiale tekens.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Sorteer die vanne</button>
+
+    <h2><span class="num">3</span> Gebruik die getalle in kode</h2>
+    <p class="big-idea">As jy weet waar ’n groep getalle begin, is <strong>een vergelyking</strong> genoeg om dit te herken.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pick"></div>
+    <p>Daar is ook ’n pragtige patroon tussen die twee tabelle: a = 97 en A = 65, b = 98 en B = 66. Die verskil is altyd <strong>32</strong>.</p>
+    <p>Party programme doen dit vanself: hulle sien A en a as gelyk as hulle woorde vergelyk. Blokkodering doen dit ook. Maar as ’n wagwoord presies reg moet wees, is ’n hoofletter en ’n klein letter twee verskillende tekens.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>Jou naam in getalle</h3>
+      <p>Skryf jou naam in ASCII op ’n kaartjie, sonder jou regte naam daarop. Skommel al die kaartjies in die klas, en deel hulle uit. Wie vind die eienaar van hul kaartjie eerste?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Bou die letterspeurder</button>

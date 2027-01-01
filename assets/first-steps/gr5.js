@@ -108,4 +108,14 @@
 ["cc:5:robotics/the-led-screen","A Screen of 25 Lights","’n Skerm van 25 Liggies"],
 ["cc:5:robotics/play-a-song","Play a Song","Speel ’n Liedjie"],
 ["cc:5:digital/choose-your-path","Choose Your Path","Kies Jou Pad"],
-["cc:5:digital/secret-squares","Secret Squares","Geheime Blokke"]]]]]];
+["cc:5:digital/secret-squares","Secret Squares","Geheime Blokke"]]],
+["Think like a coder","Dink soos ’n kodeerder",[["cc:5:coding/four-thinking-tools","Four Thinking Tools","Vier Dinkgereedskap"],
+["cc:5:coding/one-if-is-enough","One If Is Enough","Een As Is Genoeg"],
+["cc:5:coding/letters-are-numbers","Letters Are Numbers","Letters Is Getalle"],
+["cc:5:coding/maze-pattern","The Maze Pattern","Die Doolhofpatroon"],
+["cc:5:robotics/robots-and-ai","Robots and AI","Robotte en KI"],
+["cc:5:robotics/flip-a-coin","Flip a Coin","Gooi ’n Muntstuk"],
+["cc:5:robotics/my-animal-robot","My Animal Robot","My Dierrobot"],
+["cc:5:digital/techville","The Town That Changed","Die Dorp Wat Verander Het"],
+["cc:5:digital/think-before-you-share","Think Before You Share","Dink Voor Jy Deel"],
+["cc:5:digital/undo-the-code","Undo the Code","Ontrafel die Kode"]]]]]];

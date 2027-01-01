@@ -1,0 +1,32 @@
+    <h2><span class="num">1</span> Socks and shoes</h2>
+    <p class="big-idea">To undo a cipher you do the <strong>opposite</strong> steps in the <strong>opposite order</strong>.</p>
+    <p>In the morning: socks, then shoes. In the evening: shoes off, then socks off. What you did last is undone first.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Step</th><th>Encrypt</th><th>Decrypt</th></tr>
+      <tr><td>1</td><td>turn the word round</td><td>every letter one back</td></tr>
+      <tr><td>2</td><td>first two letters to the end</td><td>last two letters to the front</td></tr>
+      <tr><td>3</td><td>every letter one on</td><td>turn the word round</td></tr>
+    </table></div>
+    <p>Read the left column from top to bottom, and the right one too. Do you see that the right one begins with the opposite of step 3?</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Undo one step at a time</button>
+
+    <h2><span class="num">2</span> Write down every step</h2>
+    <p class="big-idea">Don’t do it in your head. Write a <strong>new line</strong> for every step, and then you can find a mistake.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="spy"></div>
+    <p>And back again: take one letter back, move the last two to the front, and turn it round. If you get a real word, you probably did everything right. If not, check the steps one by one.</p>
+    <p>What comes after Z? The alphabet begins again, so Z becomes A.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Crack the messages</button>
+
+    <h2><span class="num">3</span> Code or cipher?</h2>
+    <p class="big-idea">A <strong>code</strong> replaces whole words, such as “the eagle has landed” for “I am home”. A <strong>cipher</strong> changes the letters themselves.</p>
+    <p>Your bank card number and your passwords are also encrypted when they travel over the internet. Programs do that with rules that are much harder than ours, in a fraction of a second.</p>
+    <div class="fact-grid">
+      <div class="fact"><div class="ic"><i data-lucide="lock"></i></div><div><b>The lock in the address bar</b><span>It shows that the page encrypts what you send. It doesn’t prove that the people behind the page are honest.</span></div></div>
+    </div>
+    <div class="stage wide" data-ml-no-theme data-fig="code"></div>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A cipher of your own</h3>
+      <p>Invent a cipher with two steps. Write down how to encrypt, and on another sheet how to decrypt. Give a friend a secret word and only the second sheet. Does it work?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the agent’s board</button>
