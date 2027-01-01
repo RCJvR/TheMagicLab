@@ -72,6 +72,18 @@ window.CC_LESSON_INDEX = {
     "digital/think-before-you-share": "Think Before You Share",
     "digital/undo-the-code": "Undo the Code"
   },
+  6: {
+    "coding/clear-instructions": "Say It Clearly",
+    "coding/check-the-number": "Check the Number",
+    "coding/colours-and-effects": "Colours and Effects",
+    "coding/triangles-and-circles": "Triangles and Circles",
+    "robotics/robot-senses": "How Robots Sense",
+    "robotics/real-microcontroller": "Blink, Sense, Play",
+    "robotics/pedestrian-crossing": "The Pedestrian Crossing",
+    "digital/computers-big-and-small": "Computers Big and Small",
+    "digital/fake-news": "Is It Really True?",
+    "digital/paths-and-secrets": "Paths and Secret Messages"
+  },
   7: {
     "coding7/computational-thinking": "Computational Thinking",
     "coding7/your-first-block-programs": "Your First Block Programs",

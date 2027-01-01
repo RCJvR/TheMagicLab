@@ -1,0 +1,45 @@
+    <h2><span class="num">1</span> From algorithm to blocks</h2>
+    <p class="big-idea">In a written algorithm, steps that stand <strong>further to the right</strong> belong inside the loop above them.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Algorithm</th><th>Inside the loop?</th></tr>
+      <tr><td>go to the middle</td><td>no: once</td></tr>
+      <tr><td>turn in a random direction</td><td>no: once</td></tr>
+      <tr><td>forever</td><td>this is the loop</td></tr>
+      <tr><td>→ move 10 steps</td><td>yes</td></tr>
+      <tr><td>→ if on edge, bounce</td><td>yes</td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="ball"></div>
+    <p>What would happen if the “turn” were inside the loop too? Then the ball would stagger about like a confused fly. Try it!</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the ball bounce</button>
+
+    <h2><span class="num">2</span> 360 shared by the corners</h2>
+    <p class="big-idea">Whoever walks round a shape and ends where they began has turned <strong>360 degrees</strong> in total.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Shape</th><th>Corners</th><th>Turn at each corner</th></tr>
+      <tr><td>square</td><td>4</td><td>360 ÷ 4 = 90</td></tr>
+      <tr><td>triangle</td><td>3</td><td>360 ÷ 3 = 120</td></tr>
+      <tr><td>hexagon</td><td>6</td><td>360 ÷ 6 = 60</td></tr>
+      <tr><td>nearly a circle</td><td>36</td><td>360 ÷ 36 = 10</td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="tri"></div>
+    <p>An <strong>equilateral</strong> triangle has three equal sides and three angles of 60 degrees inside. But the pen turns on the <strong>outside</strong>: 180 − 60 = 120.</p>
+    <p>A circle is the same idea with very small steps. And if you put the circle itself in a loop, and turn a little after each one, you get a flower:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="bloom"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Draw with angles</button>
+
+    <h2><span class="num">3</span> Every place once</h2>
+    <p class="big-idea">Simplify the map: only the <strong>places</strong> and the <strong>roads</strong> between them matter.</p>
+    <p>How do you find a route without just guessing?</p>
+    <ol>
+      <li>Look for places with only two roads. You have to use both, one to get in and one to get out.</li>
+      <li>Mark these roads first.</li>
+      <li>Then join the rest.</li>
+      <li>Stuck? Go back one step and choose another road.</li>
+    </ol>
+    <p>Delivery vans, school buses and the postal service have exactly the same problem every day.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A tour of your school</h3>
+      <p>Draw your school as circles and lines: the gate, the office, the library, the tap, the hall. Can you plan a tour that visits each place once and ends at the gate? If it isn’t possible, which one new path would help?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Plan the tour</button>

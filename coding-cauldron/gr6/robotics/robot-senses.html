@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/assets/theme.js"></script>
+<script src="/assets/album/data.js"></script>
+<script src="/assets/album/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
+<script src="/assets/stickers.js"></script>
+<script defer src="/assets/lesson-toc.js"></script>
+<link rel="stylesheet" href="/assets/lesson-progress.css">
+<script defer src="/assets/lesson-progress.js"></script>
+<link rel="stylesheet" href="/assets/focus-reading.css">
+<script defer src="/assets/focus-reading.js"></script>
+<script src="/assets/sim-fit.js"></script>
+<script src="/assets/explore/gr7-kit.js"></script>
+<script src="/assets/explore/tech7-kit.js"></script>
+<script src="/coding-cauldron/vm.js"></script>
+<script src="/coding-cauldron/blocks.js"></script>
+<script src="/assets/explore/coro-kit.js"></script>
+<script>document.documentElement.style.visibility='hidden';</script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/subjects/coding-cauldron.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Robots Sense — Grade 6 Coding & Robotics | Block Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
+<script src="../../../lang-toggle.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    /* Grade 4: the Science Sage lesson shell with bigger type and one colour per mini-lesson (green, blue, yellow, pink). */
+    :root{--bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--text:#e3e8ef;--muted:rgba(226,232,240,0.62);--green:#22c55e;--fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace}
+    html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--fd);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    body{display:flex;flex-direction:column;background-image:none}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.35}
+    body>*{position:relative;z-index:1}
+    nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--border)}
+    .nav-logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:18px;letter-spacing:-0.03em;text-decoration:none;color:#f2f5f9}
+    .nav-back{font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 150ms}
+    .nav-back:hover{background:rgba(255,255,255,.09);color:var(--text)}
+    .nav-strand{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .lesson-header{padding:36px 40px 24px}
+    .lesson-tag{font-size:14px;font-weight:700;color:#86efac;margin-bottom:10px}
+    .lesson-title{font-weight:900;font-size:clamp(36px,6vw,60px);letter-spacing:-0.04em;color:#fff;line-height:1.02;margin-bottom:12px}
+    .lesson-kicker{font-weight:900;font-size:clamp(26px,4vw,38px);letter-spacing:-0.03em;color:#86efac;line-height:1.1;margin-bottom:12px}
+    .lesson-kicker .pop{color:#fde047}
+    .lesson-sub{font-size:19px;color:rgba(226,232,240,.72);max-width:600px;line-height:1.55}
+    .tabs{display:flex;gap:4px;padding:0 40px;border-bottom:1px solid var(--border)}
+    .tab-btn{font-family:var(--fd);font-size:16px;font-weight:800;padding:14px 20px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all 150ms;display:flex;align-items:center;gap:8px}
+    .tab-btn:hover{color:var(--text)}
+    .tab-btn.active{color:#22c55e;border-bottom-color:#22c55e}
+    .tab-panel{display:none;padding:32px 40px 56px}
+    .tab-panel.active{display:block}
+
+    /* Lesson */
+    .lesson-body{max-width:820px}
+    .lesson-body h2{font-weight:900;font-size:clamp(26px,3.6vw,34px);letter-spacing:-0.03em;color:#fff;margin:48px 0 14px;line-height:1.1;display:flex;align-items:center;gap:12px}
+    .lesson-body h2:first-child{margin-top:0}
+    .lesson-body h2 .num{font-family:var(--fm);font-size:15px;font-weight:600;color:var(--c);border:1px solid var(--c-line);background:var(--c-bg);border-radius:8px;padding:2px 9px;letter-spacing:0}
+    .lesson-body p{font-size:19px;line-height:1.65;color:rgba(220,228,245,.82);margin-bottom:14px}
+    .lesson-body ul,.lesson-body ol{margin:0 0 14px 24px;color:rgba(220,228,245,.80);font-size:19px;line-height:1.65}
+    .c-green{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .c-blue{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .c-yellow{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .c-pink{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    /* lesson sections stay flat (h2 as direct children, which the preview wall, TOC and focus reading rely on); colour follows the h2 */
+    .lesson-body>*{--c:#4ade80;--c-soft:#86efac;--c-bg:rgba(34,197,94,.09);--c-line:rgba(34,197,94,.28)}
+    .lesson-body>h2:nth-of-type(2),.lesson-body>h2:nth-of-type(2)~*{--c:#60a5fa;--c-soft:#93c5fd;--c-bg:rgba(59,130,246,.10);--c-line:rgba(59,130,246,.30)}
+    .lesson-body.third-yellow>h2:nth-of-type(3),.lesson-body.third-yellow>h2:nth-of-type(3)~*{--c:#facc15;--c-soft:#fde047;--c-bg:rgba(234,179,8,.10);--c-line:rgba(234,179,8,.30)}
+    .lesson-body.third-pink>h2:nth-of-type(3),.lesson-body.third-pink>h2:nth-of-type(3)~*{--c:#f472b6;--c-soft:#f9a8d4;--c-bg:rgba(236,72,153,.10);--c-line:rgba(236,72,153,.30)}
+    .big-idea{font-size:clamp(21px,2.6vw,25px);font-weight:700;line-height:1.4;color:#f2f5f9;background:var(--c-bg);border:1px solid var(--c-line);border-radius:16px;padding:18px 22px;margin:4px 0 18px}
+    .big-idea strong{color:var(--c-soft)}
+    .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+    .fact{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+    .fact .ic{flex:0 0 42px;height:42px;border-radius:12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c);display:flex;align-items:center;justify-content:center}
+    .fact b{display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.25}
+    .fact span{font-size:16px;color:rgba(220,228,245,.72);line-height:1.45}
+    .try-box{background:var(--surface);border:1px dashed var(--c-line);border-radius:16px;padding:18px 22px;margin:6px 0 10px}
+    .try-tag{display:inline-block;font-size:13px;font-weight:800;color:var(--c-soft);background:var(--c-bg);border:1px solid var(--c-line);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+    .try-box h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
+    .try-box p,.try-box li{font-size:18px}
+    .to-sim{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--fd);font-size:16px;font-weight:800;color:var(--c-soft);background:none;border:none;cursor:pointer;padding:6px 0}
+    .to-sim:hover{text-decoration:underline}
+    .compare-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
+    .compare-table th{font-size:14px;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+    .compare-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(220,228,245,.82)}
+    .compare-table td:first-child{color:#fff;font-weight:700}
+    .table-wrap{overflow-x:auto}
+
+    /* Explore */
+    .explore-intro{font-size:18px;line-height:1.6;color:rgba(226,232,240,.75);margin-bottom:22px;max-width:68ch}
+    .sim{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:18px;padding:22px;margin-bottom:28px;display:flex;flex-direction:column;gap:16px}
+    .sim-head{display:flex;flex-direction:column;gap:4px}
+    .sim-head h2:has(.sim-stk){display:flex;align-items:center;gap:12px}.sim-head h2 .sim-stk{width:52px;height:52px;flex:none;margin:-6px 0}@media(max-width:600px){.sim-head h2 .sim-stk{width:42px;height:42px}}
+    .sim-tag{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--c-soft)}
+    .sim h2{font-weight:900;font-size:clamp(24px,3.2vw,30px);letter-spacing:-0.03em;color:#fff;line-height:1.1}
+    .sim .how{font-size:18px;color:rgba(226,232,240,.72);line-height:1.5}
+    .ml-predict{padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid var(--c);font-size:17px;line-height:1.55;color:#e3e8ef}
+    .ml-predict strong{color:#f2f5f9}
+    .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+    .stage{background:#0d1016;border:1px solid var(--border);border-radius:14px;padding:10px}
+    .stage svg{width:100%;max-width:380px;display:block;margin:0 auto}
+    .stage.wide svg{max-width:520px}
+    .controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .ctl-l{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+    .seg,.chips{display:flex;flex-wrap:wrap;gap:8px}
+    .seg button,.chips button,.pick button,.opt-btn{font-family:var(--fd);font-weight:800;font-size:16px;color:rgba(226,232,240,.85);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 14px;cursor:pointer;transition:all 140ms}
+    .seg button:hover,.chips button:hover,.pick button:hover{background:rgba(255,255,255,.08)}
+    .seg button[aria-pressed="true"],.chips button[aria-pressed="true"],.pick button[aria-pressed="true"]{background:var(--c-bg);border-color:var(--c);color:var(--c-soft)}
+    .btn{font-family:var(--fd);font-weight:800;font-size:17px;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--c-bg);border:1px solid var(--c);color:var(--c-soft);transition:all 140ms;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{filter:brightness(1.25)}
+    .btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:rgba(226,232,240,.85)}
+    .btn:disabled{opacity:.45;cursor:default;filter:none}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .bubble{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-height:56px;font-size:18px;line-height:1.55;color:rgba(226,232,240,.88)}
+    .bubble b{color:#fff}
+    .verdict{font-weight:900;font-size:clamp(20px,2.6vw,24px);border-radius:14px;padding:12px 18px;text-align:center;line-height:1.35}
+    .verdict.alive{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac}
+    .verdict.not{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fda4af}
+    .score{font-family:var(--fm);font-weight:600;font-size:16px;color:var(--c-soft);font-variant-numeric:tabular-nums}
+    .day{font-family:var(--fm);font-weight:600;font-size:36px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+    .diary{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:17px;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;color:rgba(226,232,240,.82)}
+    .diary b{color:#fff}
+    .slider{width:100%;accent-color:var(--c);height:28px}
+    .pop-in{animation:popin .35s ease-out}
+    @keyframes popin{0%{transform:scale(.88)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+    @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+    .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+    .pick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center;line-height:1.2}
+    .pick .e{font-size:38px;line-height:1.15;min-height:46px;display:flex;align-items:center}
+    .pick .e .ml-stk{width:46px;height:46px}
+    .progress{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+    .progress i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+    .sortcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+    .sortcard .e{font-size:84px;line-height:1}
+    .sortcard .e .ml-stk{width:110px;height:110px}
+    .sortcard .n{font-weight:900;font-size:28px;color:#fff;letter-spacing:-0.02em;text-align:center}
+    .bins{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .bins.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bin{font-family:var(--fd);font-weight:900;font-size:20px;line-height:1.1;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);color:#e3e8ef}
+    .bin small{font-size:13px;font-weight:600;opacity:.95}
+    .bin.k-green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.45);color:#86efac}
+    .bin.k-blue{background:rgba(59,130,246,.10);border-color:rgba(59,130,246,.45);color:#93c5fd}
+    .bin.k-yellow{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.45);color:#fde047}
+    .bin.k-pink{background:rgba(236,72,153,.10);border-color:rgba(236,72,153,.45);color:#f9a8d4}
+    .bin:disabled{opacity:.45;cursor:default}
+    .bin.right{outline:3px solid #4ade80;opacity:1}
+    .bin.wrong{outline:3px solid #fb7185;opacity:1}
+    @media(max-width:900px){.bin{font-size:16px;overflow-wrap:anywhere;hyphens:auto}}
+    .s-fb{border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.5}
+    .s-fb.good{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.3);color:#bbf7d0}
+    .s-fb.bad{background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.3);color:#fecdd3}
+    .s-fb.info{background:rgba(255,255,255,.04);border:1px solid var(--border);color:rgba(226,232,240,.9)}
+    .end-card{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:26px}
+    .readouts{gap:22px}
+    .tagline{display:inline-block;font-family:var(--fm);font-size:14px;font-weight:600;border-radius:99px;padding:3px 12px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-soft)}
+    .graph svg{width:100%;max-width:520px;display:block;margin:0 auto}
+
+    /* Practice */
+    .practice-wrap{max-width:720px}
+    .q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+    .q-num{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:8px}
+    .q-text{font-size:21px;font-weight:700;line-height:1.45;color:#f2f5f9;margin-bottom:16px}
+    .mc-options{display:flex;flex-direction:column;gap:8px}
+    .mc-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:700;color:rgba(210,218,245,.85);transition:all 140ms;text-align:left;width:100%}
+    .mc-opt:hover:not(:disabled){background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.28);color:var(--text)}
+    .mc-opt.correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#86efac}
+    .mc-opt.wrong{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.30);color:#fca5a5}
+    .mc-opt:disabled{cursor:default}
+    .opt-letter{font-family:var(--fm);font-size:12px;font-weight:700;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
+    .feedback{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:17px;line-height:1.6;display:none}
+    .feedback.show{display:block}
+    .feedback.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .feedback.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);color:#fca5a5}
+    .score-banner{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:none}
+    .score-banner.show{display:flex;align-items:center;gap:16px}
+    .score-big{font-weight:900;font-size:44px;letter-spacing:-0.04em;color:#22c55e}
+    .stars{color:#fde047;display:flex;gap:4px}
+
+    /* Workbook */
+    .wb-wrap{max-width:760px}
+    .wb-intro{font-size:17px;color:rgba(226,232,240,.72);margin-bottom:24px;padding:12px 16px;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+    .wb-q{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+    .wb-qnum{font-size:14px;font-weight:800;color:#22c55e;margin-bottom:6px}
+    .wb-qtext{font-size:18px;color:rgba(210,218,245,.86);line-height:1.7}
+    .wb-qtext ul,.wb-qtext ol{margin:6px 0 0 22px}
+    .print-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.25);color:#86efac;font-family:var(--fd);font-weight:800;font-size:15px;cursor:pointer;transition:all 150ms;margin-bottom:20px}
+    .print-btn:hover{background:rgba(34,197,94,.18)}
+    @media print{nav,.tabs,.print-btn,.sim{display:none!important}.tab-panel{display:block!important}}
+
+    @media(min-width:1100px){
+      .lesson-body{margin:0 auto}
+      .practice-wrap{max-width:780px;margin:0 auto}
+      .wb-wrap{max-width:820px;margin:0 auto}
+      .explore-wrap{max-width:1180px;margin-inline:auto}
+    }
+    @media(max-width:760px){.lab{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      nav{padding:12px 16px}
+      .lesson-header{padding:20px 16px 16px}
+      .tabs{padding:0 8px;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab-btn{padding:12px 12px;font-size:15px;white-space:nowrap;flex-shrink:0}
+      .tab-panel{padding:20px 16px 40px}
+      .lesson-body,.practice-wrap,.wb-wrap{max-width:100%}
+      .sim{padding:16px}
+    }
+    .ml-skip{position:absolute;left:12px;top:10px;z-index:1000;padding:10px 16px;border-radius:8px;background:#f5f7fa;color:#08090b;font:600 14px/1 ui-sans-serif,system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-250%);transition:transform .15s}.ml-skip:focus{transform:translateY(0)}
+    /* Grade 5 additions */
+
+  </style>
+<script defer src="../../../auth.js"></script>
+<script>window.MLLessonPreview = true;</script>
+<script defer src="../../../require-auth.js"></script>
+<script defer src="../../../progress.js"></script>
+<script defer src="../../../lesson-progress-observer.js"></script>
+<style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-explore select{min-height:44px}#tab-explore input[type=range]{min-height:32px}}</style>
+</head>
+<body>
+  <a class="ml-skip" href="#ml-main">Skip to content</a>
+<nav data-ml-bar="coding-cauldron" data-ml-home="/coding-cauldron/index.html">
+  <a href="../../index.html" class="nav-logo" data-ml-brand><i data-lucide="blocks" style="width:18px;height:18px;flex-shrink:0"></i> Block Coding</a>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="nav-strand">Robotics</span>
+    <span id="mlLangToggle"></span>
+    <a href="../../index.html" class="nav-back"><i data-lucide="arrow-left" style="width:13px;height:13px"></i> Back</a>
+  </div>
+</nav>
+  <div id="ml-main" tabindex="-1"></div>
+
+<div class="lesson-header">
+  <div class="lesson-tag">Grade 6 · Robotics · Term 1 · Lesson 5</div>
+  <h1 class="lesson-title">How Robots Sense</h1>
+  <p class="lesson-kicker">Six sensors, <span class="pop">one question each</span></p>
+  <p class="lesson-sub">Robots see, hear and measure with sensors. Meet six of them, and build a robot that doesn’t bump into anything.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('lesson',this)"><i data-lucide="book-open" style="width:16px;height:16px"></i> Lesson</button>
+  <button class="tab-btn" onclick="switchTab('explore',this)"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Explore</button>
+  <button class="tab-btn" onclick="switchTab('practice',this)"><i data-lucide="check-circle" style="width:16px;height:16px"></i> Practice</button>
+  <button class="tab-btn" onclick="switchTab('workbook',this)"><i data-lucide="pencil" style="width:16px;height:16px"></i> Workbook</button>
+</div>
+
+<!-- LESSON -->
+<div class="tab-panel active" id="tab-lesson">
+  <div class="lesson-body third-green">
+    <h2><span class="num">1</span> Once more: what is a robot?</h2>
+    <p class="big-idea">A robot is a machine that can <strong>sense</strong>, <strong>decide</strong> and <strong>act</strong>, by following a program.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Part</th><th>Job</th><th>Like your …</th></tr>
+      <tr><td>sensor</td><td>measures the world</td><td>eyes, ears and skin</td></tr>
+      <tr><td>controller</td><td>follows the program</td><td>brain</td></tr>
+      <tr><td>actuator</td><td>moves something</td><td>muscles</td></tr>
+      <tr><td>power supply</td><td>gives energy</td><td>food</td></tr>
+    </table></div>
+    <p>You already know factory robots, medical robots, drones, rovers and robots in the home. They look very different, but each of them has these parts.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Sort the sensors</button>
+
+    <h2><span class="num">2</span> Six important sensors</h2>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Sensor</th><th>How it works</th><th>Used for</th></tr>
+      <tr><td>vision sensor (camera)</td><td>takes pictures</td><td>recognising objects, colours and shapes</td></tr>
+      <tr><td>infrared sensor</td><td>invisible light that comes back, or heat</td><td>noticing something nearby, measuring temperature</td></tr>
+      <tr><td>sound sensor (microphone)</td><td>turns sound into a signal</td><td>hearing voices and noises</td></tr>
+      <tr><td>ultrasonic sensor</td><td>measures how long an echo takes</td><td>measuring distance</td></tr>
+      <tr><td>motion sensor</td><td>notices that something changes</td><td>lights and alarms</td></tr>
+      <tr><td>wheel encoder</td><td>counts the turns of the wheel</td><td>knowing how far and how fast</td></tr>
+    </table></div>
+    <p><strong>Ultrasonic</strong> means: too high for people to hear. Bats and dolphins use it too.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Equip the robot</button>
+
+    <h2><span class="num">3</span> Better together</h2>
+    <p class="big-idea">No sensor sees everything. Robots <strong>combine</strong> sensors, and compare what they say.</p>
+    <ul>
+      <li>A camera sees badly in the dark. An ultrasonic sensor doesn’t care.</li>
+      <li>A soft curtain swallows sound, so the echo is weak. A camera sees the curtain clearly.</li>
+      <li>A wheel that slips makes the encoder count wrongly. A camera notices that nothing moves past.</li>
+    </ul>
+    <p class="formula">distance = turns of the wheel × distance per turn</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be a wheel encoder</h3>
+      <p>Stick a piece of tape on the wheel of a bicycle or a toy car. Roll it until the tape has gone round once, and measure the distance. Then roll it through the classroom, count the turns and calculate the length of the room. Check with a tape measure. How far out were you?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Calculate</button>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="tab-panel" id="tab-explore">
+  <div class="explore-wrap">
+    <p class="explore-intro" data-t="intro"></p>
+    <div class="sim c-blue" id="sim-1">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="b1"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-2">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div id="b2"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-3">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div id="b3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE -->
+<div class="tab-panel" id="tab-practice">
+  <div class="practice-wrap">
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-big" id="scoreNum">0/6</div>
+      <div><div class="stars" id="scoreStars"></div><div style="font-weight:800;font-size:19px;color:#fff" id="scoreMsg"></div><div style="font-size:15px;color:var(--muted);margin-top:4px">Go back to the Explore tab to play the sims again.</div></div>
+    </div>
+    <div id="questions"></div>
+  </div>
+</div>
+
+<!-- WORKBOOK -->
+<div class="tab-panel" id="tab-workbook">
+  <div class="wb-wrap">
+    <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
+    <div class="wb-intro">Answer in your exercise book. Draw pictures where it asks you to.</div>
+    <div class="wb-q"><div class="wb-qnum">Question 1 · (6 marks)</div><div class="wb-qtext">Name the six sensors of this lesson (3), and give one example for each of where it is used. (3)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 2 · (4 marks)</div><div class="wb-qtext">One turn of a wheel is 25 cm. (a) How far does the robot drive in 8 turns? (2) (b) How many turns does it need for 1 metre? (2)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 3 · (5 marks)</div><div class="wb-qtext">Design a robot that helps a farmer to count sheep. Draw it and label a sensor, the controller, an actuator and the battery. (4) Which sensor counts the sheep? (1)</div></div>
+    <div class="wb-q"><div class="wb-qnum">Question 4 · (5 marks)</div><div class="wb-qtext">Draw how an ultrasonic sensor measures the distance to a wall. (2) The sound travels 90 cm there and back. How far is the wall? (1) When does such a sensor make mistakes? (2)</div></div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(!btn) btn=document.querySelector(`.tab-btn[onclick*="'${id}'"]`);
+  if(btn) btn.classList.add('active');
+}
+function goSim(id){ switchTab('explore'); const el=document.getElementById(id); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+
+/* ─── Sims ─── */
+const T = {
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: sort sensors by the question that they answer, equip a delivery robot, and measure with echoes and wheels.",
+s1tag: "Explore 1 · Sort",
+s1title: "Which Question?",
+s1how: "Every sensor answers one question for the robot. What does the robot want to know here?",
+s1predict: "<strong>Think first:</strong> Which of your own senses would you use? <strong>Then sort.</strong>",
+s2tag: "Explore 2 · Equip",
+s2title: "The Delivery Robot",
+s2how: "This robot brings medicine to patients in a hospital. Choose the best sensor for each job.",
+s2predict: "<strong>Think first:</strong> What could go wrong in a long passage full of people? <strong>Then choose the sensors.</strong>",
+s3tag: "Explore 3 · Measure",
+s3title: "Echoes and Wheels",
+s3how: "Robots do sums with what their sensors measure. Do the sums yourself.",
+s3predict: "<strong>Think first:</strong> How does a bat know how far the wall is? <strong>Then calculate.</strong>",
+o1: {"ask":"What does the sensor tell the robot?","tip":"What is it? Cameras and microphones. How far? Infrared and ultrasonic. Does it move? Motion sensors and wheel encoders.","n":9,"b":[["w","What is it?","yellow"],["f","How far away is it?","pink"],["m","Does it move, and how much?","blue"]],"d":[["A camera sees whether the tomato is red or green","w","A vision sensor recognises colours and shapes.","","tomato"],["A microphone hears the word “stop”","w","A sound sensor picks up voices and noises.","","microphone"],["A camera reads the number on a door","w","Recognising shapes is the job of a vision sensor.",""],["An ultrasonic sensor sends out a sound and waits for the echo","f","A bat measures distance in the same way.","","bat"],["An infrared sensor notices that a wall is very close","f","Invisible light comes back from the wall.",""],["The back of a car beeps faster as you get closer to a pole","f","Usually ultrasonic sensors in the bumper measure this.","","car"],["A light goes on when somebody walks past","m","A motion sensor noticed the change.",""],["A wheel encoder counts how many times the wheel turned","m","From that the robot works out how far it drove.","","tyre"],["An alarm in the school hall goes off when something moves at night","m","A motion sensor triggers the alarm.",""]]},
+o3: {"ask":"Which answer is right?","tip":"An echo travels there and back, so halve it. For a wheel: turns × distance per turn.","c":[["One turn of the wheel is 20 cm. The encoder counts 5 turns. How far did the robot drive?",["25 cm","4 cm","100 cm","205 cm"],2,"5 × 20 cm = 100 cm."],["The sound travelled 60 cm altogether, to the wall and back. How far is the wall?",["60 cm","30 cm","120 cm","6 cm"],1,"Half of the way is there, and half is back."],["The echo comes back sooner than a moment ago. What does this mean?",["The wall is gone","The battery is flat","The robot is standing still","The robot is closer to the wall"],3,"A shorter way takes less time."],["The robot must drive 3 metres, and one turn is 50 cm. After how many turns must it stop?",["3","6","15","150"],1,"300 cm ÷ 50 cm = 6."],["The wheel spins in loose sand, but the robot stays where it is. What does the encoder say?",["nothing","that the robot is driving","that it is standing still","that there is sand"],1,"The encoder counts only turns of the wheel. That’s why robots use more than one sensor."]]}
+};
+document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
+document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+document.querySelectorAll('#tab-explore .sim[data-stk]').forEach(el => { const h = el.querySelector('.sim-head h2'); if (h) h.insertAdjacentHTML('afterbegin', MLSticker.img(el.dataset.stk).replace('class="ml-stk"', 'class="ml-stk sim-stk"')); });
+const STK = e => MLSticker.img(e);
+const SVGE = (x, y, e, s) => MLSticker.svg(x, y, e, s) || `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+const segOn = (el, cb) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v);
+}));
+{ // (own scope: names here must not clash with the site scripts)
+const { W, word } = CK;
+const opt = (...l) => l.map(k => [k, { cam: W('camera', 'kamera'), us: W('ultrasonic sensor', 'ultrasoniese sensor'), mic: W('microphone', 'mikrofoon'), enc: W('wheel encoder', 'wielenkodeerder') }[k]]), ROWS = [['a', W('Not bumping into beds', 'Nie teen beddens stamp nie'), 'us'], ['b', W('Reading the room number', 'Die kamernommer lees'), 'cam'], ['c', W('Hearing when a nurse calls', 'Hoor as ’n verpleegster roep'), 'mic'], ['d', W('Knowing how far it has driven', 'Weet hoe ver dit gery het'), 'enc']];
+const bot = v => { const on = k => ROWS.some(r => r[2] === k && v[r[0]] === k), c = k => on(k) ? '#16a34a' : '#94a3b8'; return `<svg viewBox="0 0 400 250" role="img" aria-label="${W('A robot with wheels in a passage, and room 12 behind it', '’n Robot met wiele in ’n gang, en kamer 12 agter dit')}" style="display:block;width:min(100%,460px);margin:0 auto"><rect width="400" height="250" rx="14" fill="#eef6fc"/><path d="M0 214H400" stroke="#94a3b8" stroke-width="4"/><rect x="20" y="60" width="86" height="154" fill="#c9a36b" stroke="#7c5a2b" stroke-width="4"/><rect x="38" y="78" width="50" height="34" rx="4" fill="#fff"/>${word(63, 104, '12', 24)}<path d="M312 214V150H392V214M312 176H392" fill="none" stroke="#64748b" stroke-width="8"/><rect x="316" y="158" width="70" height="18" fill="#bfdbfe"/>
+    ${on('cam') ? '<path d="M176 74L90 66V126Z" fill="#fde04788"/>' : ''}${on('us') ? '<path d="M262 140q12 12 0 24M276 130q20 22 0 44M290 120q28 32 0 64" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>' : ''}
+    <rect x="160" y="108" width="90" height="84" rx="12" fill="#2aa198"/><rect x="172" y="56" width="66" height="44" rx="12" fill="#20403d"/><rect x="198" y="98" width="14" height="14" fill="#20403d"/><circle cx="188" cy="76" r="11" fill="#fff" stroke="${c('cam')}" stroke-width="6"/><circle cx="222" cy="78" r="7" fill="${c('mic')}"/><rect x="238" y="138" width="20" height="28" rx="5" fill="${c('us')}"/><path d="M196 138h22M207 127v22" stroke="#fff" stroke-width="8"/><circle cx="182" cy="198" r="17" fill="#20242d" stroke="${c('enc')}" stroke-width="6"/><circle cx="230" cy="198" r="17" fill="#20242d" stroke="${c('enc')}" stroke-width="6"/>${on('mic') ? '<path d="M240 52q14-14 26 0M248 38q22-20 42 4" fill="none" stroke="#be185d" stroke-width="5" stroke-linecap="round"/>' : ''}</svg>`; };
+const why = { us: W('Sound comes back from an obstacle, and the time tells how far it is.', 'Klank kom van ’n hindernis af terug, en die tyd sê hoe ver dit is.'), cam: W('Only a camera can recognise shapes such as numbers.', 'Net ’n kamera kan vorms soos syfers herken.'), mic: W('A voice is sound, and a microphone picks it up.', '’n Stem is klank, en ’n mikrofoon vang dit op.'), enc: W('It counts the turns of the wheel.', 'Dit tel die draaie van die wiel.') };
+CK.rig('b2', { v: { a: '', b: '', c: '', d: '' }, rows: ROWS.map(r => [r[0], r[1], opt('cam', 'us', 'mic', 'enc')]), pic: bot, todo: ROWS.map(r => r[1]), done: W('Ready to roll! Four sensors, four different jobs.', 'Gereed om te ry! Vier sensors, vier verskillende take.'),
+  say: v => { const bad = ROWS.find(r => v[r[0]] && v[r[0]] !== r[2]); return bad ? ['bad', W(`${bad[1]}: that sensor can’t do this. What exactly does the robot have to measure here?`, `${bad[1]}: daardie sensor kan dit nie doen nie. Wat presies moet die robot hier meet?`)] : ROWS.some(r => !v[r[0]]) ? ['info', ROWS.filter(r => v[r[0]]).map(r => why[r[2]]).pop() || W('Choose a sensor for each job.', 'Kies ’n sensor vir elke taak.')] : ['good', W('Each sensor fits its job. A sensor that fits turns green on the robot.', 'Elke sensor pas by sy taak. ’n Sensor wat pas, word groen op die robot.')]; }, ok: v => ROWS.map(r => v[r[0]] === r[2]) });
+CK.sorter('b1', T.o1, T);
+CK.quiz('b3', T.o3, T);
+}
+
+/* ─── Practice ─── */
+const QUESTIONS=[
+{ text: "Which sensor recognises colours and shapes?", opts: ["wheel encoder","vision sensor","ultrasonic sensor","sound sensor"], ans: 1, exp: "A camera takes pictures, and the program looks for patterns in them." },
+{ text: "How does an ultrasonic sensor measure distance?", opts: ["with a tape measure","with a photo","with the time that an echo takes","by driving there"], ans: 2, exp: "Near means a fast echo, far means a slow one." },
+{ text: "What does a wheel encoder count?", opts: ["obstacles","people","batteries","turns of the wheel"], ans: 3, exp: "The distance is then a simple sum." },
+{ text: "Which three things does every robot do?", opts: ["talk, laugh, sleep","sense, decide, act","drive, fly, swim","see, hear, smell"], ans: 1, exp: "Some robots can’t drive or talk." },
+{ text: "It is pitch-dark. Which sensor still works well to find a wall?", opts: ["an ordinary camera","an ultrasonic sensor","a colour sensor","none"], ans: 1, exp: "Sound needs no light." },
+{ text: "Why do robots use more than one kind of sensor?", opts: ["It looks better","It makes them heavier","Each sensor has weak points, and together they know more","One of them always breaks"], ans: 2, exp: "They compare what the sensors say." }
+];
+let score=0, answered=new Array(QUESTIONS.length).fill(false);
+function buildPractice(){
+  document.getElementById('questions').innerHTML=QUESTIONS.map((q,qi)=>`
+    <div class="q-card" id="qcard${qi}">
+      <div class="q-num">Question ${qi+1} of ${QUESTIONS.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="mc-options">
+        ${q.opts.map((o,oi)=>`<button class="mc-opt" id="opt${qi}_${oi}" onclick="answer(${qi},${oi})"><span class="opt-letter">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb${qi}"></div>
+    </div>`).join('');
+}
+function answer(qi, oi){
+  if(answered[qi]) return; answered[qi]=true;
+  const q=QUESTIONS[qi];
+  document.querySelectorAll(`#qcard${qi} .mc-opt`).forEach(o=>o.disabled=true);
+  document.querySelector(`#opt${qi}_${q.ans}`).classList.add('correct');
+  const fb=document.getElementById('fb'+qi);
+  if(oi===q.ans){ score++; fb.className='feedback ok show'; fb.innerHTML='✓ Correct! '+q.exp; }
+  else { document.querySelector(`#opt${qi}_${oi}`).classList.add('wrong'); fb.className='feedback bad show'; fb.innerHTML='✗ Not quite. '+q.exp; }
+  if(answered.every(Boolean)){
+    const banner=document.getElementById('scoreBanner'); banner.classList.add('show');
+    document.getElementById('scoreNum').textContent=`${score}/${QUESTIONS.length}`;
+    const stars=score===QUESTIONS.length?3:score>=4?2:1;
+    document.getElementById('scoreStars').innerHTML=Array.from({length:stars},()=>'<i data-lucide="star" style="width:22px;height:22px;fill:currentColor"></i>').join('');
+    lucide.createIcons();
+    document.getElementById('scoreMsg').textContent=score===QUESTIONS.length?'Perfect score! Super coder!':score>=4?'Well done!':'Good try! Read the lesson again and have another go.';
+    banner.scrollIntoView({behavior:'smooth'});
+  }
+}
+buildPractice();
+</script>
+<script>lucide.createIcons()</script>
+  <script>
+(function(){
+  if (!window.MLLang) return;
+  var isAf = /\.af\.html$/.test(location.pathname);
+  MLLang.setLang(isAf ? 'af' : 'en');
+  MLLang.mount('mlLangToggle', {
+    onChange: function(next){
+      var target = next === 'af'
+        ? location.pathname.replace(/\.html$/, '.af.html')
+        : location.pathname.replace(/\.af\.html$/, '.html');
+      location.href = target;
+    }
+  });
+})();
+</script>
+  <script src="/contact-button.js" defer></script>
+<script src="/assets/ml-bar.js" defer></script>
+<script>
+(function () {
+  function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+})();
+</script>
+<script defer src="/assets/section-checks.js"></script>
+<link rel="stylesheet" href="/assets/section-checks.css">
+</body>
+</html>

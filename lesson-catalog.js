@@ -402,6 +402,61 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 6, Term 1",
+      "lessons": [
+        {
+          "value": "Say It Clearly",
+          "label": "Say It Clearly",
+          "ref": "cc:6:coding/clear-instructions"
+        },
+        {
+          "value": "Check the Number",
+          "label": "Check the Number",
+          "ref": "cc:6:coding/check-the-number"
+        },
+        {
+          "value": "Colours and Effects",
+          "label": "Colours and Effects",
+          "ref": "cc:6:coding/colours-and-effects"
+        },
+        {
+          "value": "Triangles and Circles",
+          "label": "Triangles and Circles",
+          "ref": "cc:6:coding/triangles-and-circles"
+        },
+        {
+          "value": "How Robots Sense",
+          "label": "How Robots Sense",
+          "ref": "cc:6:robotics/robot-senses"
+        },
+        {
+          "value": "Blink, Sense, Play",
+          "label": "Blink, Sense, Play",
+          "ref": "cc:6:robotics/real-microcontroller"
+        },
+        {
+          "value": "The Pedestrian Crossing",
+          "label": "The Pedestrian Crossing",
+          "ref": "cc:6:robotics/pedestrian-crossing"
+        },
+        {
+          "value": "Computers Big and Small",
+          "label": "Computers Big and Small",
+          "ref": "cc:6:digital/computers-big-and-small"
+        },
+        {
+          "value": "Is It Really True?",
+          "label": "Is It Really True?",
+          "ref": "cc:6:digital/fake-news"
+        },
+        {
+          "value": "Paths and Secret Messages",
+          "label": "Paths and Secret Messages",
+          "ref": "cc:6:digital/paths-and-secrets"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

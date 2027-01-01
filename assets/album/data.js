@@ -297,6 +297,30 @@ window.ML_ALBUM_CODE = {
   ["digital/undo-the-code", 37, "leather-shoe", "Undo the Code", "Ontrafel die Kode", ''.split(' '),
     [["Shoes come off before socks. That is how you undo a cipher.", "Skoene kom voor sokkies af. So ontrafel jy ’n syfer."], ["The opposite steps, in the opposite order.", "Die teenoorgestelde stappe, in die omgekeerde volgorde."], ["A code replaces words, a cipher changes letters.", "’n Kode vervang woorde, ’n syfer verander letters."]]]
  ]
+],
+6: [
+ [
+  ["coding/clear-instructions", 1, "kite", "Say It Clearly", "Sê Dit Duidelik", ''.split(' '),
+    [["The crossbar of a kite must be exactly in the right place, or it won’t fly.", "’n Vlieër se dwarsstok moet presies op die regte plek wees, anders vlieg dit nie."], ["One step, one task, one meaning.", "Een stap, een taak, een betekenis."], ["A computer never guesses what you mean.", "’n Rekenaar raai nooit wat jy bedoel nie."]]],
+  ["coding/check-the-number", 2, "radio", "Check the Number", "Kyk Na die Nommer", ''.split(' '),
+    [["One wrong digit, and you hear a different station, or reach a stranger.", "Een verkeerde syfer, en jy hoor ’n ander stasie, of bereik ’n vreemdeling."], ["Five pieces need four joins.", "Vyf stukke het vier keer saamvoeg nodig."], ["Not turns true into false.", "Nie maak waar onwaar."]]],
+  ["coding/colours-and-effects", 3, "chameleon", "Colours and Effects", "Kleure en Effekte", ''.split(' '),
+    [["A chameleon also changes its colour in small steps.", "’n Verkleurmannetjie verander ook sy kleur in klein stappies."], ["Set to forgets the old value. Change by adds to it.", "Stel op vergeet die ou waarde. Verander met tel daarby."], ["Clean up the effects at the start of each program.", "Ruim die effekte aan die begin van elke program op."]]],
+  ["coding/triangles-and-circles", 4, "spider", "Triangles and Circles", "Driehoeke en Sirkels", ''.split(' '),
+    [["A spider spins its web with the same turn, again and again.", "’n Spinnekop spin sy web met dieselfde draai, oor en oor."], ["360 shared by the corners gives the turn.", "360 gedeel deur die hoeke gee die draai."], ["Begin with the places that have only two roads.", "Begin by die plekke met net twee paaie."]]],
+  ["robotics/robot-senses", 5, "bat", "How Robots Sense", "Hoe Robotte Waarneem", ''.split(' '),
+    [["A bat measures with echoes, just like an ultrasonic sensor.", "’n Vlermuis meet met eggo’s, net soos ’n ultrasoniese sensor."], ["An echo travels there and back, so halve it.", "’n Eggo gaan heen en terug, so halveer dit."], ["Turns times distance per turn: that is how far you drove.", "Draaie maal afstand per draai: so ver het jy gery."]]],
+  ["robotics/real-microcontroller", 6, "bulb", "Blink, Sense, Play", "Flikker, Voel, Speel", ''.split(' '),
+    [["The long leg of an LED goes to the pin.", "’n LED se lang beentjie gaan na die pen."], ["Digital is on or off. Analogue has steps in between.", "Digitaal is aan of af. Analoog het trappe tussenin."], ["Two stacks run at the same time.", "Twee stapels loop tegelyk."]]],
+  ["robotics/pedestrian-crossing", 7, "zebra", "The Pedestrian Crossing", "Die Voetoorgang", ''.split(' '),
+    [["The stripes on the road are named after this animal.", "Die strepe op die pad lyk soos hierdie dier s’n."], ["Yellow gives drivers time to brake.", "Geel gee bestuurders tyd om te rem."], ["Draw a time line before you program.", "Teken ’n tydlyn voordat jy programmeer."]]],
+  ["digital/computers-big-and-small", 8, "birthday-cake", "Computers Big and Small", "Rekenaars Groot en Klein", ''.split(' '),
+    [["Salt instead of sugar: rubbish in, rubbish out.", "Sout in plaas van suiker: gemors in, gemors uit."], ["The cloud is a building full of computers.", "Die wolk is ’n gebou vol rekenaars."], ["Input, processing, output, storage: big and small computers do it.", "Invoer, verwerking, uitvoer, berging: groot en klein rekenaars doen dit."]]],
+  ["digital/fake-news", 9, "magnifying-glass", "Is It Really True?", "Is Dit Regtig Waar?", ''.split(' '),
+    [["Look closely before you believe it.", "Kyk mooi voordat jy dit glo."], ["How do you know that? This question stops false news.", "Hoe weet jy dit? Hierdie vraag stop vals nuus."], ["Misinformation is a mistake, disinformation is a lie.", "Waninligting is ’n fout, disinligting is ’n leuen."]]],
+  ["digital/paths-and-secrets", 10, "owl", "Paths and Secret Messages", "Paaie en Geheime Boodskappe", ''.split(' '),
+    [["An owl finds its way in the dark. You find your files with a path.", "’n Uil kry sy pad in die donker. Jy kry jou lêers met ’n lêerpad."], ["The part after the dot says what kind of file it is.", "Die deel na die punt sê watter soort lêer dit is."], ["With key 3, A becomes D.", "Met sleutel 3 word A ’n D."]]]
+ ]
 ]
 };
 

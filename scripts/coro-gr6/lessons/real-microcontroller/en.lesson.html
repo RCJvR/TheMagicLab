@@ -1,0 +1,37 @@
+    <h2><span class="num">1</span> From the screen to your hand</h2>
+    <p class="big-idea"><strong>Physical computing</strong> means that your program does something in the real world: light, sound or movement.</p>
+    <p>How to get a program onto a real microcontroller:</p>
+    <ol>
+      <li>Connect the board to the computer with the USB cable.</li>
+      <li>Build the program with blocks and test it on the screen.</li>
+      <li>Download the program to the board. A small light blinks while it copies.</li>
+      <li>Press the reset button if you want to start again.</li>
+      <li>Unplug the cable and use a battery pack. Now the board works by itself.</li>
+    </ol>
+    <p>An <strong>LED</strong> is a small light that lets electricity through in one direction only. The <strong>long leg</strong> goes to the pin, the short leg to GND. A resistor makes sure that it doesn’t burn out.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="blink"></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let it blink</button>
+
+    <h2><span class="num">2</span> Digital or analogue?</h2>
+    <p class="big-idea"><strong>Digital</strong> has only two values: on or off, 1 or 0. <strong>Analogue</strong> can have many values in between.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="sig"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Digital</th><th>Analogue</th></tr>
+      <tr><td>button pressed or not</td><td>light level: 0 to 255</td></tr>
+      <tr><td>LED on or off</td><td>temperature: 18, 19, 20 …</td></tr>
+      <tr><td>door open or shut</td><td>sound level</td></tr>
+    </table></div>
+    <p>With an <strong>if … then … else</strong> you turn an analogue input into a digital output: below 60 on, otherwise off. The 60 is the <strong>threshold</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="lamp"></div>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Switch with light</button>
+
+    <h2><span class="num">3</span> Two things at the same time</h2>
+    <p class="big-idea">Each stack of blocks runs by itself. Two stacks with the same start block run <strong>at the same time</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="two"></div>
+    <p>If you put the melody and the blinking in one stack, the light has to wait until the note is finished. In two stacks neither waits for the other.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Look after the board</h3>
+      <p>Hold the board at the edges, and keep it away from water and metal. Pull the plug, not the cable. Never connect a board to a wall socket. Make a poster with four drawings for the corner where your class keeps the boards.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Make a light show</button>

@@ -95,4 +95,14 @@
 ["ss:6:earth/movements-earth-planets","Movements of the Earth and Planets","Bewegings van die Aarde en Planete"],
 ["ss:6:earth/movement-of-the-moon","The Movement of the Moon","Die Beweging van die Maan"],
 ["ss:6:systems/telescopes","Systems for Looking into Space","Stelsels om in die Ruimte in te Kyk"],
-["ss:6:systems/moon-mars-rovers","Systems to Explore the Moon and Mars","Stelsels om die Maan en Mars te Verken"]]]]]];
+["ss:6:systems/moon-mars-rovers","Systems to Explore the Moon and Mars","Stelsels om die Maan en Mars te Verken"]]]]],
+["code","Coding & Robotics","Kodering en Robotika",[["Real robots","Regte robotte",[["cc:6:coding/clear-instructions","Say It Clearly","Sê Dit Duidelik"],
+["cc:6:coding/check-the-number","Check the Number","Kyk Na die Nommer"],
+["cc:6:coding/colours-and-effects","Colours and Effects","Kleure en Effekte"],
+["cc:6:coding/triangles-and-circles","Triangles and Circles","Driehoeke en Sirkels"],
+["cc:6:robotics/robot-senses","How Robots Sense","Hoe Robotte Waarneem"],
+["cc:6:robotics/real-microcontroller","Blink, Sense, Play","Flikker, Voel, Speel"],
+["cc:6:robotics/pedestrian-crossing","The Pedestrian Crossing","Die Voetoorgang"],
+["cc:6:digital/computers-big-and-small","Computers Big and Small","Rekenaars Groot en Klein"],
+["cc:6:digital/fake-news","Is It Really True?","Is Dit Regtig Waar?"],
+["cc:6:digital/paths-and-secrets","Paths and Secret Messages","Paaie en Geheime Boodskappe"]]]]]];

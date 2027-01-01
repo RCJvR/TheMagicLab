@@ -1,0 +1,39 @@
+    <h2><span class="num">1</span> Once more: what is a robot?</h2>
+    <p class="big-idea">A robot is a machine that can <strong>sense</strong>, <strong>decide</strong> and <strong>act</strong>, by following a program.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Part</th><th>Job</th><th>Like your …</th></tr>
+      <tr><td>sensor</td><td>measures the world</td><td>eyes, ears and skin</td></tr>
+      <tr><td>controller</td><td>follows the program</td><td>brain</td></tr>
+      <tr><td>actuator</td><td>moves something</td><td>muscles</td></tr>
+      <tr><td>power supply</td><td>gives energy</td><td>food</td></tr>
+    </table></div>
+    <p>You already know factory robots, medical robots, drones, rovers and robots in the home. They look very different, but each of them has these parts.</p>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Sort the sensors</button>
+
+    <h2><span class="num">2</span> Six important sensors</h2>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Sensor</th><th>How it works</th><th>Used for</th></tr>
+      <tr><td>vision sensor (camera)</td><td>takes pictures</td><td>recognising objects, colours and shapes</td></tr>
+      <tr><td>infrared sensor</td><td>invisible light that comes back, or heat</td><td>noticing something nearby, measuring temperature</td></tr>
+      <tr><td>sound sensor (microphone)</td><td>turns sound into a signal</td><td>hearing voices and noises</td></tr>
+      <tr><td>ultrasonic sensor</td><td>measures how long an echo takes</td><td>measuring distance</td></tr>
+      <tr><td>motion sensor</td><td>notices that something changes</td><td>lights and alarms</td></tr>
+      <tr><td>wheel encoder</td><td>counts the turns of the wheel</td><td>knowing how far and how fast</td></tr>
+    </table></div>
+    <p><strong>Ultrasonic</strong> means: too high for people to hear. Bats and dolphins use it too.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Equip the robot</button>
+
+    <h2><span class="num">3</span> Better together</h2>
+    <p class="big-idea">No sensor sees everything. Robots <strong>combine</strong> sensors, and compare what they say.</p>
+    <ul>
+      <li>A camera sees badly in the dark. An ultrasonic sensor doesn’t care.</li>
+      <li>A soft curtain swallows sound, so the echo is weak. A camera sees the curtain clearly.</li>
+      <li>A wheel that slips makes the encoder count wrongly. A camera notices that nothing moves past.</li>
+    </ul>
+    <p class="formula">distance = turns of the wheel × distance per turn</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be a wheel encoder</h3>
+      <p>Stick a piece of tape on the wheel of a bicycle or a toy car. Roll it until the tape has gone round once, and measure the distance. Then roll it through the classroom, count the turns and calculate the length of the room. Check with a tape measure. How far out were you?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Calculate</button>
