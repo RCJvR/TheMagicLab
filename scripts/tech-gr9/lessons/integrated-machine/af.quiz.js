@@ -1,0 +1,8 @@
+[
+{ text: "Wat is ’n geïntegreerde stelsel?", opts: ["’n Stelsel met een baie sterk hefboom","’n Masjien waarin twee of meer stelsels saamwerk","’n Masjien sonder bewegende dele","’n Hidrouliese stelsel met baie water"], ans: 1, exp: "Byvoorbeeld ’n hidrouliese suier wat ’n meganiese hefboom beweeg." },
+{ text: "’n Hefboom met ’n voordeel van 2 druk ’n hidrouliese stelsel met ’n voordeel van 5. Wat is die totale voordeel?", opts: ["3","7","10","25"], ans: 2, exp: "Die tweede stelsel vermenigvuldig die krag van die eerste: 2 × 5 = 10." },
+{ text: "Watter deel is ’n beheertoestel?", opts: ["Die las","Die water in die buis","Die draaipunt","’n Palrat en pal"], ans: 3, exp: "Dit laat die las styg en keer dat dit terugval." },
+{ text: "Wat wys die prosesdeel van ’n stelseldiagram?", opts: ["Wie die masjien gebruik","Hoe die masjien die toevoer in die afvoer verander","Wat die masjien kos","Watter kleur die masjien het"], ans: 1, exp: "By die hyser vermenigvuldig die hefboom en die suiers die krag." },
+{ text: "Waarom toets jy elke stelsel eers alleen?", opts: ["Dit gebruik meer materiaal","Die onderwyser kan dan vinniger merk","Dan weet jy in watter stelsel ’n fout is","Die model word ligter"], ans: 2, exp: "As alles gelyk saamgevoeg word, is dit moeilik om die oorsaak van ’n probleem te vind." },
+{ text: "Jy het gratis onderdele uit ’n ou drukker gebruik. Wat skryf jy in die kosteberekening?", opts: ["Wat die onderdele sou kos as iemand dit moes koop","R0, want jy het niks betaal nie","Niks nie: jy los die onderdele uit","Die prys van ’n nuwe drukker"], ans: 0, exp: "’n Kliënt kan nie op gratis onderdele staatmaak nie, so ’n ware kosteberekening gebruik regte pryse." }
+]

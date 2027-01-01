@@ -1,0 +1,8 @@
+[
+{ text: "Waarom het ’n langer sleutel ’n kleiner krag nodig?", opts: ["Dit is swaarder","Die inspanning is verder van die draaipunt af","Dit het meer tande","Dit klem stywer"], ans: 1, exp: "Draai-effek = krag × afstand. As die afstand verdubbel, is die helfte van die krag genoeg." },
+{ text: "Wat wen jy met die ratte van ’n eierklitser?", opts: ["krag","veiligheid","spoed","’n kleiner massa"], ans: 2, exp: "’n Groot rat dryf klein ratte, so die klitsers draai vinniger as jou hand." },
+{ text: "“Die handvatsels is van plastiek wat nie warm word nie.” Watter vraag beantwoord dit?", opts: ["Vir wie is dit?","Wat kos dit?","Lyk dit goed?","Is die materiaal geskik?"], ans: 3, exp: "Dit verbind ’n eienskap van die materiaal met die manier waarop dit gebruik word." },
+{ text: "Waarom vra jy dieselfde vrae oor elke produk?", opts: ["Dit maak die verslag korter","Jy kan die produkte regverdig vergelyk","Dan kry elke produk dieselfde punt","Die winkel vereis dit"], ans: 1, exp: "Met dieselfde kriteria word niemand bevoordeel nie en niks word vergeet nie." },
+{ text: "Watter toets wys of ’n bandsleutel sy werk doen?", opts: ["Maak vyf stywe deksels daarmee oop, droog en nat","Weeg dit op ’n kombuisskaal","Vra die winkel hoeveel verkoop is","Vergelyk sy kleur met ander gereedskap"], ans: 0, exp: "Jy toets die werk waarvoor dit ontwerp is, in regte omstandighede." },
+{ text: "Hoe eindig ’n goeie evaluering?", opts: ["Met net die prys","Met ’n grap","Met raad oor wie dit behoort te koop en wat verbeter moet word","Met die naam van die winkel"], ans: 2, exp: "Dan weet die leser wat om met jou verslag te maak." }
+]

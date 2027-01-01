@@ -1,0 +1,18 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: kies die regte sleutel, pas opmerkings by die agt vrae, en vergelyk produkte.",
+s1tag: "Verken 1 · Kies",
+s1title: "’n Sleutel vir die Werkswinkel",
+s1how: "’n Moer het ’n draai-effek van 12 N·m nodig. Daar is ’n enjin in die pad, so die handvatsel kan net ’n bietjie op ’n slag draai.",
+s1predict: "<strong>Dink eers:</strong> Is die langste sleutel altyd die beste een? <strong>Soek dan die sleutel wat by hierdie werk pas.</strong>",
+s2tag: "Verken 2 · Vra",
+s2title: "Agt Vrae",
+s2how: "Hierdie opmerkings kom uit verslae oor kombuis- en werkswinkelgereedskap. Watter vraag beantwoord elkeen?",
+s2predict: "<strong>Dink eers:</strong> Watter vraag beantwoord “dit kos R45”? <strong>Sorteer dan die opmerkings.</strong>",
+s3tag: "Verken 3 · Vergelyk",
+s3title: "Watter Een Koop Jy?",
+s3how: "Elke keer doen twee produkte dieselfde werk. Kyk na die gebruiker en die taak voordat jy kies.",
+s3predict: "<strong>Dink eers:</strong> Sal jy dieselfde blikoopmaker vir ’n hotelkombuis en vir ’n staptog koop? <strong>Gee dan jou raad.</strong>",
+o2: {"ask":"Watter vraag beantwoord dit?","tip":"Luister vir wie, waarvan dit gemaak is, hoe goed dit werk, of wat kan verkeerd gaan.","n":8,"b":[["who","Vir wie is dit?","blue"],["job","Sal dit die werk doen?","yellow"],["mat","Is die materiaal geskik?","green"],["safe","Is dit veilig en maklik om te gebruik?","pink"]],"d":[["“Dit pas by mense met swak hande, soos ’n ouer persoon met artritis.”","who","Dit noem die gebruiker.",""],["“Werktuigkundiges en loodgieters gebruik dit elke dag.”","who","Dit is die mense vir wie dit ontwerp is.",""],["“Dit het vyf blikke na mekaar oopgemaak sonder om te gly.”","job","Dit is ’n toets van hoe goed dit werk.",""],["“Die band gly op ’n nat flesdeksel.”","job","Hier doen dit nie sy werk nie.",""],["“Die lemme is vlekvrye staal, so hulle roes nie in water nie.”","mat","Die eienskappe van die materiaal pas by die gebruik.",""],["“Die plastiekrat slyt vinnig.”","mat","’n Ander materiaal sou hier langer hou.",""],["“Die rand van die deksel bly glad, so niemand kry seer nie.”","safe","Dit gaan oor die voorkoming van beserings.",""],["“Jy kan dit met een hand druk, en dit knyp nie jou vingers nie.”","safe","Dit is gerieflik en maak jou nie seer nie.",""]]},
+o3: {"ask":"Wat is die beste raad?","tip":"Die beste produk is nie altyd die duurste, die sterkste of die mooiste nie.","c":[["’n Stapper wil een blik per dag oopmaak. Oopmaker A weeg 10 g en is stadig. Oopmaker B weeg 900 g en het ’n groot slinger.",["B, want dit is vinniger","A, want elke gram in die rugsak tel","B, want dit is swaarder en daarom beter","Nie een nie: blikke word nooit op ’n staptog oopgemaak nie"],1,"Vir hierdie gebruiker tel massa meer as spoed."],["’n Elektrisiën stroop die plastiek van honderde drade af. Wat moet hulle gebruik?",["’n Kombuismes: dit is goedkoop","Hul tande: dit is vinnig","’n Draadstroper: dit sny die plastiek en nie die koper nie","’n Klemtang: dit klem styf"],2,"Die stroper het ’n gat van die regte grootte, so dit is veilig en beskadig nie die draad nie."],["Jy moet twee plate bymekaar hou terwyl jy boor, en jy het albei hande nodig. Watter gereedskap kies jy?",["’n Eierklitser","’n Gewone tang","’n Palratsleutel","’n Klemtang wat homself sluit"],3,"’n Klemtang bly vanself toe, so jou hande is vry."],["’n Eierklitser het ’n groot rat van 60 tande en klein ratte van 12 tande. Jy draai die handvatsel een keer. Hoeveel keer draai elke klitser?",["een keer","5 keer","12 keer","60 keer"],1,"60 ÷ 12 = 5. Jy wen spoed, en dit is wat jy vir klits wil hê."]]}
+}

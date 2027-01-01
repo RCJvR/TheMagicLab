@@ -1,0 +1,18 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: bend a phone stand, sort reduce, reuse and recycle, and choose the right plastic and the right skill.",
+s1tag: "Explore 1 · Bend",
+s1title: "A Stand from an Old Bottle",
+s1how: "You cut a strip from a thick used container and bend it with heat. The strip has 20 mm for the lip, 100 mm for the back and the rest for the base.",
+s1predict: "<strong>Think first:</strong> The phone leans further back. Does the stand need a longer or a shorter base? <strong>Then design a stand that doesn’t tip over.</strong>",
+s2tag: "Explore 2 · Sort",
+s2title: "Reduce, Reuse or Recycle?",
+s2how: "All three help, but not equally. The best waste is waste that was never made.",
+s2predict: "<strong>Think first:</strong> Is a pencil holder made from a bottle reuse or recycling? <strong>Then sort the cards.</strong>",
+s3tag: "Explore 3 · Choose",
+s3title: "The Right Plastic, the Right Skill",
+s3how: "A good product starts with a plastic that suits the job, and with the right way to work it.",
+s3predict: "<strong>Think first:</strong> Can you bend every kind of plastic with heat? <strong>Then answer the questions.</strong>",
+o2: {"ask":"What is this an example of?","tip":"Reuse: the plastic stays as it is. Recycle: it is melted down and becomes new material.","n":9,"b":[["less","Reduce","pink"],["again","Reuse","yellow"],["cycle","Recycle","green"]],"d":[["You take your own bag to the shop","less","No new bag is needed.",""],["A factory makes the walls of its bottles thinner","less","Every bottle uses less plastic.",""],["You drink from a glass and leave the straw out","less","The straw never becomes waste.",""],["A cool-drink bottle becomes a bird feeder","again","The bottle keeps its shape and gets a new job.",""],["An ice-cream tub keeps screws in the garage","again","The same tub is used again.",""],["A cut-open bucket becomes a planter","again","It is cut, but not melted down.",""],["Milk bottles are shredded, melted and made into pellets","cycle","The plastic becomes raw material again.",""],["Bottles become fibre for warm blankets","cycle","The PET is melted and pulled into threads.",""],["Old plastic bags become planks for a bench","cycle","The plastic is melted and moulded.",""]]},
+o3: {"ask":"What is the best choice?","tip":"A thermoplastic becomes soft when it is heated, and hard again when it cools.","c":[["You want to bend a strip along a straight line. What do you do?",["Bend it cold over your knee","Hold it in a flame","Warm only the line with a strip heater, and bend it over a straight edge","Put it in the sun for a week"],2,"Only the line becomes soft, so the rest stays flat."],["A cut edge is sharp. How do you finish it?",["Smooth it with a file, and then with fine sandpaper","Paint over it","Leave it like that","Cut it again with the same scissors"],0,"A smooth edge is safe and looks neat."],["Which used container do you choose for something that holds food?",["A bottle that had cleaning fluid in it","An oil can","A clean bottle that was made for food","A paint bucket"],2,"Chemicals can soak into plastic and get into the food."],["Two strips of plastic must turn against each other, like a hinge. How do you join them?",["With glue along the whole strip","With one rivet or bolt through both strips","By melting them together","With sticky tape around them"],1,"A single pin is a pivot, so the strips can turn."],["Why do cars have bumpers and dashboards of plastic?",["Plastic is heavier than steel","Plastic conducts electricity well","Plastic never breaks","It is light, doesn’t rust and can be moulded into any shape"],3,"A lighter car uses less fuel."]]}
+}

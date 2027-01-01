@@ -1,0 +1,18 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: "Three activities: choose the right spanner, match remarks to the eight questions, and compare products.",
+s1tag: "Explore 1 · Choose",
+s1title: "A Spanner for the Workshop",
+s1how: "A nut needs a turning effect of 12 N·m. There is an engine in the way, so the handle can turn only a little at a time.",
+s1predict: "<strong>Think first:</strong> Is the longest spanner always the best one? <strong>Then find the spanner that suits this job.</strong>",
+s2tag: "Explore 2 · Ask",
+s2title: "Eight Questions",
+s2how: "These remarks come from reports on kitchen and workshop tools. Which question does each one answer?",
+s2predict: "<strong>Think first:</strong> Which question does “it costs R45” answer? <strong>Then sort the remarks.</strong>",
+s3tag: "Explore 3 · Compare",
+s3title: "Which One Do You Buy?",
+s3how: "Each time two products do the same work. Look at the user and the job before you choose.",
+s3predict: "<strong>Think first:</strong> Would you buy the same can opener for a hotel kitchen and for a hiking trip? <strong>Then give your advice.</strong>",
+o2: {"ask":"Which question does this answer?","tip":"Listen for who, what it is made of, how well it works, or what could go wrong.","n":8,"b":[["who","Who is it for?","blue"],["job","Will it do the job?","yellow"],["mat","Is the material suitable?","green"],["safe","Is it safe and easy to use?","pink"]],"d":[["“It suits people with weak hands, such as an older person with arthritis.”","who","It names the user.",""],["“Mechanics and plumbers use it every day.”","who","These are the people for whom it was designed.",""],["“It opened five cans in a row without slipping.”","job","This is a test of how well it works.",""],["“The strap slips on a wet jar lid.”","job","Here it doesn’t do its job.",""],["“The blades are stainless steel, so they don’t rust in water.”","mat","The properties of the material suit the use.",""],["“The plastic gear wears out quickly.”","mat","Another material would last longer here.",""],["“The edge of the lid stays smooth, so nobody gets cut.”","safe","This is about preventing injuries.",""],["“You can squeeze it with one hand, and it doesn’t pinch your fingers.”","safe","It is comfortable and doesn’t hurt you.",""]]},
+o3: {"ask":"What is the best advice?","tip":"The best product isn’t always the dearest, the strongest or the prettiest.","c":[["A hiker wants to open one can a day. Opener A weighs 10 g and is slow. Opener B weighs 900 g and has a large crank.",["B, because it is faster","A, because every gram in the rucksack counts","B, because it is heavier and therefore better","Neither: cans are never opened on a hike"],1,"For this user, mass matters more than speed."],["An electrician strips the plastic from hundreds of wires. What should they use?",["A kitchen knife: it is cheap","Their teeth: it is quick","A wire stripper: it cuts the plastic and not the copper","A vice grip: it holds tightly"],2,"The stripper has a hole of the right size, so it is safe and doesn’t damage the wire."],["You have to hold two plates together while you drill, and you need both hands. Which tool do you choose?",["An egg beater","Ordinary pliers","A ratchet spanner","A vice grip that locks itself"],3,"A vice grip stays shut on its own, so your hands are free."],["An egg beater has a large gear of 60 teeth and small gears of 12 teeth. You turn the handle once. How many times does each beater turn?",["once","5 times","12 times","60 times"],1,"60 ÷ 12 = 5. You gain speed, and that is what you want for beating."]]}
+}

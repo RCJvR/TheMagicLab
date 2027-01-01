@@ -25,20 +25,30 @@ window.TT_LESSON_INDEX = {
   },
   8: {
     "structures/frame-structures-and-forces": "Frame structures & forces",
+    "structures/drawbridge": "Project: drawbridge",
     "processing/impact-of-technology": "The impact of technology",
+    "processing/less-harm": "Project: less harm",
     "mechanical/simple-machines-and-gears": "Simple machines & gears",
     "mechanical/mechanical-advantage-calculations": "Mechanical advantage calculations",
+    "mechanical/mine-headgear": "Project: mine headgear",
     "electrical/circuits-and-cells": "Circuits & electrochemical cells",
-    "electrical/generating-electricity-and-logic-gates": "Generating electricity & logic gates"
+    "electrical/generating-electricity-and-logic-gates": "Generating electricity & logic gates",
+    "electrical/panic-button": "Project: panic button"
   },
   9: {
     "structures/orthographic-projection": "First-angle orthographic projection",
     "structures/forces-and-materials": "Forces & material properties",
+    "structures/bridge-tender": "Project: bridge tender",
     "mechanical/hydraulics-and-pneumatics": "Hydraulics & pneumatics",
     "mechanical/pulleys-and-control-systems": "Pulleys & control systems",
     "mechanical/advanced-gear-systems": "Advanced gear systems",
+    "mechanical/everyday-products": "Judging everyday products",
+    "design/perspective-drawing": "Single vanishing point perspective",
+    "mechanical/integrated-machine": "Project: two systems, one machine",
     "electrical/ohms-law-and-resistors": "Ohm's Law & resistor colour codes",
     "electrical/electronic-components-and-sensors": "Electronic components & sensors",
-    "processing/preserving-materials-and-plastics": "Preserving materials & plastics"
+    "electrical/electronic-device": "Project: electronic device",
+    "processing/preserving-materials-and-plastics": "Preserving materials & plastics",
+    "processing/plastic-product": "Project: new life for plastic"
   }
 };

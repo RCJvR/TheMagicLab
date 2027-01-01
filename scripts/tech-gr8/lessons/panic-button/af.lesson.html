@@ -1,0 +1,45 @@
+    <h2><span class="num">1</span> Twee soorte logika</h2>
+    <p class="big-idea"><strong>AND:</strong> die alarm lui net as skakelaar A <strong>en</strong> skakelaar B toe is. <strong>OR:</strong> dit lui as skakelaar A <strong>of</strong> skakelaar B toe is, of albei.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="gates"></div>
+    <p>Links sien jy AND-logika met die skakelaars in <strong>serie</strong>. Regs sien jy OR-logika met die skakelaars in <strong>parallel</strong>.</p>
+    <p>’n <strong>Waarheidstabel</strong> wys elke moontlikheid. 1 beteken gedruk of aan, en 0 beteken nie gedruk nie of af:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Skakelaar A</th><th>Skakelaar B</th><th>AND</th><th>OR</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-1')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Voltooi self die tabelle</button>
+    <p>Hersien ook wat <strong>weerstande</strong> doen. Twee weerstande in serie laat minder stroom deur as een. Twee in parallel laat meer stroom deur. En volgens Ohm se wet gee meer selle in serie ’n groter spanning en daarom ’n groter stroom, as die weerstand dieselfde bly.</p>
+    <button class="to-sim" onclick="goSim('sim-2')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Voorspel die helderheid</button>
+
+    <h2><span class="num">2</span> Die probleem en jou ontwerp</h2>
+    <p class="big-idea">Ontwerp en maak ’n <strong>paniekknoppie</strong>: ’n alarm met minstens twee skakelaars wat in ’n noodgeval om hulp roep.</p>
+    <p>Ouer mense, kinders en mense wat alleen woon, is in gevaar wanneer iemand inbreek. ’n Alarm kan die bure of ’n sekuriteitsmaatskappy waarsku. Niemand moet eers na ’n foon hoef te soek nie.</p>
+    <p>Watter logika is reg? Dit hang van die <strong>behoefte</strong> af:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Behoefte</th><th>Logika</th><th>Waarom</th></tr>
+      <tr><td>’n knoppie in die slaapkamer en een in die kombuis</td><td>OR</td><td>een druk op enige plek is genoeg</td></tr>
+      <tr><td>’n winkel wil geen vals alarms hê nie</td><td>AND</td><td>twee knoppies moet tegelyk gedruk word</td></tr>
+      <tr><td>’n masjien mag net begin as die skerm toe is en die knoppie gedruk is</td><td>AND</td><td>albei voorwaardes moet waar wees</td></tr>
+    </table></div>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>’n Ontwerpopdrag met spesifikasies</h3>
+      <p>“Ontwerp en maak ’n paniekknoppie vir ’n ouer egpaar, sodat hulle van twee kamers af om hulp kan roep.”</p>
+      <p><strong>Spesifikasies:</strong> twee skakelaars, ’n zoemer wat jy 10 m ver kan hoor, ’n battery sodat dit sonder netkrag werk, en knoppies van minstens 30 mm wat maklik in die donker te vind is.</p>
+    </div>
+    <p>Teken die stroombaandiagram met die aanvaarde simbole, en maak die waarheidstabel van <strong>jou</strong> toestel voordat jy enigiets koppel.</p>
+
+    <h2><span class="num">3</span> Maak, toets en adverteer</h2>
+    <p class="big-idea">Koppel die stroombaan volgens jou diagram, en toets dit teen elke ry van jou waarheidstabel.</p>
+    <ol>
+      <li>Koppel die batteryhouer, die skakelaars en die zoemer. Koppel die rooi draad van die zoemer aan die positiewe kant.</li>
+      <li>Toets al die moontlikhede: geen skakelaar nie, net A, net B, en albei.</li>
+      <li>As niks gebeur nie, kyk vir ’n los draad, ’n pap sel of ’n zoemer wat verkeerd om is.</li>
+      <li>Bou ’n netjiese omhulsel, sodat net die knoppies uitsteek.</li>
+    </ol>
+    <p><strong>Werk veilig.</strong> Gebruik net selle van 1,5 V. Moet nooit ’n muurprop gebruik nie. Ontkoppel die battery wanneer jy iets verander, en moet nooit die twee punte van ’n battery met ’n kaal draad verbind nie.</p>
+    <p>Jou <strong>plakkaat</strong> adverteer die produk. Gebruik ’n groot opskrif, een sterk prent, min woorde en eerlike feite.</p>
+    <button class="to-sim" onclick="goSim('sim-3')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Kies wat op die plakkaat kom</button>

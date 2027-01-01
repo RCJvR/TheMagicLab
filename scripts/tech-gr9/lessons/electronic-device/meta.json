@@ -1,0 +1,4 @@
+{ "slug": "electronic-device", "dir": "electrical", "num": 3, "term": 3, "bodyClass": "third-pink", "strand": { "en": "Electrical Systems", "af": "Elektriese Stelsels" }
+,
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/assets/explore/tech89-kit.js"]
+}

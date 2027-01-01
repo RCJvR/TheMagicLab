@@ -1,5 +1,5 @@
-// EN/AF parity and structure of the Coding & Robotics lessons. Another grade: CORO_GRADE=5 node …
-const fs=require('fs'),p=require('path'),D=`scripts/coro-gr${process.env.CORO_GRADE||4}/lessons`;let bad=0;const say=(...a)=>{bad++;console.log(...a)};
+// EN/AF parity and structure of the Coding & Robotics lessons. Another grade: CORO_GRADE=5 node … ; Technology: LESSON_SET=tech-gr8 node …
+const fs=require('fs'),p=require('path'),D=`scripts/${process.env.LESSON_SET||'coro-gr'+(process.env.CORO_GRADE||4)}/lessons`;let bad=0;const say=(...a)=>{bad++;console.log(...a)};
 const T=f=>eval('('+fs.readFileSync(f,'utf8')+')');
 const cmp=(a,b,path)=>{ if(typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b))return say(path,'type'); if(a&&typeof a==='object'){const A=Object.keys(a),B=Object.keys(b);if(A.join()!==B.join())return say(path,'keys',A.filter(x=>!B.includes(x)),B.filter(x=>!A.includes(x)));A.forEach(k=>cmp(a[k],b[k],path+'.'+k));} else if(typeof a==='function'&&a.length!==b.length)say(path,'args'); else if(typeof a==='number'&&a!==b)say(path,a,b)};
 for(const s of fs.readdirSync(D)){const g=f=>p.join(D,s,f),r=f=>fs.readFileSync(g(f),'utf8');

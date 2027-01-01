@@ -1,0 +1,20 @@
+const { W, word, put, pic, INK } = CK;
+const K = TK, ratio = v => +v.l * +v.p, eff = v => 120 / ratio(v), hand = v => 20 * ratio(v);
+const lift = (v, label, nums = true) => { const L = +v.l, P = +v.p, st = '#5b6b80', wat = '#4aa3d8', fx = 200, px = 160, ex = px + 40 - 40 * L, w = 20, W2 = P === 1 ? 20 : P === 4 ? 40 : 62, bx = 350, y0 = 214;
+  let s = '<rect y="250" width="480" height="50" fill="#cdbb95"/>' + K.path(`M${px} 196V236H${bx}V210`, wat, 12) + K.rect(px - w / 2, 160, w, 50, wat) + K.path(`M${px - w / 2} 132V210H${px + w / 2}V132`, INK, 3) + K.rect(px - w / 2 + 2, 152, w - 4, 10, INK) + K.line(px, 152, px, 112, 7, st);
+  s += K.rect(bx - W2 / 2, 184, W2, 30, wat) + K.path(`M${bx - W2 / 2} 138V214H${bx + W2 / 2}V138`, INK, 3) + K.rect(bx - W2 / 2 + 2, 176, W2 - 4, 10, INK) + K.line(bx, 176, bx, 118, 9, st) + K.rect(bx - 62, 108, 124, 11, st) + put('toy-car', bx - 40, 42, 76);
+  s += K.line(fx, 112, Math.max(24, ex), 112, 11, '#b9803f') + K.path(`M${fx} 116L${fx - 15} 148H${fx + 15}Z`, INK, 3, '#eab308') + K.line(fx, 148, fx, 250, 5, INK) + K.dot(px, 112, 6, INK) + K.path(`M${Math.max(28, ex + 4)} 52V98m-10 -13l10 13l10 -13`, '#1d4ed8', 6);
+  if (v.c === 'clamp') s += K.rect(250, 222, 16, 30, '#b3261e', 'rx="3"') + K.line(258, 222, 258, 204, 5, '#b3261e');
+  return pic(480, 300, label, s + word(bx, 36, '120 N', 20) + (nums ? word(Math.max(64, ex + 4), 42, K.num(eff(v)) + ' N', 24, '#1d4ed8') + word(16, 280, W('Your hand moves', 'Jou hand beweeg') + ' ' + hand(v) + ' mm', 19, INK, 'start') + word(464, 280, W('advantage', 'voordeel') + ' ' + ratio(v), 19, INK, 'end') : ''), 620); };
+CK.rig('b1', { v: { l: '1', p: '1', c: 'none' }, rows: [
+  ['l', W('The lever', 'Die hefboom'), [['1', W('advantage 1', 'voordeel 1')], ['3', W('advantage 3', 'voordeel 3')], ['5', W('advantage 5', 'voordeel 5')]]],
+  ['p', W('The pistons', 'Die suiers'), [['1', W('1 cm² and 1 cm²', '1 cm² en 1 cm²')], ['4', W('1 cm² and 4 cm²', '1 cm² en 4 cm²')], ['10', W('1 cm² and 10 cm²', '1 cm² en 10 cm²')]]],
+  ['c', W('Control', 'Beheer'), [['none', W('nothing', 'niks')], ['clamp', W('a clamp on the tube', '’n klem op die buis')]]]],
+  pic: v => lift(v, W('A lever pushes a small piston, and water lifts a larger piston with a car', '’n Hefboom druk ’n klein suier, en water lig ’n groter suier met ’n motor')),
+  todo: [W('Lift the load with 10 N or less', 'Lig die las met 10 N of minder'), W('Your hand moves 300 mm or less', 'Jou hand beweeg 300 mm of minder'), W('The load stays up when you let go', 'Die las bly bo wanneer jy los')], done: W('Two systems and a control device: that is an integrated machine.', 'Twee stelsels en ’n beheertoestel: dit is ’n geïntegreerde masjien.'),
+  say: v => eff(v) > 10 ? ['bad', W(`The advantage is ${v.l} × ${v.p} = ${ratio(v)}, so you still need ${K.num(eff(v))} N. Make one of the systems stronger.`, `Die voordeel is ${v.l} × ${v.p} = ${ratio(v)}, so jy het nog ${K.num(eff(v))} N nodig. Maak een van die stelsels sterker.`)] : hand(v) > 300 ? ['bad', W('It is very light now, but your hand has to move too far. What you gain in force, you lose in distance.', 'Dit is nou baie lig, maar jou hand moet te ver beweeg. Wat jy in krag wen, verloor jy in afstand.')] : v.c === 'none' ? ['bad', W('The lift works, but the car sinks when you let go. Keep the water in place.', 'Die hyser werk, maar die motor sak wanneer jy los. Hou die water op sy plek.')] : ['good', W(`${v.l} × ${v.p} = ${ratio(v)}. An effort of ${K.num(eff(v))} N lifts 120 N, and the clamp holds the car up.`, `${v.l} × ${v.p} = ${ratio(v)}. ’n Inspanning van ${K.num(eff(v))} N lig 120 N, en die klem hou die motor bo.`)],
+  ok: v => { const a = eff(v) <= 10; return [a, a && hand(v) <= 300, a && hand(v) <= 300 && v.c === 'clamp']; } });
+CK.fig({ lift: () => lift({ l: '3', p: '4', c: 'clamp' }, W('A model car lift with a lever, two syringes and a clamp', '’n Modelmotorhyser met ’n hefboom, twee spuite en ’n klem'), false) });
+CK.sorter('b2', T.o2, T);
+CK.quiz('b3', T.o3, T);
+CK.fig({ f1: () => CK.flow(T.f1.list, T.f1.aria) });

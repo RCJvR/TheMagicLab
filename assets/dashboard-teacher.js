@@ -5483,8 +5483,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 8,
           "strand": "processing",
-          "file": "impact-of-technology",
-          "label": "Impact of Technology"
+          "file": "less-harm",
+          "label": "Project: Less Harm"
         }
       },
       {
@@ -5523,8 +5523,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 8,
           "strand": "mechanical",
-          "file": "mechanical-advantage-calculations",
-          "label": "Mechanical Advantage Calculations"
+          "file": "mine-headgear",
+          "label": "Project: Mine Headgear"
         }
       },
       {
@@ -5576,8 +5576,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 8,
           "strand": "electrical",
-          "file": "generating-electricity-and-logic-gates",
-          "label": "Generating Electricity & Logic Gates"
+          "file": "panic-button",
+          "label": "Project: Panic Button"
         }
       }
     ]
@@ -5637,8 +5637,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 9,
           "strand": "structures",
-          "file": "orthographic-projection",
-          "label": "Orthographic Projection"
+          "file": "bridge-tender",
+          "label": "Project: Bridge Tender"
         }
       },
       {
@@ -5690,8 +5690,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 9,
           "strand": "mechanical",
-          "file": "advanced-gear-systems",
-          "label": "Advanced Gear Systems"
+          "file": "integrated-machine",
+          "label": "Project: Two Systems, One Machine"
         }
       },
       {
@@ -5744,8 +5744,8 @@ const ATP_DATA = {
           "tool": "tech-tower",
           "grade": 9,
           "strand": "electrical",
-          "file": "electronic-components-and-sensors",
-          "label": "Electronic Components & Sensors"
+          "file": "electronic-device",
+          "label": "Project: Electronic Device"
         }
       },
       {
@@ -5779,7 +5779,14 @@ const ATP_DATA = {
         "pacing": "Wk 6-10",
         "topic": "Design skills, consolidation & final examination",
         "summary": "Designing a plastic item via first-angle orthographic projection; full-year revision ahead of the final exam.",
-        "assessment": "End-of-year examination (40 marks)"
+        "assessment": "End-of-year examination (40 marks)",
+        "toolLink": {
+          "tool": "tech-tower",
+          "grade": 9,
+          "strand": "processing",
+          "file": "plastic-product",
+          "label": "Project: New Life for Plastic"
+        }
       }
     ]
   }

@@ -1,0 +1,8 @@
+[
+{ text: "Jy wil ’n alarm hê wat lui wanneer iemand ’n donker laai oopmaak. Watter sensor het jy nodig?", opts: ["’n Termistor","’n LDR","’n Kapasitor","’n Raakskakelaar op die battery"], ans: 1, exp: "Lig val in die laai in, en die LDR se weerstand daal." },
+{ text: "Watter een hiervan is ’n behoefte, en nie ’n stroombaan nie?", opts: ["’n LED met 470 Ω","’n Transistor met ’n zoemer","’n Gesin vergeet om die yskasdeur toe te maak","’n Battery van 6 V"], ans: 2, exp: "’n Projek begin met ’n probleem wat mense het. Die stroombaan is ’n deel van die oplossing." },
+{ text: "Wat wys ’n uitskietaansig?", opts: ["Die toestel nadat dit uitgebrand het","Die pad van die stroom","Die binnekant van die battery","Die dele los van mekaar, in die volgorde waarin hulle inmekaarpas"], ans: 3, exp: "Iemand kan dit gebruik om die toestel aanmekaar te sit." },
+{ text: "Waarom skryf jy ’n waarde langs elke weerstand?", opts: ["Om die bladsy vol te maak","Sodat die bouer die regte komponent gebruik","Sodat die weerstand vinniger werk","Om sy prys te wys"], ans: 1, exp: "Alle weerstande het dieselfde simbool, so die simbool alleen is nie genoeg nie." },
+{ text: "Waarom bou jy die stroombaan eers op ’n broodbord?", opts: ["Jy kan foute maklik vind en herstel","Die stroombaan gebruik dan minder elektrisiteit","Dit lyk beter in die boks","’n Broodbord is waterdig"], ans: 0, exp: "Jy kan komponente skuif sonder om te soldeer of hulle te beskadig." },
+{ text: "Wat hoort in jou individuele rekord?", opts: ["Net die span se punte","Net ’n foto van die toestel","Wat jy self geteken, gemaak, getoets en geleer het","Die name van die ander spanne"], ans: 2, exp: "Dit wys jou eie deel in die span se werk." }
+]

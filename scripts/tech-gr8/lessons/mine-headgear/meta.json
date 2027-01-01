@@ -1,0 +1,4 @@
+{ "slug": "mine-headgear", "dir": "mechanical", "num": 3, "term": 3, "bodyClass": "third-blue", "strand": { "en": "Mechanical Systems &amp; Control", "af": "Meganiese Stelsels en Beheer" }
+,
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/assets/explore/tech89-kit.js"]
+}

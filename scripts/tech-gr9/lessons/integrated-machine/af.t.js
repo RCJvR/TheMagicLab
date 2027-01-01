@@ -1,0 +1,19 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: "Drie aktiwiteite: bou ’n motorhyser, herken die stelsels in ’n masjien, en vind uit waarom ’n model nie werk nie.",
+s1tag: "Verken 1 · Kombineer",
+s1title: "Die Modelmotorhyser",
+s1how: "Die las weeg 120 N en moet 20 mm styg. Jy druk ’n hefboom, en die hefboom druk die klein suier. Wrywing word weggelaat.",
+s1predict: "<strong>Dink eers:</strong> Die hefboom maak jou krag 3 keer so groot, en die suiers maak dit 4 keer so groot. Saam: 7 keer of 12 keer? <strong>Bou dan ’n hyser wat een vinger kan laat werk.</strong>",
+s2tag: "Verken 2 · Herken",
+s2title: "Watter Stelsel Is Dit?",
+s2how: "Elke deel van ’n geïntegreerde masjien hoort by ’n stelsel of beheer dit. Sorteer die dele.",
+s2predict: "<strong>Dink eers:</strong> ’n Vullisvragmotor gebruik vloeistof onder druk, hefbome en elektriese lampe. Hoeveel stelsels is dit? <strong>Sorteer dan die kaarte.</strong>",
+s3tag: "Verken 3 · Herstel",
+s3title: "Waarom Werk Dit Nie?",
+s3how: "Hierdie dinge gebeur in amper elke klas. Vind die oorsaak voordat jy die hele masjien uitmekaarhaal.",
+s3predict: "<strong>Dink eers:</strong> Jy druk die klein spuit, en die groot een wag voordat dit beweeg. Wat is in die buis? <strong>Vind dan elke fout.</strong>",
+o2: {"ask":"Waar hoort hierdie deel?","tip":"Vra wat die krag of die energie dra: soliede dele, ’n vloeistof of gas, of ’n elektriese stroom.","n":8,"b":[["mec","Meganies","yellow"],["flu","Hidroulies of pneumaties","blue"],["ele","Elektries","pink"],["con","Beheertoestel","green"]],"d":[["’n Hefboom wat ’n plunjer druk","mec","’n Soliede deel draai om ’n draaipunt.",""],["Twee ratte wat in mekaar grip","mec","Die tande gee die krag oor.",""],["Twee spuite van verskillende groottes met water in die buis","flu","Die water dra die druk van een suier na die ander.",""],["’n Pomp wat lug in ’n rubbersak blaas om iets te lig","flu","Saamgeperste lug doen die werk, so dit is pneumaties.",""],["’n Motor met ’n battery","ele","Dit verander elektriese energie in beweging.",""],["’n Elektromagneet wat staal optel","ele","Die stroom maak die magnetisme.",""],["’n Palrat en pal wat die las omhoog hou","con","Dit laat die beweging net een kant toe gaan.",""],["’n Skakelaar wat die motor aanskakel","con","Dit besluit wanneer die stelsel werk.",""]]},
+o3: {"ask":"Wat is die waarskynlikste oorsaak?","tip":"Toets een stelsel op ’n slag. Verander net een ding, en toets weer.","c":[["Die hyser met waterspuite voel sag en veerkragtig.",["Die water is te koud","Die las is te lig","Daar is lugborrels in die buis","Die hefboom is te lank"],2,"Lug kan saamgepers word, so jou stoot druk eers die borrels saam. Vul die buis onder water."],["Die las sak sodra jy los.",["Daar is geen beheertoestel wat dit hou nie","Die meganiese voordeel is te groot","Die groot suier is te breed","Die masjien is verkeerd geverf"],0,"Sit ’n klem op die buis, ’n klamp of ’n palrat en pal by."],["Jy druk maklik, maar die las styg net 2 mm.",["Die las is te swaar","Die meganiese voordeel is groot, so die afvoer beweeg net ’n bietjie","Daar is te veel water","Die draaipunt ontbreek"],1,"Wat jy in krag wen, verloor jy in afstand. Gebruik ’n langer slag of pomp ’n paar keer."],["Die motor van ’n wenas brom, maar die trom draai nie.",["Die skakelaar is oop","Die battery is die verkeerde kleur","Die kabel is te kort","Die motor draai vinnig maar te swak; dit het ’n ratstelsel nodig"],3,"’n Klein rat op die motor en ’n groot rat op die trom gee meer draaikrag."]]},
+f1: {"aria":"Stelseldiagram van die hyser","list":[["Toevoer","jou hand druk die hefboom","#dbeafe"],["Proses","hefboom en suiers vermenigvuldig die krag","#ffffff"],["Beheer","’n klem op die buis","#ffe9a8"],["Afvoer","die motor styg","#dcfce7"]]}
+}
