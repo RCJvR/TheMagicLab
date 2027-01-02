@@ -242,9 +242,9 @@
     {
      "id": "biodiversity-animals-01",
      "q": "Name the six phyla that you must know, with an example of each.",
-     "a": "Porifera: sponge. Cnidaria: bluebottle. Platyhelminthes: tapeworm. Annelida: earthworm. Arthropoda: insect. Chordata: human.",
+     "a": "Porifera: sponge. Cnidaria: bluebottle. Platyhelminthes: planarian. Annelida: earthworm. Arthropoda: insect. Chordata: human.",
      "qAf": "Noem die ses filums wat jy moet ken, met ’n voorbeeld van elk.",
-     "aAf": "Porifera: spons. Cnidaria: bloublasie. Platyhelminthes: lintwurm. Annelida: erdwurm. Arthropoda: insek. Chordata: mens."
+     "aAf": "Porifera: spons. Cnidaria: bloublasie. Platyhelminthes: platwurm. Annelida: erdwurm. Arthropoda: insek. Chordata: mens."
     },
     {
      "id": "biodiversity-animals-02",
@@ -284,9 +284,9 @@
     {
      "id": "biodiversity-animals-07",
      "q": "Which phyla have a blind gut (one opening)?",
-     "a": "Cnidaria and Platyhelminthes.",
+     "a": "Cnidaria and Platyhelminthes. Tapeworms are an exception: they have no gut.",
      "qAf": "Watter filums het ’n blinde derm (een opening)?",
-     "aAf": "Cnidaria en Platyhelminthes."
+     "aAf": "Cnidaria en Platyhelminthes. Lintwurms is ’n uitsondering: hulle het geen derm nie."
     },
     {
      "id": "biodiversity-animals-08",

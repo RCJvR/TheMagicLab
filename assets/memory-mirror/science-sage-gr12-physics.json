@@ -3,322 +3,860 @@
   "decks": [
     {
       "lesson": "vertical-projectile",
-      "title": { "en": "Vertical Projectile Motion", "af": "Vertikale Projektielbeweging" },
-      "term": 1, "papers": [1],
+      "title": {
+        "en": "Vertical Projectile Motion",
+        "af": "Vertikale Projektielbeweging"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "vp01",
+        {
+          "id": "vp01",
           "q": "What is a projectile?",
           "a": "An object upon which the only force acting is the force of gravity.",
           "qAf": "Wat is 'n projektiel?",
-          "aAf": "'n Voorwerp waarop die enigste krag wat inwerk die gravitasiekrag is." },
-        { "id": "vp02",
+          "aAf": "'n Voorwerp waarop die enigste krag wat inwerk die gravitasiekrag is."
+        },
+        {
+          "id": "vp02",
           "q": "What is free fall?",
           "a": "Motion during which the only force acting on an object is the gravitational force (air resistance is ignored).",
           "qAf": "Wat is vrye val?",
-          "aAf": "Beweging waartydens die enigste krag op 'n voorwerp die gravitasiekrag is (lugweerstand word geïgnoreer)." },
-        { "id": "vp03",
+          "aAf": "Beweging waartydens die enigste krag op 'n voorwerp die gravitasiekrag is (lugweerstand word geïgnoreer)."
+        },
+        {
+          "id": "vp03",
           "q": "What is the acceleration of a projectile on the way up, at the top and on the way down?",
           "a": "9,8 m·s⁻² downward at every point, including the highest point.",
           "qAf": "Wat is die versnelling van 'n projektiel op pad op, by die hoogste punt en op pad af?",
-          "aAf": "9,8 m·s⁻² afwaarts by elke punt, ook by die hoogste punt." },
-        { "id": "vp04",
+          "aAf": "9,8 m·s⁻² afwaarts by elke punt, ook by die hoogste punt."
+        },
+        {
+          "id": "vp04",
           "q": "What is the velocity of an object at its maximum height?",
           "a": "vf = 0 m·s⁻¹. It is momentarily at rest, but the acceleration is still 9,8 m·s⁻² downward.",
           "qAf": "Wat is die snelheid van 'n voorwerp by sy maksimum hoogte?",
-          "aAf": "vf = 0 m·s⁻¹. Dit is oombliklik in rus, maar die versnelling is steeds 9,8 m·s⁻² afwaarts." },
-        { "id": "vp05",
+          "aAf": "vf = 0 m·s⁻¹. Dit is oombliklik in rus, maar die versnelling is steeds 9,8 m·s⁻² afwaarts."
+        },
+        {
+          "id": "vp05",
           "q": "A ball is thrown up and returns to the same level. Compare its speed and time on the way up and down.",
           "a": "Same speed when it returns (opposite direction), and time up = time down. This symmetry only holds when air resistance is ignored.",
           "qAf": "'n Bal word opgegooi en keer terug na dieselfde vlak. Vergelyk die spoed en tyd op pad op en af.",
-          "aAf": "Dieselfde spoed wanneer dit terugkeer (teenoorgestelde rigting), en tyd op = tyd af. Hierdie simmetrie geld net as lugweerstand geïgnoreer word." },
-        { "id": "vp06",
+          "aAf": "Dieselfde spoed wanneer dit terugkeer (teenoorgestelde rigting), en tyd op = tyd af. Hierdie simmetrie geld net as lugweerstand geïgnoreer word."
+        },
+        {
+          "id": "vp06",
           "q": "Write down the four equations of motion.",
           "a": "vf = vi + aΔt\nΔy = viΔt + ½aΔt²\nvf² = vi² + 2aΔy\nΔy = ((vi + vf) / 2)Δt",
           "qAf": "Skryf die vier bewegingsvergelykings neer.",
-          "aAf": "vf = vi + aΔt\nΔy = viΔt + ½aΔt²\nvf² = vi² + 2aΔy\nΔy = ((vi + vf) / 2)Δt" },
-        { "id": "vp07",
+          "aAf": "vf = vi + aΔt\nΔy = viΔt + ½aΔt²\nvf² = vi² + 2aΔy\nΔy = ((vi + vf) / 2)Δt"
+        },
+        {
+          "id": "vp07",
           "q": "How do you calculate the time to reach maximum height?",
           "a": "Use vf = vi + aΔt with vf = 0, so Δt = vi / g (with g = 9,8 m·s⁻²).",
           "qAf": "Hoe bereken jy die tyd om die maksimum hoogte te bereik?",
-          "aAf": "Gebruik vf = vi + aΔt met vf = 0, dus Δt = vi / g (met g = 9,8 m·s⁻²)." },
-        { "id": "vp08",
+          "aAf": "Gebruik vf = vi + aΔt met vf = 0, dus Δt = vi / g (met g = 9,8 m·s⁻²)."
+        },
+        {
+          "id": "vp08",
           "q": "Describe the velocity–time graph of a projectile.",
           "a": "A straight line with a constant gradient equal to the acceleration (−9,8 m·s⁻² if upward is positive). It crosses the time axis at maximum height.",
           "qAf": "Beskryf die snelheid-tyd-grafiek van 'n projektiel.",
-          "aAf": "'n Reguit lyn met 'n konstante gradiënt gelyk aan die versnelling (−9,8 m·s⁻² as opwaarts positief is). Dit sny die tyd-as by die maksimum hoogte." },
-        { "id": "vp09",
+          "aAf": "'n Reguit lyn met 'n konstante gradiënt gelyk aan die versnelling (−9,8 m·s⁻² as opwaarts positief is). Dit sny die tyd-as by die maksimum hoogte."
+        },
+        {
+          "id": "vp09",
           "q": "What does the area under a velocity–time graph represent?",
           "a": "The displacement (Δy).",
           "qAf": "Wat stel die oppervlakte onder 'n snelheid-tyd-grafiek voor?",
-          "aAf": "Die verplasing (Δy)." },
-        { "id": "vp10",
+          "aAf": "Die verplasing (Δy)."
+        },
+        {
+          "id": "vp10",
           "q": "Describe the position–time graph of an object thrown upward.",
           "a": "A parabola. The gradient at any point is the velocity, and the turning point is the maximum height (gradient = 0).",
           "qAf": "Beskryf die posisie-tyd-grafiek van 'n voorwerp wat opwaarts gegooi word.",
-          "aAf": "'n Parabool. Die gradiënt by enige punt is die snelheid, en die draaipunt is die maksimum hoogte (gradiënt = 0)." },
-        { "id": "vp11",
+          "aAf": "'n Parabool. Die gradiënt by enige punt is die snelheid, en die draaipunt is die maksimum hoogte (gradiënt = 0)."
+        },
+        {
+          "id": "vp11",
           "q": "What does a bounce look like on a velocity–time graph?",
           "a": "The velocity changes direction almost instantly (a vertical jump across the time axis). The lines before and after still have the same gradient, −9,8 m·s⁻².",
           "qAf": "Hoe lyk 'n bons op 'n snelheid-tyd-grafiek?",
-          "aAf": "Die snelheid verander byna oombliklik van rigting ('n vertikale sprong oor die tyd-as). Die lyne voor en ná het steeds dieselfde gradiënt, −9,8 m·s⁻²." },
-        { "id": "vp12",
+          "aAf": "Die snelheid verander byna oombliklik van rigting ('n vertikale sprong oor die tyd-as). Die lyne voor en ná het steeds dieselfde gradiënt, −9,8 m·s⁻²."
+        },
+        {
+          "id": "vp12",
           "q": "Two objects are launched at different times. How do you find when they meet?",
           "a": "Write Δy for each object using its own flight time (t and t + t₀), then set their positions equal and solve for t.",
           "qAf": "Twee voorwerpe word op verskillende tye gelanseer. Hoe bepaal jy wanneer hulle ontmoet?",
-          "aAf": "Skryf Δy vir elke voorwerp met sy eie vlugtyd (t en t + t₀), stel dan hul posisies gelyk en los op vir t." }
+          "aAf": "Skryf Δy vir elke voorwerp met sy eie vlugtyd (t en t + t₀), stel dan hul posisies gelyk en los op vir t."
+        }
+      ]
+    },
+    {
+      "lesson": "motion-graphs-bounces",
+      "title": {
+        "en": "Motion Graphs and Bounces",
+        "af": "Bewegingsgrafieke en Bonse"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "motion-graphs-bounces-01",
+          "q": "Upward is positive. What is the acceleration of a ball in the air while it rises, at the top and while it falls?",
+          "a": "−9,8 m·s⁻² the whole time. It does not change at the highest point.",
+          "qAf": "Opwaarts is positief. Wat is die versnelling van ’n bal in die lug terwyl dit styg, bo is en val?",
+          "aAf": "−9,8 m·s⁻² die hele tyd. Dit verander nie by die hoogste punt nie."
+        },
+        {
+          "id": "motion-graphs-bounces-02",
+          "q": "What do the gradients of a position–time and a velocity–time graph give?",
+          "a": "Position–time: the velocity.\nVelocity–time: the acceleration.",
+          "qAf": "Wat gee die gradiënte van ’n posisie–tyd- en ’n snelheid–tyd-grafiek?",
+          "aAf": "Posisie–tyd: die snelheid.\nSnelheid–tyd: die versnelling."
+        },
+        {
+          "id": "motion-graphs-bounces-03",
+          "q": "What does the area under an acceleration–time graph give?",
+          "a": "The change in velocity.",
+          "qAf": "Wat gee die oppervlakte onder ’n versnelling–tyd-grafiek?",
+          "aAf": "Die verandering in snelheid."
+        },
+        {
+          "id": "motion-graphs-bounces-04",
+          "q": "Why are the sloping lines on the velocity–time graph of a bouncing ball parallel?",
+          "a": "The acceleration is the same (9,8 m·s⁻² downward) before and after the bounce, so the gradient is the same.",
+          "qAf": "Hoekom is die skuins lyne op die snelheid–tyd-grafiek van ’n bal wat bons parallel?",
+          "aAf": "Die versnelling is dieselfde (9,8 m·s⁻² afwaarts) voor en ná die bons, dus is die gradiënt dieselfde."
+        },
+        {
+          "id": "motion-graphs-bounces-05",
+          "q": "Upward is positive. Why does the acceleration–time graph show a large positive spike at a bounce?",
+          "a": "For a very short time the floor exerts a large upward force on the ball, so the net force and the acceleration are large and upward.",
+          "qAf": "Opwaarts is positief. Hoekom wys die versnelling–tyd-grafiek ’n groot positiewe piek by ’n bons?",
+          "aAf": "Vir ’n baie kort tyd oefen die vloer ’n groot opwaartse krag op die bal uit, dus is die netto krag en die versnelling groot en opwaarts."
+        },
+        {
+          "id": "motion-graphs-bounces-06",
+          "q": "How can you tell from the speeds that a bounce is inelastic?",
+          "a": "The rebound speed is smaller than the impact speed, so kinetic energy was lost.",
+          "qAf": "Hoe kan jy uit die spoede aflei dat ’n bons onelasties is?",
+          "aAf": "Die terugbonsspoed is kleiner as die impakspoed, dus het kinetiese energie verlore gegaan."
+        },
+        {
+          "id": "motion-graphs-bounces-07",
+          "q": "A ball is dropped from 2,5 m. Calculate its speed just before impact.",
+          "a": "vf² = vi² + 2aΔy = 0 + 2(9,8)(2,5) = 49\nvf = 7 m·s⁻¹ downward",
+          "qAf": "’n Bal word van 2,5 m af laat val. Bereken sy spoed net voor impak.",
+          "aAf": "vf² = vi² + 2aΔy = 0 + 2(9,8)(2,5) = 49\nvf = 7 m·s⁻¹ afwaarts"
+        },
+        {
+          "id": "motion-graphs-bounces-08",
+          "q": "A ball leaves the floor at 5 m·s⁻¹ after a bounce. How high does it rise?",
+          "a": "At the top vf = 0, so 0 = 5² − 2(9,8)Δy\nΔy = 1,28 m",
+          "qAf": "’n Bal verlaat die vloer teen 5 m·s⁻¹ ná ’n bons. Hoe hoog styg dit?",
+          "aAf": "By die top is vf = 0, dus 0 = 5² − 2(9,8)Δy\nΔy = 1,28 m"
+        },
+        {
+          "id": "motion-graphs-bounces-09",
+          "q": "What must a sketched motion graph of a bouncing ball show to earn full marks?",
+          "a": "Both axes labelled with units, the known values, parallel lines for free fall, the jump in velocity at the bounce, and a lower second peak if the bounce is inelastic.",
+          "qAf": "Wat moet ’n gesketste bewegingsgrafiek van ’n bal wat bons wys om volpunte te kry?",
+          "aAf": "Albei asse met eenhede benoem, die bekende waardes, parallelle lyne vir vryval, die sprong in snelheid by die bons, en ’n laer tweede piek as die bons onelasties is."
+        }
+      ]
+    },
+    {
+      "lesson": "momentum-newton2",
+      "title": {
+        "en": "Momentum, Impulse and Newton’s Second Law",
+        "af": "Momentum, Impuls en Newton se Tweede Wet"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "momentum-newton2-01",
+          "q": "Define momentum and give its unit.",
+          "a": "The product of an object’s mass and its velocity: p = mv. Unit: kg·m·s⁻¹. It is a vector.",
+          "qAf": "Definieer momentum en gee die eenheid.",
+          "aAf": "Die produk van ’n voorwerp se massa en sy snelheid: p = mv. Eenheid: kg·m·s⁻¹. Dit is ’n vektor."
+        },
+        {
+          "id": "momentum-newton2-02",
+          "q": "State Newton’s second law in terms of momentum.",
+          "a": "The net (resultant) force acting on an object is equal to the rate of change of momentum of the object, in the direction of the net force. Fnet = Δp/Δt",
+          "qAf": "Gee Newton se tweede wet in terme van momentum.",
+          "aAf": "Die netto (resulterende) krag wat op ’n voorwerp inwerk, is gelyk aan die tempo van verandering van momentum van die voorwerp, in die rigting van die netto krag. Fnet = Δp/Δt"
+        },
+        {
+          "id": "momentum-newton2-03",
+          "q": "Define impulse.",
+          "a": "The product of the net force acting on an object and the time the net force acts on the object. Impulse = FnetΔt = Δp",
+          "qAf": "Definieer impuls.",
+          "aAf": "Die produk van die netto krag wat op ’n voorwerp inwerk en die tyd wat die netto krag op die voorwerp inwerk. Impuls = FnetΔt = Δp"
+        },
+        {
+          "id": "momentum-newton2-04",
+          "q": "State the principle of conservation of linear momentum.",
+          "a": "The total linear momentum of an isolated system remains constant (is conserved).",
+          "qAf": "Gee die beginsel van behoud van lineêre momentum.",
+          "aAf": "Die totale lineêre momentum van ’n geïsoleerde sisteem bly konstant (word behou)."
+        },
+        {
+          "id": "momentum-newton2-05",
+          "q": "What is an isolated system?",
+          "a": "A system on which the resultant (net) external force is zero.",
+          "qAf": "Wat is ’n geïsoleerde sisteem?",
+          "aAf": "’n Sisteem waarop die resulterende (netto) eksterne krag nul is."
+        },
+        {
+          "id": "momentum-newton2-06",
+          "q": "What is conserved in an elastic and in an inelastic collision?",
+          "a": "Elastic: total momentum and total kinetic energy.\nInelastic: only total momentum.",
+          "qAf": "Wat word in ’n elastiese en in ’n onelastiese botsing behou?",
+          "aAf": "Elasties: totale momentum en totale kinetiese energie.\nOnelasties: net totale momentum."
+        },
+        {
+          "id": "momentum-newton2-07",
+          "q": "What do the area under a force–time graph and the gradient of a momentum–time graph give?",
+          "a": "Area under a force–time graph: the impulse.\nGradient of a momentum–time graph: the net force.",
+          "qAf": "Wat gee die oppervlakte onder ’n krag–tyd-grafiek en die gradiënt van ’n momentum–tyd-grafiek?",
+          "aAf": "Oppervlakte onder ’n krag–tyd-grafiek: die impuls.\nGradiënt van ’n momentum–tyd-grafiek: die netto krag."
+        },
+        {
+          "id": "momentum-newton2-08",
+          "q": "A 0,15 kg ball hits a wall at 10 m·s⁻¹ and rebounds at 6 m·s⁻¹. Calculate the size of its change in momentum.",
+          "a": "Take the rebound direction as positive: Δp = m(vf − vi) = 0,15(6 − (−10)) = 2,4 kg·m·s⁻¹",
+          "qAf": "’n Bal van 0,15 kg tref ’n muur teen 10 m·s⁻¹ en bons teen 6 m·s⁻¹ terug. Bereken die grootte van sy verandering in momentum.",
+          "aAf": "Neem die terugbonsrigting as positief: Δp = m(vf − vi) = 0,15(6 − (−10)) = 2,4 kg·m·s⁻¹"
+        },
+        {
+          "id": "momentum-newton2-09",
+          "q": "A 1 200 kg car moving at 20 m·s⁻¹ hits a stationary 800 kg car and they move off together. Calculate their velocity.",
+          "a": "1 200(20) + 0 = (2 000)v\nv = 12 m·s⁻¹ in the original direction",
+          "qAf": "’n Motor van 1 200 kg wat teen 20 m·s⁻¹ beweeg, tref ’n stilstaande motor van 800 kg en hulle beweeg saam weg. Bereken hul snelheid.",
+          "aAf": "1 200(20) + 0 = (2 000)v\nv = 12 m·s⁻¹ in die oorspronklike rigting"
+        },
+        {
+          "id": "momentum-newton2-10",
+          "q": "Why do airbags and crumple zones reduce injuries?",
+          "a": "The change in momentum stays the same, but the time of the collision is longer. Since Fnet = Δp/Δt, the average force is smaller.",
+          "qAf": "Hoekom verminder lugsakke en kreukelsones beserings?",
+          "aAf": "Die verandering in momentum bly dieselfde, maar die botsing duur langer. Omdat Fnet = Δp/Δt, is die gemiddelde krag kleiner."
+        }
+      ]
+    },
+    {
+      "lesson": "gravitation",
+      "title": {
+        "en": "Newton’s Law of Universal Gravitation",
+        "af": "Newton se Wet van Universele Gravitasie"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "gravitation-01",
+          "q": "State Newton’s law of universal gravitation.",
+          "a": "Every particle with mass in the universe attracts every other particle with a force which is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres.",
+          "qAf": "Gee Newton se wet van universele gravitasie.",
+          "aAf": "Elke deeltjie met massa in die heelal trek elke ander deeltjie aan met ’n krag wat direk eweredig is aan die produk van hul massas en omgekeerd eweredig aan die kwadraat van die afstand tussen hul middelpunte."
+        },
+        {
+          "id": "gravitation-02",
+          "q": "Write the formula for the gravitational force and the value of G.",
+          "a": "F = Gm₁m₂/r²\nG = 6,67 × 10⁻¹¹ N·m²·kg⁻²",
+          "qAf": "Skryf die formule vir die gravitasiekrag en die waarde van G.",
+          "aAf": "F = Gm₁m₂/r²\nG = 6,67 × 10⁻¹¹ N·m²·kg⁻²"
+        },
+        {
+          "id": "gravitation-03",
+          "q": "The distance between two masses doubles. What happens to the gravitational force?",
+          "a": "It becomes a quarter of the original force (F ÷ 4), because F is inversely proportional to r².",
+          "qAf": "Die afstand tussen twee massas verdubbel. Wat gebeur met die gravitasiekrag?",
+          "aAf": "Dit word ’n kwart van die oorspronklike krag (F ÷ 4), want F is omgekeerd eweredig aan r²."
+        },
+        {
+          "id": "gravitation-04",
+          "q": "One mass doubles and the distance between the masses also doubles. What is the new force?",
+          "a": "2 ÷ 2² = ½, so the new force is F/2.",
+          "qAf": "Een massa verdubbel en die afstand tussen die massas verdubbel ook. Wat is die nuwe krag?",
+          "aAf": "2 ÷ 2² = ½, dus is die nuwe krag F/2."
+        },
+        {
+          "id": "gravitation-05",
+          "q": "Write the formula for gravitational acceleration. What is r at a height h above a planet?",
+          "a": "g = GM/r²\nr = R + h, measured from the centre of the planet",
+          "qAf": "Skryf die formule vir gravitasieversnelling. Wat is r op ’n hoogte h bo ’n planeet?",
+          "aAf": "g = GM/r²\nr = R + h, gemeet vanaf die middelpunt van die planeet"
+        },
+        {
+          "id": "gravitation-06",
+          "q": "What is the gravitational acceleration at a height of 2R above a planet’s surface?",
+          "a": "The distance from the centre is R + 2R = 3R, so it is g/9.",
+          "qAf": "Wat is die gravitasieversnelling op ’n hoogte van 2R bo ’n planeet se oppervlak?",
+          "aAf": "Die afstand vanaf die middelpunt is R + 2R = 3R, dus is dit g/9."
+        },
+        {
+          "id": "gravitation-07",
+          "q": "What is the difference between mass and weight?",
+          "a": "Mass: the amount of matter in an object, in kg. It is the same everywhere.\nWeight: the gravitational force on the object, in N (w = mg). It depends on where the object is.",
+          "qAf": "Wat is die verskil tussen massa en gewig?",
+          "aAf": "Massa: die hoeveelheid materie in ’n voorwerp, in kg. Dit is oral dieselfde.\nGewig: die gravitasiekrag op die voorwerp, in N (w = mg). Dit hang af van waar die voorwerp is."
+        },
+        {
+          "id": "gravitation-08",
+          "q": "A planet has the Earth’s mass but twice its radius. What does a 60 kg astronaut weigh there?",
+          "a": "g′ = g/4 = 9,8 ÷ 4 = 2,45 m·s⁻²\nw = mg′ = 60 × 2,45 = 147 N",
+          "qAf": "’n Planeet het die Aarde se massa maar twee keer sy radius. Wat weeg ’n ruimtevaarder van 60 kg daar?",
+          "aAf": "g′ = g/4 = 9,8 ÷ 4 = 2,45 m·s⁻²\nw = mg′ = 60 × 2,45 = 147 N"
+        },
+        {
+          "id": "gravitation-09",
+          "q": "The Earth pulls on you with a force F. With what force do you pull on the Earth?",
+          "a": "The same force F, in the opposite direction (Newton’s third law).",
+          "qAf": "Die Aarde trek jou met ’n krag F aan. Met watter krag trek jy die Aarde aan?",
+          "aAf": "Dieselfde krag F, in die teenoorgestelde rigting (Newton se derde wet)."
+        }
       ]
     },
     {
       "lesson": "doppler-effect",
-      "title": { "en": "The Doppler Effect", "af": "Die Doppler-effek" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "The Doppler Effect",
+        "af": "Die Doppler-effek"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "de01",
+        {
+          "id": "de01",
           "q": "Define the Doppler effect.",
           "a": "The change in frequency (or pitch) of the sound detected by a listener because the sound source and the listener have different velocities relative to the medium of sound propagation.",
           "qAf": "Definieer die Doppler-effek.",
-          "aAf": "Die verandering in frekwensie (of toonhoogte) van die klank wat deur 'n luisteraar waargeneem word omdat die klankbron en die luisteraar verskillende snelhede relatief tot die medium van klankvoortplanting het." },
-        { "id": "de02",
+          "aAf": "Die verandering in frekwensie (of toonhoogte) van die klank wat deur 'n luisteraar waargeneem word omdat die klankbron en die luisteraar verskillende snelhede relatief tot die medium van klankvoortplanting het."
+        },
+        {
+          "id": "de02",
           "q": "A sound source moves towards a listener. What happens to the wavelength and frequency the listener detects?",
           "a": "The wavefronts are compressed: shorter wavelength, higher frequency (higher pitch).",
           "qAf": "'n Klankbron beweeg na 'n luisteraar toe. Wat gebeur met die golflengte en frekwensie wat die luisteraar waarneem?",
-          "aAf": "Die golffronte word saamgepers: korter golflengte, hoër frekwensie (hoër toonhoogte)." },
-        { "id": "de03",
+          "aAf": "Die golffronte word saamgepers: korter golflengte, hoër frekwensie (hoër toonhoogte)."
+        },
+        {
+          "id": "de03",
           "q": "A sound source moves away from a listener. What does the listener detect?",
           "a": "The wavefronts are stretched: longer wavelength, lower frequency (lower pitch).",
           "qAf": "'n Klankbron beweeg weg van 'n luisteraar. Wat neem die luisteraar waar?",
-          "aAf": "Die golffronte word uitgerek: langer golflengte, laer frekwensie (laer toonhoogte)." },
-        { "id": "de04",
+          "aAf": "Die golffronte word uitgerek: langer golflengte, laer frekwensie (laer toonhoogte)."
+        },
+        {
+          "id": "de04",
           "q": "Write down the Doppler equation.",
           "a": "fL = ((v ± vL) / (v ± vS)) × fS\nfL = frequency heard, fS = source frequency, v = speed of sound, vL = listener speed, vS = source speed.",
           "qAf": "Skryf die Doppler-vergelyking neer.",
-          "aAf": "fL = ((v ± vL) / (v ± vS)) × fS\nfL = frekwensie gehoor, fS = bronfrekwensie, v = spoed van klank, vL = spoed van luisteraar, vS = spoed van bron." },
-        { "id": "de05",
+          "aAf": "fL = ((v ± vL) / (v ± vS)) × fS\nfL = frekwensie gehoor, fS = bronfrekwensie, v = spoed van klank, vL = spoed van luisteraar, vS = spoed van bron."
+        },
+        {
+          "id": "de05",
           "q": "Which signs do you use in the Doppler equation?",
           "a": "Listener moving towards the source: +vL; away: −vL.\nSource moving towards the listener: −vS; away: +vS.\n(Moving towards always makes fL bigger.)",
           "qAf": "Watter tekens gebruik jy in die Doppler-vergelyking?",
-          "aAf": "Luisteraar beweeg na die bron toe: +vL; weg: −vL.\nBron beweeg na die luisteraar toe: −vS; weg: +vS.\n(Na mekaar toe beweeg maak fL altyd groter.)" },
-        { "id": "de06",
+          "aAf": "Luisteraar beweeg na die bron toe: +vL; weg: −vL.\nBron beweeg na die luisteraar toe: −vS; weg: +vS.\n(Na mekaar toe beweeg maak fL altyd groter.)"
+        },
+        {
+          "id": "de06",
           "q": "What value is used for the speed of sound in air?",
           "a": "340 m·s⁻¹.",
           "qAf": "Watter waarde word vir die spoed van klank in lug gebruik?",
-          "aAf": "340 m·s⁻¹." },
-        { "id": "de07",
+          "aAf": "340 m·s⁻¹."
+        },
+        {
+          "id": "de07",
           "q": "Why does an ambulance siren sound higher as it approaches and lower after it passes?",
           "a": "Approaching: more wavefronts reach you per second, so the frequency heard is higher. Receding: fewer per second, so it is lower. The siren's own frequency does not change.",
           "qAf": "Waarom klink 'n ambulans se sirene hoër soos dit nader en laer nadat dit verby is?",
-          "aAf": "Nader: meer golffronte bereik jou per sekonde, dus is die frekwensie wat jy hoor hoër. Weg: minder per sekonde, dus laer. Die sirene se eie frekwensie verander nie." },
-        { "id": "de08",
+          "aAf": "Nader: meer golffronte bereik jou per sekonde, dus is die frekwensie wat jy hoor hoër. Weg: minder per sekonde, dus laer. Die sirene se eie frekwensie verander nie."
+        },
+        {
+          "id": "de08",
           "q": "Give a medical use of the Doppler effect.",
           "a": "Doppler ultrasound (flow meter): ultrasound reflected off moving blood cells changes frequency, which gives the speed of blood flow. It is also used to monitor a foetal heartbeat.",
           "qAf": "Gee 'n mediese gebruik van die Doppler-effek.",
-          "aAf": "Doppler-ultraklank (vloeimeter): ultraklank wat van bewegende bloedselle weerkaats, verander van frekwensie, wat die spoed van bloedvloei gee. Dit word ook gebruik om 'n fetus se hartklop te monitor." },
-        { "id": "de09",
+          "aAf": "Doppler-ultraklank (vloeimeter): ultraklank wat van bewegende bloedselle weerkaats, verander van frekwensie, wat die spoed van bloedvloei gee. Dit word ook gebruik om 'n fetus se hartklop te monitor."
+        },
+        {
+          "id": "de09",
           "q": "What is a red shift?",
           "a": "Light from a star or galaxy moving away from us is shifted to longer wavelengths (lower frequencies), towards the red end of the spectrum.",
           "qAf": "Wat is 'n rooiverskuiwing?",
-          "aAf": "Lig van 'n ster of sterrestelsel wat van ons af wegbeweeg, word na langer golflengtes (laer frekwensies) verskuif, na die rooi kant van die spektrum." },
-        { "id": "de10",
+          "aAf": "Lig van 'n ster of sterrestelsel wat van ons af wegbeweeg, word na langer golflengtes (laer frekwensies) verskuif, na die rooi kant van die spektrum."
+        },
+        {
+          "id": "de10",
           "q": "What does the red shift of distant galaxies tell us about the universe?",
           "a": "The galaxies are moving away from us, which is evidence that the universe is expanding.",
           "qAf": "Wat sê die rooiverskuiwing van verafgeleë sterrestelsels vir ons oor die heelal?",
-          "aAf": "Die sterrestelsels beweeg van ons af weg, wat bewys is dat die heelal uitdy." },
-        { "id": "de11",
+          "aAf": "Die sterrestelsels beweeg van ons af weg, wat bewys is dat die heelal uitdy."
+        },
+        {
+          "id": "de11",
           "q": "What is a blue shift?",
           "a": "Light from a source moving towards us is shifted to shorter wavelengths (higher frequencies), towards the blue end of the spectrum.",
           "qAf": "Wat is 'n blouverskuiwing?",
-          "aAf": "Lig van 'n bron wat na ons toe beweeg, word na korter golflengtes (hoër frekwensies) verskuif, na die blou kant van die spektrum." }
+          "aAf": "Lig van 'n bron wat na ons toe beweeg, word na korter golflengtes (hoër frekwensies) verskuif, na die blou kant van die spektrum."
+        }
       ]
     },
     {
       "lesson": "electric-circuits-gr12",
-      "title": { "en": "Electric Circuits — Internal Resistance", "af": "Elektriese Stroombane — Interne Weerstand" },
-      "term": 3, "papers": [1],
+      "title": {
+        "en": "Electric Circuits — Internal Resistance",
+        "af": "Elektriese Stroombane — Interne Weerstand"
+      },
+      "term": 3,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "ec01",
+        {
+          "id": "ec01",
           "q": "What is the emf (ε) of a battery?",
           "a": "The maximum energy provided by a battery per coulomb of charge passing through it. It equals the potential difference across the terminals when no current flows.",
           "qAf": "Wat is die EMK (ε) van 'n battery?",
-          "aAf": "Die maksimum energie wat 'n battery per coulomb lading wat daardeur beweeg, verskaf. Dit is gelyk aan die potensiaalverskil oor die terminale wanneer geen stroom vloei nie." },
-        { "id": "ec02",
+          "aAf": "Die maksimum energie wat 'n battery per coulomb lading wat daardeur beweeg, verskaf. Dit is gelyk aan die potensiaalverskil oor die terminale wanneer geen stroom vloei nie."
+        },
+        {
+          "id": "ec02",
           "q": "What is internal resistance?",
           "a": "The resistance inside a battery (of its chemicals) that causes the potential difference across the terminals to drop when a current flows.",
           "qAf": "Wat is interne weerstand?",
-          "aAf": "Die weerstand binne-in 'n battery (van sy chemikalieë) wat veroorsaak dat die potensiaalverskil oor die terminale daal wanneer 'n stroom vloei." },
-        { "id": "ec03",
+          "aAf": "Die weerstand binne-in 'n battery (van sy chemikalieë) wat veroorsaak dat die potensiaalverskil oor die terminale daal wanneer 'n stroom vloei."
+        },
+        {
+          "id": "ec03",
           "q": "How are emf, terminal potential difference and internal resistance related?",
           "a": "ε = Vterminal + Ir, so Vterminal = ε − Ir.\nAlso ε = I(R + r).",
           "qAf": "Hoe hou EMK, terminale potensiaalverskil en interne weerstand verband?",
-          "aAf": "ε = Vterminaal + Ir, dus Vterminaal = ε − Ir.\nOok ε = I(R + r)." },
-        { "id": "ec04",
+          "aAf": "ε = Vterminaal + Ir, dus Vterminaal = ε − Ir.\nOok ε = I(R + r)."
+        },
+        {
+          "id": "ec04",
           "q": "What are the 'lost volts'?",
           "a": "The potential difference across the internal resistance: Vlost = Ir. It is energy per coulomb converted to heat inside the battery.",
           "qAf": "Wat is die 'verlore spanning'?",
-          "aAf": "Die potensiaalverskil oor die interne weerstand: Vverlore = Ir. Dit is energie per coulomb wat binne-in die battery na hitte omgeskakel word." },
-        { "id": "ec05",
+          "aAf": "Die potensiaalverskil oor die interne weerstand: Vverlore = Ir. Dit is energie per coulomb wat binne-in die battery na hitte omgeskakel word."
+        },
+        {
+          "id": "ec05",
           "q": "More resistors are added in parallel to the external circuit. What happens to the current and the terminal potential difference?",
           "a": "Total external resistance decreases, so the current increases. Ir increases, so the terminal potential difference decreases.",
           "qAf": "Meer resistors word in parallel by die eksterne stroombaan gevoeg. Wat gebeur met die stroom en die terminale potensiaalverskil?",
-          "aAf": "Die totale eksterne weerstand neem af, dus neem die stroom toe. Ir neem toe, dus neem die terminale potensiaalverskil af." },
-        { "id": "ec06",
+          "aAf": "Die totale eksterne weerstand neem af, dus neem die stroom toe. Ir neem toe, dus neem die terminale potensiaalverskil af."
+        },
+        {
+          "id": "ec06",
           "q": "State Ohm's law.",
           "a": "The potential difference across a conductor is directly proportional to the current in the conductor at constant temperature.",
           "qAf": "Stel die wet van Ohm.",
-          "aAf": "Die potensiaalverskil oor 'n geleier is direk eweredig aan die stroom in die geleier by konstante temperatuur." },
-        { "id": "ec07",
+          "aAf": "Die potensiaalverskil oor 'n geleier is direk eweredig aan die stroom in die geleier by konstante temperatuur."
+        },
+        {
+          "id": "ec07",
           "q": "How do you calculate the total resistance of resistors in series and in parallel?",
           "a": "Series: Rs = R1 + R2 + …\nParallel: 1/Rp = 1/R1 + 1/R2 + …",
           "qAf": "Hoe bereken jy die totale weerstand van resistors in serie en in parallel?",
-          "aAf": "Serie: Rs = R1 + R2 + …\nParallel: 1/Rp = 1/R1 + 1/R2 + …" },
-        { "id": "ec08",
+          "aAf": "Serie: Rs = R1 + R2 + …\nParallel: 1/Rp = 1/R1 + 1/R2 + …"
+        },
+        {
+          "id": "ec08",
           "q": "Give three equations for electrical power.",
           "a": "P = VI = I²R = V²/R\nPower lost inside the battery: P = I²r.",
           "qAf": "Gee drie vergelykings vir elektriese drywing.",
-          "aAf": "P = VI = I²R = V²/R\nDrywing verloor binne-in die battery: P = I²r." },
-        { "id": "ec09",
+          "aAf": "P = VI = I²R = V²/R\nDrywing verloor binne-in die battery: P = I²r."
+        },
+        {
+          "id": "ec09",
           "q": "You plot terminal potential difference (y) against current (x). How do you find ε and r?",
           "a": "The y-intercept is the emf (ε). The gradient is −r, so the internal resistance is the size of the gradient.",
           "qAf": "Jy stip terminale potensiaalverskil (y) teen stroom (x). Hoe bepaal jy ε en r?",
-          "aAf": "Die y-afsnit is die EMK (ε). Die gradiënt is −r, dus is die interne weerstand die grootte van die gradiënt." },
-        { "id": "ec10",
+          "aAf": "Die y-afsnit is die EMK (ε). Die gradiënt is −r, dus is die interne weerstand die grootte van die gradiënt."
+        },
+        {
+          "id": "ec10",
           "q": "State Kirchhoff's current law and what it is based on.",
           "a": "The total current entering a junction equals the total current leaving it. It follows from conservation of charge.",
           "qAf": "Stel Kirchhoff se stroomwet en waarop dit gebaseer is.",
-          "aAf": "Die totale stroom wat 'n aansluiting binnegaan, is gelyk aan die totale stroom wat dit verlaat. Dit volg uit die behoud van lading." },
-        { "id": "ec11",
+          "aAf": "Die totale stroom wat 'n aansluiting binnegaan, is gelyk aan die totale stroom wat dit verlaat. Dit volg uit die behoud van lading."
+        },
+        {
+          "id": "ec11",
           "q": "How do you calculate the electrical energy used by a device?",
           "a": "W = VIΔt = PΔt (also I²RΔt or V²Δt/R). Energy in joules, time in seconds.",
           "qAf": "Hoe bereken jy die elektriese energie wat 'n toestel gebruik?",
-          "aAf": "W = VIΔt = PΔt (ook I²RΔt of V²Δt/R). Energie in joule, tyd in sekondes." }
+          "aAf": "W = VIΔt = PΔt (ook I²RΔt of V²Δt/R). Energie in joule, tyd in sekondes."
+        }
       ]
     },
     {
       "lesson": "electrodynamics",
-      "title": { "en": "Electrodynamics", "af": "Elektrodinamika" },
-      "term": 3, "papers": [1],
+      "title": {
+        "en": "Electrodynamics",
+        "af": "Elektrodinamika"
+      },
+      "term": 3,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "ed01",
+        {
+          "id": "ed01",
           "q": "What energy conversion takes place in a generator, and in a motor?",
           "a": "Generator: mechanical (kinetic) energy → electrical energy.\nMotor: electrical energy → mechanical (kinetic) energy.",
           "qAf": "Watter energie-omskakeling vind in 'n generator plaas, en in 'n motor?",
-          "aAf": "Generator: meganiese (kinetiese) energie → elektriese energie.\nMotor: elektriese energie → meganiese (kinetiese) energie." },
-        { "id": "ed02",
+          "aAf": "Generator: meganiese (kinetiese) energie → elektriese energie.\nMotor: elektriese energie → meganiese (kinetiese) energie."
+        },
+        {
+          "id": "ed02",
           "q": "State Faraday's law of electromagnetic induction.",
           "a": "The emf induced in a conductor is directly proportional to the rate of change of magnetic flux (flux linkage) through the conductor.",
           "qAf": "Stel Faraday se wet van elektromagnetiese induksie.",
-          "aAf": "Die EMK wat in 'n geleier geïnduseer word, is direk eweredig aan die tempo van verandering van magnetiese vloed (vloedkoppeling) deur die geleier." },
-        { "id": "ed03",
+          "aAf": "Die EMK wat in 'n geleier geïnduseer word, is direk eweredig aan die tempo van verandering van magnetiese vloed (vloedkoppeling) deur die geleier."
+        },
+        {
+          "id": "ed03",
           "q": "What is the structural difference between an AC and a DC generator?",
           "a": "An AC generator uses slip rings. A DC generator uses a split-ring commutator, which reverses the connections every half turn so the current in the external circuit always flows in one direction.",
           "qAf": "Wat is die strukturele verskil tussen 'n WS- en 'n GS-generator?",
-          "aAf": "'n WS-generator gebruik sleepringe. 'n GS-generator gebruik 'n splitring-kommutator, wat die verbindings elke halwe draai omkeer sodat die stroom in die eksterne stroombaan altyd in een rigting vloei." },
-        { "id": "ed04",
+          "aAf": "'n WS-generator gebruik sleepringe. 'n GS-generator gebruik 'n splitring-kommutator, wat die verbindings elke halwe draai omkeer sodat die stroom in die eksterne stroombaan altyd in een rigting vloei."
+        },
+        {
+          "id": "ed04",
           "q": "What does the commutator do in a DC motor?",
           "a": "It reverses the direction of the current in the coil every half turn, so the coil keeps rotating in the same direction.",
           "qAf": "Wat doen die kommutator in 'n GS-motor?",
-          "aAf": "Dit keer die rigting van die stroom in die spoel elke halwe draai om, sodat die spoel aanhou om in dieselfde rigting te draai." },
-        { "id": "ed05",
+          "aAf": "Dit keer die rigting van die stroom in die spoel elke halwe draai om, sodat die spoel aanhou om in dieselfde rigting te draai."
+        },
+        {
+          "id": "ed05",
           "q": "In which position of the coil is the induced emf a maximum, and when is it zero?",
           "a": "Maximum when the plane of the coil is parallel to the magnetic field (flux changes fastest). Zero when the plane is perpendicular to the field.",
           "qAf": "In watter posisie van die spoel is die geïnduseerde EMK 'n maksimum, en wanneer is dit nul?",
-          "aAf": "Maksimum wanneer die vlak van die spoel parallel aan die magnetiese veld is (vloed verander die vinnigste). Nul wanneer die vlak loodreg op die veld is." },
-        { "id": "ed06",
+          "aAf": "Maksimum wanneer die vlak van die spoel parallel aan die magnetiese veld is (vloed verander die vinnigste). Nul wanneer die vlak loodreg op die veld is."
+        },
+        {
+          "id": "ed06",
           "q": "Define the rms value of an AC potential difference.",
           "a": "The AC potential difference that dissipates the same amount of energy (power) as an equivalent DC potential difference.",
           "qAf": "Definieer die RMS-waarde van 'n WS-potensiaalverskil.",
-          "aAf": "Die WS-potensiaalverskil wat dieselfde hoeveelheid energie (drywing) verbruik as 'n ekwivalente GS-potensiaalverskil." },
-        { "id": "ed07",
+          "aAf": "Die WS-potensiaalverskil wat dieselfde hoeveelheid energie (drywing) verbruik as 'n ekwivalente GS-potensiaalverskil."
+        },
+        {
+          "id": "ed07",
           "q": "How are rms and maximum (peak) values related?",
           "a": "Vrms = Vmax / √2 and Irms = Imax / √2.\nAverage power: Pave = Vrms·Irms = ½Vmax·Imax.",
           "qAf": "Hoe hou RMS- en maksimum (piek-) waardes verband?",
-          "aAf": "Vrms = Vmaks / √2 en Irms = Imaks / √2.\nGemiddelde drywing: Pgem = Vrms·Irms = ½Vmaks·Imaks." },
-        { "id": "ed08",
+          "aAf": "Vrms = Vmaks / √2 en Irms = Imaks / √2.\nGemiddelde drywing: Pgem = Vrms·Irms = ½Vmaks·Imaks."
+        },
+        {
+          "id": "ed08",
           "q": "South African mains supply is 230 V rms. What is the peak voltage?",
           "a": "Vmax = 230 × √2 ≈ 325 V.",
           "qAf": "Suid-Afrikaanse hooftoevoer is 230 V RMS. Wat is die piekspanning?",
-          "aAf": "Vmaks = 230 × √2 ≈ 325 V." },
-        { "id": "ed09",
+          "aAf": "Vmaks = 230 × √2 ≈ 325 V."
+        },
+        {
+          "id": "ed09",
           "q": "Why is electricity transmitted over long distances at high voltage?",
           "a": "For the same power, high voltage means low current, so less energy is lost as heat in the cables (Ploss = I²R). Transformers, which only work with AC, step the voltage up and back down.",
           "qAf": "Waarom word elektrisiteit oor lang afstande teen hoë spanning oorgedra?",
-          "aAf": "Vir dieselfde drywing beteken hoë spanning 'n lae stroom, dus gaan minder energie as hitte in die kabels verlore (Pverlies = I²R). Transformators, wat net met WS werk, transformeer die spanning op en weer af." },
-        { "id": "ed10",
+          "aAf": "Vir dieselfde drywing beteken hoë spanning 'n lae stroom, dus gaan minder energie as hitte in die kabels verlore (Pverlies = I²R). Transformators, wat net met WS werk, transformeer die spanning op en weer af."
+        },
+        {
+          "id": "ed10",
           "q": "Why does a motor draw a large current when it starts?",
           "a": "A spinning motor acts as a generator and produces a back emf that opposes the supply. At start-up there is no back emf yet, so the current is large.",
           "qAf": "Waarom trek 'n motor 'n groot stroom wanneer dit begin?",
-          "aAf": "'n Draaiende motor werk soos 'n generator en wek 'n teen-EMK op wat die toevoer teenwerk. By die begin is daar nog geen teen-EMK nie, dus is die stroom groot." },
-        { "id": "ed11",
+          "aAf": "'n Draaiende motor werk soos 'n generator en wek 'n teen-EMK op wat die toevoer teenwerk. By die begin is daar nog geen teen-EMK nie, dus is die stroom groot."
+        },
+        {
+          "id": "ed11",
           "q": "Give one advantage of AC over DC.",
           "a": "AC voltage can be stepped up or down with transformers, so it can be transmitted efficiently over long distances.",
           "qAf": "Gee een voordeel van WS bo GS.",
-          "aAf": "WS-spanning kan met transformators op- of afgetransformeer word, dus kan dit doeltreffend oor lang afstande oorgedra word." }
+          "aAf": "WS-spanning kan met transformators op- of afgetransformeer word, dus kan dit doeltreffend oor lang afstande oorgedra word."
+        }
       ]
     },
     {
       "lesson": "photoelectric-effect",
-      "title": { "en": "Optical Phenomena & the Photoelectric Effect", "af": "Optiese Verskynsels & die Fotoelektriese Effek" },
-      "term": 3, "papers": [1],
+      "title": {
+        "en": "Optical Phenomena & the Photoelectric Effect",
+        "af": "Optiese Verskynsels & die Fotoelektriese Effek"
+      },
+      "term": 3,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "pe01",
+        {
+          "id": "pe01",
           "q": "What is the photoelectric effect?",
           "a": "The process whereby electrons are ejected from a metal surface when light of a suitable frequency shines on it.",
           "qAf": "Wat is die fotoelektriese effek?",
-          "aAf": "Die proses waardeur elektrone uit 'n metaaloppervlak vrygestel word wanneer lig van 'n geskikte frekwensie daarop skyn." },
-        { "id": "pe02",
+          "aAf": "Die proses waardeur elektrone uit 'n metaaloppervlak vrygestel word wanneer lig van 'n geskikte frekwensie daarop skyn."
+        },
+        {
+          "id": "pe02",
           "q": "Define the work function (W₀).",
           "a": "The minimum energy needed to eject an electron from the surface of a metal. Each metal has its own work function.",
           "qAf": "Definieer die werkfunksie (W₀).",
-          "aAf": "Die minimum energie wat nodig is om 'n elektron uit die oppervlak van 'n metaal vry te stel. Elke metaal het sy eie werkfunksie." },
-        { "id": "pe03",
+          "aAf": "Die minimum energie wat nodig is om 'n elektron uit die oppervlak van 'n metaal vry te stel. Elke metaal het sy eie werkfunksie."
+        },
+        {
+          "id": "pe03",
           "q": "Define the threshold frequency (f₀).",
           "a": "The minimum frequency of light needed to eject electrons from a metal surface. W₀ = hf₀.",
           "qAf": "Definieer die drempelfrekwensie (f₀).",
-          "aAf": "Die minimum frekwensie van lig wat nodig is om elektrone uit 'n metaaloppervlak vry te stel. W₀ = hf₀." },
-        { "id": "pe04",
+          "aAf": "Die minimum frekwensie van lig wat nodig is om elektrone uit 'n metaaloppervlak vry te stel. W₀ = hf₀."
+        },
+        {
+          "id": "pe04",
           "q": "Write down the photoelectric equation.",
           "a": "E = W₀ + Ek(max)\nhf = hf₀ + ½mv²max",
           "qAf": "Skryf die fotoelektriese vergelyking neer.",
-          "aAf": "E = W₀ + Ek(maks)\nhf = hf₀ + ½mv²maks" },
-        { "id": "pe05",
+          "aAf": "E = W₀ + Ek(maks)\nhf = hf₀ + ½mv²maks"
+        },
+        {
+          "id": "pe05",
           "q": "How do you calculate the energy of a photon?",
           "a": "E = hf = hc/λ, with h = 6,63 × 10⁻³⁴ J·s and c = 3,0 × 10⁸ m·s⁻¹.",
           "qAf": "Hoe bereken jy die energie van 'n foton?",
-          "aAf": "E = hf = hc/λ, met h = 6,63 × 10⁻³⁴ J·s en c = 3,0 × 10⁸ m·s⁻¹." },
-        { "id": "pe06",
+          "aAf": "E = hf = hc/λ, met h = 6,63 × 10⁻³⁴ J·s en c = 3,0 × 10⁸ m·s⁻¹."
+        },
+        {
+          "id": "pe06",
           "q": "Light above the threshold frequency gets brighter (more intense). What changes?",
           "a": "More photons per second, so more electrons are ejected per second (a bigger photocurrent). The maximum kinetic energy of each electron stays the same.",
           "qAf": "Lig bo die drempelfrekwensie word helderder (meer intens). Wat verander?",
-          "aAf": "Meer fotone per sekonde, dus word meer elektrone per sekonde vrygestel ('n groter fotostroom). Die maksimum kinetiese energie van elke elektron bly dieselfde." },
-        { "id": "pe07",
+          "aAf": "Meer fotone per sekonde, dus word meer elektrone per sekonde vrygestel ('n groter fotostroom). Die maksimum kinetiese energie van elke elektron bly dieselfde."
+        },
+        {
+          "id": "pe07",
           "q": "The frequency of the light is increased. What happens to the ejected electrons?",
           "a": "Each photon has more energy, so the maximum kinetic energy of the ejected electrons increases.",
           "qAf": "Die frekwensie van die lig word verhoog. Wat gebeur met die vrygestelde elektrone?",
-          "aAf": "Elke foton het meer energie, dus neem die maksimum kinetiese energie van die vrygestelde elektrone toe." },
-        { "id": "pe08",
+          "aAf": "Elke foton het meer energie, dus neem die maksimum kinetiese energie van die vrygestelde elektrone toe."
+        },
+        {
+          "id": "pe08",
           "q": "What happens if the light's frequency is below the threshold frequency?",
           "a": "No electrons are ejected, no matter how intense the light is.",
           "qAf": "Wat gebeur as die lig se frekwensie onder die drempelfrekwensie is?",
-          "aAf": "Geen elektrone word vrygestel nie, maak nie saak hoe intens die lig is nie." },
-        { "id": "pe09",
+          "aAf": "Geen elektrone word vrygestel nie, maak nie saak hoe intens die lig is nie."
+        },
+        {
+          "id": "pe09",
           "q": "What does the photoelectric effect show about the nature of light?",
           "a": "Light has a particle nature: it is made of photons (packets of energy). The wave model cannot explain the effect.",
           "qAf": "Wat wys die fotoelektriese effek oor die aard van lig?",
-          "aAf": "Lig het 'n deeltjie-aard: dit bestaan uit fotone (pakkies energie). Die golfmodel kan die effek nie verklaar nie." },
-        { "id": "pe10",
+          "aAf": "Lig het 'n deeltjie-aard: dit bestaan uit fotone (pakkies energie). Die golfmodel kan die effek nie verklaar nie."
+        },
+        {
+          "id": "pe10",
           "q": "How is an emission spectrum formed, and what does it look like?",
           "a": "Excited atoms emit photons of specific frequencies as electrons drop to lower energy levels. It looks like bright coloured lines on a dark background.",
           "qAf": "Hoe word 'n emissiespektrum gevorm, en hoe lyk dit?",
-          "aAf": "Opgewekte atome stel fotone van spesifieke frekwensies vry soos elektrone na laer energievlakke val. Dit lyk soos helder gekleurde lyne op 'n donker agtergrond." },
-        { "id": "pe11",
+          "aAf": "Opgewekte atome stel fotone van spesifieke frekwensies vry soos elektrone na laer energievlakke val. Dit lyk soos helder gekleurde lyne op 'n donker agtergrond."
+        },
+        {
+          "id": "pe11",
           "q": "How is an absorption spectrum formed, and what does it look like?",
           "a": "White light passes through a cool gas, whose atoms absorb specific frequencies. It looks like a continuous spectrum with dark lines, in the same positions as that element's emission lines.",
           "qAf": "Hoe word 'n absorpsiespektrum gevorm, en hoe lyk dit?",
-          "aAf": "Wit lig gaan deur 'n koel gas, waarvan die atome spesifieke frekwensies absorbeer. Dit lyk soos 'n kontinue spektrum met donker lyne, in dieselfde posisies as daardie element se emissielyne." },
-        { "id": "pe12",
+          "aAf": "Wit lig gaan deur 'n koel gas, waarvan die atome spesifieke frekwensies absorbeer. Dit lyk soos 'n kontinue spektrum met donker lyne, in dieselfde posisies as daardie element se emissielyne."
+        },
+        {
+          "id": "pe12",
           "q": "Why does every element have its own unique line spectrum?",
           "a": "Each element has its own set of energy levels, so its atoms emit and absorb only certain photon energies (frequencies). The spectrum acts like a fingerprint.",
           "qAf": "Waarom het elke element sy eie unieke lynspektrum?",
-          "aAf": "Elke element het sy eie stel energievlakke, dus stel sy atome net sekere foton-energieë (frekwensies) vry of absorbeer dit. Die spektrum werk soos 'n vingerafdruk." }
+          "aAf": "Elke element het sy eie stel energievlakke, dus stel sy atome net sekere foton-energieë (frekwensies) vry of absorbeer dit. Die spektrum werk soos 'n vingerafdruk."
+        }
+      ]
+    },
+    {
+      "lesson": "electrodynamics-direction-rules",
+      "title": {
+        "en": "Electrodynamics: Direction Rules",
+        "af": "Elektrodinamika: Rigtingreëls"
+      },
+      "term": 3,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "electrodynamics-direction-rules-01",
+          "q": "How do you find the direction of the magnetic field around a straight wire?",
+          "a": "Right-hand grip rule: the thumb points in the direction of the conventional current and the curled fingers show the field.",
+          "qAf": "Hoe vind jy die rigting van die magneetveld om ’n reguit draad?",
+          "aAf": "Regterhandse greepreël: die duim wys in die rigting van die konvensionele stroom en die gekrulde vingers wys die veld."
+        },
+        {
+          "id": "electrodynamics-direction-rules-02",
+          "q": "How do you find the north pole of a solenoid?",
+          "a": "Curl the fingers of your right hand in the direction of the current in the loops. Your thumb points to the north pole.",
+          "qAf": "Hoe vind jy die noordpool van ’n solenoïde?",
+          "aAf": "Krul die vingers van jou regterhand in die rigting van die stroom in die lusse. Jou duim wys na die noordpool."
+        },
+        {
+          "id": "electrodynamics-direction-rules-03",
+          "q": "What does each finger show in Fleming’s left-hand rule (motors)?",
+          "a": "First finger: field (N to S). Second finger: current. Thumb: motion (force).",
+          "qAf": "Wat wys elke vinger in Fleming se linkerhandreël (motors)?",
+          "aAf": "Eerste vinger: veld (N na S). Tweede vinger: stroom. Duim: beweging (krag)."
+        },
+        {
+          "id": "electrodynamics-direction-rules-04",
+          "q": "What does each finger show in Fleming’s right-hand rule (generators)?",
+          "a": "First finger: field. Thumb: motion of the conductor. Second finger: induced current.",
+          "qAf": "Wat wys elke vinger in Fleming se regterhandreël (generators)?",
+          "aAf": "Eerste vinger: veld. Duim: beweging van die geleier. Tweede vinger: geïnduseerde stroom."
+        },
+        {
+          "id": "electrodynamics-direction-rules-05",
+          "q": "The field points into the page and the current flows up the page. In which direction is the force on the wire?",
+          "a": "To the left (Fleming’s left-hand rule).",
+          "qAf": "Die veld wys in die bladsy in en die stroom vloei op teen die bladsy. In watter rigting is die krag op die draad?",
+          "aAf": "Na links (Fleming se linkerhandreël)."
+        },
+        {
+          "id": "electrodynamics-direction-rules-06",
+          "q": "A rod moves to the right through a field that points into the page. In which direction is the induced current?",
+          "a": "Up the page (Fleming’s right-hand rule).",
+          "qAf": "’n Staaf beweeg na regs deur ’n veld wat in die bladsy in wys. In watter rigting is die geïnduseerde stroom?",
+          "aAf": "Op teen die bladsy (Fleming se regterhandreël)."
+        },
+        {
+          "id": "electrodynamics-direction-rules-07",
+          "q": "State Lenz’s law.",
+          "a": "The induced current flows in a direction such that its magnetic field opposes the change in magnetic flux that produced it.",
+          "qAf": "Gee Lenz se wet.",
+          "aAf": "Die geïnduseerde stroom vloei in so ’n rigting dat sy magneetveld die verandering in magnetiese vloed wat dit veroorsaak het, teenwerk."
+        },
+        {
+          "id": "electrodynamics-direction-rules-08",
+          "q": "How does Lenz’s law follow from the conservation of energy?",
+          "a": "The current opposes the motion, so work must be done to keep the conductor moving. That work is converted to electrical energy.",
+          "qAf": "Hoe volg Lenz se wet uit die behoud van energie?",
+          "aAf": "Die stroom werk die beweging teen, dus moet arbeid verrig word om die geleier aan die beweeg te hou. Daardie arbeid word in elektriese energie omgeskakel."
+        },
+        {
+          "id": "electrodynamics-direction-rules-09",
+          "q": "How can you reverse the force on a current-carrying conductor in a magnetic field?",
+          "a": "Reverse the current or reverse the field. Reversing both leaves the force unchanged.",
+          "qAf": "Hoe kan jy die krag op ’n stroomdraende geleier in ’n magneetveld omkeer?",
+          "aAf": "Keer die stroom om of keer die veld om. As jy albei omkeer, bly die krag dieselfde."
+        }
+      ]
+    },
+    {
+      "lesson": "physics-definitions",
+      "title": {
+        "en": "Physics Definitions and Laws",
+        "af": "Fisika-definisies en -wette"
+      },
+      "term": 3,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "physics-definitions-01",
+          "q": "State Newton’s first law of motion.",
+          "a": "An object continues in a state of rest or uniform (constant) velocity unless it is acted upon by a net (resultant) force.",
+          "qAf": "Gee Newton se eerste bewegingswet.",
+          "aAf": "’n Voorwerp bly in ’n toestand van rus of eenvormige (konstante) snelheid tensy ’n netto (resulterende) krag daarop inwerk."
+        },
+        {
+          "id": "physics-definitions-02",
+          "q": "State Newton’s second law of motion (not in terms of momentum).",
+          "a": "When a net force acts on an object, the object accelerates in the direction of the net force. The acceleration is directly proportional to the net force and inversely proportional to the mass.",
+          "qAf": "Gee Newton se tweede bewegingswet (nie in terme van momentum nie).",
+          "aAf": "Wanneer ’n netto krag op ’n voorwerp inwerk, versnel die voorwerp in die rigting van die netto krag. Die versnelling is direk eweredig aan die netto krag en omgekeerd eweredig aan die massa."
+        },
+        {
+          "id": "physics-definitions-03",
+          "q": "State Newton’s third law of motion.",
+          "a": "When object A exerts a force on object B, object B simultaneously exerts an oppositely directed force of equal magnitude on object A.",
+          "qAf": "Gee Newton se derde bewegingswet.",
+          "aAf": "Wanneer voorwerp A ’n krag op voorwerp B uitoefen, oefen voorwerp B gelyktydig ’n teenoorgesteld gerigte krag van gelyke grootte op voorwerp A uit."
+        },
+        {
+          "id": "physics-definitions-04",
+          "q": "Define the normal force and the frictional force.",
+          "a": "Normal force: the perpendicular force exerted by a surface on an object in contact with it.\nFrictional force: the force that opposes the motion of an object and acts parallel to the surface.",
+          "qAf": "Definieer die normaalkrag en die wrywingskrag.",
+          "aAf": "Normaalkrag: die loodregte krag wat deur ’n oppervlak uitgeoefen word op ’n voorwerp wat daarmee in kontak is.\nWrywingskrag: die krag wat die beweging van ’n voorwerp teenwerk en parallel aan die oppervlak inwerk."
+        },
+        {
+          "id": "physics-definitions-05",
+          "q": "Define work and give the formula.",
+          "a": "The product of the force and the displacement in the direction of the force: W = FΔx cos θ",
+          "qAf": "Definieer arbeid en gee die formule.",
+          "aAf": "Die produk van die krag en die verplasing in die rigting van die krag: W = FΔx cos θ"
+        },
+        {
+          "id": "physics-definitions-06",
+          "q": "State the work–energy theorem.",
+          "a": "The work done by a net force on an object is equal to the change in the kinetic energy of the object.",
+          "qAf": "Gee die arbeid-energie-stelling.",
+          "aAf": "Die arbeid wat deur ’n netto krag op ’n voorwerp verrig word, is gelyk aan die verandering in die kinetiese energie van die voorwerp."
+        },
+        {
+          "id": "physics-definitions-07",
+          "q": "Distinguish between a conservative and a non-conservative force.",
+          "a": "Conservative: the work done between two points is independent of the path taken (e.g. gravitational force).\nNon-conservative: the work done depends on the path taken (e.g. friction).",
+          "qAf": "Onderskei tussen ’n konserwatiewe en ’n nie-konserwatiewe krag.",
+          "aAf": "Konserwatief: die arbeid verrig tussen twee punte is onafhanklik van die pad gevolg (bv. gravitasiekrag).\nNie-konserwatief: die arbeid verrig hang af van die pad gevolg (bv. wrywing)."
+        },
+        {
+          "id": "physics-definitions-08",
+          "q": "State the principle of conservation of mechanical energy.",
+          "a": "In an isolated system, the total mechanical energy remains constant.",
+          "qAf": "Gee die beginsel van behoud van meganiese energie.",
+          "aAf": "In ’n geïsoleerde sisteem bly die totale meganiese energie konstant."
+        },
+        {
+          "id": "physics-definitions-09",
+          "q": "Define power.",
+          "a": "The rate at which work is done or energy is expended.",
+          "qAf": "Definieer drywing.",
+          "aAf": "Die tempo waarteen arbeid verrig of energie verbruik word."
+        },
+        {
+          "id": "physics-definitions-10",
+          "q": "Which words do learners often leave out of physics definitions, and so lose marks?",
+          "a": "“Net” before force, “in the direction of the net force”, “isolated system” and “at constant temperature”. Also write “velocity”, not “speed”, for momentum.",
+          "qAf": "Watter woorde laat leerders dikwels uit fisika-definisies en verloor so punte?",
+          "aAf": "“Netto” voor krag, “in die rigting van die netto krag”, “geïsoleerde sisteem” en “by konstante temperatuur”. Skryf ook “snelheid”, nie “spoed” nie, by momentum."
+        }
       ]
     }
   ]

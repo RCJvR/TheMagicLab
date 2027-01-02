@@ -3,773 +3,2662 @@
   "decks": [
     {
       "lesson": "dna-code-of-life",
-      "title": { "en": "DNA — The Code of Life", "af": "DNS — Die Kode van die Lewe" },
-      "term": 1, "papers": [2],
+      "title": {
+        "en": "DNA — The Code of Life",
+        "af": "DNS — Die Kode van die Lewe"
+      },
+      "term": 1,
+      "papers": [
+        2
+      ],
       "cards": [
-        { "id": "dn01",
+        {
+          "id": "dn01",
           "q": "What are the three parts of a DNA nucleotide?",
           "a": "A deoxyribose sugar, a phosphate group and a nitrogenous base (A, T, G or C).",
           "qAf": "Wat is die drie dele van 'n DNS-nukleotied?",
-          "aAf": "'n Deoksiribose-suiker, 'n fosfaatgroep en 'n stikstofbasis (A, T, G of C)." },
-        { "id": "dn02",
+          "aAf": "'n Deoksiribose-suiker, 'n fosfaatgroep en 'n stikstofbasis (A, T, G of C)."
+        },
+        {
+          "id": "dn02",
           "q": "What is complementary base pairing in DNA?",
           "a": "Adenine always pairs with thymine (A–T) and guanine with cytosine (G–C), held together by weak hydrogen bonds.",
           "qAf": "Wat is komplementêre basispaarvorming in DNS?",
-          "aAf": "Adenien paar altyd met timien (A–T) en guanien met sitosien (G–C), aan mekaar gehou deur swak waterstofbindings." },
-        { "id": "dn03",
+          "aAf": "Adenien paar altyd met timien (A–T) en guanien met sitosien (G–C), aan mekaar gehou deur swak waterstofbindings."
+        },
+        {
+          "id": "dn03",
           "q": "Where is DNA found in a cell?",
           "a": "Mostly in the nucleus (in the chromosomes). Small amounts of extra-nuclear DNA are found in the mitochondria (and chloroplasts in plants).",
           "qAf": "Waar word DNS in 'n sel gevind?",
-          "aAf": "Meestal in die kern (in die chromosome). Klein hoeveelhede ekstrakern-DNS word in die mitochondria gevind (en in chloroplaste by plante)." },
-        { "id": "dn04",
+          "aAf": "Meestal in die kern (in die chromosome). Klein hoeveelhede ekstrakern-DNS word in die mitochondria gevind (en in chloroplaste by plante)."
+        },
+        {
+          "id": "dn04",
           "q": "Distinguish between a gene and an allele.",
           "a": "Gene: a section of DNA that codes for a particular characteristic.\nAllele: a different form of the same gene, found at the same position (locus) on homologous chromosomes.",
           "qAf": "Onderskei tussen 'n geen en 'n alleel.",
-          "aAf": "Geen: 'n deel van DNS wat vir 'n bepaalde eienskap kodeer.\nAlleel: 'n ander vorm van dieselfde geen, op dieselfde posisie (lokus) op homoloë chromosome." },
-        { "id": "dn05",
+          "aAf": "Geen: 'n deel van DNS wat vir 'n bepaalde eienskap kodeer.\nAlleel: 'n ander vorm van dieselfde geen, op dieselfde posisie (lokus) op homoloë chromosome."
+        },
+        {
+          "id": "dn05",
           "q": "Describe DNA replication.",
           "a": "The double helix unwinds and the hydrogen bonds break, separating the strands. Each strand is a template: free nucleotides attach by complementary base pairing, forming two identical DNA molecules.",
           "qAf": "Beskryf DNS-replikasie.",
-          "aAf": "Die dubbelheliks draai oop en die waterstofbindings breek, sodat die stringe skei. Elke string is 'n templaat: vry nukleotiede heg deur komplementêre basispaarvorming aan, en twee identiese DNS-molekules vorm." },
-        { "id": "dn06",
+          "aAf": "Die dubbelheliks draai oop en die waterstofbindings breek, sodat die stringe skei. Elke string is 'n templaat: vry nukleotiede heg deur komplementêre basispaarvorming aan, en twee identiese DNS-molekules vorm."
+        },
+        {
+          "id": "dn06",
           "q": "Why is DNA replication called semi-conservative?",
           "a": "Each new DNA molecule contains one original (old) strand and one newly made strand.",
           "qAf": "Waarom word DNS-replikasie semi-konserwatief genoem?",
-          "aAf": "Elke nuwe DNS-molekule bevat een oorspronklike (ou) string en een nuutgemaakte string." },
-        { "id": "dn07",
+          "aAf": "Elke nuwe DNS-molekule bevat een oorspronklike (ou) string en een nuutgemaakte string."
+        },
+        {
+          "id": "dn07",
           "q": "Give three differences between DNA and RNA.",
           "a": "DNA: double-stranded, deoxyribose sugar, base thymine (T).\nRNA: single-stranded, ribose sugar, base uracil (U) instead of thymine.",
           "qAf": "Gee drie verskille tussen DNS en RNS.",
-          "aAf": "DNS: dubbelstring, deoksiribose-suiker, basis timien (T).\nRNS: enkelstring, ribose-suiker, basis urasiel (U) in plaas van timien." },
-        { "id": "dn08",
+          "aAf": "DNS: dubbelstring, deoksiribose-suiker, basis timien (T).\nRNS: enkelstring, ribose-suiker, basis urasiel (U) in plaas van timien."
+        },
+        {
+          "id": "dn08",
           "q": "What happens during transcription?",
           "a": "In the nucleus, DNA unwinds and one strand is used as a template to build a complementary mRNA strand. The mRNA then leaves the nucleus through a nuclear pore.",
           "qAf": "Wat gebeur tydens transkripsie?",
-          "aAf": "In die kern draai DNS oop en een string word as templaat gebruik om 'n komplementêre mRNS-string te bou. Die mRNS verlaat dan die kern deur 'n kernporie." },
-        { "id": "dn09",
+          "aAf": "In die kern draai DNS oop en een string word as templaat gebruik om 'n komplementêre mRNS-string te bou. Die mRNS verlaat dan die kern deur 'n kernporie."
+        },
+        {
+          "id": "dn09",
           "q": "What happens during translation?",
           "a": "At the ribosome, each mRNA codon is matched by a tRNA with the complementary anticodon, which brings a specific amino acid. The amino acids join by peptide bonds to form a protein.",
           "qAf": "Wat gebeur tydens translasie?",
-          "aAf": "By die ribosoom word elke mRNS-kodon deur 'n tRNS met die komplementêre antikodon gepaar, wat 'n spesifieke aminosuur bring. Die aminosure verbind met peptiedbindings om 'n proteïen te vorm." },
-        { "id": "dn10",
+          "aAf": "By die ribosoom word elke mRNS-kodon deur 'n tRNS met die komplementêre antikodon gepaar, wat 'n spesifieke aminosuur bring. Die aminosure verbind met peptiedbindings om 'n proteïen te vorm."
+        },
+        {
+          "id": "dn10",
           "q": "What is a codon?",
           "a": "A sequence of three bases on mRNA that codes for one amino acid.",
           "qAf": "Wat is 'n kodon?",
-          "aAf": "'n Volgorde van drie basisse op mRNS wat vir een aminosuur kodeer." },
-        { "id": "dn11",
+          "aAf": "'n Volgorde van drie basisse op mRNS wat vir een aminosuur kodeer."
+        },
+        {
+          "id": "dn11",
           "q": "What is DNA profiling, and give two uses.",
           "a": "A method that produces a unique pattern of bands from a person's DNA. Uses: identifying suspects in crimes, paternity testing, identifying bodies.",
           "qAf": "Wat is DNS-profilering, en gee twee gebruike.",
-          "aAf": "'n Metode wat 'n unieke patroon van bande uit 'n persoon se DNS lewer. Gebruike: verdagtes in misdade identifiseer, vaderskaptoetse, liggame identifiseer." },
-        { "id": "dn12",
+          "aAf": "'n Metode wat 'n unieke patroon van bande uit 'n persoon se DNS lewer. Gebruike: verdagtes in misdade identifiseer, vaderskaptoetse, liggame identifiseer."
+        },
+        {
+          "id": "dn12",
           "q": "What is a mutation?",
           "a": "A change in the sequence of bases in DNA. It may be harmful, harmless or useful, and it is a source of new alleles (genetic variation).",
           "qAf": "Wat is 'n mutasie?",
-          "aAf": "'n Verandering in die volgorde van basisse in DNS. Dit kan skadelik, onskadelik of nuttig wees, en dit is 'n bron van nuwe allele (genetiese variasie)." }
+          "aAf": "'n Verandering in die volgorde van basisse in DNS. Dit kan skadelik, onskadelik of nuttig wees, en dit is 'n bron van nuwe allele (genetiese variasie)."
+        }
       ]
     },
     {
       "lesson": "meiosis",
-      "title": { "en": "Meiosis", "af": "Meiose" },
-      "term": 1, "papers": [1, 2],
+      "title": {
+        "en": "Meiosis",
+        "af": "Meiose"
+      },
+      "term": 1,
+      "papers": [
+        1,
+        2
+      ],
       "cards": [
-        { "id": "me01",
+        {
+          "id": "me01",
           "q": "What is meiosis?",
           "a": "A type of cell division that halves the chromosome number, producing four haploid (n) cells (gametes) from one diploid (2n) cell.",
           "qAf": "Wat is meiose?",
-          "aAf": "'n Tipe seldeling wat die chromosoomgetal halveer en vier haploïede (n) selle (gamete) uit een diploïede (2n) sel produseer." },
-        { "id": "me02",
+          "aAf": "'n Tipe seldeling wat die chromosoomgetal halveer en vier haploïede (n) selle (gamete) uit een diploïede (2n) sel produseer."
+        },
+        {
+          "id": "me02",
           "q": "Why is meiosis important?",
           "a": "It keeps the chromosome number constant from generation to generation (haploid gametes restore the diploid number at fertilisation), and it creates genetic variation.",
           "qAf": "Waarom is meiose belangrik?",
-          "aAf": "Dit hou die chromosoomgetal konstant van generasie tot generasie (haploïede gamete herstel die diploïede getal by bevrugting), en dit skep genetiese variasie." },
-        { "id": "me03",
+          "aAf": "Dit hou die chromosoomgetal konstant van generasie tot generasie (haploïede gamete herstel die diploïede getal by bevrugting), en dit skep genetiese variasie."
+        },
+        {
+          "id": "me03",
           "q": "What is crossing over, and when does it happen?",
           "a": "During prophase I, non-sister chromatids of homologous chromosomes exchange segments of DNA at points called chiasmata. This creates new combinations of alleles.",
           "qAf": "Wat is oorkruising, en wanneer gebeur dit?",
-          "aAf": "Tydens profase I ruil nie-susterchromatiede van homoloë chromosome DNS-segmente uit by punte wat chiasmata genoem word. Dit skep nuwe kombinasies van allele." },
-        { "id": "me04",
+          "aAf": "Tydens profase I ruil nie-susterchromatiede van homoloë chromosome DNS-segmente uit by punte wat chiasmata genoem word. Dit skep nuwe kombinasies van allele."
+        },
+        {
+          "id": "me04",
           "q": "What is independent assortment?",
           "a": "In metaphase I, homologous pairs line up randomly at the equator, so each gamete receives a different mix of maternal and paternal chromosomes.",
           "qAf": "Wat is onafhanklike assortering?",
-          "aAf": "In metafase I rangskik homoloë pare hulle willekeurig by die ewenaar, sodat elke gameet 'n ander mengsel van moederlike en vaderlike chromosome kry." },
-        { "id": "me05",
+          "aAf": "In metafase I rangskik homoloë pare hulle willekeurig by die ewenaar, sodat elke gameet 'n ander mengsel van moederlike en vaderlike chromosome kry."
+        },
+        {
+          "id": "me05",
           "q": "What separates in anaphase I, and what in anaphase II?",
           "a": "Anaphase I: homologous chromosomes separate (to opposite poles).\nAnaphase II: sister chromatids separate.",
           "qAf": "Wat skei in anafase I, en wat in anafase II?",
-          "aAf": "Anafase I: homoloë chromosome skei (na teenoorgestelde pole).\nAnafase II: susterchromatiede skei." },
-        { "id": "me06",
+          "aAf": "Anafase I: homoloë chromosome skei (na teenoorgestelde pole).\nAnafase II: susterchromatiede skei."
+        },
+        {
+          "id": "me06",
           "q": "What are homologous chromosomes?",
           "a": "A pair of chromosomes (one from each parent) with the same size, shape and genes at the same loci, though the alleles may differ.",
           "qAf": "Wat is homoloë chromosome?",
-          "aAf": "'n Paar chromosome (een van elke ouer) met dieselfde grootte, vorm en gene op dieselfde lokusse, al kan die allele verskil." },
-        { "id": "me07",
+          "aAf": "'n Paar chromosome (een van elke ouer) met dieselfde grootte, vorm en gene op dieselfde lokusse, al kan die allele verskil."
+        },
+        {
+          "id": "me07",
           "q": "What is non-disjunction, and give an example of its effect.",
           "a": "The failure of chromosomes (or chromatids) to separate properly during meiosis, so gametes have too many or too few chromosomes. Example: an extra chromosome 21 causes Down syndrome.",
           "qAf": "Wat is non-disjunksie, en gee 'n voorbeeld van die effek daarvan.",
-          "aAf": "Wanneer chromosome (of chromatiede) nie behoorlik tydens meiose skei nie, sodat gamete te veel of te min chromosome het. Voorbeeld: 'n ekstra chromosoom 21 veroorsaak Downsindroom." },
-        { "id": "me08",
+          "aAf": "Wanneer chromosome (of chromatiede) nie behoorlik tydens meiose skei nie, sodat gamete te veel of te min chromosome het. Voorbeeld: 'n ekstra chromosoom 21 veroorsaak Downsindroom."
+        },
+        {
+          "id": "me08",
           "q": "What is a karyotype?",
           "a": "A picture of all the chromosomes in a cell, arranged in homologous pairs from largest to smallest. A normal human karyotype has 22 pairs of autosomes and 1 pair of gonosomes.",
           "qAf": "Wat is 'n kariotipe?",
-          "aAf": "'n Prent van al die chromosome in 'n sel, in homoloë pare gerangskik van die grootste tot die kleinste. 'n Normale menslike kariotipe het 22 pare outosome en 1 paar gonosome." },
-        { "id": "me09",
+          "aAf": "'n Prent van al die chromosome in 'n sel, in homoloë pare gerangskik van die grootste tot die kleinste. 'n Normale menslike kariotipe het 22 pare outosome en 1 paar gonosome."
+        },
+        {
+          "id": "me09",
           "q": "What are gonosomes?",
           "a": "The sex chromosomes: XX in a female and XY in a male.",
           "qAf": "Wat is gonosome?",
-          "aAf": "Die geslagschromosome: XX by 'n vroulike persoon en XY by 'n manlike persoon." },
-        { "id": "me10",
+          "aAf": "Die geslagschromosome: XX by 'n vroulike persoon en XY by 'n manlike persoon."
+        },
+        {
+          "id": "me10",
           "q": "Give three differences between mitosis and meiosis.",
           "a": "Mitosis: one division, two diploid identical cells, no crossing over.\nMeiosis: two divisions, four haploid genetically different cells, crossing over occurs.",
           "qAf": "Gee drie verskille tussen mitose en meiose.",
-          "aAf": "Mitose: een deling, twee diploïede identiese selle, geen oorkruising nie.\nMeiose: twee delings, vier haploïede geneties verskillende selle, oorkruising vind plaas." },
-        { "id": "me11",
+          "aAf": "Mitose: een deling, twee diploïede identiese selle, geen oorkruising nie.\nMeiose: twee delings, vier haploïede geneties verskillende selle, oorkruising vind plaas."
+        },
+        {
+          "id": "me11",
           "q": "Is DNA replicated again between meiosis I and meiosis II?",
           "a": "No. DNA replicates once, during interphase before meiosis I.",
           "qAf": "Word DNS weer tussen meiose I en meiose II gerepliseer?",
-          "aAf": "Nee. DNS repliseer een keer, tydens interfase voor meiose I." }
+          "aAf": "Nee. DNS repliseer een keer, tydens interfase voor meiose I."
+        }
       ]
     },
     {
       "lesson": "reproduction-vertebrates",
-      "title": { "en": "Reproduction in Vertebrates", "af": "Voortplanting by Vertebrate" },
-      "term": 1, "papers": [1],
+      "title": {
+        "en": "Reproduction in Vertebrates",
+        "af": "Voortplanting by Vertebrate"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "rv01",
+        {
+          "id": "rv01",
           "q": "Compare external and internal fertilisation.",
           "a": "External: gametes are released into water and fertilisation happens outside the body; huge numbers of gametes are needed (most fish, amphibians).\nInternal: sperm is placed inside the female; fewer gametes are needed (reptiles, birds, mammals).",
           "qAf": "Vergelyk uitwendige en inwendige bevrugting.",
-          "aAf": "Uitwendig: gamete word in water vrygestel en bevrugting vind buite die liggaam plaas; baie groot getalle gamete is nodig (meeste visse, amfibieë).\nInwendig: sperm word binne die wyfie geplaas; minder gamete is nodig (reptiele, voëls, soogdiere)." },
-        { "id": "rv02",
+          "aAf": "Uitwendig: gamete word in water vrygestel en bevrugting vind buite die liggaam plaas; baie groot getalle gamete is nodig (meeste visse, amfibieë).\nInwendig: sperm word binne die wyfie geplaas; minder gamete is nodig (reptiele, voëls, soogdiere)."
+        },
+        {
+          "id": "rv02",
           "q": "What is oviparity? Give an example.",
           "a": "The fertilised egg is laid and develops outside the mother's body, nourished by the yolk. Examples: birds, most reptiles, most fish.",
           "qAf": "Wat is oviparie? Gee 'n voorbeeld.",
-          "aAf": "Die bevrugte eier word gelê en ontwikkel buite die moeder se liggaam, gevoed deur die dooier. Voorbeelde: voëls, meeste reptiele, meeste visse." },
-        { "id": "rv03",
+          "aAf": "Die bevrugte eier word gelê en ontwikkel buite die moeder se liggaam, gevoed deur die dooier. Voorbeelde: voëls, meeste reptiele, meeste visse."
+        },
+        {
+          "id": "rv03",
           "q": "What is ovoviviparity? Give an example.",
           "a": "The egg develops and hatches inside the mother's body, but the embryo is nourished by the yolk, not by the mother. Examples: some sharks, some snakes.",
           "qAf": "Wat is ovoviviparie? Gee 'n voorbeeld.",
-          "aAf": "Die eier ontwikkel en broei binne die moeder se liggaam uit, maar die embrio word deur die dooier gevoed, nie deur die moeder nie. Voorbeelde: sommige haaie, sommige slange." },
-        { "id": "rv04",
+          "aAf": "Die eier ontwikkel en broei binne die moeder se liggaam uit, maar die embrio word deur die dooier gevoed, nie deur die moeder nie. Voorbeelde: sommige haaie, sommige slange."
+        },
+        {
+          "id": "rv04",
           "q": "What is viviparity? Give an example.",
           "a": "The embryo develops inside the mother and is nourished directly by her through a placenta, followed by live birth. Example: almost all mammals.",
           "qAf": "Wat is viviparie? Gee 'n voorbeeld.",
-          "aAf": "Die embrio ontwikkel binne die moeder en word direk deur haar via 'n plasenta gevoed, gevolg deur lewende geboorte. Voorbeeld: byna alle soogdiere." },
-        { "id": "rv05",
+          "aAf": "Die embrio ontwikkel binne die moeder en word direk deur haar via 'n plasenta gevoed, gevolg deur lewende geboorte. Voorbeeld: byna alle soogdiere."
+        },
+        {
+          "id": "rv05",
           "q": "What is the trend in offspring number and parental care from fish to mammals?",
           "a": "The number of offspring decreases while parental care increases, so each offspring has a better chance of survival.",
           "qAf": "Wat is die neiging in getal nakomelinge en ouersorg van visse tot soogdiere?",
-          "aAf": "Die getal nakomelinge neem af terwyl ouersorg toeneem, sodat elke nakomeling 'n beter oorlewingskans het." },
-        { "id": "rv06",
+          "aAf": "Die getal nakomelinge neem af terwyl ouersorg toeneem, sodat elke nakomeling 'n beter oorlewingskans het."
+        },
+        {
+          "id": "rv06",
           "q": "Describe precocial development.",
           "a": "Young hatch or are born well developed: eyes open, covered in down or fur, able to move and feed themselves soon after birth. The eggs contain a high percentage of yolk.",
           "qAf": "Beskryf prekosiale ontwikkeling.",
-          "aAf": "Kleintjies broei uit of word goed ontwikkel gebore: oë oop, met dons of pels bedek, kan kort ná geboorte beweeg en self vreet. Die eiers bevat 'n hoë persentasie dooier." },
-        { "id": "rv07",
+          "aAf": "Kleintjies broei uit of word goed ontwikkel gebore: oë oop, met dons of pels bedek, kan kort ná geboorte beweeg en self vreet. Die eiers bevat 'n hoë persentasie dooier."
+        },
+        {
+          "id": "rv07",
           "q": "Describe altricial development.",
           "a": "Young hatch or are born poorly developed: naked, eyes closed, helpless and fully dependent on parental care. The eggs contain a low percentage of yolk.",
           "qAf": "Beskryf altrisiale ontwikkeling.",
-          "aAf": "Kleintjies broei uit of word swak ontwikkel gebore: kaal, oë toe, hulpeloos en heeltemal afhanklik van ouersorg. Die eiers bevat 'n lae persentasie dooier." },
-        { "id": "rv08",
+          "aAf": "Kleintjies broei uit of word swak ontwikkel gebore: kaal, oë toe, hulpeloos en heeltemal afhanklik van ouersorg. Die eiers bevat 'n lae persentasie dooier."
+        },
+        {
+          "id": "rv08",
           "q": "What is the function of the amniotic egg's shell and amnion?",
           "a": "The shell protects the embryo and prevents it from drying out, while letting gases through. The amnion encloses the embryo in fluid that cushions it. This lets reptiles and birds reproduce on land.",
           "qAf": "Wat is die funksie van die amniotiese eier se dop en amnion?",
-          "aAf": "Die dop beskerm die embrio en keer dat dit uitdroog, terwyl gasse kan deurgaan. Die amnion omsluit die embrio in vloeistof wat dit teen skokke beskerm. Dit laat reptiele en voëls toe om op land voort te plant." },
-        { "id": "rv09",
+          "aAf": "Die dop beskerm die embrio en keer dat dit uitdroog, terwyl gasse kan deurgaan. Die amnion omsluit die embrio in vloeistof wat dit teen skokke beskerm. Dit laat reptiele en voëls toe om op land voort te plant."
+        },
+        {
+          "id": "rv09",
           "q": "Why do animals with external fertilisation produce so many eggs?",
           "a": "Many gametes are lost to currents, predators or not meeting, and there is little or no parental care, so large numbers make it likely that some offspring survive.",
           "qAf": "Waarom produseer diere met uitwendige bevrugting soveel eiers?",
-          "aAf": "Baie gamete gaan verlore deur strome, roofdiere of omdat hulle nie ontmoet nie, en daar is min of geen ouersorg nie, dus maak groot getalle dit waarskynlik dat sommige nakomelinge oorleef." }
+          "aAf": "Baie gamete gaan verlore deur strome, roofdiere of omdat hulle nie ontmoet nie, en daar is min of geen ouersorg nie, dus maak groot getalle dit waarskynlik dat sommige nakomelinge oorleef."
+        }
       ]
     },
     {
       "lesson": "human-reproduction",
-      "title": { "en": "Human Reproduction", "af": "Menslike Voortplanting" },
-      "term": 1, "papers": [1],
+      "title": {
+        "en": "Human Reproduction",
+        "af": "Menslike Voortplanting"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "hr01",
+        {
+          "id": "hr01",
           "q": "What are the functions of the testes?",
           "a": "They produce sperm (male gametes) and the hormone testosterone.",
           "qAf": "Wat is die funksies van die testes?",
-          "aAf": "Hulle produseer sperm (manlike gamete) en die hormoon testosteroon." },
-        { "id": "hr02",
+          "aAf": "Hulle produseer sperm (manlike gamete) en die hormoon testosteroon."
+        },
+        {
+          "id": "hr02",
           "q": "Give the function of the epididymis, the vas deferens and the seminal vesicles/prostate gland.",
           "a": "Epididymis: stores sperm while they mature.\nVas deferens: carries sperm to the urethra.\nSeminal vesicles and prostate: add fluids that nourish sperm and help them move (forming semen).",
           "qAf": "Gee die funksie van die epididimis, die vas deferens en die saadblasies/prostaatklier.",
-          "aAf": "Epididimis: berg sperm terwyl hulle ryp word.\nVas deferens: vervoer sperm na die uretra.\nSaadblasies en prostaat: voeg vloeistowwe by wat sperm voed en help beweeg (vorm semen)." },
-        { "id": "hr03",
+          "aAf": "Epididimis: berg sperm terwyl hulle ryp word.\nVas deferens: vervoer sperm na die uretra.\nSaadblasies en prostaat: voeg vloeistowwe by wat sperm voed en help beweeg (vorm semen)."
+        },
+        {
+          "id": "hr03",
           "q": "Where does fertilisation normally take place in humans?",
           "a": "In the Fallopian tube (oviduct).",
           "qAf": "Waar vind bevrugting gewoonlik by mense plaas?",
-          "aAf": "In die Fallopiusbuis (eierleier)." },
-        { "id": "hr04",
+          "aAf": "In die Fallopiusbuis (eierleier)."
+        },
+        {
+          "id": "hr04",
           "q": "What do FSH and LH do in the menstrual cycle?",
           "a": "FSH (from the pituitary) stimulates a follicle in the ovary to develop and produce oestrogen.\nLH (from the pituitary) causes ovulation and the formation of the corpus luteum.",
           "qAf": "Wat doen FSH en LH in die menstruasiesiklus?",
-          "aAf": "FSH (van die pituïtêre klier) stimuleer 'n follikel in die ovarium om te ontwikkel en estrogeen te produseer.\nLH (van die pituïtêre klier) veroorsaak ovulasie en die vorming van die corpus luteum." },
-        { "id": "hr05",
+          "aAf": "FSH (van die pituïtêre klier) stimuleer 'n follikel in die ovarium om te ontwikkel en estrogeen te produseer.\nLH (van die pituïtêre klier) veroorsaak ovulasie en die vorming van die corpus luteum."
+        },
+        {
+          "id": "hr05",
           "q": "What do oestrogen and progesterone do in the menstrual cycle?",
           "a": "Oestrogen: thickens the endometrium (uterine lining) and stimulates the LH surge.\nProgesterone (from the corpus luteum): maintains the thick endometrium for a possible pregnancy.",
           "qAf": "Wat doen estrogeen en progesteroon in die menstruasiesiklus?",
-          "aAf": "Estrogeen: verdik die endometrium (baarmoedervoering) en stimuleer die LH-oplewing.\nProgesteroon (van die corpus luteum): handhaaf die dik endometrium vir 'n moontlike swangerskap." },
-        { "id": "hr06",
+          "aAf": "Estrogeen: verdik die endometrium (baarmoedervoering) en stimuleer die LH-oplewing.\nProgesteroon (van die corpus luteum): handhaaf die dik endometrium vir 'n moontlike swangerskap."
+        },
+        {
+          "id": "hr06",
           "q": "What is ovulation?",
           "a": "The release of a mature ovum from a Graafian follicle in the ovary, around day 14, triggered by LH.",
           "qAf": "Wat is ovulasie?",
-          "aAf": "Die vrystelling van 'n volwasse ovum uit 'n Graafse follikel in die ovarium, rondom dag 14, veroorsaak deur LH." },
-        { "id": "hr07",
+          "aAf": "Die vrystelling van 'n volwasse ovum uit 'n Graafse follikel in die ovarium, rondom dag 14, veroorsaak deur LH."
+        },
+        {
+          "id": "hr07",
           "q": "What happens if the ovum is not fertilised?",
           "a": "The corpus luteum breaks down, progesterone levels fall, and the endometrium is shed (menstruation). The cycle starts again.",
           "qAf": "Wat gebeur as die ovum nie bevrug word nie?",
-          "aAf": "Die corpus luteum breek af, progesteroonvlakke daal, en die endometrium word afgeskei (menstruasie). Die siklus begin weer." },
-        { "id": "hr08",
+          "aAf": "Die corpus luteum breek af, progesteroonvlakke daal, en die endometrium word afgeskei (menstruasie). Die siklus begin weer."
+        },
+        {
+          "id": "hr08",
           "q": "Describe the development from zygote to implantation.",
           "a": "The zygote divides by mitosis as it moves down the Fallopian tube, forming a morula and then a blastocyst. The blastocyst implants in the endometrium of the uterus.",
           "qAf": "Beskryf die ontwikkeling van sigoot tot inplanting.",
-          "aAf": "Die sigoot deel deur mitose terwyl dit deur die Fallopiusbuis beweeg en vorm 'n morula en dan 'n blastosist. Die blastosist plant in die endometrium van die uterus in." },
-        { "id": "hr09",
+          "aAf": "Die sigoot deel deur mitose terwyl dit deur die Fallopiusbuis beweeg en vorm 'n morula en dan 'n blastosist. Die blastosist plant in die endometrium van die uterus in."
+        },
+        {
+          "id": "hr09",
           "q": "What are the functions of the placenta?",
           "a": "Exchange between mother and foetus: oxygen and nutrients pass to the foetus; carbon dioxide and wastes pass to the mother. It also secretes progesterone to maintain the pregnancy.",
           "qAf": "Wat is die funksies van die plasenta?",
-          "aAf": "Uitruiling tussen moeder en fetus: suurstof en voedingstowwe beweeg na die fetus; koolstofdioksied en afvalstowwe na die moeder. Dit skei ook progesteroon af om die swangerskap te handhaaf." },
-        { "id": "hr10",
+          "aAf": "Uitruiling tussen moeder en fetus: suurstof en voedingstowwe beweeg na die fetus; koolstofdioksied en afvalstowwe na die moeder. Dit skei ook progesteroon af om die swangerskap te handhaaf."
+        },
+        {
+          "id": "hr10",
           "q": "What is the function of the amniotic fluid?",
           "a": "It protects the foetus against shocks and dehydration, allows free movement and keeps the temperature constant.",
           "qAf": "Wat is die funksie van die amnionvloeistof?",
-          "aAf": "Dit beskerm die fetus teen skokke en uitdroging, laat vrye beweging toe en hou die temperatuur konstant." }
+          "aAf": "Dit beskerm die fetus teen skokke en uitdroging, laat vrye beweging toe en hou die temperatuur konstant."
+        }
+      ]
+    },
+    {
+      "lesson": "protein-synthesis",
+      "title": {
+        "en": "Protein Synthesis and Mutations",
+        "af": "Proteïensintese en Mutasies"
+      },
+      "term": 1,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "protein-synthesis-01",
+          "q": "Name the two stages of protein synthesis and where each takes place.",
+          "a": "Transcription: in the nucleus.\nTranslation: at a ribosome in the cytoplasm.",
+          "qAf": "Noem die twee stadiums van proteïensintese en waar elkeen plaasvind.",
+          "aAf": "Transkripsie: in die kern.\nTranslasie: by ’n ribosoom in die sitoplasma."
+        },
+        {
+          "id": "protein-synthesis-02",
+          "q": "What is an anticodon?",
+          "a": "A sequence of three bases on tRNA that is complementary to a codon on mRNA.",
+          "qAf": "Wat is ’n antikodon?",
+          "aAf": "’n Volgorde van drie basisse op tRNS wat komplementêr is tot ’n kodon op mRNS."
+        },
+        {
+          "id": "protein-synthesis-03",
+          "q": "What is the function of tRNA?",
+          "a": "It carries a specific amino acid to the ribosome, where its anticodon pairs with the matching mRNA codon.",
+          "qAf": "Wat is die funksie van tRNS?",
+          "aAf": "Dit dra ’n spesifieke aminosuur na die ribosoom, waar sy antikodon met die passende mRNS-kodon paar."
+        },
+        {
+          "id": "protein-synthesis-04",
+          "q": "The DNA template strand reads TAC AAA CCG. Write the mRNA codons.",
+          "a": "AUG UUU GGC",
+          "qAf": "Die DNS-templaatstring lees TAC AAA CCG. Skryf die mRNS-kodons.",
+          "aAf": "AUG UUU GGC"
+        },
+        {
+          "id": "protein-synthesis-05",
+          "q": "The mRNA codons are AUG UUU GGC. Write the tRNA anticodons.",
+          "a": "UAC AAA CCG",
+          "qAf": "Die mRNS-kodons is AUG UUU GGC. Skryf die tRNS-antikodons.",
+          "aAf": "UAC AAA CCG"
+        },
+        {
+          "id": "protein-synthesis-06",
+          "q": "Which bond joins amino acids, and when does translation stop?",
+          "a": "Peptide bonds join them. Translation stops when a stop codon, such as UAA, is reached.",
+          "qAf": "Watter binding verbind aminosure, en wanneer hou translasie op?",
+          "aAf": "Peptiedbindings verbind hulle. Translasie hou op wanneer ’n stopkodon, soos UAA, bereik word."
+        },
+        {
+          "id": "protein-synthesis-07",
+          "q": "What is a frameshift mutation, and why is it usually serious?",
+          "a": "A base is inserted or deleted, so every codon after it changes. The protein usually does not work.",
+          "qAf": "Wat is ’n raamverskuiwingsmutasie, en hoekom is dit gewoonlik ernstig?",
+          "aAf": "’n Basis word ingevoeg of weggelaat, dus verander elke kodon daarna. Die proteïen werk gewoonlik nie."
+        },
+        {
+          "id": "protein-synthesis-08",
+          "q": "Why does a substitution sometimes have no effect on the protein?",
+          "a": "The new codon may code for the same amino acid.",
+          "qAf": "Hoekom het ’n substitusie soms geen effek op die proteïen nie?",
+          "aAf": "Die nuwe kodon kan vir dieselfde aminosuur kodeer."
+        },
+        {
+          "id": "protein-synthesis-09",
+          "q": "How can one changed amino acid affect a protein?",
+          "a": "It can change the shape of the protein, and so its function.",
+          "qAf": "Hoe kan een veranderde aminosuur ’n proteïen beïnvloed?",
+          "aAf": "Dit kan die vorm van die proteïen verander, en so ook sy funksie."
+        },
+        {
+          "id": "protein-synthesis-10",
+          "q": "Give an example of a harmful effect of a mutation, and say when a mutation is useful.",
+          "a": "Harmful: haemophilia.\nUseful: when it gives a new variation that increases survival, on which natural selection can act.",
+          "qAf": "Gee ’n voorbeeld van ’n skadelike effek van ’n mutasie, en sê wanneer ’n mutasie nuttig is.",
+          "aAf": "Skadelik: hemofilie.\nNuttig: wanneer dit ’n nuwe variasie gee wat oorlewing verhoog, waarop natuurlike seleksie kan inwerk."
+        }
+      ]
+    },
+    {
+      "lesson": "gametogenesis-puberty",
+      "title": {
+        "en": "Gametogenesis, Puberty and the Menstrual Cycle",
+        "af": "Gametogenese, Puberteit en die Menstruele Siklus"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "gametogenesis-puberty-01",
+          "q": "What is puberty, and which hormones cause the changes?",
+          "a": "The stage at which the reproductive organs mature and a person becomes able to reproduce. Testosterone (from the testes) and oestrogen (from the ovaries) cause the changes.",
+          "qAf": "Wat is puberteit, en watter hormone veroorsaak die veranderinge?",
+          "aAf": "Die stadium waarin die voortplantingsorgane volwasse word en ’n persoon kan voortplant. Testosteroon (van die testes) en estrogeen (van die ovaria) veroorsaak die veranderinge."
+        },
+        {
+          "id": "gametogenesis-puberty-02",
+          "q": "Where does spermatogenesis take place, and what does it produce?",
+          "a": "In the seminiferous tubules of the testes. Diploid cells of the germinal epithelium undergo meiosis and each forms four haploid sperm cells.",
+          "qAf": "Waar vind spermatogenese plaas, en wat lewer dit?",
+          "aAf": "In die saadbuisies van die testes. Diploïede selle van die kiemepiteel ondergaan meiose en elkeen vorm vier haploïede spermselle."
+        },
+        {
+          "id": "gametogenesis-puberty-03",
+          "q": "Give the function of the acrosome, the middle piece and the tail of a sperm cell.",
+          "a": "Acrosome: enzymes digest a path into the ovum.\nMiddle piece: mitochondria release energy.\nTail: propels the sperm.",
+          "qAf": "Gee die funksie van die akrosoom, die middelstuk en die stert van ’n spermsel.",
+          "aAf": "Akrosoom: ensieme verteer ’n pad in die eiersel.\nMiddelstuk: mitochondria stel energie vry.\nStert: dryf die spermsel voort."
+        },
+        {
+          "id": "gametogenesis-puberty-04",
+          "q": "Give two differences between spermatogenesis and oogenesis.",
+          "a": "Spermatogenesis: continuous from puberty; four sperm from one cell.\nOogenesis: starts before birth; one ovum from one cell.",
+          "qAf": "Gee twee verskille tussen spermatogenese en oögenese.",
+          "aAf": "Spermatogenese: aaneenlopend vanaf puberteit; vier spermselle uit een sel.\nOögenese: begin voor geboorte; een eiersel uit een sel."
+        },
+        {
+          "id": "gametogenesis-puberty-05",
+          "q": "Which gland makes FSH, and what does FSH do in a woman?",
+          "a": "The pituitary gland. FSH stimulates a follicle in the ovary to develop.",
+          "qAf": "Watter klier maak FSH, en wat doen FSH by ’n vrou?",
+          "aAf": "Die pituïtêre klier. FSH stimuleer ’n follikel in die ovarium om te ontwikkel."
+        },
+        {
+          "id": "gametogenesis-puberty-06",
+          "q": "What does the surge of LH cause?",
+          "a": "Ovulation, on about day 14. LH also turns the empty follicle into the corpus luteum.",
+          "qAf": "Wat veroorsaak die skielike toename in LH?",
+          "aAf": "Ovulasie, op ongeveer dag 14. LH verander ook die leë follikel in die corpus luteum."
+        },
+        {
+          "id": "gametogenesis-puberty-07",
+          "q": "What is the effect of oestrogen on the uterus, and where is it made?",
+          "a": "It thickens the endometrium. The developing follicle makes it.",
+          "qAf": "Wat is die effek van estrogeen op die uterus, en waar word dit gemaak?",
+          "aAf": "Dit verdik die endometrium. Die ontwikkelende follikel maak dit."
+        },
+        {
+          "id": "gametogenesis-puberty-08",
+          "q": "What does progesterone do, and where is it made during the cycle?",
+          "a": "It maintains the thick endometrium and inhibits FSH and LH. The corpus luteum makes it.",
+          "qAf": "Wat doen progesteroon, en waar word dit tydens die siklus gemaak?",
+          "aAf": "Dit handhaaf die dik endometrium en inhibeer FSH en LH. Die corpus luteum maak dit."
+        },
+        {
+          "id": "gametogenesis-puberty-09",
+          "q": "What happens when the ovum is not fertilised?",
+          "a": "The corpus luteum degenerates, progesterone falls and the endometrium breaks down (menstruation). FSH then rises again.",
+          "qAf": "Wat gebeur wanneer die eiersel nie bevrug word nie?",
+          "aAf": "Die corpus luteum degenereer, progesteroon daal en die endometrium breek af (menstruasie). FSH styg dan weer."
+        },
+        {
+          "id": "gametogenesis-puberty-10",
+          "q": "How can you see on a hormone graph that a woman is probably pregnant?",
+          "a": "Progesterone stays high after day 28.",
+          "qAf": "Hoe kan jy op ’n hormoongrafiek sien dat ’n vrou waarskynlik swanger is?",
+          "aAf": "Progesteroon bly ná dag 28 hoog."
+        }
+      ]
+    },
+    {
+      "lesson": "contraception",
+      "title": {
+        "en": "Contraception and Sterilisation",
+        "af": "Voorbehoeding en Sterilisasie"
+      },
+      "term": 1,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "contraception-01",
+          "q": "Which three steps can contraception stop?",
+          "a": "Ovulation, fertilisation, or implantation of the embryo in the endometrium.",
+          "qAf": "Watter drie stappe kan voorbehoeding stop?",
+          "aAf": "Ovulasie, bevrugting, of innesteling van die embrio in die endometrium."
+        },
+        {
+          "id": "contraception-02",
+          "q": "Which contraceptive method also protects against STIs?",
+          "a": "The male or female condom. It is a barrier that stops sperm from entering the uterus.",
+          "qAf": "Watter voorbehoedmetode beskerm ook teen SOI’s?",
+          "aAf": "Die manlike of vroulike kondoom. Dit is ’n versperring wat keer dat sperm die uterus binnegaan."
+        },
+        {
+          "id": "contraception-03",
+          "q": "How does the combined pill prevent pregnancy?",
+          "a": "Its oestrogen and progesterone inhibit FSH and LH. No follicle develops and no ovulation takes place, so there is no ovum to fertilise.",
+          "qAf": "Hoe voorkom die gekombineerde pil swangerskap?",
+          "aAf": "Die estrogeen en progesteroon daarin inhibeer FSH en LH. Geen follikel ontwikkel nie en geen ovulasie vind plaas nie, dus is daar geen eiersel om te bevrug nie."
+        },
+        {
+          "id": "contraception-04",
+          "q": "How do the contraceptive injection and implant work?",
+          "a": "A progesterone-like hormone stops ovulation and thickens the cervical mucus.",
+          "qAf": "Hoe werk die voorbehoedinspuiting en -inplanting?",
+          "aAf": "’n Progesteroonagtige hormoon stop ovulasie en verdik die servikale slym."
+        },
+        {
+          "id": "contraception-05",
+          "q": "How does an intrauterine device (IUD) work?",
+          "a": "It is placed in the uterus and prevents fertilisation and implantation.",
+          "qAf": "Hoe werk ’n intra-uteriene toestel (IUT)?",
+          "aAf": "Dit word in die uterus geplaas en voorkom bevrugting en innesteling."
+        },
+        {
+          "id": "contraception-06",
+          "q": "How does a vasectomy prevent pregnancy?",
+          "a": "The sperm ducts (vas deferens) are cut and tied, so semen contains no sperm.",
+          "qAf": "Hoe voorkom ’n vasektomie swangerskap?",
+          "aAf": "Die saadbuise (vas deferens) word gesny en afgebind, dus bevat semen geen sperm nie."
+        },
+        {
+          "id": "contraception-07",
+          "q": "What happens to ovulation and the menstrual cycle after a tubal ligation?",
+          "a": "Both continue. The oviducts are blocked, so sperm and ovum cannot meet.",
+          "qAf": "Wat gebeur met ovulasie en die menstruele siklus ná ’n buisafbinding?",
+          "aAf": "Albei gaan voort. Die eierleiers is geblokkeer, dus kan sperm en eiersel nie ontmoet nie."
+        },
+        {
+          "id": "contraception-08",
+          "q": "What is dual protection?",
+          "a": "Using a condom together with another method. It protects well against pregnancy and also against infections such as HIV.",
+          "qAf": "Wat is dubbele beskerming?",
+          "aAf": "Om ’n kondoom saam met ’n ander metode te gebruik. Dit beskerm goed teen swangerskap en ook teen infeksies soos MIV."
+        },
+        {
+          "id": "contraception-09",
+          "q": "Name four factors that affect the choice of a contraceptive method.",
+          "a": "Effectiveness, side effects, cost, and whether it is permanent or reversible. Cultural or religious views and the need for STI protection also count.",
+          "qAf": "Noem vier faktore wat die keuse van ’n voorbehoedmetode beïnvloed.",
+          "aAf": "Doeltreffendheid, newe-effekte, koste, en of dit permanent of omkeerbaar is. Kulturele of godsdienstige sienings en die behoefte aan SOI-beskerming tel ook."
+        }
+      ]
+    },
+    {
+      "lesson": "scientific-investigations",
+      "title": {
+        "en": "Scientific Investigations",
+        "af": "Wetenskaplike Ondersoeke"
+      },
+      "term": 1,
+      "papers": [
+        1,
+        2
+      ],
+      "cards": [
+        {
+          "id": "scientific-investigations-01",
+          "q": "Distinguish between the independent and the dependent variable.",
+          "a": "Independent: what the investigator deliberately changes.\nDependent: what is measured.",
+          "qAf": "Onderskei tussen die onafhanklike en die afhanklike veranderlike.",
+          "aAf": "Onafhanklik: wat die ondersoeker doelbewus verander.\nAfhanklik: wat gemeet word."
+        },
+        {
+          "id": "scientific-investigations-02",
+          "q": "What are controlled variables?",
+          "a": "Factors that are kept the same in all the groups, e.g. temperature, volume or species.",
+          "qAf": "Wat is gekontroleerde veranderlikes?",
+          "aAf": "Faktore wat in al die groepe dieselfde gehou word, bv. temperatuur, volume of spesie."
+        },
+        {
+          "id": "scientific-investigations-03",
+          "q": "How do you write a hypothesis?",
+          "a": "As a testable statement that links the two variables, e.g. “An increase in X will increase Y.” Never write it as a question.",
+          "qAf": "Hoe skryf jy ’n hipotese?",
+          "aAf": "As ’n toetsbare stelling wat die twee veranderlikes verbind, bv. “’n Toename in X sal Y verhoog.” Moet dit nooit as ’n vraag skryf nie."
+        },
+        {
+          "id": "scientific-investigations-04",
+          "q": "What is the purpose of a control in an investigation?",
+          "a": "It is a set-up without the factor being tested. It shows that the results are due to that factor only.",
+          "qAf": "Wat is die doel van ’n kontrole in ’n ondersoek?",
+          "aAf": "Dit is ’n opstelling sonder die faktor wat getoets word. Dit wys dat die resultate net aan daardie faktor te wyte is."
+        },
+        {
+          "id": "scientific-investigations-05",
+          "q": "How do you improve the reliability of an investigation?",
+          "a": "Repeat it, use a larger sample and calculate averages.",
+          "qAf": "Hoe verbeter jy die betroubaarheid van ’n ondersoek?",
+          "aAf": "Herhaal dit, gebruik ’n groter steekproef en bereken gemiddeldes."
+        },
+        {
+          "id": "scientific-investigations-06",
+          "q": "How do you improve the validity of an investigation?",
+          "a": "Control the variables, use a control and measure accurately.",
+          "qAf": "Hoe verbeter jy die geldigheid van ’n ondersoek?",
+          "aAf": "Kontroleer die veranderlikes, gebruik ’n kontrole en meet akkuraat."
+        },
+        {
+          "id": "scientific-investigations-07",
+          "q": "Name three ethical requirements for a study on people.",
+          "a": "Informed consent, confidentiality and the right to withdraw. The study may also do no harm.",
+          "qAf": "Noem drie etiese vereistes vir ’n studie met mense.",
+          "aAf": "Ingeligte toestemming, vertroulikheid en die reg om te onttrek. Die studie mag ook geen skade doen nie."
+        },
+        {
+          "id": "scientific-investigations-08",
+          "q": "Pondweed is placed at different distances from a lamp and the bubbles per minute are counted. Name the two variables.",
+          "a": "Independent: light intensity (distance from the lamp).\nDependent: rate of photosynthesis (bubbles per minute).",
+          "qAf": "Waterplante word op verskillende afstande van ’n lamp geplaas en die borrels per minuut word getel. Noem die twee veranderlikes.",
+          "aAf": "Onafhanklik: ligintensiteit (afstand van die lamp).\nAfhanklik: tempo van fotosintese (borrels per minuut)."
+        },
+        {
+          "id": "scientific-investigations-09",
+          "q": "Why is a beaker of water placed between the lamp and the plant in a photosynthesis investigation?",
+          "a": "The water absorbs heat from the lamp, so that the temperature stays constant.",
+          "qAf": "Hoekom word ’n beker water tussen die lamp en die plant geplaas in ’n fotosintese-ondersoek?",
+          "aAf": "Die water absorbeer hitte van die lamp, sodat die temperatuur konstant bly."
+        },
+        {
+          "id": "scientific-investigations-10",
+          "q": "How do you say that a hypothesis is accepted?",
+          "a": "State that it is accepted and quote evidence from the results: “The hypothesis is accepted because the results show that …”",
+          "qAf": "Hoe sê jy dat ’n hipotese aanvaar word?",
+          "aAf": "Sê dat dit aanvaar word en haal bewyse uit die resultate aan: “Die hipotese word aanvaar omdat die resultate wys dat …”"
+        }
+      ]
+    },
+    {
+      "lesson": "graphs-data-skills",
+      "title": {
+        "en": "Graphs, Tables and Calculations",
+        "af": "Grafieke, Tabelle en Berekeninge"
+      },
+      "term": 1,
+      "papers": [
+        1,
+        2
+      ],
+      "cards": [
+        {
+          "id": "graphs-data-skills-01",
+          "q": "When do you draw a line graph, and when a bar graph?",
+          "a": "Line graph: both variables are continuous.\nBar graph: the independent variable is in categories, and the bars do not touch.",
+          "qAf": "Wanneer teken jy ’n lyngrafiek, en wanneer ’n staafgrafiek?",
+          "aAf": "Lyngrafiek: albei veranderlikes is kontinu.\nStaafgrafiek: die onafhanklike veranderlike is in kategorieë, en die stawe raak nie."
+        },
+        {
+          "id": "graphs-data-skills-02",
+          "q": "When do you draw a histogram, and when a pie chart?",
+          "a": "Histogram: continuous data grouped into class intervals; the bars touch.\nPie chart: parts of a whole.",
+          "qAf": "Wanneer teken jy ’n histogram, en wanneer ’n sirkeldiagram?",
+          "aAf": "Histogram: kontinue data wat in klasintervalle gegroepeer is; die stawe raak.\nSirkeldiagram: dele van ’n geheel."
+        },
+        {
+          "id": "graphs-data-skills-03",
+          "q": "What must the title of a graph contain?",
+          "a": "Both variables, e.g. “The effect of temperature on enzyme activity”.",
+          "qAf": "Wat moet die opskrif van ’n grafiek bevat?",
+          "aAf": "Albei veranderlikes, bv. “Die effek van temperatuur op ensiemaktiwiteit”."
+        },
+        {
+          "id": "graphs-data-skills-04",
+          "q": "For what do you earn marks when you draw a graph?",
+          "a": "The correct type of graph, a title, both axes with an even scale, labels and units, and correctly plotted points.",
+          "qAf": "Waarvoor kry jy punte wanneer jy ’n grafiek teken?",
+          "aAf": "Die korrekte soort grafiek, ’n opskrif, albei asse met ’n eweredige skaal, benoemings en eenhede, en punte wat korrek gestip is."
+        },
+        {
+          "id": "graphs-data-skills-05",
+          "q": "How do you calculate percentage change?",
+          "a": "(new − old) ÷ old × 100",
+          "qAf": "Hoe bereken jy persentasieverandering?",
+          "aAf": "(nuut − oud) ÷ oud × 100"
+        },
+        {
+          "id": "graphs-data-skills-06",
+          "q": "A population of 400 rhinos falls to 300. Calculate the percentage change.",
+          "a": "(300 − 400) ÷ 400 × 100 = −25%, so a decrease of 25%",
+          "qAf": "’n Populasie van 400 renosters daal tot 300. Bereken die persentasieverandering.",
+          "aAf": "(300 − 400) ÷ 400 × 100 = −25%, dus ’n afname van 25%"
+        },
+        {
+          "id": "graphs-data-skills-07",
+          "q": "A seedling grows from 12 mm to 48 mm in 6 days. Calculate the rate of growth.",
+          "a": "(48 − 12) ÷ 6 = 6 mm per day",
+          "qAf": "’n Saailing groei in 6 dae van 12 mm tot 48 mm. Bereken die groeitempo.",
+          "aAf": "(48 − 12) ÷ 6 = 6 mm per dag"
+        },
+        {
+          "id": "graphs-data-skills-08",
+          "q": "A cross gives 75 tall and 25 short offspring. Write the ratio of tall to short.",
+          "a": "75 : 25 = 3 : 1",
+          "qAf": "’n Kruising lewer 75 lang en 25 kort nakomelinge. Skryf die verhouding van lank tot kort.",
+          "aAf": "75 : 25 = 3 : 1"
+        },
+        {
+          "id": "graphs-data-skills-09",
+          "q": "What is the difference between describing and explaining a graph?",
+          "a": "Describe: say what happens and quote data.\nExplain: give the biological reason.",
+          "qAf": "Wat is die verskil tussen ’n grafiek beskryf en verduidelik?",
+          "aAf": "Beskryf: sê wat gebeur en haal data aan.\nVerduidelik: gee die biologiese rede."
+        }
+      ]
+    },
+    {
+      "lesson": "essay-source-based",
+      "title": {
+        "en": "Essays and Source-based Questions",
+        "af": "Opstelle en Bronvrae"
+      },
+      "term": 1,
+      "papers": [
+        1,
+        2
+      ],
+      "cards": [
+        {
+          "id": "essay-source-based-01",
+          "q": "How are the 20 marks of the essay divided?",
+          "a": "17 for content and 3 for synthesis.",
+          "qAf": "Hoe word die 20 punte van die opstel verdeel?",
+          "aAf": "17 vir inhoud en 3 vir sintese."
+        },
+        {
+          "id": "essay-source-based-02",
+          "q": "What are the three synthesis marks given for?",
+          "a": "Relevance, logical sequence and a comprehensive answer (all parts answered with enough facts).",
+          "qAf": "Waarvoor word die drie sintesepunte gegee?",
+          "aAf": "Relevansie, logiese volgorde en ’n omvattende antwoord (alle dele beantwoord met genoeg feite)."
+        },
+        {
+          "id": "essay-source-based-03",
+          "q": "Can you use a table or a diagram in the essay?",
+          "a": "No. Write full sentences and paragraphs. Tables, flow charts and diagrams earn no marks there.",
+          "qAf": "Kan jy ’n tabel of ’n diagram in die opstel gebruik?",
+          "aAf": "Nee. Skryf volsinne en paragrawe. Tabelle, vloeidiagramme en sketse verdien geen punte daar nie."
+        },
+        {
+          "id": "essay-source-based-04",
+          "q": "How do you plan an essay?",
+          "a": "Underline the instruction words, list facts for each part, put them in logical order, write one paragraph per part, and check that every part is answered.",
+          "qAf": "Hoe beplan jy ’n opstel?",
+          "aAf": "Onderstreep die opdragwoorde, lys feite vir elke deel, plaas dit in logiese volgorde, skryf een paragraaf per deel, en kontroleer dat elke deel beantwoord is."
+        },
+        {
+          "id": "essay-source-based-05",
+          "q": "What must you do when a question says “According to the extract”?",
+          "a": "Answer only from the source, by quoting or rephrasing the relevant line.",
+          "qAf": "Wat moet jy doen wanneer ’n vraag sê “Volgens die uittreksel”?",
+          "aAf": "Antwoord net uit die bron, deur die relevante reël aan te haal of oor te skryf in jou eie woorde."
+        },
+        {
+          "id": "essay-source-based-06",
+          "q": "What is the difference between “describe” and “explain”?",
+          "a": "Describe: say what happens or what something looks like, in order.\nExplain: give reasons, with words such as “because” and “so”.",
+          "qAf": "Wat is die verskil tussen “beskryf” en “verduidelik”?",
+          "aAf": "Beskryf: sê wat gebeur of hoe iets lyk, in volgorde.\nVerduidelik: gee redes, met woorde soos “omdat” en “dus”."
+        },
+        {
+          "id": "essay-source-based-07",
+          "q": "What must you do when a question says “Suggest”?",
+          "a": "Apply what you know to a new situation. More than one answer may be accepted.",
+          "qAf": "Wat moet jy doen wanneer ’n vraag sê “Stel voor”?",
+          "aAf": "Pas wat jy weet op ’n nuwe situasie toe. Meer as een antwoord kan aanvaar word."
+        },
+        {
+          "id": "essay-source-based-08",
+          "q": "What must you do when a question says “Evaluate”?",
+          "a": "Weigh up the evidence for and against, and then reach a judgement that you can support.",
+          "qAf": "Wat moet jy doen wanneer ’n vraag sê “Evalueer”?",
+          "aAf": "Weeg die bewyse vir en teen op, en kom dan tot ’n oordeel wat jy kan staaf."
+        },
+        {
+          "id": "essay-source-based-09",
+          "q": "About how many linked points does a 4-mark “explain” question need?",
+          "a": "About four. Match the length of your answer to the marks.",
+          "qAf": "Omtrent hoeveel gekoppelde punte het ’n “verduidelik”-vraag van 4 punte nodig?",
+          "aAf": "Ongeveer vier. Pas die lengte van jou antwoord by die punte aan."
+        }
       ]
     },
     {
       "lesson": "nervous-system-senses",
-      "title": { "en": "Responding to the Environment — Nervous System & Senses", "af": "Reageer op die Omgewing — Senuweestelsel & Sintuie" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "Responding to the Environment — Nervous System & Senses",
+        "af": "Reageer op die Omgewing — Senuweestelsel & Sintuie"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "ns01",
+        {
+          "id": "ns01",
           "q": "Give the function of the dendrites, the cell body and the axon of a neuron.",
           "a": "Dendrites: carry impulses towards the cell body.\nCell body: contains the nucleus.\nAxon: carries impulses away from the cell body.",
           "qAf": "Gee die funksie van die dendriete, die selliggaam en die akson van 'n neuron.",
-          "aAf": "Dendriete: dra impulse na die selliggaam toe.\nSelliggaam: bevat die kern.\nAkson: dra impulse van die selliggaam af weg." },
-        { "id": "ns02",
+          "aAf": "Dendriete: dra impulse na die selliggaam toe.\nSelliggaam: bevat die kern.\nAkson: dra impulse van die selliggaam af weg."
+        },
+        {
+          "id": "ns02",
           "q": "What is a synapse, and how does an impulse cross it?",
           "a": "The gap between two neurons. Neurotransmitters are released, diffuse across the gap and start an impulse in the next neuron. Synapses make impulses travel in one direction only.",
           "qAf": "Wat is 'n sinaps, en hoe gaan 'n impuls daaroor?",
-          "aAf": "Die gaping tussen twee neurone. Neurotransmitters word vrygestel, diffundeer oor die gaping en begin 'n impuls in die volgende neuron. Sinapse laat impulse net in een rigting beweeg." },
-        { "id": "ns03",
+          "aAf": "Die gaping tussen twee neurone. Neurotransmitters word vrygestel, diffundeer oor die gaping en begin 'n impuls in die volgende neuron. Sinapse laat impulse net in een rigting beweeg."
+        },
+        {
+          "id": "ns03",
           "q": "What makes up the central and the peripheral nervous system?",
           "a": "Central nervous system (CNS): the brain and spinal cord.\nPeripheral nervous system (PNS): the nerves that connect the CNS to the rest of the body.",
           "qAf": "Waaruit bestaan die sentrale en die perifere senuweestelsel?",
-          "aAf": "Sentrale senuweestelsel (SSS): die brein en rugmurg.\nPerifere senuweestelsel (PSS): die senuwees wat die SSS met die res van die liggaam verbind." },
-        { "id": "ns04",
+          "aAf": "Sentrale senuweestelsel (SSS): die brein en rugmurg.\nPerifere senuweestelsel (PSS): die senuwees wat die SSS met die res van die liggaam verbind."
+        },
+        {
+          "id": "ns04",
           "q": "What is a reflex action?",
           "a": "A fast, automatic (involuntary) response to a stimulus, processed in the spinal cord without conscious thought, e.g. pulling your hand away from something hot.",
           "qAf": "Wat is 'n refleksaksie?",
-          "aAf": "'n Vinnige, outomatiese (onwillekeurige) reaksie op 'n stimulus, in die rugmurg verwerk sonder bewuste denke, bv. om jou hand van iets warms weg te trek." },
-        { "id": "ns05",
+          "aAf": "'n Vinnige, outomatiese (onwillekeurige) reaksie op 'n stimulus, in die rugmurg verwerk sonder bewuste denke, bv. om jou hand van iets warms weg te trek."
+        },
+        {
+          "id": "ns05",
           "q": "List the parts of a reflex arc in order.",
           "a": "Receptor → sensory neuron → interneuron (in the spinal cord) → motor neuron → effector (muscle or gland).",
           "qAf": "Lys die dele van 'n refleksboog in volgorde.",
-          "aAf": "Reseptor → sensoriese neuron → tussenneuron (in die rugmurg) → motoriese neuron → effektor (spier of klier)." },
-        { "id": "ns06",
+          "aAf": "Reseptor → sensoriese neuron → tussenneuron (in die rugmurg) → motoriese neuron → effektor (spier of klier)."
+        },
+        {
+          "id": "ns06",
           "q": "Give the functions of the cerebrum, cerebellum and medulla oblongata.",
           "a": "Cerebrum: conscious thought, memory, interpreting senses, voluntary movement.\nCerebellum: balance and coordination of movement.\nMedulla oblongata: controls involuntary actions such as heart rate and breathing.",
           "qAf": "Gee die funksies van die serebrum, serebellum en medulla oblongata.",
-          "aAf": "Serebrum: bewuste denke, geheue, interpretasie van sintuie, willekeurige beweging.\nSerebellum: balans en koördinasie van beweging.\nMedulla oblongata: beheer onwillekeurige aksies soos harttempo en asemhaling." },
-        { "id": "ns07",
+          "aAf": "Serebrum: bewuste denke, geheue, interpretasie van sintuie, willekeurige beweging.\nSerebellum: balans en koördinasie van beweging.\nMedulla oblongata: beheer onwillekeurige aksies soos harttempo en asemhaling."
+        },
+        {
+          "id": "ns07",
           "q": "Give the function of the cornea, lens, retina and optic nerve.",
           "a": "Cornea: refracts light entering the eye.\nLens: fine-focuses light onto the retina.\nRetina: contains rods and cones that change light into impulses.\nOptic nerve: carries impulses to the brain.",
           "qAf": "Gee die funksie van die kornea, lens, retina en optiese senuwee.",
-          "aAf": "Kornea: breek lig wat die oog binnekom.\nLens: fokus lig fyn op die retina.\nRetina: bevat stafies en keëltjies wat lig na impulse omskakel.\nOptiese senuwee: dra impulse na die brein." },
-        { "id": "ns08",
+          "aAf": "Kornea: breek lig wat die oog binnekom.\nLens: fokus lig fyn op die retina.\nRetina: bevat stafies en keëltjies wat lig na impulse omskakel.\nOptiese senuwee: dra impulse na die brein."
+        },
+        {
+          "id": "ns08",
           "q": "What is accommodation?",
           "a": "The ability of the eye to change the shape (convexity) of the lens so that both near and distant objects are focused on the retina.",
           "qAf": "Wat is akkommodasie?",
-          "aAf": "Die vermoë van die oog om die vorm (konveksiteit) van die lens te verander sodat beide naby en verre voorwerpe op die retina gefokus word." },
-        { "id": "ns09",
+          "aAf": "Die vermoë van die oog om die vorm (konveksiteit) van die lens te verander sodat beide naby en verre voorwerpe op die retina gefokus word."
+        },
+        {
+          "id": "ns09",
           "q": "How does the eye focus on a NEAR object?",
           "a": "Ciliary muscles contract, suspensory ligaments slacken, and the lens becomes more convex (rounder), refracting light more.",
           "qAf": "Hoe fokus die oog op 'n NABY voorwerp?",
-          "aAf": "Silliêre spiere trek saam, suspensoriese ligamente word slap, en die lens word meer konveks (ronder), wat lig meer breek." },
-        { "id": "ns10",
+          "aAf": "Silliêre spiere trek saam, suspensoriese ligamente word slap, en die lens word meer konveks (ronder), wat lig meer breek."
+        },
+        {
+          "id": "ns10",
           "q": "How does the eye focus on a DISTANT object?",
           "a": "Ciliary muscles relax, suspensory ligaments become taut, and the lens becomes less convex (flatter), refracting light less.",
           "qAf": "Hoe fokus die oog op 'n VER voorwerp?",
-          "aAf": "Silliêre spiere ontspan, suspensoriese ligamente word styf, en die lens word minder konveks (platter), wat lig minder breek." },
-        { "id": "ns11",
+          "aAf": "Silliêre spiere ontspan, suspensoriese ligamente word styf, en die lens word minder konveks (platter), wat lig minder breek."
+        },
+        {
+          "id": "ns11",
           "q": "What happens to the pupil in bright light?",
           "a": "The circular muscles of the iris contract and the radial muscles relax, so the pupil becomes smaller and less light enters.",
           "qAf": "Wat gebeur met die pupil in helder lig?",
-          "aAf": "Die sirkelspiere van die iris trek saam en die radiale spiere ontspan, sodat die pupil kleiner word en minder lig binnekom." },
-        { "id": "ns12",
+          "aAf": "Die sirkelspiere van die iris trek saam en die radiale spiere ontspan, sodat die pupil kleiner word en minder lig binnekom."
+        },
+        {
+          "id": "ns12",
           "q": "Name the parts of the ear that help with balance.",
           "a": "The semicircular canals (detect changes in the direction and speed of head movement) and the sacculus and utriculus (detect the position of the head).",
           "qAf": "Noem die dele van die oor wat met balans help.",
-          "aAf": "Die semisirkelvormige kanale (bespeur veranderinge in die rigting en spoed van kopbeweging) en die sakkulus en utrikulus (bespeur die posisie van die kop)." }
+          "aAf": "Die semisirkelvormige kanale (bespeur veranderinge in die rigting en spoed van kopbeweging) en die sakkulus en utrikulus (bespeur die posisie van die kop)."
+        }
       ]
     },
     {
       "lesson": "human-endocrine-system",
-      "title": { "en": "Human Endocrine System", "af": "Menslike Endokriene Stelsel" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "Human Endocrine System",
+        "af": "Menslike Endokriene Stelsel"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "en01",
+        {
+          "id": "en01",
           "q": "What is a hormone?",
           "a": "A chemical messenger secreted by an endocrine gland directly into the blood, which affects specific target organs that have receptors for it.",
           "qAf": "Wat is 'n hormoon?",
-          "aAf": "'n Chemiese boodskapper wat deur 'n endokriene klier direk in die bloed afgeskei word, en wat spesifieke teikenorgane met reseptore daarvoor beïnvloed." },
-        { "id": "en02",
+          "aAf": "'n Chemiese boodskapper wat deur 'n endokriene klier direk in die bloed afgeskei word, en wat spesifieke teikenorgane met reseptore daarvoor beïnvloed."
+        },
+        {
+          "id": "en02",
           "q": "What is the difference between endocrine and exocrine glands?",
           "a": "Endocrine glands are ductless and release hormones into the blood. Exocrine glands have ducts that carry secretions to a surface or cavity (e.g. sweat or salivary glands).",
           "qAf": "Wat is die verskil tussen endokriene en eksokriene kliere?",
-          "aAf": "Endokriene kliere is buisloos en stel hormone in die bloed vry. Eksokriene kliere het buise wat afskeidings na 'n oppervlak of holte vervoer (bv. sweet- of speekselkliere)." },
-        { "id": "en03",
+          "aAf": "Endokriene kliere is buisloos en stel hormone in die bloed vry. Eksokriene kliere het buise wat afskeidings na 'n oppervlak of holte vervoer (bv. sweet- of speekselkliere)."
+        },
+        {
+          "id": "en03",
           "q": "Compare nervous and endocrine control.",
           "a": "Nervous: electrical impulses along neurons, very fast, short-lived, localised.\nEndocrine: hormones in the blood, slower, long-lasting, can be widespread.",
           "qAf": "Vergelyk senuwee- en endokriene beheer.",
-          "aAf": "Senuwee: elektriese impulse langs neurone, baie vinnig, kortstondig, gelokaliseer.\nEndokrien: hormone in die bloed, stadiger, langdurig, kan wydverspreid wees." },
-        { "id": "en04",
+          "aAf": "Senuwee: elektriese impulse langs neurone, baie vinnig, kortstondig, gelokaliseer.\nEndokrien: hormone in die bloed, stadiger, langdurig, kan wydverspreid wees."
+        },
+        {
+          "id": "en04",
           "q": "Why is the pituitary called the 'master gland'? Name two of its hormones.",
           "a": "It secretes hormones that control many other endocrine glands. Examples: growth hormone, TSH, FSH, LH, prolactin, ADH.",
           "qAf": "Waarom word die pituïtêre klier die 'meesterklier' genoem? Noem twee van sy hormone.",
-          "aAf": "Dit skei hormone af wat baie ander endokriene kliere beheer. Voorbeelde: groeihormoon, TSH, FSH, LH, prolaktien, ADH." },
-        { "id": "en05",
+          "aAf": "Dit skei hormone af wat baie ander endokriene kliere beheer. Voorbeelde: groeihormoon, TSH, FSH, LH, prolaktien, ADH."
+        },
+        {
+          "id": "en05",
           "q": "What does thyroxine do?",
           "a": "Secreted by the thyroid gland, it controls the body's metabolic rate.",
           "qAf": "Wat doen tiroksien?",
-          "aAf": "Dit word deur die tiroïedklier afgeskei en beheer die liggaam se metaboliese tempo." },
-        { "id": "en06",
+          "aAf": "Dit word deur die tiroïedklier afgeskei en beheer die liggaam se metaboliese tempo."
+        },
+        {
+          "id": "en06",
           "q": "Give three effects of adrenalin.",
           "a": "Secreted by the adrenal glands in a 'fight or flight' situation: faster heart rate, more glucose released into the blood, more blood flow to the muscles, dilated pupils and airways.",
           "qAf": "Gee drie effekte van adrenalien.",
-          "aAf": "Afgeskei deur die bynierkliere in 'n 'veg-of-vlug'-situasie: vinniger harttempo, meer glukose in die bloed vrygestel, meer bloedvloei na die spiere, verwyde pupille en lugweë." },
-        { "id": "en07",
+          "aAf": "Afgeskei deur die bynierkliere in 'n 'veg-of-vlug'-situasie: vinniger harttempo, meer glukose in die bloed vrygestel, meer bloedvloei na die spiere, verwyde pupille en lugweë."
+        },
+        {
+          "id": "en07",
           "q": "Which glands secrete insulin and glucagon, and what do they do?",
           "a": "The islets of Langerhans in the pancreas. Insulin lowers blood glucose; glucagon raises it.",
           "qAf": "Watter kliere skei insulien en glukagon af, en wat doen hulle?",
-          "aAf": "Die eilande van Langerhans in die pankreas. Insulien verlaag bloedglukose; glukagon verhoog dit." },
-        { "id": "en08",
+          "aAf": "Die eilande van Langerhans in die pankreas. Insulien verlaag bloedglukose; glukagon verhoog dit."
+        },
+        {
+          "id": "en08",
           "q": "Which sex hormones are secreted by the gonads?",
           "a": "Testes: testosterone.\nOvaries: oestrogen and progesterone.\nThey control secondary sexual characteristics and the reproductive cycles.",
           "qAf": "Watter geslagshormone word deur die gonades afgeskei?",
-          "aAf": "Testes: testosteroon.\nOvariums: estrogeen en progesteroon.\nHulle beheer sekondêre geslagskenmerke en die voortplantingsiklusse." },
-        { "id": "en09",
+          "aAf": "Testes: testosteroon.\nOvariums: estrogeen en progesteroon.\nHulle beheer sekondêre geslagskenmerke en die voortplantingsiklusse."
+        },
+        {
+          "id": "en09",
           "q": "What does TSH do, and how is thyroxine kept in balance?",
           "a": "TSH from the pituitary stimulates the thyroid to secrete thyroxine. High thyroxine levels inhibit TSH secretion (negative feedback), so thyroxine returns to normal.",
           "qAf": "Wat doen TSH, en hoe word tiroksien in balans gehou?",
-          "aAf": "TSH van die pituïtêre klier stimuleer die tiroïed om tiroksien af te skei. Hoë tiroksienvlakke inhibeer TSH-afskeiding (negatiewe terugvoer), sodat tiroksien na normaal terugkeer." },
-        { "id": "en10",
+          "aAf": "TSH van die pituïtêre klier stimuleer die tiroïed om tiroksien af te skei. Hoë tiroksienvlakke inhibeer TSH-afskeiding (negatiewe terugvoer), sodat tiroksien na normaal terugkeer."
+        },
+        {
+          "id": "en10",
           "q": "What is goitre, and what causes it?",
           "a": "A swollen thyroid gland caused by a lack of iodine in the diet, so the thyroid cannot make enough thyroxine.",
           "qAf": "Wat is kropgeswel (goiter), en wat veroorsaak dit?",
-          "aAf": "'n Geswelde tiroïedklier wat veroorsaak word deur 'n tekort aan jodium in die dieet, sodat die tiroïed nie genoeg tiroksien kan maak nie." }
+          "aAf": "'n Geswelde tiroïedklier wat veroorsaak word deur 'n tekort aan jodium in die dieet, sodat die tiroïed nie genoeg tiroksien kan maak nie."
+        }
       ]
     },
     {
       "lesson": "homeostasis",
-      "title": { "en": "Homeostasis", "af": "Homeostase" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "Homeostasis",
+        "af": "Homeostase"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "ho01",
+        {
+          "id": "ho01",
           "q": "What is homeostasis?",
           "a": "Maintaining a relatively constant internal environment (e.g. temperature, blood glucose, water) despite changes in the external environment, so cells can function optimally.",
           "qAf": "Wat is homeostase?",
-          "aAf": "Die handhawing van 'n relatief konstante interne omgewing (bv. temperatuur, bloedglukose, water) ondanks veranderinge in die eksterne omgewing, sodat selle optimaal kan funksioneer." },
-        { "id": "ho02",
+          "aAf": "Die handhawing van 'n relatief konstante interne omgewing (bv. temperatuur, bloedglukose, water) ondanks veranderinge in die eksterne omgewing, sodat selle optimaal kan funksioneer."
+        },
+        {
+          "id": "ho02",
           "q": "What is negative feedback?",
           "a": "A control mechanism in which a change away from the normal level triggers a response that reverses the change, returning it to normal.",
           "qAf": "Wat is negatiewe terugvoer?",
-          "aAf": "'n Beheermeganisme waarin 'n verandering weg van die normale vlak 'n reaksie ontketen wat die verandering omkeer en dit na normaal terugbring." },
-        { "id": "ho03",
+          "aAf": "'n Beheermeganisme waarin 'n verandering weg van die normale vlak 'n reaksie ontketen wat die verandering omkeer en dit na normaal terugbring."
+        },
+        {
+          "id": "ho03",
           "q": "Which part of the brain controls body temperature?",
           "a": "The hypothalamus.",
           "qAf": "Watter deel van die brein beheer liggaamstemperatuur?",
-          "aAf": "Die hipotalamus." },
-        { "id": "ho04",
+          "aAf": "Die hipotalamus."
+        },
+        {
+          "id": "ho04",
           "q": "How does the body lose heat when it is too hot?",
           "a": "Vasodilation (more blood flows to the skin, so more heat is lost) and more sweat is secreted (evaporation cools the skin).",
           "qAf": "Hoe verloor die liggaam hitte wanneer dit te warm is?",
-          "aAf": "Vasodilatasie (meer bloed vloei na die vel, dus gaan meer hitte verlore) en meer sweet word afgeskei (verdamping koel die vel af)." },
-        { "id": "ho05",
+          "aAf": "Vasodilatasie (meer bloed vloei na die vel, dus gaan meer hitte verlore) en meer sweet word afgeskei (verdamping koel die vel af)."
+        },
+        {
+          "id": "ho05",
           "q": "How does the body conserve heat when it is too cold?",
           "a": "Vasoconstriction (less blood flows to the skin, so less heat is lost), less sweating, and shivering (muscle contractions generate heat).",
           "qAf": "Hoe behou die liggaam hitte wanneer dit te koud is?",
-          "aAf": "Vasokonstriksie (minder bloed vloei na die vel, dus gaan minder hitte verlore), minder sweet, en bewing (spiersametrekkings wek hitte op)." },
-        { "id": "ho06",
+          "aAf": "Vasokonstriksie (minder bloed vloei na die vel, dus gaan minder hitte verlore), minder sweet, en bewing (spiersametrekkings wek hitte op)."
+        },
+        {
+          "id": "ho06",
           "q": "How is a high blood glucose level brought back to normal?",
           "a": "The pancreas secretes insulin. Insulin makes liver and muscle cells absorb glucose and convert excess glucose into glycogen.",
           "qAf": "Hoe word 'n hoë bloedglukosevlak na normaal teruggebring?",
-          "aAf": "Die pankreas skei insulien af. Insulien laat lewer- en spierselle glukose opneem en oortollige glukose na glikogeen omskakel." },
-        { "id": "ho07",
+          "aAf": "Die pankreas skei insulien af. Insulien laat lewer- en spierselle glukose opneem en oortollige glukose na glikogeen omskakel."
+        },
+        {
+          "id": "ho07",
           "q": "How is a low blood glucose level brought back to normal?",
           "a": "The pancreas secretes glucagon. Glucagon makes the liver convert stored glycogen back into glucose, which is released into the blood.",
           "qAf": "Hoe word 'n lae bloedglukosevlak na normaal teruggebring?",
-          "aAf": "Die pankreas skei glukagon af. Glukagon laat die lewer gebergde glikogeen terug na glukose omskakel, wat in die bloed vrygestel word." },
-        { "id": "ho08",
+          "aAf": "Die pankreas skei glukagon af. Glukagon laat die lewer gebergde glikogeen terug na glukose omskakel, wat in die bloed vrygestel word."
+        },
+        {
+          "id": "ho08",
           "q": "What is diabetes mellitus?",
           "a": "A condition in which the pancreas makes too little insulin (or cells do not respond to it), so blood glucose stays too high.",
           "qAf": "Wat is diabetes mellitus?",
-          "aAf": "'n Toestand waarin die pankreas te min insulien maak (of selle nie daarop reageer nie), sodat bloedglukose te hoog bly." },
-        { "id": "ho09",
+          "aAf": "'n Toestand waarin die pankreas te min insulien maak (of selle nie daarop reageer nie), sodat bloedglukose te hoog bly."
+        },
+        {
+          "id": "ho09",
           "q": "How is the salt (sodium) level of the blood regulated?",
           "a": "When salt levels are low, the adrenal glands secrete aldosterone, which makes the kidney tubules reabsorb more sodium into the blood.",
           "qAf": "Hoe word die sout- (natrium-) vlak van die bloed gereguleer?",
-          "aAf": "Wanneer soutvlakke laag is, skei die bynierkliere aldosteroon af, wat die niertubuli meer natrium in die bloed laat terugresorbeer." },
-        { "id": "ho10",
+          "aAf": "Wanneer soutvlakke laag is, skei die bynierkliere aldosteroon af, wat die niertubuli meer natrium in die bloed laat terugresorbeer."
+        },
+        {
+          "id": "ho10",
           "q": "Name the five parts of a negative feedback loop.",
           "a": "Stimulus → receptor → control centre → effector → response (which corrects the change).",
           "qAf": "Noem die vyf dele van 'n negatiewe-terugvoerlus.",
-          "aAf": "Stimulus → reseptor → beheersentrum → effektor → reaksie (wat die verandering regstel)." }
+          "aAf": "Stimulus → reseptor → beheersentrum → effektor → reaksie (wat die verandering regstel)."
+        }
       ]
     },
     {
       "lesson": "osmoregulation-excretion",
-      "title": { "en": "Osmoregulation & Excretion", "af": "Osmoregulasie & Uitskeiding" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "Osmoregulation & Excretion",
+        "af": "Osmoregulasie & Uitskeiding"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "os01",
+        {
+          "id": "os01",
           "q": "What is the difference between excretion and egestion?",
           "a": "Excretion: removal of metabolic waste made by the body's cells (e.g. CO₂, urea).\nEgestion: removal of undigested food (faeces), which never entered the body's cells.",
           "qAf": "Wat is die verskil tussen uitskeiding en egestie?",
-          "aAf": "Uitskeiding: verwydering van metaboliese afval wat deur die liggaam se selle gemaak word (bv. CO₂, ureum).\nEgestie: verwydering van onverteerde voedsel (feses), wat nooit die liggaam se selle binnegegaan het nie." },
-        { "id": "os02",
+          "aAf": "Uitskeiding: verwydering van metaboliese afval wat deur die liggaam se selle gemaak word (bv. CO₂, ureum).\nEgestie: verwydering van onverteerde voedsel (feses), wat nooit die liggaam se selle binnegegaan het nie."
+        },
+        {
+          "id": "os02",
           "q": "What is the functional unit of the kidney?",
           "a": "The nephron (about a million in each kidney).",
           "qAf": "Wat is die funksionele eenheid van die nier?",
-          "aAf": "Die nefron (ongeveer 'n miljoen in elke nier)." },
-        { "id": "os03",
+          "aAf": "Die nefron (ongeveer 'n miljoen in elke nier)."
+        },
+        {
+          "id": "os03",
           "q": "What happens during ultrafiltration?",
           "a": "Blood under high pressure in the glomerulus forces water, glucose, amino acids, urea and salts into Bowman's capsule as filtrate. Blood cells and large proteins stay in the blood.",
           "qAf": "Wat gebeur tydens ultrafiltrasie?",
-          "aAf": "Bloed onder hoë druk in die glomerulus druk water, glukose, aminosure, ureum en soute in die Bowman-kapsule in as filtraat. Bloedselle en groot proteïene bly in die bloed." },
-        { "id": "os04",
+          "aAf": "Bloed onder hoë druk in die glomerulus druk water, glukose, aminosure, ureum en soute in die Bowman-kapsule in as filtraat. Bloedselle en groot proteïene bly in die bloed."
+        },
+        {
+          "id": "os04",
           "q": "What is reabsorbed in the proximal convoluted tubule?",
           "a": "All the glucose and amino acids, plus most of the water and many salts.",
           "qAf": "Wat word in die proksimale kronkelbuisie geresorbeer?",
-          "aAf": "Al die glukose en aminosure, plus die meeste water en baie soute." },
-        { "id": "os05",
+          "aAf": "Al die glukose en aminosure, plus die meeste water en baie soute."
+        },
+        {
+          "id": "os05",
           "q": "What is tubular secretion?",
           "a": "Wastes such as excess H⁺ and K⁺ ions and some drugs are actively moved from the blood into the tubule, mainly in the distal convoluted tubule.",
           "qAf": "Wat is tubulêre sekresie?",
-          "aAf": "Afvalstowwe soos oortollige H⁺- en K⁺-ione en sommige medisyne word aktief vanuit die bloed na die buisie beweeg, hoofsaaklik in die distale kronkelbuisie." },
-        { "id": "os06",
+          "aAf": "Afvalstowwe soos oortollige H⁺- en K⁺-ione en sommige medisyne word aktief vanuit die bloed na die buisie beweeg, hoofsaaklik in die distale kronkelbuisie."
+        },
+        {
+          "id": "os06",
           "q": "What is osmoregulation?",
           "a": "The regulation of the water and salt balance (osmotic concentration) of the blood.",
           "qAf": "Wat is osmoregulasie?",
-          "aAf": "Die regulering van die water- en soutbalans (osmotiese konsentrasie) van die bloed." },
-        { "id": "os07",
+          "aAf": "Die regulering van die water- en soutbalans (osmotiese konsentrasie) van die bloed."
+        },
+        {
+          "id": "os07",
           "q": "What happens when the blood has too little water?",
           "a": "The hypothalamus detects it and the pituitary releases more ADH. ADH makes the distal tubules and collecting ducts more permeable, so more water is reabsorbed and less, more concentrated urine forms.",
           "qAf": "Wat gebeur wanneer die bloed te min water het?",
-          "aAf": "Die hipotalamus bespeur dit en die pituïtêre klier stel meer ADH vry. ADH maak die distale buisies en versamelbuise meer deurlaatbaar, sodat meer water geresorbeer word en minder, meer gekonsentreerde urine vorm." },
-        { "id": "os08",
+          "aAf": "Die hipotalamus bespeur dit en die pituïtêre klier stel meer ADH vry. ADH maak die distale buisies en versamelbuise meer deurlaatbaar, sodat meer water geresorbeer word en minder, meer gekonsentreerde urine vorm."
+        },
+        {
+          "id": "os08",
           "q": "What happens when the blood has too much water?",
           "a": "Less ADH is released, the tubules become less permeable to water, so less water is reabsorbed and a lot of dilute urine is produced.",
           "qAf": "Wat gebeur wanneer die bloed te veel water het?",
-          "aAf": "Minder ADH word vrygestel, die buisies word minder deurlaatbaar vir water, sodat minder water geresorbeer word en baie verdunde urine geproduseer word." },
-        { "id": "os09",
+          "aAf": "Minder ADH word vrygestel, die buisies word minder deurlaatbaar vir water, sodat minder water geresorbeer word en baie verdunde urine geproduseer word."
+        },
+        {
+          "id": "os09",
           "q": "Why can glucose in the urine be a sign of diabetes?",
           "a": "Blood glucose is so high that the proximal tubule cannot reabsorb all of it from the filtrate.",
           "qAf": "Waarom kan glukose in die urine 'n teken van diabetes wees?",
-          "aAf": "Bloedglukose is so hoog dat die proksimale buisie nie alles uit die filtraat kan resorbeer nie." },
-        { "id": "os10",
+          "aAf": "Bloedglukose is so hoog dat die proksimale buisie nie alles uit die filtraat kan resorbeer nie."
+        },
+        {
+          "id": "os10",
           "q": "Trace the path of urine from the collecting duct out of the body.",
           "a": "Collecting duct → renal pelvis → ureter → bladder → urethra.",
           "qAf": "Volg die pad van urine van die versamelbuis uit die liggaam.",
-          "aAf": "Versamelbuis → nierbekken → ureter → blaas → uretra." }
+          "aAf": "Versamelbuis → nierbekken → ureter → blaas → uretra."
+        }
       ]
     },
     {
       "lesson": "plant-responses",
-      "title": { "en": "Responding to the Environment — Plants", "af": "Reageer op die Omgewing — Plante" },
-      "term": 2, "papers": [1],
+      "title": {
+        "en": "Responding to the Environment — Plants",
+        "af": "Reageer op die Omgewing — Plante"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
       "cards": [
-        { "id": "pr01",
+        {
+          "id": "pr01",
           "q": "What is a tropism?",
           "a": "A growth response of a plant towards (positive) or away from (negative) a directional stimulus.",
           "qAf": "Wat is 'n tropisme?",
-          "aAf": "'n Groeirespons van 'n plant na (positief) of weg van (negatief) 'n rigtinggebonde stimulus." },
-        { "id": "pr02",
+          "aAf": "'n Groeirespons van 'n plant na (positief) of weg van (negatief) 'n rigtinggebonde stimulus."
+        },
+        {
+          "id": "pr02",
           "q": "How do shoots and roots respond to light and gravity?",
           "a": "Shoots: positively phototropic, negatively geotropic (grow up towards light).\nRoots: positively geotropic, usually negatively phototropic (grow down).",
           "qAf": "Hoe reageer lote en wortels op lig en swaartekrag?",
-          "aAf": "Lote: positief fototropies, negatief geotropies (groei op na lig toe).\nWortels: positief geotropies, gewoonlik negatief fototropies (groei af)." },
-        { "id": "pr03",
+          "aAf": "Lote: positief fototropies, negatief geotropies (groei op na lig toe).\nWortels: positief geotropies, gewoonlik negatief fototropies (groei af)."
+        },
+        {
+          "id": "pr03",
           "q": "Explain how a shoot bends towards light.",
           "a": "Auxin moves to the shaded side of the shoot tip. Auxin stimulates cell elongation, so cells on the shaded side grow longer and the shoot bends towards the light.",
           "qAf": "Verduidelik hoe 'n loot na lig toe buig.",
-          "aAf": "Ouksien beweeg na die skadukant van die lootpunt. Ouksien stimuleer selverlenging, sodat selle aan die skadukant langer groei en die loot na die lig toe buig." },
-        { "id": "pr04",
+          "aAf": "Ouksien beweeg na die skadukant van die lootpunt. Ouksien stimuleer selverlenging, sodat selle aan die skadukant langer groei en die loot na die lig toe buig."
+        },
+        {
+          "id": "pr04",
           "q": "Why does a horizontal root bend downwards?",
           "a": "Auxin collects on the lower side. Root cells are very sensitive to auxin, so the high concentration inhibits elongation there; the upper side grows faster and the root bends down.",
           "qAf": "Waarom buig 'n horisontale wortel afwaarts?",
-          "aAf": "Ouksien versamel aan die onderkant. Wortelselle is baie sensitief vir ouksien, dus inhibeer die hoë konsentrasie verlenging daar; die boonste kant groei vinniger en die wortel buig af." },
-        { "id": "pr05",
+          "aAf": "Ouksien versamel aan die onderkant. Wortelselle is baie sensitief vir ouksien, dus inhibeer die hoë konsentrasie verlenging daar; die boonste kant groei vinniger en die wortel buig af."
+        },
+        {
+          "id": "pr05",
           "q": "Where is auxin produced?",
           "a": "In the growing tips (apical meristems) of shoots and roots.",
           "qAf": "Waar word ouksien geproduseer?",
-          "aAf": "In die groeipunte (apikale meristeme) van lote en wortels." },
-        { "id": "pr06",
+          "aAf": "In die groeipunte (apikale meristeme) van lote en wortels."
+        },
+        {
+          "id": "pr06",
           "q": "Give the functions of gibberellins and abscisic acid.",
           "a": "Gibberellins: stimulate seed germination, stem elongation and flowering.\nAbscisic acid: inhibits growth, causes stomata to close in drought and keeps seeds dormant.",
           "qAf": "Gee die funksies van gibberelliene en absisiensuur.",
-          "aAf": "Gibberelliene: stimuleer saadontkieming, stingelverlenging en blom.\nAbsisiensuur: inhibeer groei, laat huidmondjies in droogte toegaan en hou sade dormant." },
-        { "id": "pr07",
+          "aAf": "Gibberelliene: stimuleer saadontkieming, stingelverlenging en blom.\nAbsisiensuur: inhibeer groei, laat huidmondjies in droogte toegaan en hou sade dormant."
+        },
+        {
+          "id": "pr07",
           "q": "What is apical dominance?",
           "a": "Auxin from the apical bud inhibits the growth of lateral buds. If the tip is removed, the side branches grow, making the plant bushier.",
           "qAf": "Wat is apikale dominansie?",
-          "aAf": "Ouksien van die apikale knop inhibeer die groei van laterale knoppe. As die punt verwyder word, groei die sytakke en word die plant bossiesagtiger." },
-        { "id": "pr08",
+          "aAf": "Ouksien van die apikale knop inhibeer die groei van laterale knoppe. As die punt verwyder word, groei die sytakke en word die plant bossiesagtiger."
+        },
+        {
+          "id": "pr08",
           "q": "How do nastic movements differ from tropisms?",
           "a": "Nastic movements are non-directional, fast (seconds) and caused by changes in turgor pressure, e.g. Mimosa pudica folding when touched. Tropisms are directional, slow and caused by differential growth.",
           "qAf": "Hoe verskil nastiese bewegings van tropismes?",
-          "aAf": "Nastiese bewegings is nie rigtinggebonde nie, vinnig (sekondes) en veroorsaak deur veranderinge in turgordruk, bv. Mimosa pudica wat toevou wanneer dit aangeraak word. Tropismes is rigtinggebonde, stadig en veroorsaak deur ongelyke groei." },
-        { "id": "pr09",
+          "aAf": "Nastiese bewegings is nie rigtinggebonde nie, vinnig (sekondes) en veroorsaak deur veranderinge in turgordruk, bv. Mimosa pudica wat toevou wanneer dit aangeraak word. Tropismes is rigtinggebonde, stadig en veroorsaak deur ongelyke groei."
+        },
+        {
+          "id": "pr09",
           "q": "Name two ways in which plants defend themselves.",
           "a": "Physical: thorns, hairs, thick bark.\nChemical: poisons or bad-tasting chemicals that deter herbivores and pathogens.",
           "qAf": "Noem twee maniere waarop plante hulself verdedig.",
-          "aAf": "Fisies: dorings, haartjies, dik bas.\nChemies: gifstowwe of slegsmakende chemikalieë wat herbivore en patogene afskrik." },
-        { "id": "pr10",
+          "aAf": "Fisies: dorings, haartjies, dik bas.\nChemies: gifstowwe of slegsmakende chemikalieë wat herbivore en patogene afskrik."
+        },
+        {
+          "id": "pr10",
           "q": "How do weedkillers use plant hormones?",
           "a": "Synthetic auxins in high doses make broad-leaved weeds grow too fast and die, while narrow-leaved crops such as grasses are less affected.",
           "qAf": "Hoe gebruik onkruiddoders planthormone?",
-          "aAf": "Sintetiese ouksiene in hoë dosisse laat breëblaar-onkruid te vinnig groei en doodgaan, terwyl smalblaar-gewasse soos grasse minder geraak word." }
+          "aAf": "Sintetiese ouksiene in hoë dosisse laat breëblaar-onkruid te vinnig groei en doodgaan, terwyl smalblaar-gewasse soos grasse minder geraak word."
+        }
+      ]
+    },
+    {
+      "lesson": "brain-eye-ear-disorders",
+      "title": {
+        "en": "The Brain, Eye Defects, the Ear and Nervous Disorders",
+        "af": "Die Brein, Oogdefekte, die Oor en Senuweesteurings"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "brain-eye-ear-disorders-01",
+          "q": "Give the functions of the cerebrum and the cerebellum.",
+          "a": "Cerebrum: conscious thought, memory, voluntary movement and interpreting sensations.\nCerebellum: balance, muscle tone and coordination of voluntary movements.",
+          "qAf": "Gee die funksies van die serebrum en die serebellum.",
+          "aAf": "Serebrum: bewuste denke, geheue, willekeurige beweging en die interpretasie van sensasies.\nSerebellum: balans, spiertonus en koördinasie van willekeurige bewegings."
+        },
+        {
+          "id": "brain-eye-ear-disorders-02",
+          "q": "What does the medulla oblongata control?",
+          "a": "Involuntary actions such as heart rate, breathing rate, swallowing and coughing.",
+          "qAf": "Wat beheer die medulla oblongata?",
+          "aAf": "Onwillekeurige aksies soos harttempo, asemhalingstempo, sluk en hoes."
+        },
+        {
+          "id": "brain-eye-ear-disorders-03",
+          "q": "What is the corpus callosum?",
+          "a": "A band of nerve fibres that connects the left and right cerebral hemispheres.",
+          "qAf": "Wat is die corpus callosum?",
+          "aAf": "’n Band senuweevesels wat die linker- en regter-serebrale hemisfere verbind."
+        },
+        {
+          "id": "brain-eye-ear-disorders-04",
+          "q": "What protects the brain and the spinal cord?",
+          "a": "The skull and vertebrae, the meninges (three membranes) and the cerebrospinal fluid.",
+          "qAf": "Wat beskerm die brein en die rugmurg?",
+          "aAf": "Die skedel en werwels, die meninges (drie membrane) en die serebrospinale vloeistof."
+        },
+        {
+          "id": "brain-eye-ear-disorders-05",
+          "q": "Compare the effects of the sympathetic and parasympathetic systems on the heart, the pupils and digestion.",
+          "a": "Sympathetic: heart faster, pupils dilate, digestion slowed.\nParasympathetic: heart slower, pupils constrict, digestion stimulated.",
+          "qAf": "Vergelyk die effekte van die simpatiese en parasimpatiese stelsels op die hart, die pupille en vertering.",
+          "aAf": "Simpaties: hart vinniger, pupille verwyd, vertering vertraag.\nParasimpaties: hart stadiger, pupille vernou, vertering gestimuleer."
+        },
+        {
+          "id": "brain-eye-ear-disorders-06",
+          "q": "What happens in the iris in bright light?",
+          "a": "The circular muscles contract and the radial muscles relax. The pupil constricts, so less light enters.",
+          "qAf": "Wat gebeur in die iris in helder lig?",
+          "aAf": "Die sirkelspiere trek saam en die radiale spiere ontspan. Die pupil vernou, dus kom minder lig in."
+        },
+        {
+          "id": "brain-eye-ear-disorders-07",
+          "q": "What causes short-sightedness, and which lens corrects it?",
+          "a": "The eyeball is too long or the lens too convex, so distant objects focus in front of the retina. A concave lens corrects it.",
+          "qAf": "Wat veroorsaak bysiendheid, en watter lens stel dit reg?",
+          "aAf": "Die oogbal is te lank of die lens te konveks, dus fokus verafgeleë voorwerpe voor die retina. ’n Konkawe lens stel dit reg."
+        },
+        {
+          "id": "brain-eye-ear-disorders-08",
+          "q": "What causes long-sightedness, and which lens corrects it?",
+          "a": "The eyeball is too short or the lens too flat, so near objects focus behind the retina. A convex lens corrects it.",
+          "qAf": "Wat veroorsaak versiendheid, en watter lens stel dit reg?",
+          "aAf": "Die oogbal is te kort of die lens te plat, dus fokus nabye voorwerpe agter die retina. ’n Konvekse lens stel dit reg."
+        },
+        {
+          "id": "brain-eye-ear-disorders-09",
+          "q": "What are astigmatism and cataracts, and how is each corrected?",
+          "a": "Astigmatism: uneven curvature of the cornea or lens; cylindrical lenses.\nCataract: the lens becomes cloudy; surgery replaces it with an artificial lens.",
+          "qAf": "Wat is astigmatisme en katarakte, en hoe word elkeen reggestel?",
+          "aAf": "Astigmatisme: ongelyke kromming van die kornea of lens; silindriese lense.\nKatarak: die lens word troebel; chirurgie vervang dit met ’n kunsmatige lens."
+        },
+        {
+          "id": "brain-eye-ear-disorders-10",
+          "q": "Which parts of the ear detect movement and position of the head?",
+          "a": "Semicircular canals: rotation of the head.\nUtriculus and sacculus: position of the head relative to gravity.",
+          "qAf": "Watter dele van die oor bespeur beweging en posisie van die kop?",
+          "aAf": "Halfsirkelvormige kanale: rotasie van die kop.\nUtrikulus en sakkulus: posisie van die kop ten opsigte van swaartekrag."
+        },
+        {
+          "id": "brain-eye-ear-disorders-11",
+          "q": "How do grommets help with a middle-ear infection?",
+          "a": "These small tubes in the eardrum drain the fluid and equalise the pressure.",
+          "qAf": "Hoe help oorbuisies by ’n middeloorinfeksie?",
+          "aAf": "Hierdie klein buisies in die trommelvlies laat die vloeistof dreineer en gelyk die druk uit."
+        }
+      ]
+    },
+    {
+      "lesson": "neurons-myelin",
+      "title": {
+        "en": "Neurons, Impulses and Synapses",
+        "af": "Neurone, Impulse en Sinapse"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "neurons-myelin-01",
+          "q": "In which direction do dendrites and axons carry impulses?",
+          "a": "Dendrites: towards the cell body.\nAxon: away from the cell body.",
+          "qAf": "In watter rigting dra dendriete en aksone impulse?",
+          "aAf": "Dendriete: na die selliggaam toe.\nAkson: weg van die selliggaam af."
+        },
+        {
+          "id": "neurons-myelin-02",
+          "q": "Name the three types of neurons and the function of each.",
+          "a": "Sensory: from receptors to the central nervous system.\nInterneuron: links sensory and motor neurons.\nMotor: from the central nervous system to effectors.",
+          "qAf": "Noem die drie soorte neurone en die funksie van elk.",
+          "aAf": "Sensories: van reseptore na die sentrale senuweestelsel.\nInterneuron: verbind sensoriese en motoriese neurone.\nMotories: van die sentrale senuweestelsel na effektore."
+        },
+        {
+          "id": "neurons-myelin-03",
+          "q": "What is the myelin sheath, and what are the nodes of Ranvier?",
+          "a": "Myelin sheath: a fatty, insulating layer around the axon.\nNodes of Ranvier: the gaps in this layer.",
+          "qAf": "Wat is die miëlienskede, en wat is die knope van Ranvier?",
+          "aAf": "Miëlienskede: ’n vetterige, isolerende laag om die akson.\nKnope van Ranvier: die gapings in hierdie laag."
+        },
+        {
+          "id": "neurons-myelin-04",
+          "q": "Why do impulses travel faster in myelinated neurons?",
+          "a": "The impulse jumps from one node of Ranvier to the next (saltatory conduction).",
+          "qAf": "Hoekom beweeg impulse vinniger in gemiëliniseerde neurone?",
+          "aAf": "Die impuls spring van een knoop van Ranvier na die volgende (sprongsgewyse geleiding)."
+        },
+        {
+          "id": "neurons-myelin-05",
+          "q": "What happens to the nervous system in multiple sclerosis?",
+          "a": "The immune system damages the myelin in the central nervous system, so impulses slow down or are blocked. This causes weakness, numbness and poor coordination.",
+          "qAf": "Wat gebeur met die senuweestelsel by veelvuldige sklerose?",
+          "aAf": "Die immuunstelsel beskadig die miëlien in die sentrale senuweestelsel, dus word impulse stadiger of geblokkeer. Dit veroorsaak swakheid, gevoelloosheid en swak koördinasie."
+        },
+        {
+          "id": "neurons-myelin-06",
+          "q": "What is a synapse?",
+          "a": "The small gap between the axon terminal of one neuron and the next cell.",
+          "qAf": "Wat is ’n sinaps?",
+          "aAf": "Die klein gaping tussen die aksonterminaal van een neuron en die volgende sel."
+        },
+        {
+          "id": "neurons-myelin-07",
+          "q": "Describe how an impulse crosses a synapse.",
+          "a": "Vesicles release a neurotransmitter, which diffuses across the gap and binds to receptors on the next neuron. A new impulse starts there.",
+          "qAf": "Beskryf hoe ’n impuls ’n sinaps oorsteek.",
+          "aAf": "Blasies stel ’n neuro-oordragstof vry, wat oor die gaping diffundeer en aan reseptore op die volgende neuron bind. ’n Nuwe impuls begin daar."
+        },
+        {
+          "id": "neurons-myelin-08",
+          "q": "Why do impulses cross a synapse in one direction only?",
+          "a": "Only the axon terminal releases neurotransmitter, and only the next cell has the receptors.",
+          "qAf": "Hoekom steek impulse ’n sinaps net in een rigting oor?",
+          "aAf": "Net die aksonterminaal stel neuro-oordragstof vry, en net die volgende sel het die reseptore."
+        },
+        {
+          "id": "neurons-myelin-09",
+          "q": "What stops the signal at a synapse?",
+          "a": "Enzymes break down the neurotransmitter.",
+          "qAf": "Wat laat die sein by ’n sinaps ophou?",
+          "aAf": "Ensieme breek die neuro-oordragstof af."
+        },
+        {
+          "id": "neurons-myelin-10",
+          "q": "Put the parts of a reflex arc in order, from receptor to effector.",
+          "a": "Receptor → sensory neuron → interneuron in the spinal cord → motor neuron → effector (muscle or gland)",
+          "qAf": "Plaas die dele van ’n refleksboog in volgorde, van reseptor tot effektor.",
+          "aAf": "Reseptor → sensoriese neuron → interneuron in die rugmurg → motoriese neuron → effektor (spier of klier)"
+        }
+      ]
+    },
+    {
+      "lesson": "homeostasis-co2-salts",
+      "title": {
+        "en": "Homeostasis: Carbon Dioxide, Salts and Thyroxine",
+        "af": "Homeostase: Koolstofdioksied, Soute en Tiroksien"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "homeostasis-co2-salts-01",
+          "q": "In which order do you describe a homeostatic mechanism in an exam?",
+          "a": "Stimulus, receptor, control centre, message (nerve or hormone), effector, response, return to normal.",
+          "qAf": "In watter volgorde beskryf jy ’n homeostatiese meganisme in ’n eksamen?",
+          "aAf": "Stimulus, reseptor, beheersentrum, boodskap (senuwee of hormoon), effektor, reaksie, terugkeer na normaal."
+        },
+        {
+          "id": "homeostasis-co2-salts-02",
+          "q": "Where are the receptors that detect a rise in carbon dioxide in the blood?",
+          "a": "In the carotid arteries and the aorta, and in the medulla oblongata itself.",
+          "qAf": "Waar is die reseptore wat ’n styging in koolstofdioksied in die bloed bespeur?",
+          "aAf": "In die karotisslagare en die aorta, en in die medulla oblongata self."
+        },
+        {
+          "id": "homeostasis-co2-salts-03",
+          "q": "How does the body bring a high carbon dioxide level back to normal?",
+          "a": "The medulla oblongata stimulates the breathing muscles and the heart. Breathing gets faster and deeper, and more carbon dioxide is exhaled.",
+          "qAf": "Hoe bring die liggaam ’n hoë koolstofdioksiedvlak terug na normaal?",
+          "aAf": "Die medulla oblongata stimuleer die asemhalingspiere en die hart. Asemhaling word vinniger en dieper, en meer koolstofdioksied word uitgeasem."
+        },
+        {
+          "id": "homeostasis-co2-salts-04",
+          "q": "Which gland secretes aldosterone, and when?",
+          "a": "The adrenal cortex, when the sodium ion level in the blood falls.",
+          "qAf": "Watter klier skei aldosteroon af, en wanneer?",
+          "aAf": "Die byniersbas, wanneer die natriumioonvlak in die bloed daal."
+        },
+        {
+          "id": "homeostasis-co2-salts-05",
+          "q": "What does aldosterone do?",
+          "a": "It makes the kidney tubules reabsorb more sodium ions into the blood.",
+          "qAf": "Wat doen aldosteroon?",
+          "aAf": "Dit laat die nierbuisies meer natriumione in die bloed terugresorbeer."
+        },
+        {
+          "id": "homeostasis-co2-salts-06",
+          "q": "What happens when the sodium level in the blood is too high?",
+          "a": "Less aldosterone is secreted, so less sodium is reabsorbed and more is excreted in the urine.",
+          "qAf": "Wat gebeur wanneer die natriumvlak in die bloed te hoog is?",
+          "aAf": "Minder aldosteroon word afgeskei, dus word minder natrium teruggeresorbeer en meer in die urine uitgeskei."
+        },
+        {
+          "id": "homeostasis-co2-salts-07",
+          "q": "How does the body correct a low thyroxine level?",
+          "a": "The pituitary gland secretes more TSH. TSH stimulates the thyroid gland to secrete more thyroxine.",
+          "qAf": "Hoe herstel die liggaam ’n lae tiroksienvlak?",
+          "aAf": "Die pituïtêre klier skei meer TSH af. TSH stimuleer die tiroïedklier om meer tiroksien af te skei."
+        },
+        {
+          "id": "homeostasis-co2-salts-08",
+          "q": "How does the body respond when the thyroxine level is too high?",
+          "a": "Thyroxine inhibits TSH secretion, so the thyroid gland secretes less thyroxine.",
+          "qAf": "Hoe reageer die liggaam wanneer die tiroksienvlak te hoog is?",
+          "aAf": "Tiroksien inhibeer TSH-afskeiding, dus skei die tiroïedklier minder tiroksien af."
+        },
+        {
+          "id": "homeostasis-co2-salts-09",
+          "q": "Compare the effects of hyperthyroidism and hypothyroidism.",
+          "a": "Hyper (too much thyroxine): high metabolic rate, weight loss, fast heart rate.\nHypo (too little thyroxine): low metabolic rate, weight gain, tiredness.",
+          "qAf": "Vergelyk die effekte van hipertiroïdisme en hipotiroïdisme.",
+          "aAf": "Hiper (te veel tiroksien): hoë metaboliese tempo, gewigsverlies, vinnige harttempo.\nHipo (te min tiroksien): lae metaboliese tempo, gewigstoename, moegheid."
+        },
+        {
+          "id": "homeostasis-co2-salts-10",
+          "q": "How does a lack of iodine cause goitre?",
+          "a": "Without iodine the thyroid cannot make enough thyroxine. TSH stays high and keeps stimulating the thyroid, which swells.",
+          "qAf": "Hoe veroorsaak ’n tekort aan jodium kropgeswel (goiter)?",
+          "aAf": "Sonder jodium kan die tiroïed nie genoeg tiroksien maak nie. TSH bly hoog en hou aan om die tiroïed te stimuleer, wat opswel."
+        }
+      ]
+    },
+    {
+      "lesson": "plant-hormones-defence",
+      "title": {
+        "en": "Plant Hormones, Experiments and Plant Defences",
+        "af": "Plantehormone, Eksperimente en Plantverdediging"
+      },
+      "term": 2,
+      "papers": [
+        1
+      ],
+      "cards": [
+        {
+          "id": "plant-hormones-defence-01",
+          "q": "Give three uses of auxins by people.",
+          "a": "Rooting powder for cuttings, selective weedkillers and seedless fruit.",
+          "qAf": "Gee drie gebruike van ouksiene deur mense.",
+          "aAf": "Bewortelingspoeier vir steggies, selektiewe onkruiddoders en saadlose vrugte."
+        },
+        {
+          "id": "plant-hormones-defence-02",
+          "q": "What are the main effects of gibberellins?",
+          "a": "They lengthen stems, break seed dormancy so that seeds germinate, and promote flowering and fruit growth.",
+          "qAf": "Wat is die hoofeffekte van gibberelliene?",
+          "aAf": "Hulle verleng stingels, breek saadrusperiode sodat sade ontkiem, en bevorder blom en vruggroei."
+        },
+        {
+          "id": "plant-hormones-defence-03",
+          "q": "What are the main effects of abscisic acid?",
+          "a": "It closes the stomata during water stress, keeps seeds and buds dormant, and inhibits growth.",
+          "qAf": "Wat is die hoofeffekte van absisiensuur?",
+          "aAf": "Dit sluit die huidmondjies tydens waterstremming, hou sade en knoppe in rus, en inhibeer groei."
+        },
+        {
+          "id": "plant-hormones-defence-04",
+          "q": "Why does a plant become bushier when its tip is cut off?",
+          "a": "The source of auxin is removed. Auxin no longer inhibits the side buds, so side branches grow (apical dominance ends).",
+          "qAf": "Hoekom word ’n plant bossiger wanneer sy punt afgesny word?",
+          "aAf": "Die bron van ouksien word verwyder. Ouksien inhibeer nie meer die syknoppe nie, dus groei syvertakkings (apikale dominansie hou op)."
+        },
+        {
+          "id": "plant-hormones-defence-05",
+          "q": "A coleoptile tip is covered with an opaque cap and lit from one side. What happens, and what does it show?",
+          "a": "It does not bend. This shows that the tip detects light.",
+          "qAf": "Die punt van ’n koleoptiel word met ’n ondeursigtige dop bedek en van een kant belig. Wat gebeur, en wat wys dit?",
+          "aAf": "Dit buig nie. Dit wys dat die punt lig bespeur."
+        },
+        {
+          "id": "plant-hormones-defence-06",
+          "q": "An agar block with auxin is placed on one side of a cut coleoptile in the dark. Which way does it bend, and why?",
+          "a": "Away from the side with the block, because auxin makes the cells on that side elongate more.",
+          "qAf": "’n Agarblok met ouksien word aan een kant van ’n gesnyde koleoptiel in die donker geplaas. Na watter kant buig dit, en hoekom?",
+          "aAf": "Weg van die kant met die blok, want ouksien laat die selle aan daardie kant meer verleng."
+        },
+        {
+          "id": "plant-hormones-defence-07",
+          "q": "Why is a coleoptile experiment sometimes done in the dark?",
+          "a": "To remove light as a possible cause of the bending.",
+          "qAf": "Hoekom word ’n koleoptieleksperiment soms in die donker gedoen?",
+          "aAf": "Om lig as ’n moontlike oorsaak van die buiging uit te skakel."
+        },
+        {
+          "id": "plant-hormones-defence-08",
+          "q": "18 of 20 cuttings treated with auxin form roots, but only 7 of 20 untreated ones do. Compare the percentages.",
+          "a": "Treated: 18 ÷ 20 × 100 = 90%.\nUntreated: 7 ÷ 20 × 100 = 35%.\nAuxin increases root formation.",
+          "qAf": "18 van 20 steggies wat met ouksien behandel is, vorm wortels, maar net 7 van 20 onbehandelde steggies. Vergelyk die persentasies.",
+          "aAf": "Behandel: 18 ÷ 20 × 100 = 90%.\nOnbehandel: 7 ÷ 20 × 100 = 35%.\nOuksien verhoog wortelvorming."
+        },
+        {
+          "id": "plant-hormones-defence-09",
+          "q": "How can a plant respond after insects start to eat it?",
+          "a": "It can make more toxins, or release chemicals that attract the predators of those insects.",
+          "qAf": "Hoe kan ’n plant reageer nadat insekte dit begin eet?",
+          "aAf": "Dit kan meer gifstowwe maak, of chemikalieë vrystel wat die roofdiere van daardie insekte lok."
+        }
       ]
     },
     {
       "lesson": "genetics-inheritance",
-      "title": { "en": "Genetics and Inheritance", "af": "Genetika en Oorerwing" },
-      "term": 3, "papers": [2],
+      "title": {
+        "en": "Genetics and Inheritance",
+        "af": "Genetika en Oorerwing"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
       "cards": [
-        { "id": "gi01",
+        {
+          "id": "gi01",
           "q": "Distinguish between genotype and phenotype.",
           "a": "Genotype: the genetic make-up of an organism (e.g. Tt).\nPhenotype: the observable characteristic that results from it (e.g. tall).",
           "qAf": "Onderskei tussen genotipe en fenotipe.",
-          "aAf": "Genotipe: die genetiese samestelling van 'n organisme (bv. Tt).\nFenotipe: die waarneembare eienskap wat daaruit voortspruit (bv. lank)." },
-        { "id": "gi02",
+          "aAf": "Genotipe: die genetiese samestelling van 'n organisme (bv. Tt).\nFenotipe: die waarneembare eienskap wat daaruit voortspruit (bv. lank)."
+        },
+        {
+          "id": "gi02",
           "q": "Distinguish between homozygous and heterozygous.",
           "a": "Homozygous: two identical alleles for a gene (TT or tt).\nHeterozygous: two different alleles (Tt).",
           "qAf": "Onderskei tussen homosigoties en heterosigoties.",
-          "aAf": "Homosigoties: twee identiese allele vir 'n geen (TT of tt).\nHeterosigoties: twee verskillende allele (Tt)." },
-        { "id": "gi03",
+          "aAf": "Homosigoties: twee identiese allele vir 'n geen (TT of tt).\nHeterosigoties: twee verskillende allele (Tt)."
+        },
+        {
+          "id": "gi03",
           "q": "Distinguish between a dominant and a recessive allele.",
           "a": "Dominant: expressed even when only one copy is present (capital letter).\nRecessive: expressed only when two copies are present (small letter).",
           "qAf": "Onderskei tussen 'n dominante en 'n resessiewe alleel.",
-          "aAf": "Dominant: word uitgedruk selfs al is net een kopie teenwoordig (hoofletter).\nResessief: word net uitgedruk wanneer twee kopieë teenwoordig is (kleinletter)." },
-        { "id": "gi04",
+          "aAf": "Dominant: word uitgedruk selfs al is net een kopie teenwoordig (hoofletter).\nResessief: word net uitgedruk wanneer twee kopieë teenwoordig is (kleinletter)."
+        },
+        {
+          "id": "gi04",
           "q": "State Mendel's law of segregation.",
           "a": "An organism has two alleles for each characteristic, and these separate during meiosis so that each gamete carries only one allele.",
           "qAf": "Stel Mendel se wet van segregasie.",
-          "aAf": "'n Organisme het twee allele vir elke eienskap, en hierdie skei tydens meiose sodat elke gameet net een alleel dra." },
-        { "id": "gi05",
+          "aAf": "'n Organisme het twee allele vir elke eienskap, en hierdie skei tydens meiose sodat elke gameet net een alleel dra."
+        },
+        {
+          "id": "gi05",
           "q": "What is the phenotypic ratio of a monohybrid cross between two heterozygous parents (Tt × Tt)?",
           "a": "3 dominant : 1 recessive (genotypes 1 TT : 2 Tt : 1 tt).",
           "qAf": "Wat is die fenotipiese verhouding van 'n monohibriedkruising tussen twee heterosigotiese ouers (Tt × Tt)?",
-          "aAf": "3 dominant : 1 resessief (genotipes 1 TT : 2 Tt : 1 tt)." },
-        { "id": "gi06",
+          "aAf": "3 dominant : 1 resessief (genotipes 1 TT : 2 Tt : 1 tt)."
+        },
+        {
+          "id": "gi06",
           "q": "Distinguish between incomplete dominance and codominance.",
           "a": "Incomplete dominance: the heterozygote shows an intermediate phenotype (red × white → pink flowers).\nCodominance: both alleles are expressed fully (e.g. blood group AB, or red and white hairs in roan cattle).",
           "qAf": "Onderskei tussen onvolledige dominansie en kodominansie.",
-          "aAf": "Onvolledige dominansie: die heterosigoot toon 'n tussenin-fenotipe (rooi × wit → pienk blomme).\nKodominansie: albei allele word volledig uitgedruk (bv. bloedgroep AB, of rooi en wit hare by bontbeeste)." },
-        { "id": "gi07",
+          "aAf": "Onvolledige dominansie: die heterosigoot toon 'n tussenin-fenotipe (rooi × wit → pienk blomme).\nKodominansie: albei allele word volledig uitgedruk (bv. bloedgroep AB, of rooi en wit hare by bontbeeste)."
+        },
+        {
+          "id": "gi07",
           "q": "Which genotypes give each human ABO blood group?",
           "a": "A: IᴬIᴬ or Iᴬi\nB: IᴮIᴮ or Iᴮi\nAB: IᴬIᴮ (codominance)\nO: ii",
           "qAf": "Watter genotipes gee elke menslike ABO-bloedgroep?",
-          "aAf": "A: IᴬIᴬ of Iᴬi\nB: IᴮIᴮ of Iᴮi\nAB: IᴬIᴮ (kodominansie)\nO: ii" },
-        { "id": "gi08",
+          "aAf": "A: IᴬIᴬ of Iᴬi\nB: IᴮIᴮ of Iᴮi\nAB: IᴬIᴮ (kodominansie)\nO: ii"
+        },
+        {
+          "id": "gi08",
           "q": "Why are X-linked recessive disorders such as haemophilia more common in males?",
           "a": "Males (XY) have only one X chromosome, so one recessive allele is enough to show the disorder. Females (XX) need two copies; with one copy they are carriers.",
           "qAf": "Waarom kom X-gekoppelde resessiewe afwykings soos hemofilie meer by mans voor?",
-          "aAf": "Mans (XY) het net een X-chromosoom, dus is een resessiewe alleel genoeg om die afwyking te toon. Vroue (XX) het twee kopieë nodig; met een kopie is hulle draers." },
-        { "id": "gi09",
+          "aAf": "Mans (XY) het net een X-chromosoom, dus is een resessiewe alleel genoeg om die afwyking te toon. Vroue (XX) het twee kopieë nodig; met een kopie is hulle draers."
+        },
+        {
+          "id": "gi09",
           "q": "What is a dihybrid cross, and what ratio do two double-heterozygous parents give?",
           "a": "A cross that follows two characteristics at the same time. AaBb × AaBb gives a phenotypic ratio of 9 : 3 : 3 : 1.",
           "qAf": "Wat is 'n dihibriedkruising, en watter verhouding gee twee dubbel-heterosigotiese ouers?",
-          "aAf": "'n Kruising wat twee eienskappe gelyktydig volg. AaBb × AaBb gee 'n fenotipiese verhouding van 9 : 3 : 3 : 1." },
-        { "id": "gi10",
+          "aAf": "'n Kruising wat twee eienskappe gelyktydig volg. AaBb × AaBb gee 'n fenotipiese verhouding van 9 : 3 : 3 : 1."
+        },
+        {
+          "id": "gi10",
           "q": "What does a pedigree diagram show?",
           "a": "The inheritance of a characteristic through several generations of a family. Squares are males, circles are females, and shaded shapes show affected individuals.",
           "qAf": "Wat wys 'n stamboomdiagram?",
-          "aAf": "Die oorerwing van 'n eienskap oor verskeie generasies van 'n familie. Vierkante is mans, sirkels is vroue, en geskakeerde vorms wys geaffekteerde individue." },
-        { "id": "gi11",
+          "aAf": "Die oorerwing van 'n eienskap oor verskeie generasies van 'n familie. Vierkante is mans, sirkels is vroue, en geskakeerde vorms wys geaffekteerde individue."
+        },
+        {
+          "id": "gi11",
           "q": "What determines the sex of a human baby?",
           "a": "The father's sperm: an X-carrying sperm gives a girl (XX), a Y-carrying sperm gives a boy (XY). There is a 50% chance of each.",
           "qAf": "Wat bepaal die geslag van 'n menslike baba?",
-          "aAf": "Die vader se sperm: 'n sperm met 'n X gee 'n meisie (XX), 'n sperm met 'n Y gee 'n seun (XY). Daar is 'n 50%-kans vir elk." }
+          "aAf": "Die vader se sperm: 'n sperm met 'n X gee 'n meisie (XX), 'n sperm met 'n Y gee 'n seun (XY). Daar is 'n 50%-kans vir elk."
+        }
       ]
     },
     {
       "lesson": "genetic-engineering",
-      "title": { "en": "Genetic Engineering & Biotechnology", "af": "Genetiese Manipulasie & Biotegnologie" },
-      "term": 3, "papers": [2],
+      "title": {
+        "en": "Genetic Engineering & Biotechnology",
+        "af": "Genetiese Manipulasie & Biotegnologie"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
       "cards": [
-        { "id": "ge01",
+        {
+          "id": "ge01",
           "q": "What is genetic engineering?",
           "a": "Deliberately changing an organism's DNA, e.g. by cutting a gene out of one organism and inserting it into another so it expresses a new characteristic.",
           "qAf": "Wat is genetiese manipulasie?",
-          "aAf": "Die doelbewuste verandering van 'n organisme se DNS, bv. deur 'n geen uit een organisme te sny en in 'n ander in te voeg sodat dit 'n nuwe eienskap uitdruk." },
-        { "id": "ge02",
+          "aAf": "Die doelbewuste verandering van 'n organisme se DNS, bv. deur 'n geen uit een organisme te sny en in 'n ander in te voeg sodat dit 'n nuwe eienskap uitdruk."
+        },
+        {
+          "id": "ge02",
           "q": "What does a restriction enzyme do?",
           "a": "It cuts DNA at a specific base sequence, leaving 'sticky ends'.",
           "qAf": "Wat doen 'n restriksie-ensiem?",
-          "aAf": "Dit sny DNS by 'n spesifieke basisvolgorde en laat 'kleefpunte' agter." },
-        { "id": "ge03",
+          "aAf": "Dit sny DNS by 'n spesifieke basisvolgorde en laat 'kleefpunte' agter."
+        },
+        {
+          "id": "ge03",
           "q": "What are a vector and DNA ligase?",
           "a": "Vector: a carrier, such as a bacterial plasmid, that takes the foreign gene into the host cell.\nDNA ligase: the enzyme that joins the gene into the plasmid, forming recombinant DNA.",
           "qAf": "Wat is 'n vektor en DNS-ligase?",
-          "aAf": "Vektor: 'n draer, soos 'n bakteriese plasmied, wat die vreemde geen in die gasheersel inneem.\nDNS-ligase: die ensiem wat die geen in die plasmied invoeg en rekombinante DNS vorm." },
-        { "id": "ge04",
+          "aAf": "Vektor: 'n draer, soos 'n bakteriese plasmied, wat die vreemde geen in die gasheersel inneem.\nDNS-ligase: die ensiem wat die geen in die plasmied invoeg en rekombinante DNS vorm."
+        },
+        {
+          "id": "ge04",
           "q": "Outline how bacteria are made to produce human insulin.",
           "a": "1. Cut out the insulin gene with a restriction enzyme.\n2. Cut a plasmid with the same enzyme.\n3. Join them with DNA ligase (recombinant DNA).\n4. Insert the plasmid into a bacterium.\n5. Culture the bacteria; they make insulin, which is extracted.",
           "qAf": "Gee 'n oorsig van hoe bakterieë gemaak word om menslike insulien te produseer.",
-          "aAf": "1. Sny die insuliengeen uit met 'n restriksie-ensiem.\n2. Sny 'n plasmied met dieselfde ensiem.\n3. Verbind hulle met DNS-ligase (rekombinante DNS).\n4. Voeg die plasmied in 'n bakterie in.\n5. Kweek die bakterieë; hulle maak insulien, wat onttrek word." },
-        { "id": "ge05",
+          "aAf": "1. Sny die insuliengeen uit met 'n restriksie-ensiem.\n2. Sny 'n plasmied met dieselfde ensiem.\n3. Verbind hulle met DNS-ligase (rekombinante DNS).\n4. Voeg die plasmied in 'n bakterie in.\n5. Kweek die bakterieë; hulle maak insulien, wat onttrek word."
+        },
+        {
+          "id": "ge05",
           "q": "How does gel electrophoresis separate DNA fragments?",
           "a": "DNA is negatively charged, so it moves towards the positive electrode. Smaller fragments move faster and further through the gel, so fragments are sorted by size into bands.",
           "qAf": "Hoe skei gel-elektroforese DNS-fragmente?",
-          "aAf": "DNS is negatief gelaai, dus beweeg dit na die positiewe elektrode. Kleiner fragmente beweeg vinniger en verder deur die gel, sodat fragmente volgens grootte in bande gesorteer word." },
-        { "id": "ge06",
+          "aAf": "DNS is negatief gelaai, dus beweeg dit na die positiewe elektrode. Kleiner fragmente beweeg vinniger en verder deur die gel, sodat fragmente volgens grootte in bande gesorteer word."
+        },
+        {
+          "id": "ge06",
           "q": "What is PCR used for?",
           "a": "The polymerase chain reaction makes millions of copies of a DNA sample, so there is enough DNA to analyse (e.g. from a tiny crime-scene sample).",
           "qAf": "Waarvoor word PKR gebruik?",
-          "aAf": "Die polimerase-kettingreaksie maak miljoene kopieë van 'n DNS-monster, sodat daar genoeg DNS is om te ontleed (bv. van 'n klein misdaadtoneel-monster)." },
-        { "id": "ge07",
+          "aAf": "Die polimerase-kettingreaksie maak miljoene kopieë van 'n DNS-monster, sodat daar genoeg DNS is om te ontleed (bv. van 'n klein misdaadtoneel-monster)."
+        },
+        {
+          "id": "ge07",
           "q": "What are stem cells, and why are they useful?",
           "a": "Undifferentiated cells that can divide and develop into different types of cells. They could be used to replace damaged tissue and treat diseases such as diabetes or spinal injuries.",
           "qAf": "Wat is stamselle, en waarom is hulle nuttig?",
-          "aAf": "Ongedifferensieerde selle wat kan deel en in verskillende tipes selle kan ontwikkel. Hulle kan gebruik word om beskadigde weefsel te vervang en siektes soos diabetes of rugmurgbeserings te behandel." },
-        { "id": "ge08",
+          "aAf": "Ongedifferensieerde selle wat kan deel en in verskillende tipes selle kan ontwikkel. Hulle kan gebruik word om beskadigde weefsel te vervang en siektes soos diabetes of rugmurgbeserings te behandel."
+        },
+        {
+          "id": "ge08",
           "q": "What is cloning?",
           "a": "Producing genetically identical copies of an organism, e.g. by putting the nucleus of a body cell into an egg cell whose nucleus was removed (as with Dolly the sheep).",
           "qAf": "Wat is kloning?",
-          "aAf": "Die produksie van geneties identiese kopieë van 'n organisme, bv. deur die kern van 'n liggaamsel in 'n eiersel te plaas waarvan die kern verwyder is (soos met Dolly die skaap)." },
-        { "id": "ge09",
+          "aAf": "Die produksie van geneties identiese kopieë van 'n organisme, bv. deur die kern van 'n liggaamsel in 'n eiersel te plaas waarvan die kern verwyder is (soos met Dolly die skaap)."
+        },
+        {
+          "id": "ge09",
           "q": "Give two advantages and two concerns of genetically modified (GM) crops.",
           "a": "Advantages: higher yields, resistance to pests or drought, more nutritious food.\nConcerns: possible effects on health and the environment (e.g. genes spreading to wild plants), loss of biodiversity, cost of seed to farmers.",
           "qAf": "Gee twee voordele en twee bekommernisse van geneties gemodifiseerde (GM) gewasse.",
-          "aAf": "Voordele: hoër opbrengste, weerstand teen plae of droogte, voedsamer voedsel.\nBekommernisse: moontlike effekte op gesondheid en die omgewing (bv. gene wat na wilde plante versprei), verlies aan biodiversiteit, koste van saad vir boere." },
-        { "id": "ge10",
+          "aAf": "Voordele: hoër opbrengste, weerstand teen plae of droogte, voedsamer voedsel.\nBekommernisse: moontlike effekte op gesondheid en die omgewing (bv. gene wat na wilde plante versprei), verlies aan biodiversiteit, koste van saad vir boere."
+        },
+        {
+          "id": "ge10",
           "q": "How is genetic engineering different from selective breeding?",
           "a": "Selective breeding chooses parents with desired traits over many generations. Genetic engineering moves a specific gene directly, even between different species, much faster.",
           "qAf": "Hoe verskil genetiese manipulasie van selektiewe teling?",
-          "aAf": "Selektiewe teling kies ouers met gewenste eienskappe oor baie generasies. Genetiese manipulasie verskuif 'n spesifieke geen direk, selfs tussen verskillende spesies, en baie vinniger." }
+          "aAf": "Selektiewe teling kies ouers met gewenste eienskappe oor baie generasies. Genetiese manipulasie verskuif 'n spesifieke geen direk, selfs tussen verskillende spesies, en baie vinniger."
+        }
       ]
     },
     {
       "lesson": "darwinism-natural-selection",
-      "title": { "en": "Darwinism and Natural Selection", "af": "Darwinisme en Natuurlike Seleksie" },
-      "term": 3, "papers": [2],
+      "title": {
+        "en": "Darwinism and Natural Selection",
+        "af": "Darwinisme en Natuurlike Seleksie"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
       "cards": [
-        { "id": "dw01",
+        {
+          "id": "dw01",
           "q": "Explain Darwin's theory of natural selection.",
           "a": "Organisms produce many offspring. There is variation within a species. There is competition for limited resources. Organisms with favourable characteristics survive and reproduce, passing these on. Over time the population changes.",
           "qAf": "Verduidelik Darwin se teorie van natuurlike seleksie.",
-          "aAf": "Organismes produseer baie nakomelinge. Daar is variasie binne 'n spesie. Daar is kompetisie vir beperkte hulpbronne. Organismes met gunstige eienskappe oorleef en plant voort, en gee dit oor. Met tyd verander die populasie." },
-        { "id": "dw02",
+          "aAf": "Organismes produseer baie nakomelinge. Daar is variasie binne 'n spesie. Daar is kompetisie vir beperkte hulpbronne. Organismes met gunstige eienskappe oorleef en plant voort, en gee dit oor. Met tyd verander die populasie."
+        },
+        {
+          "id": "dw02",
           "q": "Explain Lamarck's theory and why it was rejected.",
           "a": "Lamarck proposed the law of use and disuse and the inheritance of acquired characteristics (e.g. a giraffe stretching its neck). It was rejected because characteristics acquired during a lifetime do not change the DNA and cannot be inherited.",
           "qAf": "Verduidelik Lamarck se teorie en waarom dit verwerp is.",
-          "aAf": "Lamarck het die wet van gebruik en onbruik en die oorerwing van verworwe eienskappe voorgestel (bv. 'n kameelperd wat sy nek rek). Dit is verwerp omdat eienskappe wat tydens 'n leeftyd verwerf word nie die DNS verander nie en nie oorgeërf kan word nie." },
-        { "id": "dw03",
+          "aAf": "Lamarck het die wet van gebruik en onbruik en die oorerwing van verworwe eienskappe voorgestel (bv. 'n kameelperd wat sy nek rek). Dit is verwerp omdat eienskappe wat tydens 'n leeftyd verwerf word nie die DNS verander nie en nie oorgeërf kan word nie."
+        },
+        {
+          "id": "dw03",
           "q": "How is the peppered moth an example of natural selection?",
           "a": "When soot darkened tree trunks, light moths were easier for birds to see and eat, while dark moths were camouflaged. Dark moths survived and reproduced more, so their frequency increased (industrial melanism).",
           "qAf": "Hoe is die peper-en-sout-mot 'n voorbeeld van natuurlike seleksie?",
-          "aAf": "Toe roet boomstamme donker gemaak het, was ligte motte makliker vir voëls om te sien en te eet, terwyl donker motte gekamoefleer was. Donker motte het meer oorleef en voortgeplant, dus het hul frekwensie toegeneem (industriële melanisme)." },
-        { "id": "dw04",
+          "aAf": "Toe roet boomstamme donker gemaak het, was ligte motte makliker vir voëls om te sien en te eet, terwyl donker motte gekamoefleer was. Donker motte het meer oorleef en voortgeplant, dus het hul frekwensie toegeneem (industriële melanisme)."
+        },
+        {
+          "id": "dw04",
           "q": "What is a species?",
           "a": "A group of organisms with similar characteristics that can interbreed to produce fertile offspring.",
           "qAf": "Wat is 'n spesie?",
-          "aAf": "'n Groep organismes met soortgelyke eienskappe wat met mekaar kan paar om vrugbare nakomelinge te produseer." },
-        { "id": "dw05",
+          "aAf": "'n Groep organismes met soortgelyke eienskappe wat met mekaar kan paar om vrugbare nakomelinge te produseer."
+        },
+        {
+          "id": "dw05",
           "q": "Explain speciation through geographic isolation.",
           "a": "A population is split by a geographical barrier. Each group experiences different conditions and natural selection acts on each separately. Over time they become so different that they can no longer interbreed, even if they meet again: two new species.",
           "qAf": "Verduidelik spesiasie deur geografiese isolasie.",
-          "aAf": "'n Populasie word deur 'n geografiese versperring verdeel. Elke groep ervaar ander toestande en natuurlike seleksie werk afsonderlik op elkeen in. Met tyd word hulle so verskillend dat hulle nie meer kan paar nie, selfs as hulle weer ontmoet: twee nuwe spesies." },
-        { "id": "dw06",
+          "aAf": "'n Populasie word deur 'n geografiese versperring verdeel. Elke groep ervaar ander toestande en natuurlike seleksie werk afsonderlik op elkeen in. Met tyd word hulle so verskillend dat hulle nie meer kan paar nie, selfs as hulle weer ontmoet: twee nuwe spesies."
+        },
+        {
+          "id": "dw06",
           "q": "Name three reproductive isolation mechanisms.",
           "a": "Breeding at different times of the year, species-specific courtship behaviour, adaptation to different pollinators, infertile offspring (e.g. a mule), prevention of fertilisation.",
           "qAf": "Noem drie reproduktiewe isolasiemeganismes.",
-          "aAf": "Teel op verskillende tye van die jaar, spesie-spesifieke paringsgedrag, aanpassing by verskillende bestuiwers, onvrugbare nakomelinge (bv. 'n muil), voorkoming van bevrugting." },
-        { "id": "dw07",
+          "aAf": "Teel op verskillende tye van die jaar, spesie-spesifieke paringsgedrag, aanpassing by verskillende bestuiwers, onvrugbare nakomelinge (bv. 'n muil), voorkoming van bevrugting."
+        },
+        {
+          "id": "dw07",
           "q": "Compare gradualism and punctuated equilibrium.",
           "a": "Gradualism: species change slowly and steadily over long periods.\nPunctuated equilibrium: long periods with little change, broken by short periods of rapid change.",
           "qAf": "Vergelyk gradualisme en onderbroke ewewig.",
-          "aAf": "Gradualisme: spesies verander stadig en geleidelik oor lang tydperke.\nOnderbroke ewewig: lang tydperke met min verandering, onderbreek deur kort tydperke van vinnige verandering." },
-        { "id": "dw08",
+          "aAf": "Gradualisme: spesies verander stadig en geleidelik oor lang tydperke.\nOnderbroke ewewig: lang tydperke met min verandering, onderbreek deur kort tydperke van vinnige verandering."
+        },
+        {
+          "id": "dw08",
           "q": "How is resistance to antibiotics an example of natural selection?",
           "a": "Some bacteria have a mutation that makes them resistant. The antibiotic kills the others, the resistant ones survive and reproduce, so the population becomes resistant.",
           "qAf": "Hoe is weerstand teen antibiotika 'n voorbeeld van natuurlike seleksie?",
-          "aAf": "Sommige bakterieë het 'n mutasie wat hulle weerstandig maak. Die antibiotikum maak die ander dood, die weerstandiges oorleef en plant voort, dus word die populasie weerstandig." },
-        { "id": "dw09",
+          "aAf": "Sommige bakterieë het 'n mutasie wat hulle weerstandig maak. Die antibiotikum maak die ander dood, die weerstandiges oorleef en plant voort, dus word die populasie weerstandig."
+        },
+        {
+          "id": "dw09",
           "q": "What is artificial selection?",
           "a": "Humans choose which organisms breed, based on characteristics that humans want (e.g. cattle that produce more milk), rather than nature selecting.",
           "qAf": "Wat is kunsmatige seleksie?",
-          "aAf": "Mense kies watter organismes teel, gebaseer op eienskappe wat mense wil hê (bv. beeste wat meer melk produseer), eerder as wat die natuur kies." },
-        { "id": "dw10",
+          "aAf": "Mense kies watter organismes teel, gebaseer op eienskappe wat mense wil hê (bv. beeste wat meer melk produseer), eerder as wat die natuur kies."
+        },
+        {
+          "id": "dw10",
           "q": "What were Darwin's observations on the Galápagos finches?",
           "a": "Finches on different islands had different beak shapes, each suited to the food available on that island, suggesting they descended from a common ancestor.",
           "qAf": "Wat was Darwin se waarnemings oor die Galápagos-vinke?",
-          "aAf": "Vinke op verskillende eilande het verskillende snawelvorms gehad, elkeen geskik vir die voedsel op daardie eiland, wat daarop dui dat hulle van 'n gemeenskaplike voorouer afstam." }
+          "aAf": "Vinke op verskillende eilande het verskillende snawelvorms gehad, elkeen geskik vir die voedsel op daardie eiland, wat daarop dui dat hulle van 'n gemeenskaplike voorouer afstam."
+        }
       ]
     },
     {
       "lesson": "evolution-human-evolution",
-      "title": { "en": "Evolution — Evidence and Human Evolution", "af": "Evolusie — Bewyse en Menslike Evolusie" },
-      "term": 3, "papers": [2],
+      "title": {
+        "en": "Evolution — Evidence and Human Evolution",
+        "af": "Evolusie — Bewyse en Menslike Evolusie"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
       "cards": [
-        { "id": "ev01",
+        {
+          "id": "ev01",
           "q": "What is biological evolution?",
           "a": "Change in the inherited characteristics of a population (species) over many generations.",
           "qAf": "Wat is biologiese evolusie?",
-          "aAf": "Verandering in die oorerflike eienskappe van 'n populasie (spesie) oor baie generasies." },
-        { "id": "ev02",
+          "aAf": "Verandering in die oorerflike eienskappe van 'n populasie (spesie) oor baie generasies."
+        },
+        {
+          "id": "ev02",
           "q": "Name four lines of evidence for evolution.",
           "a": "The fossil record, comparative anatomy (homologous structures), molecular/DNA evidence and biogeography.",
           "qAf": "Noem vier lyne van bewyse vir evolusie.",
-          "aAf": "Die fossielrekord, vergelykende anatomie (homoloë strukture), molekulêre/DNS-bewyse en biogeografie." },
-        { "id": "ev03",
+          "aAf": "Die fossielrekord, vergelykende anatomie (homoloë strukture), molekulêre/DNS-bewyse en biogeografie."
+        },
+        {
+          "id": "ev03",
           "q": "Distinguish between homologous and analogous structures.",
           "a": "Homologous: the same basic structure from a common ancestor, but different functions (forelimbs of a human, whale and bat).\nAnalogous: the same function but different origins (wings of a bird and an insect).",
           "qAf": "Onderskei tussen homoloë en analoë strukture.",
-          "aAf": "Homoloog: dieselfde basiese struktuur van 'n gemeenskaplike voorouer, maar verskillende funksies (voorpote van 'n mens, walvis en vlermuis).\nAnaloog: dieselfde funksie maar verskillende oorsprong (vlerke van 'n voël en 'n insek)." },
-        { "id": "ev04",
+          "aAf": "Homoloog: dieselfde basiese struktuur van 'n gemeenskaplike voorouer, maar verskillende funksies (voorpote van 'n mens, walvis en vlermuis).\nAnaloog: dieselfde funksie maar verskillende oorsprong (vlerke van 'n voël en 'n insek)."
+        },
+        {
+          "id": "ev04",
           "q": "What is a transitional fossil? Give an example.",
           "a": "A fossil with features of two different groups, showing an intermediate stage. Example: Archaeopteryx (reptile and bird features).",
           "qAf": "Wat is 'n oorgangsfossiel? Gee 'n voorbeeld.",
-          "aAf": "'n Fossiel met kenmerke van twee verskillende groepe, wat 'n tussenstadium wys. Voorbeeld: Archaeopteryx (reptiel- en voëlkenmerke)." },
-        { "id": "ev05",
+          "aAf": "'n Fossiel met kenmerke van twee verskillende groepe, wat 'n tussenstadium wys. Voorbeeld: Archaeopteryx (reptiel- en voëlkenmerke)."
+        },
+        {
+          "id": "ev05",
           "q": "What does the position of the foramen magnum tell us?",
           "a": "In bipedal hominins it is further forward, under the skull, so the head balances on top of a vertical spine. In apes it is towards the back.",
           "qAf": "Wat sê die posisie van die foramen magnum vir ons?",
-          "aAf": "By tweevoetige hominiede is dit verder vorentoe, onder die skedel, sodat die kop bo-op 'n vertikale ruggraat balanseer. By ape is dit nader aan die agterkant." },
-        { "id": "ev06",
+          "aAf": "By tweevoetige hominiede is dit verder vorentoe, onder die skedel, sodat die kop bo-op 'n vertikale ruggraat balanseer. By ape is dit nader aan die agterkant."
+        },
+        {
+          "id": "ev06",
           "q": "Name four skull features that changed from early hominins to Homo sapiens.",
           "a": "Larger cranium (brain), less prominent brow ridges, smaller jaws and teeth, flatter face (less prognathous), foramen magnum further forward.",
           "qAf": "Noem vier skedelkenmerke wat van vroeë hominiede tot Homo sapiens verander het.",
-          "aAf": "Groter kranium (brein), minder prominente wenkbrourante, kleiner kake en tande, platter gesig (minder prognaties), foramen magnum verder vorentoe." },
-        { "id": "ev07",
+          "aAf": "Groter kranium (brein), minder prominente wenkbrourante, kleiner kake en tande, platter gesig (minder prognaties), foramen magnum verder vorentoe."
+        },
+        {
+          "id": "ev07",
           "q": "Give the order of the main hominin genera/species.",
           "a": "Ardipithecus → Australopithecus → Homo habilis → Homo erectus → Homo sapiens.",
           "qAf": "Gee die volgorde van die belangrikste hominied-genera/spesies.",
-          "aAf": "Ardipithecus → Australopithecus → Homo habilis → Homo erectus → Homo sapiens." },
-        { "id": "ev08",
+          "aAf": "Ardipithecus → Australopithecus → Homo habilis → Homo erectus → Homo sapiens."
+        },
+        {
+          "id": "ev08",
           "q": "What is the 'Out of Africa' hypothesis?",
           "a": "Modern humans (Homo sapiens) evolved in Africa and then migrated to the rest of the world. Evidence: the oldest fossils are from Africa, and mitochondrial DNA and Y-chromosome studies.",
           "qAf": "Wat is die 'Uit Afrika'-hipotese?",
-          "aAf": "Moderne mense (Homo sapiens) het in Afrika ontwikkel en toe na die res van die wêreld migreer. Bewyse: die oudste fossiele kom uit Afrika, en mitochondriale DNS- en Y-chromosoomstudies." },
-        { "id": "ev09",
+          "aAf": "Moderne mense (Homo sapiens) het in Afrika ontwikkel en toe na die res van die wêreld migreer. Bewyse: die oudste fossiele kom uit Afrika, en mitochondriale DNS- en Y-chromosoomstudies."
+        },
+        {
+          "id": "ev09",
           "q": "Name South African fossil sites in the Cradle of Humankind and a famous find.",
           "a": "Sterkfontein (Mrs Ples, Little Foot), Taung (the Taung Child), Rising Star cave (Homo naledi), Swartkrans, Malapa (Australopithecus sediba).",
           "qAf": "Noem Suid-Afrikaanse fossielterreine in die Wieg van die Mensdom en 'n bekende vonds.",
-          "aAf": "Sterkfontein (Mrs Ples, Little Foot), Taung (die Taung-kind), Rising Star-grot (Homo naledi), Swartkrans, Malapa (Australopithecus sediba)." },
-        { "id": "ev10",
+          "aAf": "Sterkfontein (Mrs Ples, Little Foot), Taung (die Taung-kind), Rising Star-grot (Homo naledi), Swartkrans, Malapa (Australopithecus sediba)."
+        },
+        {
+          "id": "ev10",
           "q": "Give three characteristics that humans share with other primates.",
           "a": "Opposable thumbs, forward-facing eyes (binocular, stereoscopic vision), large brain relative to body size, flat nails instead of claws, freely rotating arms.",
           "qAf": "Gee drie eienskappe wat mense met ander primate deel.",
-          "aAf": "Opponeerbare duime, vorentoe gerigte oë (binokulêre, stereoskopiese sig), groot brein relatief tot liggaamsgrootte, plat naels in plaas van kloue, vry draaibare arms." },
-        { "id": "ev11",
+          "aAf": "Opponeerbare duime, vorentoe gerigte oë (binokulêre, stereoskopiese sig), groot brein relatief tot liggaamsgrootte, plat naels in plaas van kloue, vry draaibare arms."
+        },
+        {
+          "id": "ev11",
           "q": "How does DNA evidence support evolution?",
           "a": "Closely related species have more similar DNA and protein sequences. The more similar the DNA, the more recently they shared a common ancestor.",
           "qAf": "Hoe ondersteun DNS-bewyse evolusie?",
-          "aAf": "Nou verwante spesies het meer soortgelyke DNS- en proteïenvolgordes. Hoe meer soortgelyk die DNS, hoe meer onlangs het hulle 'n gemeenskaplike voorouer gedeel." }
+          "aAf": "Nou verwante spesies het meer soortgelyke DNS- en proteïenvolgordes. Hoe meer soortgelyk die DNS, hoe meer onlangs het hulle 'n gemeenskaplike voorouer gedeel."
+        }
+      ]
+    },
+    {
+      "lesson": "dihybrid-pedigrees",
+      "title": {
+        "en": "Dihybrid Crosses, Pedigrees and Blood Groups",
+        "af": "Dihibriede Kruisings, Stambome en Bloedgroepe"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "dihybrid-pedigrees-01",
+          "q": "State Mendel’s law of independent assortment.",
+          "a": "The alleles of different genes separate independently of each other when gametes form.",
+          "qAf": "Gee Mendel se wet van onafhanklike sortering.",
+          "aAf": "Die allele van verskillende gene skei onafhanklik van mekaar wanneer gamete vorm."
+        },
+        {
+          "id": "dihybrid-pedigrees-02",
+          "q": "Which gametes does a plant with genotype RrYy make?",
+          "a": "RY, Ry, rY and ry, in equal numbers.",
+          "qAf": "Watter gamete maak ’n plant met genotipe RrYy?",
+          "aAf": "RY, Ry, rY en ry, in gelyke getalle."
+        },
+        {
+          "id": "dihybrid-pedigrees-03",
+          "q": "What is the phenotypic ratio of RrYy × RrYy?",
+          "a": "9 : 3 : 3 : 1",
+          "qAf": "Wat is die fenotipiese verhouding van RrYy × RrYy?",
+          "aAf": "9 : 3 : 3 : 1"
+        },
+        {
+          "id": "dihybrid-pedigrees-04",
+          "q": "What is a test cross, and which dihybrid result shows that the parent was RrYy?",
+          "a": "A cross between an individual with the dominant phenotype and a homozygous recessive one (rryy). A 1 : 1 : 1 : 1 ratio shows RrYy.",
+          "qAf": "Wat is ’n toetskruising, en watter dihibriede uitslag wys dat die ouer RrYy was?",
+          "aAf": "’n Kruising tussen ’n individu met die dominante fenotipe en ’n homosigoot resessiewe een (rryy). ’n 1 : 1 : 1 : 1-verhouding wys RrYy."
+        },
+        {
+          "id": "dihybrid-pedigrees-05",
+          "q": "What do the squares, circles and shaded symbols in a pedigree show?",
+          "a": "Squares: males. Circles: females. Shaded: affected individuals.",
+          "qAf": "Wat wys die vierkante, sirkels en geskakeerde simbole in ’n stamboom?",
+          "aAf": "Vierkante: mans. Sirkels: vroue. Geskakeer: aangetaste individue."
+        },
+        {
+          "id": "dihybrid-pedigrees-06",
+          "q": "Two unaffected parents have an affected daughter. How is the trait inherited?",
+          "a": "Autosomal recessive: both parents are carriers (Aa). It cannot be X-linked recessive, because then the father would also be affected.",
+          "qAf": "Twee onaangetaste ouers het ’n aangetaste dogter. Hoe word die eienskap oorgeërf?",
+          "aAf": "Outosomaal resessief: albei ouers is draers (Aa). Dit kan nie X-gekoppeld resessief wees nie, want dan sou die vader ook aangetas wees."
+        },
+        {
+          "id": "dihybrid-pedigrees-07",
+          "q": "How do you recognise an autosomal dominant trait in a pedigree?",
+          "a": "Every affected person has at least one affected parent, and the trait does not skip generations.",
+          "qAf": "Hoe herken jy ’n outosomaal dominante eienskap in ’n stamboom?",
+          "aAf": "Elke aangetaste persoon het ten minste een aangetaste ouer, en die eienskap slaan nie generasies oor nie."
+        },
+        {
+          "id": "dihybrid-pedigrees-08",
+          "q": "Why does a father never pass an X-linked allele to his sons?",
+          "a": "Sons get his Y chromosome. All his daughters get his X chromosome.",
+          "qAf": "Hoekom gee ’n vader nooit ’n X-gekoppelde allel aan sy seuns nie?",
+          "aAf": "Seuns kry sy Y-chromosoom. Al sy dogters kry sy X-chromosoom."
+        },
+        {
+          "id": "dihybrid-pedigrees-09",
+          "q": "Give the possible genotypes for blood groups A, B, AB and O.",
+          "a": "A: IᴬIᴬ or Iᴬi. B: IᴮIᴮ or Iᴮi. AB: IᴬIᴮ. O: ii.",
+          "qAf": "Gee die moontlike genotipes vir bloedgroepe A, B, AB en O.",
+          "aAf": "A: IᴬIᴬ of Iᴬi. B: IᴮIᴮ of Iᴮi. AB: IᴬIᴮ. O: ii."
+        },
+        {
+          "id": "dihybrid-pedigrees-10",
+          "q": "Parents are Iᴬi and Iᴮi. Which blood groups can their children have, and with what probability?",
+          "a": "A, B, AB and O, each with a probability of ¼.",
+          "qAf": "Ouers is Iᴬi en Iᴮi. Watter bloedgroepe kan hul kinders hê, en met watter waarskynlikheid?",
+          "aAf": "A, B, AB en O, elk met ’n waarskynlikheid van ¼."
+        },
+        {
+          "id": "dihybrid-pedigrees-11",
+          "q": "Can blood groups prove that a man is a child’s father?",
+          "a": "No. They can only rule him out. DNA profiling is needed to prove it.",
+          "qAf": "Kan bloedgroepe bewys dat ’n man ’n kind se vader is?",
+          "aAf": "Nee. Dit kan hom net uitsluit. DNS-profilering is nodig om dit te bewys."
+        }
+      ]
+    },
+    {
+      "lesson": "prenatal-diagnosis",
+      "title": {
+        "en": "Prenatal Diagnosis and Trisomies",
+        "af": "Prenatale Diagnose en Trisomieë"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "prenatal-diagnosis-01",
+          "q": "What is a trisomy?",
+          "a": "Three copies of one chromosome instead of two, so a person usually has 47 chromosomes.",
+          "qAf": "Wat is ’n trisomie?",
+          "aAf": "Drie kopieë van een chromosoom in plaas van twee, dus het ’n persoon gewoonlik 47 chromosome."
+        },
+        {
+          "id": "prenatal-diagnosis-02",
+          "q": "How is amniocentesis done, and from when?",
+          "a": "A fine needle draws a sample of amniotic fluid, which contains fetal cells, from the amniotic sac. It is done from about week 15.",
+          "qAf": "Hoe word amniosentese gedoen, en van wanneer af?",
+          "aAf": "’n Fyn naald trek ’n monster vrugwater, wat foetale selle bevat, uit die vrugwatersak. Dit word vanaf ongeveer week 15 gedoen."
+        },
+        {
+          "id": "prenatal-diagnosis-03",
+          "q": "What is chorionic villus sampling (CVS), and what is its advantage?",
+          "a": "A small sample of placental tissue is taken at about week 10 to 13. Results come sooner than with amniocentesis.",
+          "qAf": "Wat is korioniese villi-monsterneming (KVM), en wat is die voordeel daarvan?",
+          "aAf": "’n Klein monster plasentaweefsel word by ongeveer week 10 tot 13 geneem. Uitslae kom vroeër as by amniosentese."
+        },
+        {
+          "id": "prenatal-diagnosis-04",
+          "q": "What is the risk of amniocentesis and CVS?",
+          "a": "Both carry a small risk of miscarriage, so the parents must give informed consent.",
+          "qAf": "Wat is die risiko van amniosentese en KVM?",
+          "aAf": "Albei dra ’n klein risiko van miskraam, dus moet die ouers ingeligte toestemming gee."
+        },
+        {
+          "id": "prenatal-diagnosis-05",
+          "q": "Match trisomy 21, 18 and 13 to the conditions they cause.",
+          "a": "Trisomy 21: Down syndrome.\nTrisomy 18: Edwards syndrome.\nTrisomy 13: Patau syndrome.",
+          "qAf": "Pas trisomie 21, 18 en 13 by die toestande wat hulle veroorsaak.",
+          "aAf": "Trisomie 21: Down-sindroom.\nTrisomie 18: Edwards-sindroom.\nTrisomie 13: Patau-sindroom."
+        },
+        {
+          "id": "prenatal-diagnosis-06",
+          "q": "How does non-disjunction lead to a trisomy?",
+          "a": "Chromosomes fail to separate during meiosis, so one gamete has an extra copy. After fertilisation the zygote has three copies.",
+          "qAf": "Hoe lei nie-disjunksie tot ’n trisomie?",
+          "aAf": "Chromosome skei nie tydens meiose nie, dus het een gameet ’n ekstra kopie. Ná bevrugting het die sigoot drie kopieë."
+        },
+        {
+          "id": "prenatal-diagnosis-07",
+          "q": "Compare the karyotypes of Turner syndrome and Klinefelter syndrome.",
+          "a": "Turner: 45,X (one X chromosome and no second sex chromosome).\nKlinefelter: 47,XXY (a male with an extra X chromosome).",
+          "qAf": "Vergelyk die kariotipes van Turner-sindroom en Klinefelter-sindroom.",
+          "aAf": "Turner: 45,X (een X-chromosoom en geen tweede geslagschromosoom nie).\nKlinefelter: 47,XXY (’n man met ’n ekstra X-chromosoom)."
+        },
+        {
+          "id": "prenatal-diagnosis-08",
+          "q": "Why does the risk of non-disjunction increase with the mother’s age?",
+          "a": "Her oocytes started meiosis before she was born and have been paused for longer, so errors in separating the chromosomes are more likely.",
+          "qAf": "Hoekom neem die risiko van nie-disjunksie toe met die moeder se ouderdom?",
+          "aAf": "Haar oösiete het met meiose begin voordat sy gebore is en het langer gerus, dus is foute met die skeiding van die chromosome waarskynliker."
+        },
+        {
+          "id": "prenatal-diagnosis-09",
+          "q": "Which three features are used to arrange the chromosomes in a karyotype?",
+          "a": "Size, position of the centromere and banding pattern.",
+          "qAf": "Watter drie kenmerke word gebruik om die chromosome in ’n kariotipe te rangskik?",
+          "aAf": "Grootte, posisie van die sentromeer en bandpatroon."
+        }
+      ]
+    },
+    {
+      "lesson": "adaptation-starvation",
+      "title": {
+        "en": "Adaptation and Starvation Resistance",
+        "af": "Aanpassing en Hongerweerstand"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "adaptation-starvation-01",
+          "q": "What is an adaptation?",
+          "a": "An inherited characteristic that increases an organism’s chance of surviving and reproducing in its environment.",
+          "qAf": "Wat is ’n aanpassing?",
+          "aAf": "’n Geërfde eienskap wat ’n organisme se kans verhoog om in sy omgewing te oorleef en voort te plant."
+        },
+        {
+          "id": "adaptation-starvation-02",
+          "q": "Name the three types of adaptations, with an example of each.",
+          "a": "Structural: thick fur.\nPhysiological: concentrated urine.\nBehavioural: feeding at night.",
+          "qAf": "Noem die drie soorte aanpassings, met ’n voorbeeld van elk.",
+          "aAf": "Struktureel: dik pels.\nFisiologies: gekonsentreerde urine.\nGedragsmatig: snags vreet."
+        },
+        {
+          "id": "adaptation-starvation-03",
+          "q": "Why is it wrong to say that an individual adapts because it needs to?",
+          "a": "Individuals do not change their inherited characteristics in response to a need. Populations change over generations, because favourable variations are passed on more often.",
+          "qAf": "Hoekom is dit verkeerd om te sê dat ’n individu aanpas omdat dit nodig is?",
+          "aAf": "Individue verander nie hul geërfde eienskappe omdat hulle dit nodig het nie. Populasies verander oor generasies, want gunstige variasies word meer gereeld oorgedra."
+        },
+        {
+          "id": "adaptation-starvation-04",
+          "q": "What is starvation resistance, and what does it depend on?",
+          "a": "The length of time an organism can survive without food. It depends on energy reserves, metabolic rate, body size and behaviour.",
+          "qAf": "Wat is hongerweerstand, en waarvan hang dit af?",
+          "aAf": "Hoe lank ’n organisme sonder kos kan oorleef. Dit hang af van energiereserwes, metaboliese tempo, liggaamsgrootte en gedrag."
+        },
+        {
+          "id": "adaptation-starvation-05",
+          "q": "Fruit flies are kept under repeated food shortage and survive longer after 30 generations. Explain this.",
+          "a": "Flies with larger fat stores survived and bred. Alleles for greater fat storage became more common in the population.",
+          "qAf": "Vrugtevlieë word onder herhaalde kostekort gehou en oorleef ná 30 generasies langer. Verduidelik dit.",
+          "aAf": "Vlieë met groter vetreserwes het oorleef en geteel. Allele vir groter vetberging het meer algemeen in die populasie geword."
+        },
+        {
+          "id": "adaptation-starvation-06",
+          "q": "Why does the fruit fly investigation need a control population with normal food?",
+          "a": "To show that the change is due to the food shortage and not to something else.",
+          "qAf": "Hoekom het die vrugtevliegondersoek ’n kontrolepopulasie met normale kos nodig?",
+          "aAf": "Om te wys dat die verandering aan die kostekort te wyte is en nie aan iets anders nie."
+        },
+        {
+          "id": "adaptation-starvation-07",
+          "q": "What are ratites? Name three.",
+          "a": "Large, flightless birds with a flat breastbone and small wings, e.g. the ostrich, rhea and emu.",
+          "qAf": "Wat is ratite? Noem drie.",
+          "aAf": "Groot, vlugtelose voëls met ’n plat borsbeen en klein vlerke, bv. die volstruis, rhea en emoe."
+        },
+        {
+          "id": "adaptation-starvation-08",
+          "q": "How is the distribution of related species on different continents evidence for evolution?",
+          "a": "They share a common ancestor that lived on a connected landmass. The populations evolved separately after the landmasses split.",
+          "qAf": "Hoe is die verspreiding van verwante spesies op verskillende kontinente bewys vir evolusie?",
+          "aAf": "Hulle deel ’n gemeenskaplike voorouer wat op ’n verbonde landmassa geleef het. Die populasies het afsonderlik ontwikkel nadat die landmassas geskei het."
+        },
+        {
+          "id": "adaptation-starvation-09",
+          "q": "Which three parts does a full answer on an adaptation need?",
+          "a": "1. Name the adaptation.\n2. State its advantage.\n3. Link it to survival and reproduction.",
+          "qAf": "Watter drie dele het ’n volledige antwoord oor ’n aanpassing nodig?",
+          "aAf": "1. Noem die aanpassing.\n2. Gee die voordeel.\n3. Koppel dit aan oorlewing en voortplanting."
+        }
+      ]
+    },
+    {
+      "lesson": "population-genetics",
+      "title": {
+        "en": "Population Genetics and Hardy-Weinberg",
+        "af": "Populasiegenetika en Hardy-Weinberg"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "population-genetics-01",
+          "q": "What is a gene pool?",
+          "a": "Every allele of every gene in all the members of a population.",
+          "qAf": "Wat is ’n genepoel?",
+          "aAf": "Elke allel van elke geen in al die lede van ’n populasie."
+        },
+        {
+          "id": "population-genetics-02",
+          "q": "Write the two Hardy-Weinberg equations.",
+          "a": "p + q = 1\np² + 2pq + q² = 1",
+          "qAf": "Skryf die twee Hardy-Weinberg-vergelykings.",
+          "aAf": "p + q = 1\np² + 2pq + q² = 1"
+        },
+        {
+          "id": "population-genetics-03",
+          "q": "What do p², 2pq and q² stand for?",
+          "a": "p²: frequency of AA. 2pq: frequency of Aa (carriers of a recessive allele). q²: frequency of aa.",
+          "qAf": "Waarvoor staan p², 2pq en q²?",
+          "aAf": "p²: frekwensie van AA. 2pq: frekwensie van Aa (draers van ’n resessiewe allel). q²: frekwensie van aa."
+        },
+        {
+          "id": "population-genetics-04",
+          "q": "Name the five conditions for Hardy-Weinberg equilibrium.",
+          "a": "No mutation, no migration, no natural selection, a very large population and random mating.",
+          "qAf": "Noem die vyf voorwaardes vir Hardy-Weinberg-ekwilibrium.",
+          "aAf": "Geen mutasie nie, geen migrasie nie, geen natuurlike seleksie nie, ’n baie groot populasie en willekeurige paring."
+        },
+        {
+          "id": "population-genetics-05",
+          "q": "In a population, 9% of people show a recessive trait. Calculate q and p.",
+          "a": "q² = 0,09, so q = 0,3\np = 1 − 0,3 = 0,7",
+          "qAf": "In ’n populasie toon 9% van die mense ’n resessiewe eienskap. Bereken q en p.",
+          "aAf": "q² = 0,09, dus q = 0,3\np = 1 − 0,3 = 0,7"
+        },
+        {
+          "id": "population-genetics-06",
+          "q": "If p = 0,7 and q = 0,3, what percentage of the population are carriers?",
+          "a": "2pq = 2 × 0,7 × 0,3 = 0,42, so 42%",
+          "qAf": "As p = 0,7 en q = 0,3, watter persentasie van die populasie is draers?",
+          "aAf": "2pq = 2 × 0,7 × 0,3 = 0,42, dus 42%"
+        },
+        {
+          "id": "population-genetics-07",
+          "q": "What is genetic drift, and where is it strongest?",
+          "a": "A change in allele frequencies by chance. It is strongest in small populations.",
+          "qAf": "Wat is genetiese drywing, en waar is dit die sterkste?",
+          "aAf": "’n Toevallige verandering in allelfrekwensies. Dit is die sterkste in klein populasies."
+        },
+        {
+          "id": "population-genetics-08",
+          "q": "How does inbreeding change the genotypes in a population?",
+          "a": "It gives more homozygotes and fewer heterozygotes.",
+          "qAf": "Hoe verander inteling die genotipes in ’n populasie?",
+          "aAf": "Dit gee meer homosigote en minder heterosigote."
+        },
+        {
+          "id": "population-genetics-09",
+          "q": "The observed genotype frequencies differ from the Hardy-Weinberg values. What does this show?",
+          "a": "At least one of the five conditions is not met, so the population may be evolving.",
+          "qAf": "Die waargenome genotipefrekwensies verskil van die Hardy-Weinberg-waardes. Wat wys dit?",
+          "aAf": "Ten minste een van die vyf voorwaardes word nie nagekom nie, dus is die populasie dalk besig om te evolueer."
+        }
+      ]
+    },
+    {
+      "lesson": "recent-hominids",
+      "title": {
+        "en": "Hominid Fossils and South African Discoveries",
+        "af": "Hominiedfossiele en Suid-Afrikaanse Ontdekkings"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "recent-hominids-01",
+          "q": "What does the position of the foramen magnum tell you?",
+          "a": "Central, under the skull: the head balanced on an upright spine (bipedal).\nTowards the back: not upright, as in African apes.",
+          "qAf": "Wat vertel die posisie van die foramen magnum jou?",
+          "aAf": "Sentraal, onder die skedel: die kop het op ’n regop ruggraat gebalanseer (tweevoetig).\nNa agter: nie regop nie, soos by Afrika-ape."
+        },
+        {
+          "id": "recent-hominids-02",
+          "q": "Compare the brow ridges, jaw and canines of African apes and modern humans.",
+          "a": "Apes: prominent brow ridges, protruding jaw, large canines.\nHumans: reduced brow ridges, flat face, small canines.",
+          "qAf": "Vergelyk die wenkbrourante, kaak en hoektande van Afrika-ape en moderne mense.",
+          "aAf": "Ape: prominente wenkbrourante, kaak wat uitsteek, groot hoektande.\nMense: verminderde wenkbrourante, plat gesig, klein hoektande."
+        },
+        {
+          "id": "recent-hominids-03",
+          "q": "Arrange by brain volume, from small to large: Homo erectus, Australopithecus, Homo sapiens, Homo habilis.",
+          "a": "Australopithecus (400–500 cm³), Homo habilis (550–680 cm³), Homo erectus (750–1 250 cm³), Homo sapiens (about 1 350 cm³)",
+          "qAf": "Rangskik volgens breinvolume, van klein na groot: Homo erectus, Australopithecus, Homo sapiens, Homo habilis.",
+          "aAf": "Australopithecus (400–500 cm³), Homo habilis (550–680 cm³), Homo erectus (750–1 250 cm³), Homo sapiens (ongeveer 1 350 cm³)"
+        },
+        {
+          "id": "recent-hominids-04",
+          "q": "What was found at Taung in 1924, and who described it?",
+          "a": "The Taung Child, the first Australopithecus africanus. Raymond Dart described it.",
+          "qAf": "Wat is in 1924 by Taung gevind, en wie het dit beskryf?",
+          "aAf": "Die Taung-kind, die eerste Australopithecus africanus. Raymond Dart het dit beskryf."
+        },
+        {
+          "id": "recent-hominids-05",
+          "q": "Name two famous fossils from Sterkfontein.",
+          "a": "Mrs Ples (Australopithecus africanus) and Little Foot, a nearly complete skeleton.",
+          "qAf": "Noem twee bekende fossiele van Sterkfontein.",
+          "aAf": "Mrs Ples (Australopithecus africanus) en Little Foot, ’n byna volledige skelet."
+        },
+        {
+          "id": "recent-hominids-06",
+          "q": "Which species was found at Malapa, and which in the Rising Star cave?",
+          "a": "Malapa: Australopithecus sediba.\nRising Star: Homo naledi.",
+          "qAf": "Watter spesie is by Malapa gevind, en watter een in die Rising Star-grot?",
+          "aAf": "Malapa: Australopithecus sediba.\nRising Star: Homo naledi."
+        },
+        {
+          "id": "recent-hominids-07",
+          "q": "Why is Homo naledi an exception to the trend in brain size?",
+          "a": "It lived only about 236 000–335 000 years ago, yet it had a small brain of roughly 450–600 cm³.",
+          "qAf": "Hoekom is Homo naledi ’n uitsondering op die neiging in breingrootte?",
+          "aAf": "Dit het eers ongeveer 236 000–335 000 jaar gelede geleef, maar het tog ’n klein brein van rofweg 450–600 cm³ gehad."
+        },
+        {
+          "id": "recent-hominids-08",
+          "q": "What was found in Blombos Cave, and what does it show?",
+          "a": "Engraved ochre and shell beads, about 75 000 years old. They show early symbolic behaviour in Homo sapiens.",
+          "qAf": "Wat is in Blombosgrot gevind, en wat wys dit?",
+          "aAf": "Gegraveerde oker en skulpkrale, ongeveer 75 000 jaar oud. Dit wys vroeë simboliese gedrag by Homo sapiens."
+        },
+        {
+          "id": "recent-hominids-09",
+          "q": "What evidence from Wonderwerk Cave points to controlled fire?",
+          "a": "Burnt bone and plant ash about one million years old.",
+          "qAf": "Watter bewyse uit Wonderwerkgrot dui op beheerde vuur?",
+          "aAf": "Gebrande been en plantas van ongeveer een miljoen jaar oud."
+        },
+        {
+          "id": "recent-hominids-10",
+          "q": "How does mitochondrial DNA support the Out of Africa hypothesis?",
+          "a": "It is most varied in African populations, which shows that they are the oldest.",
+          "qAf": "Hoe ondersteun mitochondriale DNS die Uit Afrika-hipotese?",
+          "aAf": "Dit verskil die meeste binne Afrika-bevolkings, wat wys dat hulle die oudste is."
+        }
+      ]
+    },
+    {
+      "lesson": "phylogenetics",
+      "title": {
+        "en": "Evolutionary Trees and Cladograms",
+        "af": "Evolusiebome en Kladogramme"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "phylogenetics-01",
+          "q": "What does each node on a phylogenetic tree show?",
+          "a": "A common ancestor of the species that branch from it.",
+          "qAf": "Wat wys elke takpunt (node) op ’n filogenetiese boom?",
+          "aAf": "’n Gemeenskaplike voorouer van die spesies wat daaruit vertak."
+        },
+        {
+          "id": "phylogenetics-02",
+          "q": "How do you find out which two species on a tree are most closely related?",
+          "a": "Trace their lineages back to where they meet. The pair with the most recent common ancestor is the most closely related.",
+          "qAf": "Hoe bepaal jy watter twee spesies op ’n boom die naaste verwant is?",
+          "aAf": "Volg hul lyne terug tot waar hulle ontmoet. Die paar met die jongste gemeenskaplike voorouer is die naaste verwant."
+        },
+        {
+          "id": "phylogenetics-03",
+          "q": "What is a clade?",
+          "a": "An ancestor together with all of its descendants.",
+          "qAf": "Wat is ’n klade?",
+          "aAf": "’n Voorouer saam met al sy afstammelinge."
+        },
+        {
+          "id": "phylogenetics-04",
+          "q": "What are sister species?",
+          "a": "Two species that join at the same node.",
+          "qAf": "Wat is susterspesies?",
+          "aAf": "Twee spesies wat by dieselfde takpunt saamkom."
+        },
+        {
+          "id": "phylogenetics-05",
+          "q": "Does the left-to-right order of the tips on a tree matter?",
+          "a": "No. You can flip any node without changing the relationships. Only the points where lineages join matter.",
+          "qAf": "Maak die volgorde van die punte van links na regs op ’n boom saak?",
+          "aAf": "Nee. Jy kan enige takpunt omdraai sonder om die verwantskappe te verander. Net die plekke waar lyne saamkom, tel."
+        },
+        {
+          "id": "phylogenetics-06",
+          "q": "What is a cladogram based on?",
+          "a": "Shared derived traits: new characteristics that appeared in an ancestor and were passed on to its descendants.",
+          "qAf": "Waarop is ’n kladogram gebaseer?",
+          "aAf": "Gedeelde afgeleide eienskappe: nuwe kenmerke wat in ’n voorouer verskyn het en aan sy afstammelinge oorgedra is."
+        },
+        {
+          "id": "phylogenetics-07",
+          "q": "Distinguish between an ancestral and a derived trait.",
+          "a": "Ancestral: already present in the older ancestor, so all the groups share it.\nDerived: appeared later, so only the groups after that node have it.",
+          "qAf": "Onderskei tussen ’n voorouerlike en ’n afgeleide eienskap.",
+          "aAf": "Voorouerlik: reeds in die ouer voorouer teenwoordig, dus deel al die groepe dit.\nAfgelei: het later verskyn, dus het net die groepe ná daardie takpunt dit."
+        },
+        {
+          "id": "phylogenetics-08",
+          "q": "Distinguish between homologous and analogous structures, with examples.",
+          "a": "Homologous: from a common ancestor, e.g. the forelimbs of humans, bats and whales.\nAnalogous: evolved separately, e.g. the wings of birds and insects.",
+          "qAf": "Onderskei tussen homoloë en analoë strukture, met voorbeelde.",
+          "aAf": "Homoloog: van ’n gemeenskaplike voorouer, bv. die voorste ledemate van mense, vlermuise en walvisse.\nAnaloog: het afsonderlik ontwikkel, bv. die vlerke van voëls en insekte."
+        },
+        {
+          "id": "phylogenetics-09",
+          "q": "What is convergent evolution? Give an example.",
+          "a": "Unrelated species develop similar traits because they live in similar environments, e.g. the streamlined bodies of dolphins and sharks.",
+          "qAf": "Wat is konvergente evolusie? Gee ’n voorbeeld.",
+          "aAf": "Nie-verwante spesies ontwikkel soortgelyke eienskappe omdat hulle in soortgelyke omgewings leef, bv. die stroomlynige liggame van dolfyne en haaie."
+        }
+      ]
+    },
+    {
+      "lesson": "sampling-population-size",
+      "title": {
+        "en": "Estimating Population Size",
+        "af": "Skatting van Populasiegrootte"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "sampling-population-size-01",
+          "q": "What is a population?",
+          "a": "A group of individuals of the same species living in the same area at the same time.",
+          "qAf": "Wat is ’n populasie?",
+          "aAf": "’n Groep individue van dieselfde spesie wat op dieselfde tyd in dieselfde gebied leef."
+        },
+        {
+          "id": "sampling-population-size-02",
+          "q": "Why must a sample be random and large enough?",
+          "a": "Random: to avoid bias.\nLarge enough: to be representative of the whole population.",
+          "qAf": "Hoekom moet ’n monster ewekansig en groot genoeg wees?",
+          "aAf": "Ewekansig: om sydigheid te vermy.\nGroot genoeg: om verteenwoordigend van die hele populasie te wees."
+        },
+        {
+          "id": "sampling-population-size-03",
+          "q": "What is a quadrat, and which organisms does it suit?",
+          "a": "A square frame of known area, placed at random. It suits plants and slow-moving animals.",
+          "qAf": "Wat is ’n kwadrant, en vir watter organismes is dit geskik?",
+          "aAf": "’n Vierkantige raam met ’n bekende oppervlakte, wat ewekansig geplaas word. Dit is geskik vir plante en stadig bewegende diere."
+        },
+        {
+          "id": "sampling-population-size-04",
+          "q": "1 m² quadrats hold a mean of 5 daisies each. Estimate the population of a 400 m² field.",
+          "a": "5 ÷ 1 × 400 = 2 000 daisies",
+          "qAf": "Kwadrante van 1 m² bevat gemiddeld 5 madeliefies elk. Skat die populasie van ’n veld van 400 m².",
+          "aAf": "5 ÷ 1 × 400 = 2 000 madeliefies"
+        },
+        {
+          "id": "sampling-population-size-05",
+          "q": "What is a transect used for?",
+          "a": "To show how a population changes along a gradient, for example from a river bank to dry ground.",
+          "qAf": "Waarvoor word ’n transek gebruik?",
+          "aAf": "Om te wys hoe ’n populasie langs ’n gradiënt verander, byvoorbeeld van ’n rivieroewer na droë grond."
+        },
+        {
+          "id": "sampling-population-size-06",
+          "q": "Write the formula for capture–mark–recapture and explain the symbols.",
+          "a": "N = (M × C) ÷ R\nM: number marked in the first sample. C: total caught in the second sample. R: marked animals recaptured.",
+          "qAf": "Skryf die formule vir vang–merk–hervang en verduidelik die simbole.",
+          "aAf": "N = (M × C) ÷ R\nM: getal gemerk in die eerste monster. C: totaal gevang in die tweede monster. R: gemerkte diere wat hervang is."
+        },
+        {
+          "id": "sampling-population-size-07",
+          "q": "60 tortoises are marked. Later 50 are caught, of which 12 are marked. Estimate the population.",
+          "a": "N = 60 × 50 ÷ 12 = 250 tortoises",
+          "qAf": "60 skilpaaie word gemerk. Later word 50 gevang, waarvan 12 gemerk is. Skat die populasie.",
+          "aAf": "N = 60 × 50 ÷ 12 = 250 skilpaaie"
+        },
+        {
+          "id": "sampling-population-size-08",
+          "q": "Name three assumptions of capture–mark–recapture.",
+          "a": "Marked animals mix randomly with the population, marks are not lost, and there are no births, deaths or migration between the samples.",
+          "qAf": "Noem drie aannames van vang–merk–hervang.",
+          "aAf": "Gemerkte diere meng ewekansig met die populasie, merke gaan nie verlore nie, en daar is geen geboortes, sterftes of migrasie tussen die monsters nie."
+        },
+        {
+          "id": "sampling-population-size-09",
+          "q": "Marked animals avoid the traps. Is the estimate too high or too low?",
+          "a": "Too high: R is too small, so N is overestimated.",
+          "qAf": "Gemerkte diere vermy die lokvalle. Is die skatting te hoog of te laag?",
+          "aAf": "Te hoog: R is te klein, dus word N oorskat."
+        },
+        {
+          "id": "sampling-population-size-10",
+          "q": "Name three methods used to count lions.",
+          "a": "Camera traps, call-up surveys and spoor (track) counts.",
+          "qAf": "Noem drie metodes om leeus te tel.",
+          "aAf": "Kameralokvalle, opnames waar prooigeluide leeus nader lok, en spoortellings."
+        }
+      ]
+    },
+    {
+      "lesson": "food-webs-niches",
+      "title": {
+        "en": "Food Webs, Energy Flow and Niches",
+        "af": "Voedselwebbe, Energievloei en Nisse"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "food-webs-niches-01",
+          "q": "What do the arrows in a food chain show?",
+          "a": "The direction in which energy flows: from the food to the feeder.",
+          "qAf": "Wat wys die pyle in ’n voedselketting?",
+          "aAf": "Die rigting waarin energie vloei: van die kos na die eter."
+        },
+        {
+          "id": "food-webs-niches-02",
+          "q": "What is the 10% rule, and what happens to the rest of the energy?",
+          "a": "Only about 10% of the energy at one trophic level becomes biomass in the next. The rest is used in respiration and lost as heat, or lost in faeces and uneaten parts.",
+          "qAf": "Wat is die 10%-reël, en wat gebeur met die res van die energie?",
+          "aAf": "Net ongeveer 10% van die energie op een trofiese vlak word biomassa in die volgende. Die res word in respirasie gebruik en as hitte verloor, of in mis en ongeëte dele verloor."
+        },
+        {
+          "id": "food-webs-niches-03",
+          "q": "Grass fixes 50 000 kJ. About how much energy reaches lions that eat the herbivores?",
+          "a": "Herbivores: 5 000 kJ. Lions: 500 kJ, which is 1% of the original energy.",
+          "qAf": "Gras bind 50 000 kJ. Omtrent hoeveel energie bereik leeus wat die herbivore eet?",
+          "aAf": "Herbivore: 5 000 kJ. Leeus: 500 kJ, wat 1% van die oorspronklike energie is."
+        },
+        {
+          "id": "food-webs-niches-04",
+          "q": "Why are food chains short, with few apex predators?",
+          "a": "So much energy is lost at every level that little is left at the top.",
+          "qAf": "Hoekom is voedselkettings kort, met min toproofdiere?",
+          "aAf": "So baie energie gaan op elke vlak verlore dat min aan die bokant oorbly."
+        },
+        {
+          "id": "food-webs-niches-05",
+          "q": "On a predator–prey graph, which population peaks first? Explain.",
+          "a": "The prey. Predators increase only after a delay, once they have more food.",
+          "qAf": "Watter populasie bereik eerste ’n piek op ’n roofdier–prooi-grafiek? Verduidelik.",
+          "aAf": "Die prooi. Roofdiere neem eers ná ’n vertraging toe, wanneer hulle meer kos het."
+        },
+        {
+          "id": "food-webs-niches-06",
+          "q": "What can happen when an apex predator is removed?",
+          "a": "Herbivores increase and overgraze, which changes the whole community (a trophic cascade).",
+          "qAf": "Wat kan gebeur wanneer ’n toproofdier verwyder word?",
+          "aAf": "Herbivore neem toe en oorbewei, wat die hele gemeenskap verander (’n trofiese kaskade)."
+        },
+        {
+          "id": "food-webs-niches-07",
+          "q": "What is a niche?",
+          "a": "The role of an organism in its ecosystem: where it lives, what it eats, when it is active and how it interacts with other species.",
+          "qAf": "Wat is ’n nis?",
+          "aAf": "Die rol van ’n organisme in sy ekosisteem: waar dit leef, wat dit eet, wanneer dit aktief is en hoe dit met ander spesies inwerk."
+        },
+        {
+          "id": "food-webs-niches-08",
+          "q": "What is competitive exclusion?",
+          "a": "Two species cannot share exactly the same niche for long.",
+          "qAf": "Wat is kompeterende uitsluiting?",
+          "aAf": "Twee spesies kan nie lank presies dieselfde nis deel nie."
+        },
+        {
+          "id": "food-webs-niches-09",
+          "q": "What is resource partitioning? Give an example.",
+          "a": "Species use resources in different ways and so avoid direct competition, e.g. plants with roots at different depths.",
+          "qAf": "Wat is hulpbronverdeling? Gee ’n voorbeeld.",
+          "aAf": "Spesies gebruik hulpbronne op verskillende maniere en vermy so direkte kompetisie, bv. plante met wortels op verskillende dieptes."
+        },
+        {
+          "id": "food-webs-niches-10",
+          "q": "How can people who are active by day increase predation by lions?",
+          "a": "Prey become more active at night to avoid people. They then overlap more with lions, which hunt at night.",
+          "qAf": "Hoe kan mense wat bedags aktief is, roof deur leeus verhoog?",
+          "aAf": "Prooi word snags meer aktief om mense te vermy. Hulle oorvleuel dan meer met leeus, wat snags jag."
+        }
+      ]
+    },
+    {
+      "lesson": "nature-based-farming",
+      "title": {
+        "en": "Human Impact, Succession and Nature-based Farming",
+        "af": "Menslike Impak, Suksessie en Natuurgebaseerde Boerdery"
+      },
+      "term": 3,
+      "papers": [
+        2
+      ],
+      "cards": [
+        {
+          "id": "nature-based-farming-01",
+          "q": "Name four ways in which farming harms ecosystems.",
+          "a": "Habitat loss, soil degradation, loss of biodiversity and pollution (fertiliser run-off and pesticides).",
+          "qAf": "Noem vier maniere waarop boerdery ekosisteme skaad.",
+          "aAf": "Habitatverlies, grondagteruitgang, verlies aan biodiversiteit en besoedeling (kunsmisafloop en plaagdoders)."
+        },
+        {
+          "id": "nature-based-farming-02",
+          "q": "What is ecological succession?",
+          "a": "The gradual change over time in the species that make up a community.",
+          "qAf": "Wat is ekologiese suksessie?",
+          "aAf": "Die geleidelike verandering oor tyd in die spesies wat ’n gemeenskap uitmaak."
+        },
+        {
+          "id": "nature-based-farming-03",
+          "q": "Distinguish between primary and secondary succession.",
+          "a": "Primary: starts on bare rock or new land with no soil.\nSecondary: starts where soil remains after a disturbance, such as a fire.",
+          "qAf": "Onderskei tussen primêre en sekondêre suksessie.",
+          "aAf": "Primêr: begin op kaal rots of ’n nuwe oppervlak sonder grond.\nSekondêr: begin waar grond ná ’n versteuring oorbly, soos ná ’n brand."
+        },
+        {
+          "id": "nature-based-farming-04",
+          "q": "What are a pioneer species and a climax community?",
+          "a": "Pioneer species: the first to colonise an area, e.g. lichens on bare rock.\nClimax community: the stable community at the end of succession.",
+          "qAf": "Wat is ’n pionierspesie en ’n klimaksgemeenskap?",
+          "aAf": "Pionierspesie: die eerste wat ’n gebied koloniseer, bv. ligene op kaal rots.\nKlimaksgemeenskap: die stabiele gemeenskap aan die einde van suksessie."
+        },
+        {
+          "id": "nature-based-farming-05",
+          "q": "What is carrying capacity?",
+          "a": "The maximum population that an environment can support sustainably.",
+          "qAf": "Wat is draagvermoë?",
+          "aAf": "Die maksimum populasie wat ’n omgewing volhoubaar kan onderhou."
+        },
+        {
+          "id": "nature-based-farming-06",
+          "q": "Name four signs that herbivores have exceeded the carrying capacity.",
+          "a": "Overgrazing, bare soil, erosion, and animals in poor condition or starving.",
+          "qAf": "Noem vier tekens dat herbivore die draagvermoë oorskry het.",
+          "aAf": "Oorbeweiding, kaal grond, erosie, en diere wat in ’n swak toestand is of honger ly."
+        },
+        {
+          "id": "nature-based-farming-07",
+          "q": "How do cover crops and crop rotation improve soil?",
+          "a": "They protect the soil and add organic matter. Legumes also fix nitrogen.",
+          "qAf": "Hoe verbeter dekgewasse en wisselbou die grond?",
+          "aAf": "Hulle beskerm die grond en voeg organiese materiaal by. Peulplante bind ook stikstof."
+        },
+        {
+          "id": "nature-based-farming-08",
+          "q": "Why do farmers put beehives and barn owls on their farms?",
+          "a": "Bees increase pollination, and so crop yields.\nBarn owls control rodents without poison.",
+          "qAf": "Hoekom plaas boere byekorwe en nonnetjie-uile op hul plase?",
+          "aAf": "Bye verhoog bestuiwing, en so ook die oesopbrengs.\nNonnetjie-uile beheer knaagdiere sonder gif."
+        },
+        {
+          "id": "nature-based-farming-09",
+          "q": "What are ecosystem services? Name three.",
+          "a": "Benefits that ecosystems provide, e.g. pollination, pest control and water purification.",
+          "qAf": "Wat is ekosisteemdienste? Noem drie.",
+          "aAf": "Voordele wat ekosisteme bied, bv. bestuiwing, plaagbeheer en watersuiwering."
+        },
+        {
+          "id": "nature-based-farming-10",
+          "q": "Describe the division of labour in a honeybee colony.",
+          "a": "Queen: lays eggs.\nDrones: mate with queens.\nWorkers (sterile females): collect food, care for larvae, build comb and defend the hive.",
+          "qAf": "Beskryf die arbeidsverdeling in ’n heuningbykolonie.",
+          "aAf": "Koningin: lê eiers.\nHommels: paar met koninginne.\nWerkers (steriele wyfies): versamel kos, sorg vir larwes, bou koekwerk en verdedig die korf."
+        }
       ]
     }
   ]
