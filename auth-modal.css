@@ -61,7 +61,7 @@
 /* ── Dropdown menu ──────────────────────────────────────────── */
 .ml-user-menu {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 300;
-  min-width: 200px;
+  min-width: 200px; max-width: calc(100vw - 16px); box-sizing: border-box;
   background: var(--ink-850, #0c0e11); border: 1px solid rgba(255,255,255,0.10);
   border-radius: 14px; padding: 6px;
   box-shadow: 0 18px 44px rgba(0,0,0,0.55);
