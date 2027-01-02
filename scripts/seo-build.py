@@ -106,8 +106,6 @@ PAGES = {
     'building.html': (None, None),
     'privacy.html': (None, 'How The Magic Lab collects, uses and protects personal information, in line with POPIA.'),
     'terms.html': (None, 'The terms of use for The Magic Lab’s STEM learning tools.'),
-    'french-tutor.html': ('French Tutor — Listening, reading, writing and speaking practice | The Magic Lab',
-                          'Practise French listening, reading, writing and speaking with real corrections, and a conversation partner whenever you need one.'),
     'mosaic-mage.html': (None, 'Mosaic Planner: design colourful pixel mosaics and patterns in the browser.'),
     'timer-talisman.html': (None, None),
     # one landing page per free timer, so each can be found on its own (their own title and description)
@@ -137,7 +135,7 @@ HUBS = {
     'model-mage.html': ('Circuits and 3D Design — CAD workshop and circuit simulator',
                         'Sketch and 3D-print parts in a browser-based CAD workshop, or build working circuits and program a microcontroller in the Circuit Simulator. For Grades 8–12.'),
 }
-NOINDEX = ['account.html', 'admin.html', 'dashboard-student.html', 'dashboard-teacher.html',
+NOINDEX = ['account.html', 'admin.html', 'french-tutor.html', 'dashboard-student.html', 'dashboard-teacher.html',
            'payment-success.html', 'payment-cancelled.html', 'reset-password.html', 'school-admin.html',
            'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html', 'join.html']
 # interactive Drawing Druid chapters (resources and exam tasks stay members-only)
