@@ -166,6 +166,8 @@ async function signUp(email, password, displayName, role = 'student', grade = nu
     }
   });
   if (error) return { error };
+  // Visit counter (assets/visits.js). An address that already has an account comes back with no identities.
+  if (data.user?.identities?.length) window.MLVisits?.signedUp();
 
   const updates = {};
   if (role === 'student' && grade) updates.grade = grade;

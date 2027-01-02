@@ -589,3 +589,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', textScale);
   else textScale();
 })();
+
+/* The visit counter. Loaded here because nearly every page loads this file. */
+(function () {
+  if (document.querySelector('script[src="/assets/visits.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/assets/visits.js'; s.defer = true;
+  document.head.appendChild(s);
+})();
