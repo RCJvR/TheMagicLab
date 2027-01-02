@@ -479,6 +479,19 @@
     const btn = menu.previousElementSibling;
     if (btn && btn.id === 'ml-user-chip-btn') btn.setAttribute('aria-expanded', 'false');
   }
+  // The menu hangs from the right edge of the account button. When a header wraps
+  // on a phone that button can sit at the left, so slide the menu to stay on screen.
+  function _placeUserMenu(menu) {
+    menu.style.right = '';
+    const gap = 8, vw = document.documentElement.clientWidth;
+    const wrap = menu.parentElement.getBoundingClientRect();
+    const right = wrap.right - (parseFloat(getComputedStyle(menu).right) || 0);
+    const fit = Math.max(Math.min(right, vw - gap), menu.offsetWidth + gap);
+    if (fit !== right) menu.style.right = (wrap.right - fit) + 'px';
+  }
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.ml-user-menu.ml-open').forEach(_placeUserMenu);
+  });
   document.addEventListener('click', (e) => {
     document.querySelectorAll('.ml-user-menu.ml-open').forEach(menu => {
       if (!menu.parentElement.contains(e.target)) _closeUserMenu(menu);
@@ -559,6 +572,7 @@
         const toggleMenu = () => {
           document.querySelectorAll('.ml-user-menu.ml-open').forEach(m => { if (m !== menu) _closeUserMenu(m); });
           const open = menu.classList.toggle('ml-open');
+          if (open) _placeUserMenu(menu);
           chipBtn.setAttribute('aria-expanded', String(open));
         };
         chipBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
