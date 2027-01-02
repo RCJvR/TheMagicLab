@@ -554,7 +554,6 @@ let robot_state = { x: W/2, y: H/2, heading: 0, speed: 5 };
 let simRunning = false;
 let simAbort = false;
 let simSpeed = 'slow'; // 'slow' | 'fast'
-let stepResolve = null;
 let stepMode = false;
 
 /* ── Map data ── */
@@ -938,7 +937,6 @@ function updateSensorDisplay() {
 /* ══════════════════════════════
    ROBOT API (async, awaitable)
 ══════════════════════════════ */
-const STEP_PX = 1; // pixels per animation frame
 
 function delay(ms) {
   return new Promise(res => setTimeout(res, ms));

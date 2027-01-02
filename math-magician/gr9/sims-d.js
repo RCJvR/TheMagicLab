@@ -195,7 +195,7 @@
     ['Pick the Paths', 'Two counters are taken, one after the other, and the first is put back. Click every outcome that belongs to the event.'],
     ['Kies die paaie', 'Twee tellers word uitgehaal, een na die ander, en die eerste word teruggesit. Klik op elke uitkoms wat by die gebeurtenis hoort.'],
     (root, U) => {
-      const O = ['RR', 'RB', 'BR', 'BB'], EV = [[U.t('one of each colour', 'een van elke kleur'), ['RB', 'BR']], [U.t('both red', 'albei rooi'), ['RR']], [U.t('at least one red', 'ten minste een rooi'), ['RR', 'RB', 'BR']], [U.t('the same colour twice', 'twee keer dieselfde kleur'), ['RR', 'BB']]]; let e = 0, on = new Set(); const q = k => U.q(root, k);
+      const EV = [[U.t('one of each colour', 'een van elke kleur'), ['RB', 'BR']], [U.t('both red', 'albei rooi'), ['RR']], [U.t('at least one red', 'ten minste een rooi'), ['RR', 'RB', 'BR']], [U.t('the same colour twice', 'twee keer dieselfde kleur'), ['RR', 'BB']]]; let e = 0, on = new Set(); const q = k => U.q(root, k);
       root.innerHTML = K.row(K.slider('r', U.t('red', 'rooi'), 1, 6, 3) + K.slider('b', U.t('blue', 'blou'), 1, 6, 2)) + `<div class="g8-row"><span data-k="ev" style="color:#fcd34d;font-weight:700"></span></div>` + K.stage(640, 300) + K.row(K.btn('chk', U.t('Check', 'Kontroleer')) + K.btn('new', U.t('Next event', 'Volgende gebeurtenis'), 1)) + K.out();
       const val = () => [+q('r').value, +q('b').value], cnt = o => { const [r, b] = val(); return (o[0] === 'R' ? r : b) * (o[1] === 'R' ? r : b); };
       const draw = () => {

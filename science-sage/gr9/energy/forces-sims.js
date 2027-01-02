@@ -361,7 +361,6 @@
         <button type="button" class="fs-btn" id="fsSortAgain" style="margin-top:12px">${T.again}</button></div>`;
     const c = p.querySelector('canvas'), $ = id => p.querySelector('#' + id);
     let kind = 'push', gap = 0, alt = 0; // alt: 0 = attract (unlike / N–S), 1 = repel
-    let phase = 0;
 
     // Illustrative force size in newtons: 20 N when touching, falling off as
     // 1/(distance)² for the non-contact kinds; contact kinds drop to 0 at any gap.

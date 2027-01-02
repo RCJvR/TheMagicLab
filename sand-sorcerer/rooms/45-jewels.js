@@ -3,7 +3,6 @@
   // a brilliant seen from the side, cut into light, middle and dark faces
   const gem = (p, x, y, s, a, b, c) => p.at(x, y, s, 0, () => { p.t(b, -30, -10, -18, -26, 18, -26, 30, -10, 0, 32); p.t(a, -18, -26, -8, -10, -30, -10); p.t(a, 18, -26, 8, -10, -8, -10, 0, -26); p.t(c, 18, -26, 30, -10, 8, -10); p.t(c, 8, -10, 30, -10, 0, 32); p.t(a, -30, -10, -8, -10, 0, 32); p.t(b, -8, -10, 8, -10, 0, 32); });
   const shine = (p, x, y, r) => p.star('cream', x, y, r, r * 0.28, 4);
-  const oval = (p, a, b, x, y, rx, ry) => { p.e('yellow', x, y, rx + 4, ry + 4); p.e(a, x, y, rx, ry); p.e(b, x, y, rx * 0.6, ry * 0.6); };
   return [
     ['Ruby', p => { p.bg('ink'); p.c('maroon', 60, 60, 50); gem(p, 60, 60, 1.35, 'coral', 'red', 'rose'); shine(p, 32, 26, 13); shine(p, 96, 88, 9); }],
     ['Emerald ring', p => { p.bg('lilac'); p.ring('yellow', 60, 76, 36, 8); p.t('orange', 40, 48, 80, 48, 70, 58, 50, 58); p.t('green', 38, 18, 82, 18, 92, 28, 92, 42, 82, 52, 38, 52, 28, 42, 28, 28); p.r('lime', 42, 26, 36, 18); p.t('forest', 38, 52, 42, 44, 78, 44, 82, 52); shine(p, 96, 16, 11); }],

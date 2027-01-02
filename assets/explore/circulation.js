@@ -105,7 +105,6 @@
     // moving blood cells
     const loop = el('path', { d: LOOP, fill: 'none', stroke: 'none' }, svg);
     const len = loop.getTotalLength();
-    const lungMid = 222 + 79, bodyMid = 0; // colour switches are computed from positions below
     const cells = [];
     for (let i = 0; i < 36; i++) cells.push({ s: i / 36, c: el('circle', { r: 4, fill: RED, stroke: 'rgba(4,7,16,.6)', 'stroke-width': 1 }, svg) });
     let last = performance.now(), alive = true;

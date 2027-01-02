@@ -1,7 +1,6 @@
 // Practical Assessment Task — Chapter 10 data. Requires engine-geometry.js loaded first (window.ConstructionGeometry).
 (function (global) {
   'use strict';
-  const G = global.ConstructionGeometry;
   const CONSTRUCTIONS = {};
 
   // ── 1. The Design Process ──

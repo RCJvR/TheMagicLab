@@ -8,7 +8,7 @@
   const C = global.CONSTRUCTIONS, ORDER = global.CONSTRUCTION_ORDER;
   const L = (p1, p2, lt) => ({ kind: 'line', p1, p2, lineType: lt || 'A' });
   const lbl = (at, text, opts) => Object.assign({ kind: 'label', at, text, size: 3, anchor: 'middle', color: '#e8eaf2' }, opts || {});
-  const YEL = { color: '#fde047' }, RED = { color: '#f87171' }, GREY = { color: '#94a3b8' };
+  const YEL = { color: '#fde047' };
   const pt = (at, label) => ({ kind: 'point', at, label });
   const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
 

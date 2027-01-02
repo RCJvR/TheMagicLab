@@ -207,7 +207,6 @@ exports.s1104 = function (L, root) {
   const C = 6, R = 5, IMGS = ['lion', 'tree', 'zebra', 'kraal', 'elephant', 'rock', 'giraffe', 'hippo'];
   let items = [], task = null, tok = '', mark = '', badC = '', turn = 0, done = false;
   const cell = (c, r) => String.fromCharCode(65 + c) + r, col = a => a.charCodeAt(0) - 65, row = a => parseInt(a.slice(1), 10);
-  const at = img => items.find(i => i.img === img).at;
   function draw() { st.innerHTML = L.map(C, R, items, 62, { mark: mark, bad: badC, tok: tok }, 'style="max-width:420px" aria-label="' + L.aria + '"'); }
   function fresh() {
     const cells = []; for (let c = 0; c < C; c++) for (let r = 1; r <= R; r++) cells.push(cell(c, r));

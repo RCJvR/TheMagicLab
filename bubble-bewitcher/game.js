@@ -287,7 +287,7 @@
   function step(dt) {
     if (at !== 'play' || !game) return; clock += dt;
     if (held) { angle = Math.max(E.LOW, Math.min(Math.PI - E.LOW, angle + held * dt * 1.1)); aiming = true; }
-    if (flight) { flight.t += dt * (flight.power === 'lance' ? 90 : 58); if (flight.t >= flight.len) { const f = flight, p = f.o.path[f.o.path.length - 1]; flight = null; if (f.power === 'lance') { land(f.o, S.x, S.y); } else { const [r, c] = f.o.cell; land(f.o, game.x(r, c), 1 + (r - f.o.from) * E.STEP); } } }
+    if (flight) { flight.t += dt * (flight.power === 'lance' ? 90 : 58); if (flight.t >= flight.len) { const f = flight; flight = null; if (f.power === 'lance') { land(f.o, S.x, S.y); } else { const [r, c] = f.o.cell; land(f.o, game.x(r, c), 1 + (r - f.o.from) * E.STEP); } } }
     drawAll(dt);
     if (ended && !box.open) { ended += dt; if (ended > 0.9 && !ents.some(q => q.kind === 'fall') || ended > 2.4) { ended = 0; finish(); } }
   }

@@ -53,7 +53,6 @@
     const th = z => a0 + s * 360 * z / p;                        // angle at height z (above z0)
     const P3 = (rho, z) => [rho * Math.cos(rad(th(z))), rho * Math.sin(rad(th(z))), z0 + z];
     const F = q => [CX + q[0], FY - q[2]];                         // front view
-    const Tv = q => [CX + q[0], TCY - q[1]];                       // top view (front of the object at the bottom)
     const N = 12, nPts = Math.round(T * N);
     const handTxt = s > 0 ? 'right-hand' : 'left-hand';
     const steps = [];
@@ -156,7 +155,6 @@
     shm: t => (1 - Math.cos(Math.PI * t)) / 2,
     uarm: t => t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t),
   };
-  const LAWNAME = { uniform: 'uniform motion', shm: 'simple harmonic motion', uarm: 'uniform acceleration and retardation' };
   function cam(cfg) {
     const segs = []; let a = 0, sNow = 0;
     cfg.segs.forEach(g => { segs.push(Object.assign({ a, b: g.to, s0: sNow, s1: sNow + (g.lift || 0) }, g)); a = g.to; sNow += g.lift || 0; });

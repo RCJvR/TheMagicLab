@@ -118,8 +118,6 @@
       const ox = 15 + i * colW;
       const fvA = [ox, 30], fvB = [ox + t.dX, 30 - t.dZ];
       const tvA = [ox, 75], tvB = [ox + t.dX, 75 + t.dY];
-      const trueLen = Math.sqrt(t.dX * t.dX + t.dY * t.dY + t.dZ * t.dZ);
-      const fvLen = Math.hypot(t.dX, t.dZ), tvLen = Math.hypot(t.dX, t.dY);
       reveals.push(
         { kind: 'line', p1: fvA, p2: fvB, lineType: 'A' },
         { kind: 'line', p1: tvA, p2: tvB, lineType: 'A' },
@@ -331,7 +329,6 @@
     const TL_VA = 49.5, TL_VB = 45, AB = 35.7;
     const O = [70, 70];
     const A6 = [O[0] + AB, O[1]];
-    const h = Math.sqrt(Math.max(0, TL_VA * TL_VA - (AB / 2) * (AB / 2)));
     // Circle-circle intersection for V, using the two true lengths as radii from O and A6.
     const a = (TL_VA * TL_VA - TL_VB * TL_VB + AB * AB) / (2 * AB);
     const hV = Math.sqrt(Math.max(0, TL_VA * TL_VA - a * a));

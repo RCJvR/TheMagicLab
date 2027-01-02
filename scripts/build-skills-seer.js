@@ -172,7 +172,6 @@ for (const [track, g, label] of [['coding7', 7, 'Grade 7'], ['coding', 8, 'Grade
   [...units].forEach(([u, ls]) => { const n = u.match(/Unit (\d+)/)[1]; add('coro', 'Coding and Robotics', g, label, (u.match(/^Term \d/) || ['Units'])[0], Object.assign({ id: `cr-${g}-${n}`, name: u.replace(/^.*Unit \d+ — /, '') }, fromCodex(ls))); });
 }
 const pool = (sub, g, re) => [...codex[sub + '-caps'], ...codex[sub + '-ieb']].filter(l => l.grade === g && re.test(l.unit + ' :: ' + l.title));
-const PRACT = /Solution Development|Preparing for the PAT|Databases, Reports|Productivity/;
 for (const g of [10, 11, 12]) for (const [id, name, re] of [['sys', 'Systems technologies', /Systems Technologies/], ['net', 'Networks and the internet', /Network|Internet/], ['info', 'Information management', /Information Management/], ['soc', 'Social implications', /Social/]])
   add('cat', 'Computer Applications Technology', g, 'Grade ' + g, 'Theory', Object.assign({ id: `cat-${g}-${id}`, name }, fromCodex(pool('cat', g, re).filter(l => !/Solution Development/.test(l.unit)))));
 {

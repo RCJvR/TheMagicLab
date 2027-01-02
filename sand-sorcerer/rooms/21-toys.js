@@ -1,6 +1,5 @@
 /* Room 21: The toy box */
 (typeof module === 'object' ? require('../art.js') : SandArt).room('The toy box', '#a04a4a', (() => {
-  const smile = (p, x, y, d, c) => { p.c(c || 'ink', x - d, y, 3.4); p.c(c || 'ink', x + d, y, 3.4); p.s(c || 'ink', 2.6, x - d * 0.6, y + d * 0.8, x, y + d * 1.2, x + d * 0.6, y + d * 0.8); };
   return [
     ['Teddy bear', p => { p.bg('sky'); p.r('coral', 0, 98, 120, 22); p.sym(() => { p.c('brown', 38, 22, 10); p.c('tan', 38, 22, 5); p.e('brown', 28, 74, 11, 17, 0.6); p.e('brown', 38, 102, 16, 12); p.e('tan', 36, 104, 9, 7); }); p.e('brown', 60, 80, 28, 28); p.c('brown', 60, 38, 26); p.e('tan', 60, 82, 17, 18); p.e('tan', 60, 47, 13, 10); p.sym(() => p.c('ink', 50, 34, 3.4)); p.e('ink', 60, 43, 5, 3.6); p.sym(() => p.t('red', 60, 64, 44, 56, 44, 72)); p.c('red', 60, 64, 4.4); }],
     ['Building blocks', p => { p.bg('cream'); p.r('teal', 0, 98, 120, 22); [['red', 14, 66], ['blue', 46, 66], ['green', 78, 66], ['yellow', 30, 34], ['purple', 62, 34]].forEach(([c, x, y], i) => { p.rr(c, x, y, 30, 32, 3); p.rr('cream', x + 5, y + 5, 20, 22, 2); [() => p.t(c, x + 15, y + 8, x + 22, y + 24, x + 8, y + 24), () => p.c(c, x + 15, y + 16, 7), () => p.star(c, x + 15, y + 16, 9, 4, 5), () => p.r(c, x + 9, y + 10, 12, 12), () => p.r(c, x + 12, y + 8, 6, 16)][i](); }); p.t('orange', 44, 34, 61, 8, 78, 34); }],

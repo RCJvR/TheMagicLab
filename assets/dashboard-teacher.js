@@ -7418,9 +7418,6 @@ function _waitFor(check, timeoutMs = 5000) {
 function _escT(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function _initialsT(name) {
-  return (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-}
 
 async function _loadHelpThreads() {
   _helpThreads = await window.MagicLabHelpChat.getTeacherHelpThreads();

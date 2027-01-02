@@ -367,7 +367,6 @@ function renderRow(p) {
   const role = p.role === 'teacher' ? 'Teacher' : 'Student';
   const grade = p.grade ? `Grade ${p.grade}` : '';
   const meta = [p.email, role, grade, p.school].filter(Boolean).join(' · ');
-  const showButtons = currentStatus !== 'verified';
   const showReject = currentStatus !== 'rejected';
   return `
     <div class="card" data-id="${p.id}">

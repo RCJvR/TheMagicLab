@@ -65,7 +65,7 @@ const pair = (a, b, A, B, o = {}) => { const O = [o.x || 90, 226], ray = d => se
 {
   const A = [80, 150], B = [260, 150], P = [170, 70.6], Q = [170, 229.4], M = [170, 150], AB = seg(A, B, 5) + dots([A, B]) + t(62, 157, 'A', 20) + t(278, 157, 'B', 20);
   const a1 = f => arc(...A, 120, 24, 58, f) + arc(...A, 120, -58, -24, f), b1 = f => arc(...B, 120, 122, 156, f) + arc(...B, 120, 204, 238, f), PQ = dots([P, Q]) + t(206, 76, 'P', 20) + t(206, 238, 'Q', 20);
-  const L = [[30, 196], [310, 196]], p1 = [170, 56], a = [73.5, 196], b = [266.5, 196], q1 = [170, 267.5], lp = seg(...L, 5) + t(318, 188, 'l', 21) + dot(p1) + t(192, 54, 'P', 20), cut = arc(...p1, 170, 222, 318, BLUE), ab = dots([a, b]) + t(66, 222, 'A', 20) + t(276, 222, 'B', 20), low = arc(...a, 120, -52, -20, SUN) + arc(...b, 120, 200, 232, SUN);
+  const L = [[30, 196], [310, 196]], p1 = [170, 56], a = [73.5, 196], b = [266.5, 196], lp = seg(...L, 5) + t(318, 188, 'l', 21) + dot(p1) + t(192, 54, 'P', 20), cut = arc(...p1, 170, 222, 318, BLUE), ab = dots([a, b]) + t(66, 222, 'A', 20) + t(276, 222, 'B', 20), low = arc(...a, 120, -52, -20, SUN) + arc(...b, 120, 200, 232, SUN);
   X['m8-802'] = [S([
     [AB + arc(...A, 120, -12, 12, SUN) + dash(A, [200, 150], SUN) + t(170, 200, '> ½ AB', 23, SUN), 'The compass reaches past the middle of AB.', 'Die passer reik verby die middel van AB.'],
     [AB + a1(SUN), 'Two arcs from A: one above the line, one below it.', 'Twee boë van A af: een bo die lyn, een onder dit.'],

@@ -4,7 +4,6 @@
   const { add, C } = MMVis;
   // where fn is 0 between a and b (scan, then halve)
   const zeros = (fn, a, b, n) => { const r = []; n = n || 800; let p = fn(a), x0 = a; for (let i = 1; i <= n; i++) { const x = a + (b - a) * i / n, q = fn(x); if (Math.abs(p) < 1e-10) { if (!r.length || Math.abs(r[r.length - 1] - x0) > 1e-4) r.push(x0); } else if (isFinite(p) && isFinite(q) && p * q < 0 && Math.abs(p - q) < 60) { let l = x0, h = x; for (let k = 0; k < 50; k++) { const m = (l + h) / 2; if (fn(l) * fn(m) <= 0) h = m; else l = m; } r.push((l + h) / 2); } p = q; x0 = x; } return r; };
-  const real = K => K.L('real numbers', 'reële getalle');
   // "2x² − 3x + 1" from coefficients, highest power first
   const pol = (K, c, x) => { x = x || 'x'; const n = c.length - 1, S = ['', '', '²', '³']; let s = ''; c.forEach((k, i) => { const e = n - i; if (Math.abs(k) < 1e-9) return; const t = e === 0 ? K.f(Math.abs(k)) : K.co(Math.abs(k)) + x + S[e]; s += s ? (k < 0 ? ' − ' : ' + ') + t : (k < 0 ? '−' : '') + t; }); return s || '0'; };
 

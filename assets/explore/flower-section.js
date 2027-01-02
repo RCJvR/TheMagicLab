@@ -49,7 +49,6 @@ MLX.ready(function () {
     const done = S.mode === 'fert' && S.step === 4;
     // fixed colours that mean something: stamen (male) amber, carpel (female) green
     const male = c.light ? '#b45309' : '#f59e0b', fem = c.light ? '#15803d' : '#4ade80', tube = c.ink;
-    const petalCol = c.light ? 'rgba(219,39,119,0.18)' : 'rgba(244,114,182,0.22)', petalLine = c.light ? '#be185d' : '#f9a8d4';
     // stalk and receptacle
     const A = MLX.art, GR = c.light ? '#5f9a45' : '#6fae55', PK = c.light ? '#e07aa8' : '#d9699c';
     A.tube(ctx, (k) => { k.beginPath(); k.moveTo(X(0), Y(-90)); k.lineTo(X(0), Y(6)); }, 13 * s, GR);

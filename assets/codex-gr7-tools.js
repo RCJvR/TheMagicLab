@@ -311,7 +311,6 @@
   };
   const T = x => ({ t: x });
   const raw = (c, s, b) => b ? ['raw', c, s, b] : ['raw', c, s];
-  const on = x => ['hat', x];
   const BIT = {
     dice: {
       title: 'Talking dice', lead: 'This dice also beeps, so a learner who cannot see the screen can use it. Press Shake.', btn: ['shake'],

@@ -196,9 +196,9 @@ MLX.ready(function () {
   }
 
   function drawDate(W, H) {
-    const p = S.p / 100, hl = ISO[S.iso][0], n = Math.log2(1 / p);
+    const p = S.p / 100, n = Math.log2(1 / p);
     // decay curve
-    const gx0 = 50, gx1 = W < 640 ? W - 16 : W * 0.62, gy0 = 26, gy1 = H - 44, maxN = 7;
+    const gx1 = W < 640 ? W - 16 : W * 0.62, maxN = 7;
     const ax = MLX.axes(ctx, { x0: 4, y0: 14, w: gx1 - 4, h: H - 20, xMin: 0, xMax: maxN, yMin: 0, yMax: 100, xTitle: { en: 'Half-lives passed', af: 'Halfleeftye verby' }, yTitle: { en: 'Parent atoms left (%)', af: 'Moederatome oor (%)' }, xTicks: 7, yTicks: 4 });
     const { X, Y, box } = ax;
     ctx.strokeStyle = c.accent; ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i <= 140; i++) { const x = i / 20; const y = 100 * Math.pow(0.5, x); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); } ctx.stroke();

@@ -84,7 +84,7 @@ exports.mix = function (L, root) {
   let d = 5, w1 = 2, n1 = 3, w2 = 3, n2 = 4, wholes = [], parts = [], xw = new Set(), xp = new Set();
   const A = '#f59e0b', B = '#38bdf8', G = '#22c55e';
   function draw() {
-    const cw = 360 / d, rows = wholes.length + Math.max(1, Math.ceil(parts.length / d));
+    const cw = 360 / d;
     let g = '', y = 6;
     wholes.forEach((c, i) => {
       const cr = xw.has(i);

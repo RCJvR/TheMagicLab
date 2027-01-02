@@ -7,19 +7,6 @@
   const L = (p1, p2, t) => ({ kind: 'line', p1, p2, lineType: t || 'A' });
   const lbl = (at, text, opts) => Object.assign({ kind: 'label', at, text, size: 3.2, anchor: 'middle', color: '#e8eaf2' }, opts || {});
 
-  // clip a segment to the part outside a circle (centre c, radius R)
-  function outsideCircle(p, q, c, R) {
-    const d = [q[0] - p[0], q[1] - p[1]], f = [p[0] - c[0], p[1] - c[1]];
-    const a = d[0] * d[0] + d[1] * d[1], b = 2 * (f[0] * d[0] + f[1] * d[1]), cc = f[0] * f[0] + f[1] * f[1] - R * R;
-    const disc = b * b - 4 * a * cc;
-    if (disc <= 0) return [[p, q]];
-    const s = Math.sqrt(disc), t1 = (-b - s) / (2 * a), t2 = (-b + s) / (2 * a);
-    const at = t => [p[0] + d[0] * t, p[1] + d[1] * t];
-    const out = [];
-    if (t1 > 0) out.push([p, at(Math.min(t1, 1))]);
-    if (t2 < 1) out.push([at(Math.max(t2, 0)), q]);
-    return out.filter(([u, v]) => Math.hypot(v[0] - u[0], v[1] - u[1]) > 1e-3);
-  }
 
   // A turned assembly on one horizontal axis, held in a fixed body (bracket / housing).
   //   body: { name, mat, section: [polys] (in the cutting plane, x along the axis, y up from the
@@ -289,7 +276,7 @@
     // the washer and nut sit round the bolt, in front of it: the shank is hidden there
     const covers = [{ x0: XW, x1: XW + wT, r: wD / 2 }, { x0: XN, x1: XN + nutH, r: AC / 2 }];
     const shank = A.outside([[0, 0], [0, D / 2], [len - td, D / 2], [len, D / 2 - td], [len, 0]], XH, AY);
-    const s = 1.5 * D / Math.sqrt(3), XE = X0 + 215, RE = AC / 2;   // end view: hexagon corners up
+    const XE = X0 + 215, RE = AC / 2;   // end view: hexagon corners up
     CONSTRUCTIONS['hex-bolt-representation'] = {
       id: 'hex-bolt-representation', title: 'Hexagon Bolt, Nut and Washer (M20)', projection: 'third',
       summary: 'Draw an M20 bolt with its washer and nut using the standard proportions of the diameter D: across flats 1.5D, head 0.7D, nut 0.8D, washer 2D x 0.2D, thread root 0.8D.',

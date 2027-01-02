@@ -53,7 +53,7 @@ window.MMDraw = (() => {
     if (mirror === 'y') h += line(c, 0, c, W, PINK, 2, '6,4');
     if (mirror === 'yx') h += line(0, W, W, 0, PINK, 2, '6,4') + (Math.max(P[0] + P[1], I[0] + I[1]) > R ? text(44, W - 14, 'y = x', PINK, 13, 'start') : text(W - 44, 20, 'y = x', PINK, 13, 'end'));
     if (mirror === 'y-x') h += line(0, 0, W, W, PINK, 2, '6,4') + (Math.max(P[1] - P[0], I[1] - I[0]) > R ? text(W - 44, W - 14, 'y = −x', PINK, 13, 'end') : text(44, 20, 'y = −x', PINK, 13, 'start'));
-    const p = [X(P[0]), Y(P[1])], q = [X(I[0]), Y(I[1])], same = p[0] === q[0] && p[1] === q[1], pUp = p[1] <= q[1];
+    const p = [X(P[0]), Y(P[1])], q = [X(I[0]), Y(I[1])], pUp = p[1] <= q[1];
     h += line(p[0], p[1], q[0], q[1], 'rgba(245,158,11,0.70)', 1.4, '4,4');
     // the upper point has its name above it, the lower one below it, on its outer side; each name keeps clear of the edge
     const mark = (o, v, t, col, up, left) => { const L = `${t}(${N(v[0])} ; ${N(v[1])})`, w = wide(L), end = left ? o[0] - 10 - w > 2 : o[0] + 10 + w > W - 2, y0 = o[1] + (up ? -10 : 20), y = y0 < 14 ? o[1] + 20 : y0 > W - 4 ? o[1] - 10 : y0, x = end ? o[0] - 9 : o[0] + 9; return `<rect x="${F(end ? x - w - 2 : x - 2)}" y="${F(y - 12)}" width="${F(w + 4)}" height="16" rx="3" fill="rgba(10,15,30,0.85)"/>` + dot(o[0], o[1], 6, col) + text(x, y, L, col, 13, end ? 'end' : 'start', 1); };

@@ -603,7 +603,7 @@
     if(correct&&!qid.startsWith('i')){score++;const n=Object.keys(answered).filter(k=>!k.startsWith('i')).length;if(n===7){document.getElementById('scoreBanner').classList.add('show');document.getElementById('scoreNum').textContent=score+'/7';}}
   }
 
-  function animate(){} function initSim(){} function resizeCanvas(){} function setAtomModel(){} function setSimMode(){} function updateBuilder(){} // the simulation is assets/explore/atom-builder.js
+  function animate(){} function initSim(){} // the simulation is assets/explore/atom-builder.js
 </script>
 <script>const _st=window.switchTab;window.switchTab=function(id,btn){_st(id,btn);if(id==='explore')setTimeout(()=>window.dispatchEvent(new Event('resize')),60);}</script>
   <script>

@@ -2799,7 +2799,6 @@ let START_X  = 38;
 let START_Y  = 24;
 
 // ── Direction constants (item 1) ─────────────────────────────────────────────
-const PenDirections = { UP: 270, DOWN: 90, LEFT: 180, RIGHT: 0 };
 
 // ── Examples (items 4–8 fixed, 12 nested tutorial added) ─────────────────────
 const examples = {
@@ -5068,7 +5067,6 @@ fileInput.addEventListener("change", e => {
   const tutPrev   = document.getElementById('tutPrev');
   const tutNext   = document.getElementById('tutNext');
   const tutTryBtn = document.getElementById('tutTryBtn');
-  const tutRunBtn = document.getElementById('tutRunBtn');
   const slides    = Array.from(overlay.querySelectorAll('.tut-slide'));
   const dots      = Array.from(overlay.querySelectorAll('.tut-dot'));
   const stepLabel = document.getElementById('tutorialStepLabel');

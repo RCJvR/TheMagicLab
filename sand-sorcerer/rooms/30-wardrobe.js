@@ -1,7 +1,6 @@
 /* Room 30: The wardrobe */
 (typeof module === 'object' ? require('../art.js') : SandArt).room('The wardrobe', '#7b4b78', (() => {
   const dots = (p, on, c, r, gap) => p.inside(on, () => { for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) p.c(c, i * gap + (j % 2) * gap / 2, j * gap * 0.8, r); });
-  const stripes = (p, on, c, w, gap) => p.inside(on, () => { for (let i = 0; i < 20; i++) p.r(c, 0, i * gap, 120, w); });
   return [
     ['Top hat', p => { p.bg('rose'); p.e('ink', 60, 90, 52, 13); p.t('ink', 32, 20, 88, 20, 82, 90, 38, 90); p.e('grey', 60, 20, 28, 7); p.t('red', 36, 70, 84, 70, 82, 86, 38, 86); p.e('yellow', 78, 60, 6, 20, 0.4); p.e('yellow', 88, 62, 5, 17, 0.7); }],
     ['Red wellies', p => { p.bg('sky'); p.r('brown', 0, 98, 120, 22); p.e('blue', 60, 106, 56, 9); [[12, 1], [62, 1]].forEach(([x]) => { p.b('red', x + 4, 30, x + 28, 30, x + 28, 74, x + 46, 84, x + 48, 98, x + 4, 98); p.r('red', x + 4, 26, 24, 40); p.r('cream', x + 4, 26, 24, 6); p.r('maroon', x + 2, 96, 48, 6); }); [[20, 14], [56, 10], [98, 18], [104, 50]].forEach(([x, y]) => p.l('blue', 3, x, y, x - 3, y + 9)); }],

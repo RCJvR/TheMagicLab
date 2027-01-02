@@ -95,7 +95,6 @@ function tokenise(src) {
       let id = '';
       while (i < src.length && /[\w$]/.test(src[i])) id += src[i++];
       const type = KEYWORDS.has(id) ? TT.KW : TT.IDENT;
-      let val = id;
       if (id === 'true') { tokens.push({ type: TT.BOOL, val: true, line }); continue; }
       if (id === 'false') { tokens.push({ type: TT.BOOL, val: false, line }); continue; }
       if (id === 'null') { tokens.push({ type: TT.NULL, val: null, line }); continue; }

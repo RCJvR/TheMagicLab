@@ -114,7 +114,7 @@ MLX.ready(function () {
     if (S.view === 'gal') drawGal(W, H); else drawEle(W, H);
   }
   function drawGal(W, H) {
-    const g = galv(), small = W < 640, bw = Math.min(W * 0.32, 220), bh = Math.min(H * 0.48, 170), by = H - bh - 26;
+    const g = galv(), bw = Math.min(W * 0.32, 220), bh = Math.min(H * 0.48, 170), by = H - bh - 26;
     const lx = W * 0.27 - bw / 2, rx = W * 0.73 - bw / 2, ew = 22, eh = bh * 0.85, ey = by - 30;
     const prog = Math.min(1, S.t / 30);
     const L1 = M[S.a], R1 = M[S.b];

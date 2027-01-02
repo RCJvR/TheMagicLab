@@ -7,7 +7,7 @@
   const TOOL = global.ConstructionEngine.tools;   // ruler / set-square overlays (screen only, current step only)
   const L = (p1, p2, lt) => ({ kind: 'line', p1, p2, lineType: lt || 'A' });
   const lbl = (at, text, opts) => Object.assign({ kind: 'label', at, text, size: 3, anchor: 'middle', color: '#e8eaf2' }, opts || {});
-  const YEL = { color: '#fde047' }, GREY = { color: '#94a3b8' };
+  const YEL = { color: '#fde047' };
   const circ = (c, r, lt) => ({ kind: 'circle', center: c, r, lineType: lt || 'A' });
   const poly = (pts, lt) => ({ kind: 'polygon', points: pts, lineType: lt || 'A' });
   const pl = (pts, lt) => ({ kind: 'polyline', points: pts, lineType: lt || 'A' });

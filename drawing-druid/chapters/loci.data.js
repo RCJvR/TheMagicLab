@@ -490,7 +490,7 @@
 
   // ── 8. Comparing the Three Motion Laws ──
   (function () {
-    const GX0 = 30, GX1 = 170, PW = GX1 - GX0, PLIFT = 30, PH = 45;
+    const GX0 = 30, GX1 = 170, PW = GX1 - GX0, PH = 45;
     function lawFrac(law, t) {
       if (law === 'uniform') return t;
       if (law === 'shm') return 0.5 * (1 - Math.cos(Math.PI * t));

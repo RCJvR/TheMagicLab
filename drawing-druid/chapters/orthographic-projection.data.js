@@ -394,7 +394,7 @@
     const P1_TOP = 60, P1_BOT = 72, P2_TOP = 72, P2_BOT = 88;
     const HOLE_R = 6; // clearance hole: a little larger than the 10 mm shank
     const HEAD_TOP = 48, HEAD_BOT = 60, HEAD_AF = 18, HEAD_R = HEAD_AF / Math.sqrt(3);
-    const SHANK_R = 5, SHANK_BOT = 98;
+    const SHANK_R = 5;
     const NUT_TOP = 98, NUT_BOT = 110, NUT_R = HEAD_R;   // the nut has the same size across the flats as the head
     const TV_CY = 24;                                    // top view of the head, above the front view (3rd angle)
     const hexTV = [0, 60, 120, 180, 240, 300].map(a => [CX + HEAD_R * Math.cos(a * Math.PI / 180), TV_CY - HEAD_R * Math.sin(a * Math.PI / 180)]);

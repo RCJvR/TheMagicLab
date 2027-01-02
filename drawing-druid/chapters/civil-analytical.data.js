@@ -5,7 +5,6 @@
 // explaining a specific site-plan, floor-plan, schedule, symbol, section or level convention.
 (function (global) {
   'use strict';
-  const G = global.ConstructionGeometry;
   const CONSTRUCTIONS = {};
 
   function hatchRect(x0, y0, w, h, spacing, angleDeg) {

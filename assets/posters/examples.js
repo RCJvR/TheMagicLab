@@ -74,7 +74,6 @@ const photo = (n, af, E, w, k, u) => { const z = 200 / E; return rc(-90, 190, 48
 const trafo = (a, b) => ph('M84 120H216V270H84ZM116 152V238H184V152Z', 3, INK, INK, 'fill-rule="evenodd"') + Array.from({ length: 11 }, (_, i) => ln(76, 160 + i * 7, 124, 160 + i * 7, 3.5, PAPER)).join('') + Array.from({ length: 3 }, (_, i) => ln(176, 180 + i * 15, 224, 180 + i * 15, 3.5, PAPER)).join('') +
   ln(76, 160, 6, 160, 4) + ln(76, 230, 6, 230, 4) + ln(224, 180, 294, 180, 4) + ln(224, 210, 294, 210, 4) + a.map((s, i) => tx(2, 184 + i * 24 , s, 18, 'start')).join('') + b.map((s, i) => tx(298, i ? 212 + i * 24 : 168, s, 18, 'end')).join('');
 const throwUp = (o) => { const x = 80; return ground(330) + dash(x, 318, x, 96) + ci(x, 94, 13, PAPER) + ci(x, 312, 13, INK) + ar(x, 296, 90, 96, 8) + tx(x + 18, 262, o.v, 20, 'start') + tx(x + 24, 88, o.top, 20, 'start') + dimv(x + 130, 94, 328, o.h) + (o.t ? tx(x + 24, 114, o.t, 20, 'start') : ''); };
-const house = (x, y) => rc(x, y, 40, 40);
 
 Object.assign(D, {
   /* Grade 10 */

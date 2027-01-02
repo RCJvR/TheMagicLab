@@ -5,7 +5,6 @@
 // already taught for reading them in mechanical-analytical.data.js.
 (function (global) {
   'use strict';
-  const G = global.ConstructionGeometry;
   const CONSTRUCTIONS = {};
 
   // 45°-hatching, B-weight per the CAPS/SANS spec (see mechanical-assemblies.data.js).
