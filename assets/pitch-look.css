@@ -37,3 +37,8 @@ footer{background:#0b0c0b;border:0;padding:20px clamp(14px,2.4vw,34px) 40px}.foo
 .section [style*="font-size:13px"]{font-size:17px!important;color:#d3d5cb!important}.section [style*="font-weight:700;color:"]{color:#fbf6ea!important}.section [style*="text-transform:uppercase"]{font-size:16px!important;letter-spacing:0!important;text-transform:none!important}.section [style*="border:1px solid"]{border:0!important}.section [style*="font-size:10px"],.section [style*="font-size:12px"]{font-size:16px!important}
 @media(max-width:900px){nav{flex-wrap:nowrap}.hero-proof{grid-template-columns:1fr 1fr}.bento-cell:nth-child(n){grid-column:1/-1}.tt-grid,.ct-grid,.curriculum-grid[style]{grid-template-columns:1fr!important}}
 @media(max-width:600px){.hero-h1{font-size:clamp(54px,17vw,76px)}.hero{padding:30px 14px 36px}.hero-actions{width:100%}.hero-actions>a{width:100%}.section{padding:44px 14px}.roadmap-item{grid-template-columns:1fr;gap:6px}.bento-arena-demo{grid-template-columns:1fr}.proof-divider{display:none}}
+/* Drawn badges, bug and quiz shapes */
+.bento-badge,.bento-badge.locked{width:56px;height:56px;border:0;background:#2a2d28;opacity:1;filter:none}.bento-badge svg{display:block;width:44px;height:44px}.bento-badges{gap:4px}
+.bento-bug{width:30px;height:30px;vertical-align:-8px;margin-right:10px}
+.bento-arena-opt svg{width:20px;height:20px;flex:none}
+.bento-arena-row{border:0;background:#2a2d28}.bento-arena-row .rank{font:900 22px/1 var(--fd)}.bento-arena-row .pts{color:#fbf6ea}
