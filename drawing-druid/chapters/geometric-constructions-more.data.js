@@ -122,7 +122,7 @@
     const n = 7, s = 36, A = [90, 150], B = [A[0] + s, 150], Bp = [A[0] - s, 150];
     const phi = 180 / n;
     const D = k => [A[0] - s * Math.cos(Math.PI * k / n), 150 - s * Math.sin(Math.PI * k / n)];   // division k from B'
-    const V = Array.from({ length: n }, (_, k) => { const a = (k * 360 / n) * Math.PI / 180; return k === 0 ? A : null; });
+    const V = Array.from({ length: n }, (_, k) => { return k === 0 ? A : null; });
     // vertices anticlockwise from A: A, B, then on
     const verts = [A, B]; let dir = 0;
     for (let k = 2; k < n; k++) { dir += 360 / n; const p = verts[k - 1]; verts.push([p[0] + s * Math.cos(dir * Math.PI / 180), p[1] - s * Math.sin(dir * Math.PI / 180)]); }

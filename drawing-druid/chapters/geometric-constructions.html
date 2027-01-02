@@ -247,10 +247,7 @@ svg.dragging .ce-drag-hit{cursor:grabbing;}
   const CE = window.ConstructionEngine;
   window.ConstructionEngine.addFinishSteps(window.CONSTRUCTIONS);
   const order = window.CONSTRUCTION_ORDER;
-  let currentId = order[0];
-  let currentStep = 1;
 
-  function currentModel() { return window.CONSTRUCTIONS[currentId]; }
 
   // Lesson tab: drop-down, step track and keyboard shortcuts come from ../lesson-ui.js
   let lesson = null;

@@ -13,7 +13,6 @@
     if (points.length < 2) return actions;
 
     let currentHeading = (startHeading == null) ? 0 : startHeading;
-    let prevAng = currentHeading;
     for (let i = 0; i < points.length - 1; i++) {
       const a = points[i], b = points[i+1];
       const segBearing = M.bearing(a, b);

@@ -179,7 +179,7 @@ E['mechanical/mechanical-advantage-calculations'] = { bg: '#234238', on: 'wheelb
 
 E['processing/impact-of-technology'] = { bg: '#28405a', on: 'paper plastic-bottle rubbish-bin glass-jar cement-bag', at(v) {
   // The development of a box: four sides hinged on the base, the lid hinged on the back side. All fold through the same angle.
-  const A = v * Math.PI / 2, C = Math.cos(A), S = Math.sin(A), s = 1, C2 = Math.cos(2 * A), S2 = Math.sin(2 * A);
+  const A = v * Math.PI / 2, C = Math.cos(A), S = Math.sin(A), C2 = Math.cos(2 * A), S2 = Math.sin(2 * A);
   const Q = [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0], [1, -C, S], [0, -C, S]], [[1, 0, 0], [1, 1, 0], [1 + C, 1, S], [1 + C, 0, S]], [[0, 0, 0], [0, 1, 0], [-C, 1, S], [-C, 0, S]], [[0, 1, 0], [1, 1, 0], [1, 1 + C, S], [0, 1 + C, S]], [[0, 1 + C, S], [1, 1 + C, S], [1, 1 + C + C2, S + S2], [0, 1 + C + C2, S + S2]]];
   const z = 62 + v * 48, cx = .5, cy = .5 + (1 - v) * .5, G = q => { const x = q[0] - cx, y = q[1] - cy; return [170 + (x * .94 + y * .34) * z, 172 + v * 34 + (x * .2 - y * .62) * z - q[2] * z * .78]; }, far = f => f.reduce((m, q) => m + q[1] * .9 - q[0] * .3 - q[2] * .8, 0);
   const col = ['#b98a4e', '#d9a765', '#c4934f', '#c4934f', '#b98a4e', '#e6bb7c'];
@@ -226,7 +226,7 @@ E['mechanical/hydraulics-and-pneumatics'] = { bg: '#1c3a4a', on: 'water tractor 
 
 E['mechanical/pulleys-and-control-systems'] = { bg: '#2c3352', on: 'bicycle truck sa-flag balance-scale motorbike', at(v) {
   const n = step(v, 4) + 1, e = 400 / n, w = (n - 1) * 26, x0 = 128 - w / 2, up = Math.floor(n / 2), wheel = (x, y) => c(x, y, 15, STEEL, INK, 3) + c(x, y, 4, INK), rope = '#f2d9a0', fx = 270;
-  const X = i => x0 + i * 26, top = 74, low = 168; // rope sections, from left to right; the last one goes up and over to the free end
+  const X = i => x0 + i * 26, low = 168; // rope sections, from left to right; the last one goes up and over to the free end
   return [r(20, 14, 300, 16, WOOD) + r(X(0) - 14, 30, w + 28, 12, '#5e6b7a') + (n === 1 ? wheel(143, 60) + p('M128 60A15 15 0 0 1 158 60', 'none', rope, 5) + l(128, 60, 128, 196, 5, rope) + l(158, 60, fx, 190, 5, rope) :
     Array.from({ length: n }, (_, i) => l(X(i), 46, X(i), low, 5, rope)).join('') + Array.from({ length: up }, (_, i) => wheel(X(n - 2 * i - 1) - 13, low)).join('') + Array.from({ length: Math.ceil(n / 2) }, (_, i) => i ? wheel(X(n - 2 * i) - 13, 58) : wheel(X(n - 1) + 13, 58)).join('') + l(X(n - 1) + 27, 60, fx, 190, 5, rope) + r(x0 - 12, low + 14, w + 24, 10, '#5e6b7a') + l(128, low + 20, 128, 200, 5, STEEL)) +
     r(84, 200, 88, 70, '#8a4a2a', 'rx="4"') + t(128, 244, '400 N', 25, CREAM) + arrow(fx, 188, fx + 14, 206 + e * .12, 10, SUN) + t(272, 284, Math.round(e) + ' N', 28, SUN),
@@ -268,7 +268,7 @@ E['processing/preserving-materials-and-plastics'] = { bg: '#33403a', on: 'rusty-
 E['structures/drawbridge'] = { bg: '#26405c', on: 'tape-measure paper copper-wire river paint', at(v) {
   // The deck turns around its hinge; the cable from the tower pays in as it rises.
   const g = Math.round(v * 14) * 5, a = g * Math.PI / 180, X = 96, Y = 214, D = 170, T = [X - 6, 70], e = [X + D * Math.cos(a), Y - D * Math.sin(a)], q = (u, n) => [X + u * Math.cos(a) - n * Math.sin(a), Y - u * Math.sin(a) - n * Math.cos(a)];
-  const truss = Array.from({ length: 9 }, (_, i) => q(i * D / 8, i % 2 ? 24 : 0)), cable = Math.hypot(e[0] - T[0], e[1] - T[1]);
+  const truss = Array.from({ length: 9 }, (_, i) => q(i * D / 8, i % 2 ? 24 : 0));
   return [r(0, 246, 340, 54, '#2f86c4') + r(0, 222, X + 2, 78, '#5d7a46') + r(X + D, 222, 100, 78, '#5d7a46') + l(X - 6, 222, T[0], T[1], 11, WOOD) + l(36, 222, T[0], T[1] + 12, 7, WOOD) + l(...T, 44, 204, 3, CREAM) + l(...T, ...e, 3, CREAM) + l(X, Y, ...e, 9, WOOD) + p('M' + truss.map(k => F(k[0]) + ' ' + F(k[1])).join('L'), 'none', WOOD, 5) + c(...T, 9, CREAM, INK) + c(X, Y, 7, CREAM) + c(44, 204, 11, CREAM, INK) + l(44, 204, 44 + 30 * Math.cos(v * 20), 204 + 30 * Math.sin(v * 20), 6, RED) + (g >= 60 ? p('M170 256h56l-12 20h-34Z', CREAM) + l(198, 256, 198, 176, 4, WOOD) + p('M202 180L232 246H202Z', CREAM) : '') + t(286, 54, g + '°', 32, SUN),
     g >= 60 ? `The deck stands at ${g}°. A boat with a tall mast can pass.` : g ? `The winch pulls in the cable and the deck rises to ${g}°. The triangles keep it stiff.` : 'The deck is down, and people can walk across. Turn the winch.',
     g >= 60 ? `Die brugdek staan teen ${g}°. ’n Boot met ’n hoë mas kan verbykom.` : g ? `Die wenas trek die kabel in en die brugdek styg tot ${g}°. Die driehoeke hou dit styf.` : 'Die brugdek is onder, en mense kan oorstap. Draai die wenas.']; } };

@@ -128,7 +128,7 @@ MLX.ready(function () {
   MLX.onTheme(() => update());
   let hits = [];
   ui.cv.el.addEventListener('click', (e) => {
-    const r = ui.cv.el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const r = ui.cv.el.getBoundingClientRect(), x = e.clientX - r.left;
     if (S.view === 'path') { const h = hits.find(h => Math.abs(h.x - x) < h.w / 2 + 4); if (h) { S.p = h.i; update(); } }
   });
 

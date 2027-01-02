@@ -107,7 +107,6 @@ MLX.ready(function () {
     const [kA, a, x] = SALT_A.find(r => r[0] === S.A), [kB, b, y] = SALT_B.find(r => r[0] === S.B);
     const fA = formula(a, x), fB = formula(b, y), P1 = formula(a, y), P2 = formula(b, x);
     const R = { kA, kB, a, x, b, y, fA, fB, P1, P2, same: x === y };
-    const rules = [];
     let ins = null, special = null;
     if (a === 'Ag' && y === 'OH') special = 'Ag2O';
     else if ((a === 'Cu' || a === 'Fe') && y === 'I') special = a + 'I';

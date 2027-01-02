@@ -4504,19 +4504,6 @@ window.doExtrude = doExtrude;
 // LEN POPUP APPLY HELPER
 // ════════════════════════════════════════════════════════════════════
 
-function applyLenToEntity(entityIdx, segIdx, newLen) {
-  const e = ents()[entityIdx];
-  if (!e || e.type !== 'polyline') return;
-  const p1 = e.points[segIdx];
-  const ni = (segIdx+1) % e.points.length;
-  const p2 = e.points[ni];
-  const dx = p2[0]-p1[0], dy = p2[1]-p1[1];
-  const cur = Math.hypot(dx, dy);
-  if (cur < 1e-10) return;
-  const s = newLen/cur;
-  e.points[ni] = [p1[0]+dx*s, p1[1]+dy*s];
-  scheduleRender(); scheduleExtrude();
-}
 
 // ════════════════════════════════════════════════════════════════════
 // CONSTRUCTION MODE TOGGLE
@@ -5853,7 +5840,6 @@ function setMode3d(on) {
   const main   = document.querySelector('.main');
   const sketch = document.querySelector('.sketch-panel');
   const right  = document.querySelector('.right-panel');
-  const ext    = document.querySelector('.ext-panel');
   const btn    = document.getElementById('btn-mode-3d');
 
   main.classList.toggle('mode-3d', on);

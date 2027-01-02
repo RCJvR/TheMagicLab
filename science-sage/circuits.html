@@ -313,7 +313,7 @@
       const batW = cells * 22, swW = st.sw !== 'none' ? CW : 0;
       const groupW = batW + (swW ? swW + 20 : 0);
       let x = (L + R) / 2 - groupW / 2;
-      const bx0 = x, bx1 = x + batW;
+      const bx0 = x;
       wires += `<line x1="${L}" y1="${topY}" x2="${bx0}" y2="${topY}" stroke="${INK}" stroke-width="2"/>`;
       for (let i = 0; i < cells; i++) {
         const cx = bx0 + i * 22 + 5;

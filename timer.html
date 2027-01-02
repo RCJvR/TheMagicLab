@@ -468,7 +468,6 @@ body.sheet-side .sheet-in { width: 100%; }
 <script>
 (function () {
   'use strict';
-  var DEF = TTLink.BASE;   // defaults: assets/timer-talisman-themes.js
   var S = {
     en: {
       reading: 'Reading time', writing: 'Writing time', finished: 'Time is up. Pens down.',
@@ -1621,7 +1620,6 @@ body.sheet-side .sheet-in { width: 100%; }
   document.addEventListener('pointerdown', function (e) {
     if (recOpen && !e.target.closest('#recMenu') && !e.target.closest('[data-role="rec"]')) recMenu(false);
   }, true);
-  function mmss(sec) { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec / 60) + ':' + pad(sec % 60); }
 
   // the teacher's picture for the screen fill (TTPicture, in this browser only)
   var picture = null;
@@ -2125,7 +2123,6 @@ body.sheet-side .sheet-in { width: 100%; }
     TTTimetable.load(function (data) { TT = data; autoNext(); });
     loadPicture();
     if (!audioAsked) { audioAsked = true; loadAudio(); } else recCheck();
-    var x = cfg.exam;
     key = keyOf(cfg);
     st = loadState(); lastPhase = null; view = {};
     if (!st.started && !preview) { var g = readGo(); if (g) { st = g; save(); } }

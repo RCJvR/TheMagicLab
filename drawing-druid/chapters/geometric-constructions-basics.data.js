@@ -25,7 +25,7 @@
     const u = unit(sub(c2, c1)), m = add(c1, mul(u, a));
     return [add(m, [-u[1] * h, u[0] * h]), add(m, [u[1] * h, -u[0] * h])];
   };
-  const upper = ps => ps[0][1] < ps[1][1] ? ps[0] : ps[1], lower = ps => ps[0][1] > ps[1][1] ? ps[0] : ps[1];
+  const upper = ps => ps[0][1] < ps[1][1] ? ps[0] : ps[1];
   const foot = (p, a, b) => { const u = unit(sub(b, a)), t = (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]; return add(a, mul(u, t)); };
   const lineX = (p, q, r, s) => {
     const d = (p[0] - q[0]) * (r[1] - s[1]) - (p[1] - q[1]) * (r[0] - s[0]);
@@ -56,7 +56,7 @@
 
   // ── Perpendicular at the END of a line ──
   (function () {
-    const A = [40, 130], B = [150, 130], r = 30, O = [B[0] - 18, B[1] - 24];
+    const A = [40, 130], B = [150, 130], O = [B[0] - 18, B[1] - 24];
     const rr = dist(O, B);
     const Cpt = [B[0] - 2 * (B[0] - O[0]), B[1]];                   // second cut on AB
     const D = add(O, mul(unit(sub(O, Cpt)), rr));                    // diameter through C

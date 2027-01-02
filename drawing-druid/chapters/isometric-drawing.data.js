@@ -9,8 +9,6 @@
   const V = [Math.cos(7 * Math.PI / 6), Math.sin(7 * Math.PI / 6)]; // left axis (depth)
   function iso(origin, a, b) { return [origin[0] + a * U[0] + b * V[0], origin[1] + a * U[1] + b * V[1]]; }
   function raise(p, h) { return [p[0], p[1] - h]; } // true vertical axis: always straight up on screen
-  function isoFront(origin, a, b) { return [origin[0] + a * U[0], origin[1] + a * U[1] - b]; } // width axis + true vertical
-  function lerp(p1, p2, t) { return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t]; }
 
 
   // ── 3D → isometric ──

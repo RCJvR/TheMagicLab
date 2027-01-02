@@ -5,31 +5,14 @@
 // views and sectioned assemblies.
 (function (global) {
   'use strict';
-  const G = global.ConstructionGeometry;
   const CONSTRUCTIONS = {};
 
-  // Same isometric axes and helpers as isometric-drawing.data.js (each chapter file is
-  // self-contained, matching the pattern already used throughout Drawing Druid).
-  const U = [Math.cos(-Math.PI / 6), Math.sin(-Math.PI / 6)];
-  const V = [Math.cos(7 * Math.PI / 6), Math.sin(7 * Math.PI / 6)];
-  function iso(origin, a, b) { return [origin[0] + a * U[0] + b * V[0], origin[1] + a * U[1] + b * V[1]]; }
-  function raise(p, h) { return [p[0], p[1] - h]; }
-  function lerp(p1, p2, t) { return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t]; }
-  function isoHatch(p1, p2, h, n) {
-    const lines = [];
-    for (let i = 1; i < n; i++) {
-      const p = lerp(p1, p2, i / n);
-      lines.push({ kind: 'line', p1: p, p2: raise(p, h), lineType: 'B' });
-    }
-    return lines;
-  }
 
   // ── Shared: real solids (solid-kit.js), hidden-line removal and in-plane hatching ──
   // x = length (right-hand 30° axis), y = depth (left-hand 30° axis), z = height. The viewer looks
   // from the front-left corner, so only edges that are actually seen are drawn: an isometric
   // drawing never shows hidden detail. A cut face is hatched at 45° IN ITS OWN PLANE.
   const SK = global.SolidKit;
-  const C30 = Math.cos(Math.PI / 6);
   const L = (p1, p2, lineType) => ({ kind: 'line', p1, p2, lineType: lineType || 'A' });
   const d2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   function onSeg2(p, a, b) {
@@ -88,7 +71,6 @@
     const d = [pe[0] - pa[0], pe[1] - pa[1]], l = Math.hypot(d[0], d[1]);
     return { kind: 'dimension', p1: pa, p2: view.project(b), offset: off, dir: [d[0] / l, d[1] / l], text };
   }
-  const label = (at, text, size, color) => ({ kind: 'label', at, text, size: size || 4.4, anchor: 'middle', color: color || '#fde047' });
   const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
 
   // ── 1. Isometric Half-Section ──

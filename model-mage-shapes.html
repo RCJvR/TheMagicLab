@@ -556,7 +556,6 @@ function buildModel(p) {
 const _workerBlob = new Blob([_workerSrc], { type: 'text/javascript' });
 const worker = new Worker(URL.createObjectURL(_workerBlob), { type: 'module' });
 let workerReady = false;
-let rebuildPending = false;
 let rebuildTimer = null;
 
 worker.onerror = (e) => {

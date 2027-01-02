@@ -992,7 +992,6 @@ const progressFill  = document.getElementById('progressFill');
 // ═══════════════════════════════════════════════════════════════
 function updateProgress() {
   const done  = completed.size;
-  const total = TOPICS.length;
   const allTotal = CHAPTER_MANIFEST.reduce((s,c) => s + c.topics, 0);
   progressText.textContent = T().progressTopics(done, allTotal);
   progressFill.style.width = allTotal > 0 ? `${(done / allTotal) * 100}%` : '0%';

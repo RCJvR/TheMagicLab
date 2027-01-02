@@ -138,7 +138,7 @@ function tiles(w, h, u = 0.45, o = {}) {
 }
 /* A box of unit cubes: l long, b deep, h high. */
 function cubes(l, b, h, u = 0.55) {
-  const k = [0.44 * u, 0.34 * u], s = { pts: {}, scale: true, seg: [], poly: [], also: [[0, 0], [l * u + b * k[0], h * u + b * k[1]]] }, X = l * u, Y = h * u, P = (x, y, z) => [x * u + z * k[0], y * u + z * k[1]];
+  const k = [0.44 * u, 0.34 * u], s = { pts: {}, scale: true, seg: [], poly: [], also: [[0, 0], [l * u + b * k[0], h * u + b * k[1]]] }, P = (x, y, z) => [x * u + z * k[0], y * u + z * k[1]];
   s.poly.push([P(0, 0, 0), P(l, 0, 0), P(l, 0, b), P(l, h, b), P(0, h, b), P(0, h, 0), 'fl']);
   for (let i = 0; i <= l; i++) s.seg.push([P(i, 0, 0), P(i, h, 0)], [P(i, h, 0), P(i, h, b)]);
   for (let j = 0; j <= h; j++) s.seg.push([P(0, j, 0), P(l, j, 0)], [P(l, j, 0), P(l, j, b)]);

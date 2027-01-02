@@ -17,21 +17,6 @@ window.WRO_ELEMENTS = (function() {
     if (!z) throw new Error('WRO_ELEMENTS: missing zone "' + id + '"');
     return z;
   }
-  function grid(zoneId, cols, rows, marginPct) {
-    const z = zone(zoneId);
-    const mx = z.w * marginPct, my = z.h * marginPct;
-    const innerW = z.w - 2 * mx, innerH = z.h - 2 * my;
-    const pts = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        pts.push({
-          x: z.x + mx + (cols === 1 ? innerW / 2 : innerW * c / (cols - 1)),
-          y: z.y + my + (rows === 1 ? innerH / 2 : innerH * r / (rows - 1)),
-        });
-      }
-    }
-    return pts;
-  }
   // The 6 printed pickup squares in each tile-colour zone aren't evenly
   // distributed across the zone (grid() above) -- traced from the official
   // printing file at full resolution (27898x13500, ~10.7x this data's

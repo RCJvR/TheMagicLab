@@ -12,7 +12,7 @@
     b90: { en: 'the axis turns through 90°', af: 'die as draai deur 90°' }, rk: { en: 'pinion turns ↔ rack slides', af: 'kleinrat draai ↔ tandstang skuif' },
     w1: { en: 'worm (fast)', af: 'wurm (vinnig)' }, w2: { en: 'worm wheel (slow, strong)', af: 'wurmwiel (stadig, sterk)' }, ten: { en: 'pulled', af: 'getrek' }, com: { en: 'pushed', af: 'gedruk' },
   };
-  const INK = '#e8edf5', SOFT = 'rgba(226,232,240,0.72)', STEEL = '#8b97a8', WOOD = '#b98a55', BLUE = '#6fb1ff', RED = '#ff8f8f';
+  const INK = '#e8edf5', SOFT = 'rgba(226,232,240,0.72)', STEEL = '#8b97a8', WOOD = '#b98a55', BLUE = '#6fb1ff';
   const lab = (c, s, x, y, o) => MLX.text(c, s, x, y, Object.assign({ size: 12, weight: 700, align: 'center', color: SOFT }, o || {}));
   function arrow(c, x1, y1, x2, y2, col, w) {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 5 + w * 2; c.save(); c.strokeStyle = c.fillStyle = col; c.lineWidth = w; c.lineCap = 'butt';
@@ -63,7 +63,7 @@
   // a real reeving: n vertical strands carry the load, the last strand is the one you pull
   function pulleys(c, W, H, n) {
     c.clearRect(0, 0, W, H);
-    const d = Math.min(H > 300 ? 40 : 34, (W - 70) / (n + 1)), r = d / 2, cx = W / 2 - d / 2, X = (k) => cx + (k - (n - 1) / 2) * d, top = 26, fy = top + 24 + r, small = H < 300, my = fy + (small ? 92 : 128), odd = n % 2 === 1, R = '#d9b98a', nm = Math.floor(n / 2);
+    const d = Math.min(H > 300 ? 40 : 34, (W - 70) / (n + 1)), r = d / 2, cx = W / 2 - d / 2, X = (k) => cx + (k - (n - 1) / 2) * d, top = 26, fy = top + 24 + r, small = H < 300, my = fy + (small ? 92 : 128), odd = n % 2 === 1, R = '#d9b98a';
     const xl = X(0) - r - 14, xr = X(n) + r + 14;
     // ceiling beam
     c.fillStyle = A.cyl(c, top - 14, top, '#6b7688'); c.fillRect(xl - 14, top - 14, xr - xl + 28, 14); c.strokeStyle = '#6b7688'; c.lineWidth = 1.2; c.beginPath(); for (let x = xl - 8; x < xr + 14; x += 12) { c.moveTo(x, top - 14); c.lineTo(x + 7, top - 21); } c.stroke();

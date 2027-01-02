@@ -106,7 +106,7 @@
 
   // ── 3. Memory: what survives a power cut ─────────────────────────────
   function memory(host) {
-    let on = true, count = 0, saved = null, timer = null;
+    let on = true, count = 0, saved = null;
     shell(host, 'Try it: which memory survives?', 'This microcontroller counts people walking through a door. Save the count, then switch the power off and on again.',
       `<div class="el-mem"><div data-m="flash"><h4>Flash · 32 KB</h4>Holds the program<code></code></div>
        <div data-m="sram"><h4>SRAM · 2 KB</h4>Holds variables while it runs<code></code></div>

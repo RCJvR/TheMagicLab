@@ -21,7 +21,7 @@ const RobotWorld = (() => {
   const PORTS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const WANT = { colour: 'a colour sensor', distance: 'a distance sensor', force: 'a force sensor', motor: 'an attachment motor' };
   const REACH = 32, HOLD = 30, LIMIT = 120;
-  let light = null, last = null, motors = {}, objs = [], marks = [], ev = {}, level = null, shapes = [], pics = {};
+  let light = null, last = null, motors = {}, objs = [], marks = [], ev = {}, level = null, pics = {};
 
   const W_ = {
     PARTS, PORTS, PLACE, LIMIT, on: false, build: { ports: {}, front: null, at: {} }, floor: '#f3efe4', timeUp: false, cancelled: false,

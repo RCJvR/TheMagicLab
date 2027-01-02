@@ -54,7 +54,7 @@ MLX.ready(function () {
   });
 
   function draw(ctx, W, H) {
-    const c = MLX.colors(), A = MLX.art, acc = c.accent;
+    const c = MLX.colors(), acc = c.accent;
     ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
     paths = {};
     const add = (k, p) => { (paths[k] = paths[k] || []).push(p); };

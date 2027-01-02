@@ -269,7 +269,6 @@ X['m9-25'] = [S([
 }
 /* 14.1 Perimeter */
 {
-  const fl = (y, h, w = 5) => pol([[170 - 104, y], [170 + 104, y]], 'none', SUN, w);
   X['m9-27'] = [S([
     [rect(66, 82, 208, 130, WASH, SUN) + t(170, 238, '8 cm', 21) + t(308, 153, '5 cm', 21) + under('2(8 + 5) = 26'), 'The perimeter goes all the way around.', 'Die omtrek gaan reg rondom.'],
     [c(170, 146, 92, WASH, SUN, 5) + seg([170, 146], [262, 146], 4, BLUE) + dot([170, 146], CREAM) + t(216, 136, '7 cm', 21) + under('2 × π × 7 ≈ 43,98'), 'The circumference is a bit more than 6 times the radius.', 'Die omtrek is bietjie meer as 6 keer die radius.'],
@@ -365,7 +364,7 @@ X['m9-25'] = [S([
 }
 /* 15.3 Volume and capacity */
 {
-  const tank = box(66, 222, 162, 108, 81) + t(147, 247, '60', 20) + t(268, 218, '30', 20) + t(48, 174, '40', 20), pour = (i) => { const w = 128, d = 80, h = 118, k = i === 3 ? 80 : 30; return drum(62, 216, 46, 58, i > 1 ? 'cream' : 'blue') + t(62, 140, '4', 18) + t(124, 194, '5', 18) + (i > 1 ? arrow(128, 118, 158, 118) : '') + (i > 1 ? box(170, 226, 100, 78.5, 62) : '') + pol([[170, 226], [270, 226], [270, 118], [170, 118]], 'none', CREAM, 3) + pol([[170, 118], [270, 118], [301, 92], [201, 92]], 'none', CREAM, 3) + pol([[270, 226], [301, 200], [301, 92], [270, 118]], 'none', CREAM, 3) + t(220, 249, '8', 18) + t(296, 230, '5', 18) + (i > 1 ? t(220, 194, i > 2 ? '6,28' : '?', 22, INK) : ''); };
+  const tank = box(66, 222, 162, 108, 81) + t(147, 247, '60', 20) + t(268, 218, '30', 20) + t(48, 174, '40', 20), pour = (i) => { return drum(62, 216, 46, 58, i > 1 ? 'cream' : 'blue') + t(62, 140, '4', 18) + t(124, 194, '5', 18) + (i > 1 ? arrow(128, 118, 158, 118) : '') + (i > 1 ? box(170, 226, 100, 78.5, 62) : '') + pol([[170, 226], [270, 226], [270, 118], [170, 118]], 'none', CREAM, 3) + pol([[170, 118], [270, 118], [301, 92], [201, 92]], 'none', CREAM, 3) + pol([[270, 226], [301, 200], [301, 92], [270, 118]], 'none', CREAM, 3) + t(220, 249, '8', 18) + t(296, 230, '5', 18) + (i > 1 ? t(220, 194, i > 2 ? '6,28' : '?', 22, INK) : ''); };
   X['m9-1501'] = [S([
     [tank + under('60 × 30 × 40 = 72 000'), 'Length times breadth times height, in centimetres.', 'Lengte keer breedte keer hoogte, in sentimeter.'],
     [tank + t(147, 178, '72 ℓ', 34, INK) + under('72 000 ÷ 1 000 = 72'), '1 cm³ holds 1 ml, and 1 000 ml is a litre.', "1 cm³ hou 1 ml, en 1 000 ml is 'n liter."]
@@ -387,7 +386,7 @@ X['m9-25'] = [S([
 /* 16.1 to 16.4 Transformations */
 {
   const P = () => plane(6), q = (A, x, y, n, f = RED, dx = 0, dy = -13) => A.dot(x, y, f) + t(A.X(x) + dx, A.Y(y) + dy, n, 17), go = (A, a, b, f) => { const u = [A.X(a[0]), A.Y(a[1])], v = [A.X(b[0]), A.Y(b[1])], d = Math.hypot(v[0] - u[0], v[1] - u[1]), k = 9 / d; return arrow(u[0] + (v[0] - u[0]) * k, u[1] + (v[1] - u[1]) * k, v[0] - (v[0] - u[0]) * k, v[1] - (v[1] - u[1]) * k, 4, f); };
-  const move = f => { const A = P(); return A.g + f(A); }, tri = (z, x, n) => { const s = Math.sqrt(1) * z; return pol([[x, 216], [x + s, 216], [x + s * .3, 216 - s * .8]], n ? LIT : WASH, n ? SUN : CREAM); };
+  const move = f => { const A = P(); return A.g + f(A); };
   X['m9-31'] = [S([
     [move(A => go(A, [2, 4], [5, 4], SUN) + go(A, [5, 4], [5, -4], BLUE) + q(A, 2, 4, 'P') + q(A, 5, 4, "P'") + q(A, 5, -4, "P''", RED, 0, 24)), 'First the yellow move to the right, then the blue reflection.', 'Eers die geel skuif na regs, dan die blou spieëling.'],
     [move(A => q(A, 5, 4, "P'", M.DIM) + q(A, 2, 4, 'P', M.DIM) + q(A, 5, -4, "P''", SUN, 0, 24)), 'Start at the final image. The reflection came last, so it goes back first.', 'Begin by die finale beeld. Die spieëling was laaste, so dit gaan eerste terug.'],
@@ -407,7 +406,7 @@ X['m9-25'] = [S([
     [tr(1), 'C is on the mirror, so it stays where it is.', 'C is op die spieël, so dit bly waar dit is.']
   ]), S([
     [move(A => `<path d="M${A.X(0)} 15V285" stroke="${SUN}" stroke-width="5"/>` + go(A, [4, -2], [-4, -2], BLUE) + q(A, 4, -2, 'P', RED, 0, 24) + q(A, -4, -2, "P'", RED, 0, 24)), 'The y-axis is the mirror: both points are 4 away from it.', 'Die y-as is die spieël: albei punte is 4 daarvandaan.'],
-    [move(A => { const O = [A.X(0), A.Y(0)], d = Math.sqrt(29) * 22.5, a = Math.atan2(5, 2) / RAD; return seg(O, [A.X(2), A.Y(5)], 3, BLUE) + seg(O, [A.X(-5), A.Y(2)], 3, BLUE) + arc(...O, 46, a, a + 90, SUN, 4) + sq(O, [A.X(2), A.Y(5)], [A.X(-5), A.Y(2)], 17, SUN) + q(A, 2, 5, 'Q', RED, 14, 0) + q(A, -5, 2, "Q'"); }), 'A quarter turn to the left around the origin.', "'n Kwartdraai na links om die oorsprong."]
+    [move(A => { const O = [A.X(0), A.Y(0)], a = Math.atan2(5, 2) / RAD; return seg(O, [A.X(2), A.Y(5)], 3, BLUE) + seg(O, [A.X(-5), A.Y(2)], 3, BLUE) + arc(...O, 46, a, a + 90, SUN, 4) + sq(O, [A.X(2), A.Y(5)], [A.X(-5), A.Y(2)], 17, SUN) + q(A, 2, 5, 'Q', RED, 14, 0) + q(A, -5, 2, "Q'"); }), 'A quarter turn to the left around the origin.', "'n Kwartdraai na links om die oorsprong."]
   ])];
   const en = i => { const A = M.axes({ x: [0, 7, 1], y: [0, 7, 1], box: [54, 20, 236, 236], z: 14 }), a = [[1, 1], [3, 1], [1, 3]], b = a.map(v => [v[0] * 2, v[1] * 2]); return A.g + (i ? '' : b.map(v => dash([A.X(0), A.Y(0)].map(Math.round), [A.X(v[0]), A.Y(v[1])].map(Math.round), M.DIM)).join('')) + shape(A, b, LIT, SUN) + shape(A, a, WASH, BLUE) + (i ? t(A.X(1.6), A.Y(1.4), '2', 20) + t(A.X(3.5), A.Y(3.2), '8', 30) : t(A.X(1) - 12, A.Y(1) + 5, 'P', 17) + t(A.X(3) + 12, A.Y(1) + 6, 'Q', 17) + t(A.X(1) - 12, A.Y(3), 'R', 17) + t(A.X(2.55), A.Y(2.25), "P'", 17) + t(A.X(6) + 13, A.Y(2) + 5, "Q'", 17) + t(A.X(2) - 2, A.Y(6) - 9, "R'", 17)); };
   X['m9-1602'] = [S([

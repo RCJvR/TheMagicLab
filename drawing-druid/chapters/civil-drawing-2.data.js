@@ -377,7 +377,7 @@
   (function () {
     const planX0 = 20, planY0 = 20, planW = 70, planD = 50;
     const elevX0 = 110, elevY0 = 20, elevW = 70, elevH = 45;
-    const secX0 = 20, secY0 = 100, secW = 70, secH = 55;
+    const secX0 = 20, secY0 = 100, secW = 70;
     CONSTRUCTIONS['small-working-drawing-set'] = {
       id: 'small-working-drawing-set', title: 'Capstone — A Small Working Drawing Set',
       summary: 'A plan, an elevation and a section of the same small structure, cross-referenced together — exactly how a real set of construction drawings is actually issued.',

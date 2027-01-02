@@ -926,42 +926,8 @@ const VOCAB_BANK = Object.entries(VOCAB_WORDS).flatMap(([level, words]) =>
   words.map(([fr, en], i) => ({ id: `vb-${level.toLowerCase()}-${i + 1}`, level, fr, en }))
 );
 
-const LEVELS = ['A1','A2','B1','B2'];
 const STORAGE_KEY = 'frenchTutorProgress_v1';
 
-// Themed units — every skill's exercises for a unit share the same topic,
-// so vocab reinforces across listening/reading/grammar/writing/speaking
-// instead of each skill being a disconnected list.
-const UNITS = {
-  A1: [
-    { id:'a1-hellos', title:'Salutations & se présenter', icon:'👋' },
-    { id:'a1-numbers', title:'Les nombres & l’heure', icon:'🔢' },
-    { id:'a1-family', title:'La famille & les couleurs', icon:'👪' },
-    { id:'a1-objects', title:'Les objets du quotidien & la maison', icon:'🏠' },
-    { id:'a1-food', title:'La nourriture & les boissons', icon:'🍞' }
-  ],
-  A2: [
-    { id:'a2-greetings', title:'Se présenter', icon:'👋' },
-    { id:'a2-daily', title:'La vie quotidienne & le café', icon:'☕' },
-    { id:'a2-shopping', title:'Achats & rendez-vous', icon:'🛍️' },
-    { id:'a2-city', title:'En ville & les transports', icon:'🚌' },
-    { id:'a2-health', title:'La santé & le corps', icon:'🩺' }
-  ],
-  B1: [
-    { id:'b1-travel', title:'Sorties & voyages', icon:'🧳' },
-    { id:'b1-lifestyle', title:'Style de vie & travail', icon:'💼' },
-    { id:'b1-relations', title:'Relations & sentiments', icon:'❤️' },
-    { id:'b1-media', title:'Médias & loisirs', icon:'📺' },
-    { id:'b1-future', title:'Projets & avenir', icon:'🎯' }
-  ],
-  B2: [
-    { id:'b2-society', title:'Société & environnement', icon:'🌍' },
-    { id:'b2-culture', title:'Technologie & culture', icon:'🎭' },
-    { id:'b2-news', title:'Actualités & débats', icon:'📰' },
-    { id:'b2-work', title:'Monde du travail & économie', icon:'📈' },
-    { id:'b2-arts', title:'Arts & littérature', icon:'🎨' }
-  ]
-};
 const SKILL_ORDER = ['vocabulary','listening','reading','grammar','writing','speaking','conversation'];
 const SKILL_META = {
   vocabulary:{ label:'Vocabulary', icon:'library' },

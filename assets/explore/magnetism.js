@@ -161,7 +161,7 @@ MLX.ready(function () {
     ui.cv.el.setAttribute('aria-label', L(T.aria) + '. ' + prim.el.innerText.replace(/\n+/g, ', ') + '.');
   }
 
-  let c, ctx, cache = { key: '', img: null };
+  let c, ctx;
   function draw(cx, W, H) {
     ctx = cx; c = MLX.colors(); ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
     if (S.view === 'bar') drawBar(W, H); else if (S.view === 'em') drawEm(W, H); else drawEarth(W, H);

@@ -5,7 +5,7 @@
 /* Geometric patterns side by side, each labelled "<lab> n". kind: 'sq' squares of matchsticks (3n + 1 sticks), 'tri' triangles of
    matchsticks (2n + 1), 'dot' square of dots (n × n), 'L' L-shape of tiles (2n + 1). */
 exports.patRow = function (kind, ns, u, lab) {
-  u = u || 34; let g = '', X = 6; const H = [];
+  u = u || 34; let g = '', X = 6;
   const stick = (x1, y1, x2, y2) => '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#d97706" stroke-width="5" stroke-linecap="round"/><circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="4.5" fill="#dc2626"/>';
   const cut = (a, b, p) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return stick(a[0] + dx / l * p, a[1] + dy / l * p, b[0] - dx / l * p, b[1] - dy / l * p); };
   const shapes = ns.map(n => {

@@ -7,7 +7,6 @@
   const C = global.CONSTRUCTIONS, ORDER = global.CONSTRUCTION_ORDER;
   if (!C || !ORDER || global.DD_BUILDERS_ONLY) return;
   const L = (p1, p2, lt) => ({ kind: 'line', p1, p2, lineType: lt || 'A' });
-  const lbl = (at, text, opts) => Object.assign({ kind: 'label', at, text, size: 3.2, anchor: 'middle', color: '#fde047' }, opts || {});
   const pt = (at, label) => ({ kind: 'point', at, label });
   const circle = (c, r, lt) => ({ kind: 'circle', center: c, r, lineType: lt || 'A' });
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
@@ -29,7 +28,6 @@
     return [add(m, [-u[1] * h, u[0] * h]), add(m, [u[1] * h, -u[0] * h])];
   };
   const foot = (p, a, b) => { const u = unit(sub(b, a)), t = (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]; return add(a, mul(u, t)); };
-  const ext = (a, b, k) => add(b, mul(unit(sub(b, a)), k));
   const added = [];
   function make(id, title, summary, prompt, steps) {
     C[id] = { id, title, summary, workbookPrompt: prompt, bounds: { w: 200, h: 180 }, steps: steps.map((s, i) => Object.assign({ id: i + 1 }, s)) };

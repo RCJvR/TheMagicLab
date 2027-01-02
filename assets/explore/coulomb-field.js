@@ -262,7 +262,6 @@ MLX.ready(function () {
     const Ef = (x, y) => { let ex = 0, ey = 0; ch.forEach(o => { const dx = x - o.x, dy = y - o.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2); ex += o.q * dx / (r2 * r); ey += o.q * dy / (r2 * r); }); return [ex, ey]; };
     const R0 = 15, PER = 3; // lines per µC
     ctx.lineWidth = 1.3; ctx.strokeStyle = c.light ? 'rgba(22,24,29,0.42)' : 'rgba(226,232,240,0.38)';
-    const drawn = [];
     function trace(o, ang, sign) {
       let x = o.x + Math.cos(ang) * R0, y = o.y + Math.sin(ang) * R0, pts = [[x, y]], prev = null, hit = null;
       for (let i = 0; i < 900; i++) {

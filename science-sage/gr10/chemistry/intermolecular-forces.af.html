@@ -639,7 +639,6 @@ function answer(qid,btn,correct,fbid){
   checkAllAnswered();
 }
 function checkAllAnswered(){
-  var total=Object.keys(scores).length;
   var baseQs=['q1','q2','q3','q4','q5','q6','q7','q8'];
   var allBase=baseQs.every(function(q){return scores[q]!==undefined});
   if(allBase){
@@ -650,7 +649,7 @@ function checkAllAnswered(){
   }
 }
 
-function drawDipole(){} function drawFrame(){} function drawHBond(){} function drawLondon(){} function initSim(){} function setIMFMode(){} function updateInfoPanel(){} // the simulation is assets/explore/imf-gr10.js
+function initSim(){} // the simulation is assets/explore/imf-gr10.js
 </script>
 <script>const _st=window.switchTab;window.switchTab=function(id,btn){_st(id,btn);if(id==='explore')setTimeout(()=>window.dispatchEvent(new Event('resize')),60);}</script>
   <script>

@@ -743,9 +743,6 @@
     };
 
     let view = null;          // last-rendered geometry, for hover readout
-    function segsToSvg(segs) {
-      return segs.map(s => s.map((p) => `${p[0]} ${p[1]}`).join(' '));
-    }
     function textSegsSvg(segs) {
       let out = '';
       const walk = (list, shift) => {

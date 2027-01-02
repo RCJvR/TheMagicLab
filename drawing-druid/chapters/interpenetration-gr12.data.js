@@ -100,7 +100,7 @@
     const aux = P.map(g => { const r = dirOf(g.ab); return [auxC3[0] + r[0], auxC3[2] + r[2]]; });
     const allX = [-R1, R1, ...G.map(g => g.E[0]), ...aux.map(p => p[0]), auxC3[0] - R2], allZ = [0, Hm, ...G.map(g => g.E[2]), ...aux.map(p => p[1])];
     const x0 = Math.min(...allX) - 6, x1 = R1, zTop = Math.max(...allZ) + 4;
-    const y0 = Math.min(-R1, e - R2), y1 = Math.max(R1, e + R2);
+    const y1 = Math.max(R1, e + R2);
     const FX = 30 - x0, GY = 22 + zTop, gap = 20, TY = GY + gap + y1;
     const F = ([x, , z]) => [FX + x, GY - z], T = ([x, y]) => [FX + x, TY - y];
     const fv = SK.orthoView('front', [FX, GY]), tv = SK.orthoView('top', [FX, TY]);
@@ -215,7 +215,7 @@
     const num = k => String(k + 1);
     // layout
     const auxC = [-Lb - R2 - 3, zc];
-    const x0 = Math.min(-R, auxC[0] - R2) - 6, x1 = R, y0 = Math.min(-R, e - R2), y1 = Math.max(R, e + R2);
+    const x0 = Math.min(-R, auxC[0] - R2) - 6, x1 = R, y1 = Math.max(R, e + R2);
     const FX = 30 - x0, GY = 22 + H + 4, gap = 20, TY = GY + gap + y1;
     const F = ([x, , z]) => [FX + x, GY - z], T = ([x, y]) => [FX + x, TY - y];
     const fv = SK.orthoView('front', [FX, GY]), tv = SK.orthoView('top', [FX, TY]);

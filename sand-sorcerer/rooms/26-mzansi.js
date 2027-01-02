@@ -1,6 +1,5 @@
 /* Room 26: Mzansi */
 (typeof module === 'object' ? require('../art.js') : SandArt).room('Mzansi', '#1f7a5c', (() => {
-  const tri = (p, y, h, list) => { for (let i = 0; i < 8; i++) p.t(list[i % list.length], i * 17 - 8, y + h, i * 17 + 0.5, y, i * 17 + 9, y + h); };
   return [
     ['King protea', p => { p.bg('teal'); p.r('forest', 56, 84, 8, 40); p.sym(() => { p.e('green', 34, 104, 20, 8, 0.6); }); p.petals('rose', 60, 56, 16, 36, 15, 6); p.petals('pink', 60, 56, 16, 27, 14, 6, 0.2); p.c('cream', 60, 56, 21); p.petals('coral', 60, 56, 12, 13, 6, 2.6); p.c('cream', 60, 56, 7); }],
     ['Springbok', p => { p.bg('sky'); p.wave('yellow', 90, 4, 18); p.l('cream', 5, 38, 74, 28, 106); p.l('cream', 5, 46, 76, 46, 108); p.l('cream', 5, 74, 74, 72, 108); p.l('cream', 5, 80, 72, 90, 104); p.b('brown', 26, 60, 44, 52, 72, 52, 86, 58, 82, 78, 54, 80, 32, 78); p.inside('brown', () => { p.b('cream', 20, 76, 50, 72, 90, 74, 86, 90, 20, 90); p.l('wood', 5, 26, 70, 84, 68); }); p.b('brown', 74, 64, 80, 40, 92, 32, 96, 42, 88, 66); p.b('cream', 84, 32, 98, 30, 112, 44, 106, 48, 92, 44); p.s('ink', 3.4, 90, 32, 84, 20, 90, 8); p.s('ink', 3.4, 95, 31, 98, 18, 94, 6); p.l('wood', 3, 98, 36, 108, 45); p.t('brown', 84, 34, 72, 26, 88, 28); }],

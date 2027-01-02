@@ -233,7 +233,7 @@ class Lab {
   }
   /* The microcontroller with a screen of 5 × 5 LEDs. At the right: the lights and the servo motor that are joined to it. */
   screen(g, v) {
-    const p = this.project, L = this.L, leds = p.leds || [], lum = Object.keys(p.sense || {}).includes('light') ? Math.min(1, .35 + v.sense.light / 230) : 1, mix = (a, b) => a.map((q, i) => Math.round(b[i] + (q - b[i]) * lum)), x0 = leds.length || p.servo || p.buzzer ? 0 : 80;
+    const p = this.project, leds = p.leds || [], lum = Object.keys(p.sense || {}).includes('light') ? Math.min(1, .35 + v.sense.light / 230) : 1, mix = (a, b) => a.map((q, i) => Math.round(b[i] + (q - b[i]) * lum)), x0 = leds.length || p.servo || p.buzzer ? 0 : 80;
     g.fillStyle = `rgb(${mix([217, 199, 163], [40, 44, 66])})`; g.fillRect(0, 0, W, H); g.save(); g.translate(x0, v.hold.shake ? 2 : 0);
     g.fillStyle = '#161b2c'; g.beginPath(); g.roundRect(12, 40, 296, 246, 26); g.fill(); g.fillStyle = '#e4b84a'; const pins = ['0', '1', '2', '3V', 'GND'], px = i => 46 + i * 57; pins.forEach((q, i) => { g.beginPath(); g.roundRect(px(i) - 19, 246, 38, 40, 4); g.fill(); g.fillStyle = '#161b2c'; g.beginPath(); g.arc(px(i), 262, 8, 0, 7); g.fill(); g.fillStyle = '#e4b84a'; });
     g.textAlign = 'center'; g.fillStyle = '#161b2c'; g.font = '700 13px Arial,sans-serif'; pins.forEach((q, i) => g.fillText(q, px(i), 283));
@@ -247,7 +247,7 @@ class Lab {
     if (v.busy) P(g, '#5ee07c', ring(x0 + 160, 30, 5));
   }
   board(g, v) {
-    const p = this.project, L = this.L, leds = p.leds || [], n = leds.length + (p.rgb ? 1 : 0) + (p.buzzer ? 1 : 0), gap = Math.min(92, 372 / Math.max(1, n)), x0 = 240 - gap * (n - 1) / 2, T = p.look === 'traffic', spots = [];
+    const p = this.project, leds = p.leds || [], n = leds.length + (p.rgb ? 1 : 0) + (p.buzzer ? 1 : 0), gap = Math.min(92, 372 / Math.max(1, n)), x0 = 240 - gap * (n - 1) / 2, T = p.look === 'traffic', spots = [];
     P(g, '#d9c7a3', ALL); P(g, '#cbb78f', 'M0 90H480M0 200H480M0 300H480', 2); g.textAlign = 'center';
     // the breadboard, with its row of holes for GND
     g.fillStyle = '#f8f5ec'; g.beginPath(); g.roundRect(28, 18, 424, 158, 10); g.fill(); let h = ''; for (let x = 44; x < 444; x += 13) for (const y of [100, 112, 124, 136, 158, 168]) h += ring(x, y, 1.7); P(g, '#b9b2a0', h); P(g, '#3b6fd1', 'M40 149H440', 2);

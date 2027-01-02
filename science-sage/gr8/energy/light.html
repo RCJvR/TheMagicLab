@@ -364,7 +364,7 @@ function showTab(id,btn){
   if(id==='explore') initSim();
 }
 
-function setMode(){} function initSim(){} function loop(){} function drawPrism(){} function drawReflection(){} function drawRefraction(){} function drawColour(){} function drawArrowHead(){} var cv, ctx, W, H, mode, t, mirrorAngle, modeInfo, SPEC, SPEC_NAMES, SPEC_N; // the simulation is assets/explore/light-lab.js
+function setMode(){} function initSim(){} function loop(){} function drawPrism(){} function drawColour(){} var cv, ctx, W, H, mode, t, SPEC; // the simulation is assets/explore/light-lab.js
 const QS=[
   {q:"What is the correct order of the visible spectrum from highest frequency to lowest frequency?",opts:["Red, Orange, Yellow, Green, Blue, Indigo, Violet","Violet, Indigo, Blue, Green, Yellow, Orange, Red","Green, Yellow, Blue, Red, Violet, Orange, Indigo","Blue, Green, Red, Yellow, Violet, Orange, Indigo"],ans:1,fb:"VIBGYOR: Violet has the highest frequency, Red has the lowest. The mnemonic is ROY G BIV reversed."},
   {q:"A black object placed in sunlight appears black because:",opts:["It reflects all colours of light","It absorbs all frequencies of light","It refracts light","It transmits all light through it"],ans:1,fb:"A black object absorbs all frequencies of visible light. None is reflected back to your eye, so it appears black."},

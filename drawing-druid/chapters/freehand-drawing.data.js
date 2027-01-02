@@ -261,7 +261,7 @@
 
   // A hex bolt and nut, simplified side-view icon (see Mechanical Assemblies for the full construction).
   function hexBoltIcon(ox, oy) {
-    const cy = oy + 18, headW = 20, headH = 10, shankW = 12, shankLen = 26, nutW = 18, nutH = 9;
+    const headW = 20, headH = 10, shankW = 12, shankLen = 26, nutW = 18, nutH = 9;
     const hx = ox + headW / 2;
     return [
       { kind: 'polygon', points: [[ox, oy], [ox + headW, oy], [ox + headW, oy + headH], [ox, oy + headH]], lineType: 'A' },

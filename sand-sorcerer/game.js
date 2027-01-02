@@ -127,7 +127,7 @@
 
   /* ---- layout, in grains: the picture is 120 wide ---- */
   let S = 1, DPR = 1, ox = 0, oy = 0, L = null;
-  const BW = 15, BH = 15;                      // a bucket
+  const BH = 15;                      // a bucket
   function layout() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
