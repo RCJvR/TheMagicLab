@@ -119,6 +119,7 @@
         </select>
       </div>
 
+      <p class="ml-promise">We never sell your data or give it to advertisers. <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
       <button class="ml-submit" id="ml-btn-signup">Create Account</button>
       <div class="ml-msg ml-msg-error"  id="ml-signup-err"></div>
       <div class="ml-msg ml-msg-success" id="ml-signup-ok"></div>

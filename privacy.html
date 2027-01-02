@@ -199,6 +199,14 @@
       .contact-label { min-width: 0; }
       .data-table { display: block; overflow-x: auto; }
     }
+    /* Section 7 on a phone: one block for each company instead of a four-column table */
+    @media (max-width: 640px) {
+      #p7 .data-table, #p7 .data-table tbody, #p7 .data-table tr, #p7 .data-table td { display: block; width: auto; }
+      #p7 .data-table thead { display: none; }
+      #p7 .data-table tr { padding: 12px 0; border-bottom: 1px solid var(--line-hard); }
+      #p7 .data-table td { padding: 2px 0; border: 0; }
+      #p7 .data-table td:first-child { font-weight: 700; color: var(--paper); }
+    }
   </style>
 <!-- the site's look -->
 <link media="screen" rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
@@ -228,6 +236,8 @@
       <span>Governed by: POPIA (South Africa)</span>
     </div>
   </div>
+
+  <div class="callout callout-green" style="margin-bottom:24px;"><strong>We will never sell your data.</strong> We never rent or trade it, and never give it to advertisers. We share only what is needed to run The Magic Lab: with the companies listed in <a href="#p7" style="color:inherit;">Section 7</a>, with your teacher or school, or when the law requires it.</div>
 
   <div class="toc">
     <div class="toc-title">Contents</div>
@@ -442,6 +452,48 @@
           <td><a href="https://www.anthropic.com/privacy" style="color:#6ee7b7;" target="_blank">anthropic.com/privacy</a></td>
         </tr>
         <tr>
+          <td>Anthropic (Claude API)</td>
+          <td>AI marking of tests and exams</td>
+          <td>The answers you typed, or photos of your handwritten script where your school marks paper scripts this way. Your name and account details are not added. Staff are asked to cover names before taking photos</td>
+          <td><a href="https://www.anthropic.com/privacy" style="color:#6ee7b7;" target="_blank" rel="noopener">anthropic.com/privacy</a></td>
+        </tr>
+        <tr>
+          <td>PayFast</td>
+          <td>Payments, only if you subscribe</td>
+          <td>Name, email address and the amount. You enter your card details on PayFast’s own page; we never see or store them</td>
+          <td><a href="https://payfast.io/privacy-policy/" style="color:#6ee7b7;" target="_blank" rel="noopener">PayFast Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>Titan</td>
+          <td>Our email</td>
+          <td>Emails between you and us. For a new teacher account: name, email, school and province. For a new learner account: grade and school only</td>
+          <td><a href="https://titan.email/privacy-policy/" style="color:#6ee7b7;" target="_blank" rel="noopener">Titan Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>LanguageTool</td>
+          <td>Grammar checks in the French tutor</td>
+          <td>The French text you write there (not your name or account details)</td>
+          <td><a href="https://languagetool.org/legal/privacy" style="color:#6ee7b7;" target="_blank" rel="noopener">LanguageTool Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>ElevenLabs</td>
+          <td>Optional voices in the PDF reader, only if you add your own ElevenLabs key</td>
+          <td>The text being read aloud, and your key</td>
+          <td><a href="https://elevenlabs.io/privacy-policy" style="color:#6ee7b7;" target="_blank" rel="noopener">ElevenLabs Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>Your browser’s speech service</td>
+          <td>Speaking exercises in the French tutor, only if you use the microphone</td>
+          <td>Your browser may send the recording to its maker (for example Google or Apple) to turn it into text. We do not receive or keep the recording</td>
+          <td>See your browser’s privacy policy</td>
+        </tr>
+        <tr>
+          <td>GitHub Pages</td>
+          <td>Hosting the website</td>
+          <td>Your IP address (standard web request)</td>
+          <td><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" style="color:#6ee7b7;" target="_blank" rel="noopener">GitHub Privacy Statement</a></td>
+        </tr>
+        <tr>
           <td>Google Fonts</td>
           <td>Typography</td>
           <td>Your IP address (standard CDN request)</td>
@@ -452,6 +504,24 @@
           <td>JavaScript libraries (Lucide icons)</td>
           <td>Your IP address (standard CDN request)</td>
           <td><a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" style="color:#6ee7b7;" target="_blank">jsDelivr Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>Fontshare</td>
+          <td>Typography</td>
+          <td>Your IP address (standard CDN request)</td>
+          <td><a href="https://www.fontshare.com" style="color:#6ee7b7;" target="_blank" rel="noopener">fontshare.com</a></td>
+        </tr>
+        <tr>
+          <td>cdnjs (Cloudflare)</td>
+          <td>JavaScript libraries on a few pages</td>
+          <td>Your IP address (standard CDN request)</td>
+          <td><a href="https://www.cloudflare.com/privacypolicy/" style="color:#6ee7b7;" target="_blank" rel="noopener">Cloudflare Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>PhET (University of Colorado Boulder)</td>
+          <td>Simulations inside two Grade 12 physics lessons</td>
+          <td>Your IP address (standard web request)</td>
+          <td><a href="https://phet.colorado.edu/en/privacy-policy" style="color:#6ee7b7;" target="_blank" rel="noopener">PhET Privacy Policy</a></td>
         </tr>
       </tbody>
     </table>
@@ -465,7 +535,7 @@
     <p>We do <strong>not</strong> sell, rent, or trade your personal information. We share your information only in the following limited circumstances:</p>
     <ul>
       <li><strong>With your school:</strong> If your school has a licence agreement with us, your teacher (and any co-teacher of your class) may be able to view your lesson progress, XP, quiz performance, and the work you hand in to them, for the purpose of supporting and assessing your learning. You will be informed of this arrangement at registration.</li>
-      <li><strong>With service providers:</strong> We share necessary data with Supabase and Anthropic as described in Section 7, solely to operate the Platform.</li>
+      <li><strong>With service providers:</strong> We share necessary data with the companies listed in Section 7, as described there, solely to operate the Platform.</li>
       <li><strong>For legal compliance:</strong> We may disclose information where required by South African law, court order, or to protect the rights, property, or safety of users or the public.</li>
       <li><strong>With your consent:</strong> For any other purpose, we will ask for your explicit consent first.</li>
     </ul>

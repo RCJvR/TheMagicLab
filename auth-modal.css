@@ -305,3 +305,5 @@
 .ml-submit:hover { background: #ffe07a; }
 .ml-forgot-link { font-size: 16px; color: #fbf6ea; text-decoration: underline; text-underline-offset: 4px; }
 .ml-msg { border: 0; border-radius: 0; font-size: 16px; }
+.ml-promise { margin: 4px 0 14px; font-size: 15px; line-height: 1.45; color: #d3d5cb; }
+.ml-promise a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
